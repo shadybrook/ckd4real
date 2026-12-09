@@ -37,8 +37,14 @@ This run is a short integration with spike monitors and Poisson background off, 
 
 The spike count is zero because this smoke had no Poisson background and no injected current, so the membrane stayed at rest. The run shows that a 100,000-neuron network with about 9.4 million synapses can be built (about 34 s) and stepped for 50 ms (about 0.4 s) in under 1 GB. It does not show memory storage at that size.
 
-## Three-stage side note
+## Spike-timing side run
 
-Dentate and CA1 are not a second copy of the Blue Brain reconstruction. Romani et al., PLOS Biology 2024 (doi:10.1371/journal.pbio.3002861) describe a full rat CA1 of about 456,000 cells. That model was not downloaded or simulated. The paper states that an isolated CA1 does not have substantial background activity without external drive, and discusses theta at 4 to 12 Hz. Those statements are not a fitted firing-rate target for this CA3 attractor.
+A separate 1,000-neuron network, 63,648 excitatory synapses, was clamped on one pattern of 120 cells for 200 ms at 0.35 nA. Spike-timing plasticity raised the mean weight inside that pattern from 0.002 nA to 0.047 nA. Synapses outside the pattern stayed at 0.002 nA. The network fired 2,545 spikes during the clamp. This is a simulation. The synapses changed because the clamped cells fired together. It is not a stimulation protocol for a brain.
 
-The 1,000-neuron run is the CA3 stage used for write tests. A partial cue onto a stored pattern is the dentate-like index, and a virtual-electrode decoder is the readout. They are not separate biophysical DG and CA1 layers.
+## Dentate, CA3, and CA1
+
+A 1,000-neuron stack was run as its own circuit: 100 dentate cells, 800 CA3 cells, and 100 CA1 cells. Only a partial dentate cue (70% of a 30-cell dentate pattern) was injected, at 0.8 nA for 80 ms. Mossy fibers were 360 synapses and the CA3-to-CA1 projection was 462 synapses.
+
+One cue completed both stages. CA3 overlap with the matching pattern was 0.752 against 0.194 for the other pattern (about 17 Hz in the pattern). CA1 overlap was 0.791 against 0 for the other pattern (about 9 Hz). The other dentate cue did not: CA3 stayed near 3 Hz (overlap 0.226 versus 0.128) and CA1 did not spike. So a dentate cue can recruit CA3 and CA1 in this model, and it does not do so for every stored pattern.
+
+Dentate and CA1 here are not the Blue Brain reconstruction. Romani et al., PLOS Biology 2024 (doi:10.1371/journal.pbio.3002861) describe a full rat CA1 of about 456,000 cells. That model was not downloaded or simulated. The paper states that an isolated CA1 does not have substantial background activity without external drive, and discusses theta at 4 to 12 Hz. Those statements are not a fitted firing-rate target for this stack.
