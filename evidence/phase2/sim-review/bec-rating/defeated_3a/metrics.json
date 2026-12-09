@@ -31,8 +31,14 @@
   "outcome": "control_detected",
   "case": "defeated_3a",
   "step": 1e-06,
+  "profile": "defeated",
   "bec_a": 3,
   "defeat": true,
+  "peak_a": 3.0,
+  "peak_time_s": 0.0086545,
+  "peak_phase": "dip",
   "dip_current_a": 3.0,
+  "settled_a": 0.0,
+  "rise_spike_only": false,
   "clamp_saturated": true
 }
