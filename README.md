@@ -13,6 +13,8 @@ python3 model/sense_front_end.py
 python3 model/sense_front_end.py --verify
 python3 model/motor_isolation.py
 python3 model/motor_isolation.py --verify
+python3 model/motor_series.py
+python3 model/motor_series.py --verify
 python3 model/qualify.py --smoke
 python3 model/qualify.py --verify
 python3 model/qualify.py --official
