@@ -1,0 +1,71 @@
+{
+  "status": "frozen pending a routed candidate",
+  "official_seed": 20261209,
+  "official_count": 512,
+  "official_draws_sha256": "eac667aaa4e8660cf288984049d6525d7949b64c0a7b94afd29380db53e222a5",
+  "temperatures_c": [
+    -10,
+    25,
+    70
+  ],
+  "limits": {
+    "core_lo_v": 3.185,
+    "core_hi_v": 3.415,
+    "port_lo_v": 4.8,
+    "port_hi_v": 5.1,
+    "gyro_lo_v": 3.15,
+    "gyro_hi_v": 3.415,
+    "half_step_tol_v": 0.005,
+    "tj_limit_c": 125.0,
+    "dip_200_s": 0.0002,
+    "dip_650_s": 0.00065,
+    "event_s": 0.008,
+    "stop_s": 0.018
+  },
+  "smoke": [
+    {
+      "case": "q25_nominal",
+      "step_s": 1e-06,
+      "expected": "pass",
+      "temperature_c": 25
+    },
+    {
+      "case": "qm10_cold_start",
+      "step_s": 1e-06,
+      "expected": "pass",
+      "temperature_c": -10
+    },
+    {
+      "case": "q70_dip200",
+      "step_s": 1e-06,
+      "expected": "pass",
+      "temperature_c": 70
+    },
+    {
+      "case": "q70_dip650",
+      "step_s": 1e-06,
+      "expected": "pass",
+      "temperature_c": 70
+    },
+    {
+      "case": "q70_dip650_half",
+      "step_s": 5e-07,
+      "expected": "pass",
+      "temperature_c": 70
+    },
+    {
+      "case": "q25_port_short",
+      "step_s": 1e-06,
+      "expected": "pass",
+      "temperature_c": 25
+    },
+    {
+      "case": "q25_defeated",
+      "step_s": 1e-06,
+      "expected": "control_detected",
+      "temperature_c": 25
+    }
+  ],
+  "routed_candidate": "cad/Quad-FC-RevB.kicad_pcb",
+  "note": "The 512 draws are generated and hashed. They are not run until cad/Quad-FC-RevB.kicad_pcb is present, because a redesign retires this set."
+}

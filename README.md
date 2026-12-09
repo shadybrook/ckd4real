@@ -1,6 +1,6 @@
 # Quad-FC Rev B diagnostic review
 
-Design rules for the 46 × 46 mm STM32H743 flight controller are in [DESIGN_STANDARDS.md](DESIGN_STANDARDS.md). The ngspice campaigns and the ranked changes are in [evidence/phase2/sim-review/REDESIGN.md](evidence/phase2/sim-review/REDESIGN.md).
+Design rules for the 46 × 46 mm STM32H743 flight controller are in [DESIGN_STANDARDS.md](DESIGN_STANDARDS.md). The ngspice campaigns and the ranked changes are in [evidence/phase2/sim-review/REDESIGN.md](evidence/phase2/sim-review/REDESIGN.md). The unsigned requirements audit, the frozen qualification harness, and the fab checklist are in [evidence/phase2/prototype/](evidence/phase2/prototype/).
 
 The routed KiCad board is not in this checkout. These runs do not modify it, and they do not authorize applying power to a board.
 
@@ -13,4 +13,9 @@ python3 model/sense_front_end.py
 python3 model/sense_front_end.py --verify
 python3 model/motor_isolation.py
 python3 model/motor_isolation.py --verify
+python3 model/qualify.py --smoke
+python3 model/qualify.py --verify
+python3 model/qualify.py --official
 ```
+
+`--official` exits without running the 512 draws until a routed board is in the checkout and the set is re-planned. The audit stays unsigned while sense and motor protection are layout-open. No order is placed from the checklist.
