@@ -9,7 +9,15 @@ against published work.
 > brain.** A simulation can only show that a write strategy works inside the model. It is
 > useful for debugging software, comparing strategies, and finding which hardware limits
 > matter. Real validation needs closed-loop animal work or clinical studies with ethics
-> approval.
+> approval. Section 6.3 is the one exception: it analyses real human recordings and is
+> labelled REAL DATA.
+
+**Headline after round 2.** In the model, a dense electrode array with a local plasticity
+rule, a verification probe and device rehearsal can write new memories reliably. However,
+this only works when neighbouring neurons share their tuning almost completely (a
+correlation of 0.91). Real human hippocampal and amygdala recordings show a correlation
+of only 0.04 to 0.30. At that level the write fails completely, even with more electrodes
+than neurons (section 6.4).
 
 ![Summary figure](../results/summary.png)
 
@@ -22,6 +30,8 @@ against published work.
 | `sim/run_v2.py` | All experiments in this report; writes tables to `results/`. |
 | `sim/plot_v2.py` | Builds `results/summary.png` from the result files. |
 | `sim/test_hippowrite.py` | Sanity tests (storage, update rules, controls, reproducibility). |
+| `sim/run_next.py`, `sim/plot_next.py` | Round 2 simulation experiments (verification, adaptive writing, rehearsal) and their figure. |
+| `analysis/real_data_000004.py` | Round 2 real-data analysis of DANDI 000004 (needs `pynwb`, `scikit-learn`, `scipy`). |
 | `results/` | Tables (`*.md`), raw numbers (`*.json`) and run logs for every experiment. |
 
 How to run (Python 3.10 or newer; numpy only for the simulator):
@@ -190,13 +200,15 @@ The device's own fidelity estimate ("fid seen") stays high whatever the true fid
 | 75% of electrodes dead | 0.61 | 0.95 |
 | unstructured random target | 0.14 | 0.30 |
 
-Each electrode averages over a neighbourhood, so neuron-level errors inside it are
-invisible. A dead electrode removes its area from the comparison altogether. As a
-result, for smooth targets, a gate based on what the device sees never rejected an
-episode at any threshold from 0.3 to 0.8. It rejected episodes only for unstructured
-targets, which the array cannot express at all. Neither did the plan's oracle gate, so the gate did nothing
-in either version. This is a real design problem: **an array that averages over
-neighbourhoods cannot verify its own writes.**
+A dead electrode removes its area from the comparison altogether. For smooth targets, a
+gate based on what the device sees never rejected an episode at any threshold from 0.3
+to 0.8. It rejected episodes only for unstructured targets, which the array cannot
+express at all. The plan's oracle gate never rejected one either, so the gate did
+nothing in either version.
+
+The reason is that this reading is taken during stimulation, so the device mostly sees
+the pattern it is imposing. Section 6.1 shows that a probe taken *after* stimulation,
+testing pattern completion, fixes this even with plain electrode averages.
 
 ### 5.5 Hardware tolerances (`results/artifact.md`, `results/dropout.md`)
 
@@ -232,7 +244,170 @@ The local rule overwrites earlier writes, which is catastrophic forgetting. Repl
 protects memories the network already has. It does not protect a recent write, because
 spontaneous reactivation rarely lands in the newest, smallest basin.
 
-## 6. Where this sits in the field
+## 6. Round 2: verification, rehearsal, real data, and the data-matched simulation
+
+![Follow-up figure](../results/followup.png)
+
+Run with `python sim/run_next.py`, `python sim/run_v2.py datamatched`,
+`python analysis/real_data_000004.py --download ~/data/000004` and
+`python sim/plot_next.py`. Sections 6.1, 6.2 and 6.4 are SIMULATION; section 6.3 is
+REAL DATA.
+
+### 6.1 A post-stimulation probe can verify a write (`results/verify.md`, `results/adaptive.md`)
+
+**The probe.** With plasticity off, the device cues the target through a random half of
+its electrodes, stops stimulating, and lets the network settle. It then reads the other
+half. If those held-out regions complete the pattern, the memory is stored.
+
+**Test set.** 400 writes of random strength (2 to 24 pairings), 30% of them of the wrong
+pattern, through the realistic loop with 64 electrodes. 28% of the writes succeeded.
+
+| readout | AUC for true recall |
+|---|---|
+| electrode average during the write (the v2 gate) | 0.69 |
+| **probe, electrode average** | **0.98** |
+| probe, 1 / 2 / 4 sorted single units per electrode | 0.95 / 0.97 / 0.97 |
+| probe, every neuron (ceiling) | 0.99 |
+
+The earlier blindness came from *when* the device read, not from averaging: a completion
+test after stimulation works even with plain electrode averages. Sorted single units add
+nothing on an intact array.
+
+**Using the probe to decide when to stop.** Pair 2 at a time and probe after each block.
+Stop after two consecutive passes at the threshold that gives 95% precision.
+
+| dead electrodes | procedure | new | old | mean pairings |
+|---|---|---|---|---|
+| 0% | fixed 20 pairings | 0.90 | 0.96 | 20 |
+| 0% | fixed 40 pairings | 0.99 | 0.90 | 40 |
+| 0% | **stop on electrode-average probe** | **0.97** | **0.94** | 25.9 |
+| 0% | stop on 2-unit probe | 0.96 | 0.93 | 28.7 |
+| 25% | fixed 40 pairings | 0.73 | 0.89 | 40 |
+| 25% | stop on electrode-average probe | 0.55 | 0.92 | 25.8 |
+| 25% | stop on 2-unit probe | 0.67 | 0.90 | 32.1 |
+
+On an intact array, verify-then-stop gets close to the maximum write rate at about
+two-thirds of the pairings, and with less damage to old memories. With dead electrodes,
+the probe cannot see the dead regions, so it passes too early. Sorted units do somewhat
+better there, but nothing tested beats simply pairing longer. **You cannot verify what you
+cannot reach**, so coverage matters for verification as well as for writing.
+
+A first attempt stopped after a single pass at the most accurate threshold. It wrote only
+57% of the time, because probing after every block is repeated testing and lucky passes
+stop the write early. Requiring two consecutive passes and a 95%-precision threshold
+fixed it.
+
+### 6.2 Device rehearsal makes sequential writes work (`results/rehearsal.md`)
+
+The device knows what it wrote, so between new pairings it can re-stimulate earlier
+targets, with the same closed loop and plasticity rule. The setup is the realistic loop,
+64 electrodes and 20 pairings per memory. Each cell gives mean recall of all written
+memories / the first written / the old memories.
+
+| method | 3 writes | 6 writes | 10 writes |
+|---|---|---|---|
+| plan rule (oracle) | 0.31 / 0.24 / 1.00 | 0.28 / 0.21 / 0.99 | 0.27 / 0.14 / 0.91 |
+| local, no protection | 0.67 / 0.46 / 0.82 | 0.47 / 0.12 / 0.66 | 0.36 / 0.04 / 0.53 |
+| local + spontaneous replay 2 | 0.43 / 0.20 / 0.91 | 0.25 / 0.04 / 0.88 | 0.15 / 0.02 / 0.82 |
+| local + device rehearsal 1 | 0.89 / 0.95 / 0.77 | 0.77 / 0.85 / 0.59 | 0.65 / 0.65 / 0.51 |
+| **local + device rehearsal 2** | **0.92 / 1.00** / 0.74 | **0.85 / 0.95** / 0.54 | **0.76 / 0.89** / 0.48 |
+| local + rehearsal 2 + replay 2 | 0.85 / 0.97 / 0.87 | 0.79 / 0.95 / 0.77 | 0.57 / 0.80 / 0.72 |
+
+- **Rehearsal cures forgetting of the device's own writes.** After 10 writes the first is
+  still recalled 89% of the time, against 4% without rehearsal.
+- **It shifts the damage onto memories the device does not know about.** The pre-existing
+  memories fall to 48%. Adding spontaneous replay splits the difference: 72% of old
+  memories kept, and 57% of written ones.
+- **Total capacity is the real constraint.** 400 neurons holding 6 old plus 10 new smooth,
+  correlated memories is near what a local rule can sustain.
+
+The trade-off maps onto a real ethical constraint. A device that protects only what it
+wrote does so at the expense of the person's own memories.
+
+### 6.3 REAL DATA: DANDI 000004, human hippocampus and amygdala (`results/real_000004.md`)
+
+![Real data figure](../results/real_000004.png)
+
+The data comes from Faraut et al. 2018 (*Sci Data* 5:180010): 87 sessions with 772
+hippocampal and 1,092 amygdala single units. Patients learned 100 images from 5
+categories, then judged 50 old and 50 new images. Median recognition accuracy was 73%.
+
+**Single-unit selectivity (sanity check).**
+
+| region | visually selective | memory selective | published (visual / memory) |
+|---|---|---|---|
+| Hippocampus | 16.6% | 7.6% | 17% / 11% |
+| Amygdala | 19.6% | 5.4% | 20% / 8% |
+
+Visual selectivity replicates the paper. Memory selectivity is above the 5% chance level
+in hippocampus but below the published figure, which used a bootstrap test and a
+different session filter.
+
+**Decoding.**
+
+- **Category** (which of 5 kinds of image) decodes well:
+  - Per session, 38% of hippocampal and 48% of amygdala sessions beat chance, with a
+    median of 10 to 14 units (5% expected by chance).
+  - Pooled across sessions, hippocampal accuracy rises with population size: 0.36 at 50
+    units, 0.57 at 200, and 0.73 at 400 (chance 0.20). Amygdala reaches 0.84 at 400 and
+    0.94 at about 800. Shuffled labels stay at 0.20.
+  - With all hippocampal units, about 5 training trials per class are enough to beat
+    chance clearly (0.56), and 30 give 0.84.
+- **Old versus new** (whether the image is remembered) barely decodes, even with the
+  paper's window and correct trials only:
+  - Per session: 4% of hippocampal and 13% of amygdala sessions beat chance.
+  - Pooled: 0.64 ± 0.16 at 400 hippocampal units, against a shuffled 0.55 ± 0.13.
+  - The memory signal exists in a sparse set of neurons, but it is too weak to read out
+    reliably at these trial counts.
+
+The answer to the plan's Phase 1 question, how many neurons and trials before accuracy
+beats chance, is therefore:
+
+- **Category:** about 50 or more pooled units and 5 or more trials per class.
+- **Old/new memory state:** not reached with about 770 hippocampal units and 20 trials per
+  class.
+
+**Is tuning spatially smooth at electrode scale?** This compares the cross-validated
+correlation of category tuning between pairs of units.
+
+| pair | all pairs | both category-selective |
+|---|---|---|
+| same microwire | 0.059 (1,754 pairs) | 0.29 (120) |
+| same bundle, other wire | 0.045 (11,581) | 0.26 (946) |
+| same region, other bundle (mostly other hemisphere) | 0.045 (4,241) | 0.16 (359) |
+| hippocampus vs amygdala | 0.013 (9,239) | 0.07 (419) |
+| *simulation, same electrode* | *0.91* | |
+
+Neighbouring real neurons are only weakly alike. Most of the structure is at the level of
+region (hippocampus versus amygdala). Same wire is barely different from same bundle (all
+pairs: p = 0.15 against other bundle). Same-wire pairs can also be inflated by spike
+sorting splitting one neuron, so even 0.29 is an upper bound. The simulation assumed 0.91.
+
+### 6.4 SIMULATION matched to the real data: the write fails (`results/datamatched.md`, `results/cellular_resolution.log`)
+
+Memories were made less smooth by mixing per-neuron noise into each pattern. This lowers
+the same-electrode tuning correlation from 0.91 to the real range of 0.04 to 0.30. The
+best recipe was then rerun: local delta, replay 2, realistic loop.
+
+| same-electrode tuning correlation | 64 electrodes | 256 electrodes | 1,024 electrodes on 400 neurons |
+|---|---|---|---|
+| 0.91 (original simulation) | 0.74 | 1.00 | 1.00 |
+| 0.60 | 0.00 | 0.01 | n/a |
+| 0.34 (real selective pairs) | 0.00 | 0.00 | 0.12 (0.62 with an ideal loop) |
+| 0.05 (real, all pairs) | 0.00 | 0.00 | 0.00 |
+
+The 1,024-electrode column used 50 trials per setting.
+
+**At real-data levels of local correlation, electrode-based writing fails completely in
+this model, even with more electrodes than neurons.** The array cannot impose the pattern:
+fidelity falls to between 0.12 and 0.49, against about 0.9 needed. Even an array with more
+electrodes than neurons gets only partway, because it records a minority of neurons and
+the network's own attractors pull back.
+
+This is the main result of the project so far. Every earlier positive result depended on
+an assumption that the real recordings contradict.
+
+## 7. Where this sits in the field
 
 All figures below were checked against the cited sources.
 
@@ -247,22 +422,30 @@ All figures below were checked against the cited sources.
 | **Device geometry** (Neuralink PRIME update 2024; Musk & Neuralink 2019, *JMIR* 21:e16194) | N1: 1,024 electrodes on 64 threads (16 per thread). 2019 prototype: up to 3,072 electrodes on 96 threads (32 per thread). The Utah array, used by BrainGate, has 96 electrodes on a 4 × 4 mm grid. | Both are motor-cortex devices. A hippocampal array of this kind is hypothetical, as the plan already says. Section 5.2 suggests density matters more than anything else. |
 
 **Where this project lies.** It is a computational testbed, upstream of all the work
-above. Within the model it now shows:
+above, now checked against one real dataset.
+
+In the model, with smooth memories, it shows the following:
 
 - a write that is specific (clean controls);
-- a plasticity rule that is local, not oracle;
-- robustness to realistic loop imperfections, given a dense array.
+- a local plasticity rule instead of an oracle;
+- robustness to realistic loop imperfections;
+- self-verification with a completion probe;
+- sequential writing through device rehearsal.
 
-The open problems it exposes match the gaps in the field:
+The real recordings show that neighbouring human MTL neurons are far less alike than the
+model assumed. With that corrected, electrode-based writing fails, even at cellular
+density.
 
-- writes cannot be verified with neighbourhood-level readout;
-- sequential writes interfere with each other;
-- whether real tissue implements anything like the local delta rule when stimulated.
+This agrees with the field. The only demonstrated creation of a new memory (Ramirez et al.
+2013) used genetic, cell-level access. The human electrode work (Hampson 2018, Roeder
+2024) facilitates encoding of memories the person is already forming, using the patient's
+own recorded codes. It does not impose arbitrary patterns.
 
-Nobody has written an arbitrary new memory into a human brain. The human results so far
-are modest enhancements of naturally formed memories.
+Read this way, the project's results argue for the field's direction: *assist* natural
+encoding, rather than *author* new memories through electrodes. Nobody has written an
+arbitrary new memory into a human brain.
 
-## 7. Remaining realism gaps (state these in any report)
+## 8. Remaining realism gaps (state these in any report)
 
 1. **Binary units, no time.** No spikes, no spike-timing plasticity, no oscillations.
    Plasticity is a rate-level abstraction.
@@ -270,33 +453,34 @@ are modest enhancements of naturally formed memories.
    The local delta rule is plausible but assumed. Electrodes cannot set weights, and
    whether stimulation-evoked activity drives this rule in hippocampus is untested.
 3. **The plasticity gate is free.** Gating, when used, assumes the device can switch
-   plasticity on, for example with theta-burst timing or neuromodulation. Section 5.4
-   shows the device cannot currently decide *when* to.
-4. **A 2D sheet with smooth patterns.** Real CA3 codes are sparse and not topographic.
-   Smoothness is what makes the array able to write them at all (see 5.1). If real
-   memories are not spatially smooth at electrode scale, this approach fails. That is the
-   biggest validity question, and only real data (plan Phase 1 and Phase 4) can answer it.
+   plasticity on, for example with theta-burst timing or neuromodulation.
+4. **A 2D sheet.** Section 6.3 measured how alike neighbouring real neurons are, using
+   category tuning in one task and one dataset. Memory-specific codes could be organised
+   differently, and microwire bundles are not a regular grid. The smoothness mismatch is
+   the strongest evidence here, but it rests on a proxy.
 5. **400 neurons, 6 memories.** No dentate gyrus, no CA1 readout, no scaling study.
+6. **The real-data decoders are linear and use one time window.** Better models, such as
+   the recurrent or latent-variable models named in the plan, may extract more of the
+   old/new signal.
 
-## 8. Recommended next steps, most valuable first
+## 9. Recommended next steps, most valuable first
 
-1. **Write verification.** Add a probe phase after each write: stimulate a partial cue
-   and read whether the network completes it. Compare neighbourhood-average readout with
-   single-unit readout, as in the MIMO work. This tackles section 5.4 directly and is
-   needed before any gate or stopping rule can mean anything.
-2. **Device-driven rehearsal for sequential writes.** The device knows what it wrote
-   earlier, so it can re-stimulate those targets in between new pairings. This replaces
-   spontaneous replay, which fails on new memories (section 5.7). Measure write capacity.
-3. **Real data (plan Phase 1 and Phase 4).** DANDI is reachable from this environment.
-   Candidates include 000004 (human MTL single neurons, recognition memory), 000469
-   (Sternberg working memory) and 000673 (hippocampal working memory). Build the
-   decoder, then test whether real hippocampal population patterns are spatially smooth
-   at electrode scale. That single fact decides whether section 5's results can transfer.
-4. **A spiking version** (Brian2, plan Phase 3): leaky integrate-and-fire CA3 with STDP
-   and theta-burst stimulation. Check whether the local delta result survives when the
-   rule must emerge from spike timing.
-5. **A MIMO baseline** in the simulator, so attractor-targeted writing can be compared
-   against the method the field has actually demonstrated.
+Items done in round 2: write verification (6.1), device rehearsal (6.2), the real-data
+decoder and the smoothness test (6.3).
+
+1. **Change the write target from "impose a pattern" to "assist natural encoding".**
+   Implement a MIMO-style baseline in the simulator. Record the network's own response to
+   a natural input, then stimulate to reinforce that pattern while the input is present.
+   Measure whether this works at real-data smoothness, where pattern imposition fails
+   (6.4). This is the method the human studies actually use.
+2. **A second real dataset**, DANDI 000469 (Sternberg working memory) or 000673
+   (hippocampal working memory). Repeat the smoothness test and the decoding curves, to
+   see whether 6.3 generalises beyond one task and lab.
+3. **A spiking version** (Brian2, plan Phase 3): leaky integrate-and-fire CA3 with STDP
+   and theta-burst stimulation. Check whether the local delta and rehearsal results
+   survive when plasticity must emerge from spike timing.
+4. **Capacity scaling.** Repeat 6.2 at 1,000 and 10,000 neurons, to see whether the
+   trade-off between writing and protecting the person's own memories eases with size.
 
 ## Appendix: the core of the v2 write (from `sim/hippowrite.py`)
 
