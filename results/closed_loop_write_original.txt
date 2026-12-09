@@ -1,0 +1,12 @@
+baseline (ideal loop)              new 0.70 (+/-0.05) | old 1.00 | ctrl 0.00 | fid 0.88
+readout noise 0.3                  new 0.60 (+/-0.05) | old 1.00 | ctrl 0.00 | fid 0.87
+readout noise 0.6                  new 0.54 (+/-0.05) | old 1.00 | ctrl 0.00 | fid 0.83
+readout noise 1.0                  new 0.32 (+/-0.05) | old 1.00 | ctrl 0.00 | fid 0.75
+delay 1 cycles                     new 0.68 (+/-0.05) | old 1.00 | ctrl 0.00 | fid 0.89
+delay 2 cycles                     new 0.58 (+/-0.05) | old 1.00 | ctrl 0.00 | fid 0.89
+delay 4 cycles                     new 0.55 (+/-0.05) | old 1.00 | ctrl 0.00 | fid 0.88
+blanking prob 0.3                  new 0.66 (+/-0.05) | old 1.00 | ctrl 0.02 | fid 0.87
+blanking prob 0.6                  new 0.57 (+/-0.05) | old 0.99 | ctrl 0.01 | fid 0.86
+stim artifact 0.5                  new 0.33 (+/-0.05) | old 1.00 | ctrl 0.00 | fid 0.81
+stim artifact 1.0                  new 0.11 (+/-0.03) | old 1.00 | ctrl 0.00 | fid 0.75
+stim artifact 2.0                  new 0.00 (+/-0.00) | old 0.99 | ctrl 0.00 | fid 0.62
