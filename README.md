@@ -15,6 +15,10 @@ python3 model/motor_isolation.py
 python3 model/motor_isolation.py --verify
 python3 model/motor_series.py
 python3 model/motor_series.py --verify
+python3 model/motor_series.py --lead
+python3 model/motor_series.py --verify-lead
+python3 model/bec_rating.py
+python3 model/bec_rating.py --verify
 python3 model/qualify.py --smoke
 python3 model/qualify.py --verify
 python3 model/qualify.py --official

@@ -24,7 +24,7 @@ The SOT-223 AP7361C land is not a candidate. On the datasheet reference board it
 ## Layout notes that travel with the board
 
 - Under the U-DFN exposed pad, place a via field into the ground plane. The 70 °C/W figure is the 2 × 2 inch datasheet board, not this 46 mm board. The flight-board junction temperature stays unqualified until that copper is in the design and the dissipation from [the accessory envelope](../sim-review/accessory/results.csv) is applied to it.
-- Fit 470 Ω in series with each motor line, in place of the 33 Ω parts, when the ESC lead is the short 100 pF case. A stiff-pin short then stays at 6.95 mA, inside the 8 mA ordinary GPIO current, and a 1.25 µs pulse stays inside ±10%. A 470 pF or 1 nF lead misses that pulse window and needs its own sweep before those resistors are fitted. [Series sweep](../sim-review/motor-series/README.md).
+- Fit 470 Ω in series with each motor line, in place of the 33 Ω parts, when the ESC lead is 150 pF or less. A stiff-pin short then stays at 6.95 mA, inside the 8 mA ordinary GPIO current, and a 1.25 µs pulse stays inside ±10%. Leads up to 330 pF can use 180 Ω or 220 Ω, at 17.9 mA or 14.7 mA. A 470 pF or 1 nF lead is not covered. [Lead limit](../sim-review/motor-lead/README.md).
 - Pack voltage and the ESC current lead stay off TP10 and TP11 until the sense candidate has zero opens and zero parity discrepancies.
 
 ## Fabrication files still empty

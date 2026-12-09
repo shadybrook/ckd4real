@@ -207,8 +207,8 @@ Vbuck vout voutm 0
 * AP7361C target {case['core_v']} V, dropout ceiling {case['ldo_drop']} V.
 * Efficiency 0.80 is an assumption. Reference thetaJA is not this PCB.
 Vac envelope 0 {vin_pwl(case)}
-* BEC clamp of 2 A behind the development path resistance. A model input, not a fuse rating.
-Bbec 0 vsrc I=max(-2, min(2, (v(envelope)-v(vin))/{case['path']}))
+* BEC clamp behind the development path resistance. A model input, not a fuse rating.
+Bbec 0 vsrc I=max(-{case.get('bec_a', 2):.8g}, min({case.get('bec_a', 2):.8g}, (v(envelope)-v(vin))/{case['path']}))
 Vbec vsrc vin 0
 Cin vin 0 10u
 {regulator}

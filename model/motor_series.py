@@ -316,8 +316,189 @@ def verify() -> None:
     print(f"verified {len(saved)} motor-series rows")
 
 
+LEAD_CAPS = (50e-12, 75e-12, 100e-12, 150e-12, 220e-12, 330e-12, 470e-12, 680e-12, 1e-9)
+LEAD_RESISTORS = (180, 220, 470)
+LEAD_DIR = ROOT / "evidence" / "phase2" / "sim-review" / "motor-lead"
+
+
+def _lead_jobs(step: float):
+    work = [(33, 0.0, None, step)]
+    for rseries in LEAD_RESISTORS:
+        for rdrv in DRIVERS:
+            work.append((rseries, rdrv, None, step))
+            for cap in LEAD_CAPS:
+                work.append((rseries, rdrv, cap, step))
+    return work
+
+
+def _run_lead_one(job):
+    rseries, rdrv, cap, step = job
+    name = _name("pulse" if cap else "short", rseries, rdrv, cap, step)
+    case_dir = LEAD_DIR / name
+    run_case(case_dir, netlist(rseries, rdrv, cap, step))
+    header, rows = read_trace(case_dir)
+    assert_valid(case_dir, rows, STOP, step)
+    result = metrics_for(header, rows, rseries, rdrv, cap)
+    result["case"] = name
+    result["step"] = step
+    (case_dir / "metrics.json").write_text(json.dumps(result, indent=2, default=str) + "\n")
+    return result
+
+
+def _max_passing_cap(results: list[dict], rseries: int) -> float | None:
+    best = None
+    for cap in LEAD_CAPS:
+        rows = [
+            row for row in results
+            if row["kind"] == "pulse" and row["step"] == STEP
+            and row["rseries"] == rseries and row["cap_f"] == cap
+        ]
+        if len(rows) == 2 and all(row["pulse_ok"] for row in rows):
+            best = cap
+    return best
+
+
+def _lead_decision(results: list[dict]) -> dict:
+    control = next(row for row in results if row["kind"] == "short" and row["rseries"] == 33 and row["rdrv"] == 0)
+    by_r = {}
+    for rseries in LEAD_RESISTORS:
+        stiff = next(row for row in results if row["kind"] == "short" and row["rseries"] == rseries and row["rdrv"] == 0)
+        by_r[rseries] = {
+            "max_cap_f": _max_passing_cap(results, rseries),
+            "stiff_short_a": stiff["pin_a"],
+            "within_20ma": stiff["within_20ma"],
+        }
+    cap_470 = by_r[470]["max_cap_f"]
+    longer = None
+    if cap_470 is None or cap_470 < 470e-12:
+        for rseries in (180, 220):
+            if by_r[rseries]["max_cap_f"] is not None and by_r[rseries]["max_cap_f"] >= 470e-12 and by_r[rseries]["within_20ma"]:
+                longer = rseries
+                break
+    return {
+        "control_short_a": control["pin_a"],
+        "control_detected": control["pin_a"] > PIN_ABSOLUTE,
+        "resistors": {str(key): value for key, value in by_r.items()},
+        "short_lead_ohm": 470,
+        "short_lead_max_cap_f": cap_470,
+        "longer_lead_ohm": longer,
+    }
+
+
+def _lead_half_problems(results: list[dict], cap: float | None) -> list[str]:
+    if cap is None:
+        return ["470 ohm has no passing lead, half-step not compared"]
+    problems = []
+    for rdrv, label in ((0.0, "stiff"), (65.0, "weak")):
+        full = next(
+            row for row in results
+            if row["kind"] == "pulse" and row["rseries"] == 470 and row["rdrv"] == rdrv
+            and row["cap_f"] == cap and row["step"] == STEP
+        )
+        half = next(
+            row for row in results
+            if row["kind"] == "pulse" and row["rseries"] == 470 and row["rdrv"] == rdrv
+            and row["cap_f"] == cap and abs(row["step"] - STEP / 2) < 1e-15
+        )
+        if bool(full["pulse_ok"]) != bool(half["pulse_ok"]):
+            problems.append(f"{label} pulse pass/fail changed at half step")
+        delta = abs(float(full["width_2v0"]) - float(half["width_2v0"]))
+        if delta > 5e-9:
+            problems.append(f"{label} 2.0 V width moved {delta * 1e9:.1f} ns")
+    return problems
+
+
+def run_lead() -> None:
+    work = _lead_jobs(STEP)
+    first = []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for result in pool.map(_run_lead_one, work):
+            first.append(result)
+    decision = _lead_decision(first)
+    cap = decision["short_lead_max_cap_f"]
+    half_rows = []
+    if cap is not None:
+        extra = [(470, rdrv, cap, STEP / 2) for rdrv in DRIVERS]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            for result in pool.map(_run_lead_one, extra):
+                half_rows.append(result)
+    results = first + half_rows
+    half = _lead_half_problems(results, cap)
+    LEAD_DIR.mkdir(parents=True, exist_ok=True)
+    fields = [
+        "case", "kind", "rseries", "rdrv", "cap_f", "step", "pin_a",
+        "within_20ma", "within_8ma", "width_2v0", "width_0v8", "pulse_ok",
+    ]
+    with (LEAD_DIR / "results.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        for row in sorted(results, key=lambda item: (item["rseries"], item["rdrv"], item["cap_f"], item["step"])):
+            writer.writerow(row)
+    (LEAD_DIR / "decision.json").write_text(json.dumps({"decision": decision, "half_step": half}, indent=2) + "\n")
+    (LEAD_DIR / "engine.txt").write_text(engine_version() + "\n")
+    (LEAD_DIR / "half-step.txt").write_text("\n".join(half) + ("\n" if half else "half-step comparison passed\n"))
+    lines = [
+        "# ESC lead limit",
+        "",
+        "ESTIMATED. Capacitance stands in for lead length. Both the stiff pin and the 65 ohm weak pin must keep a 1.25 µs pulse inside ±10%.",
+        "",
+        f"The 33 ohm control into the stiff driver sources {decision['control_short_a'] * 1e3:.1f} mA and must exceed 20 mA.",
+        "",
+    ]
+    if cap is None:
+        lines.append("470 ohm does not keep the pulse inside ±10% at any surveyed lead from 50 pF to 1 nF.")
+    else:
+        lines.append(
+            f"470 ohm keeps the pulse inside ±10% up to {cap * 1e12:.0f} pF. "
+            f"Stiff-pin short current is {decision['resistors']['470']['stiff_short_a'] * 1e3:.2f} mA."
+        )
+    for rseries in (180, 220):
+        info = decision["resistors"][str(rseries)]
+        if info["max_cap_f"] is not None:
+            lines.append(
+                f"{rseries} ohm holds the pulse to {info['max_cap_f'] * 1e12:.0f} pF "
+                f"with a stiff-pin short of {info['stiff_short_a'] * 1e3:.2f} mA."
+            )
+    longer = decision["longer_lead_ohm"]
+    if longer:
+        lines.append(f"{longer} ohm is the longer-lead part because it still covers 470 pF.")
+    elif cap is not None and cap < 470e-12:
+        lines.append("Neither 180 ohm nor 220 ohm covers a 470 pF lead for both pin bounds.")
+    lines.append("")
+    (LEAD_DIR / "README.md").write_text("\n".join(lines) + "\n")
+    paths = [path for path in LEAD_DIR.rglob("*") if path.is_file() and path.name != "SHA256SUMS"]
+    write_manifest(LEAD_DIR, paths)
+    print(json.dumps(decision, indent=2))
+    for problem in half:
+        print("HALF-STEP", problem)
+    if not decision["control_detected"] or half:
+        raise SystemExit(1)
+
+
+def verify_lead() -> None:
+    check_manifest(LEAD_DIR)
+    with (LEAD_DIR / "results.csv").open() as handle:
+        saved = list(csv.DictReader(handle))
+    problems = []
+    for row in saved:
+        cap = float(row["cap_f"])
+        header, traces = read_trace(LEAD_DIR / row["case"])
+        assert_valid(LEAD_DIR / row["case"], traces, STOP, float(row["step"]))
+        fresh = metrics_for(header, traces, float(row["rseries"]), float(row["rdrv"]), None if cap == 0 else cap)
+        if abs(fresh["pin_a"] - float(row["pin_a"])) > 1e-6:
+            problems.append(f"{row['case']}: current drifted")
+    if problems:
+        print("\n".join(problems))
+        raise SystemExit(1)
+    print(f"verified {len(saved)} lead-limit rows")
+
+
 if __name__ == "__main__":
-    if "--verify" in sys.argv:
+    if "--verify-lead" in sys.argv:
+        verify_lead()
+    elif "--lead" in sys.argv:
+        run_lead()
+    elif "--verify" in sys.argv:
         verify()
     else:
         run_all()

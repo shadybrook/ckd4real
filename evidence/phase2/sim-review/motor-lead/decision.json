@@ -1,0 +1,27 @@
+{
+  "decision": {
+    "control_short_a": 0.0878804825,
+    "control_detected": true,
+    "resistors": {
+      "180": {
+        "max_cap_f": 3.3e-10,
+        "stiff_short_a": 0.0178812361,
+        "within_20ma": true
+      },
+      "220": {
+        "max_cap_f": 3.3e-10,
+        "stiff_short_a": 0.0146959933,
+        "within_20ma": true
+      },
+      "470": {
+        "max_cap_f": 1.5e-10,
+        "stiff_short_a": 0.00695394173,
+        "within_20ma": true
+      }
+    },
+    "short_lead_ohm": 470,
+    "short_lead_max_cap_f": 1.5e-10,
+    "longer_lead_ohm": null
+  },
+  "half_step": []
+}

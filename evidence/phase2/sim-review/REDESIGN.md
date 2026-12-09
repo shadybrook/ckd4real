@@ -20,7 +20,7 @@ The 650 µs dip pulls the reservoir to 3.835 V and leaves 0.477 V between the LD
 
 No output-capacitance change comes out of this envelope. The slow 20 µs loop bound, which is not the primary gate, still bottoms at 4.865 V. Forced-PWM switching ripple is not in the averaged model. The datasheet's 50 mV figure is the PFM comparator ripple and was not applied.
 
-The BEC model is a 2 A clamp behind the development path resistance. Settled input current is 0.84 A to 0.87 A in the operating cases, and 1.04 A while one port is shorted. The clamp is reached during startup and during the adverse dip, so those moments have no current margin left inside this particular 2 A assumption. A measured BEC transient replaces that assumption before the result can be treated as qualified.
+The BEC model is a current clamp behind the development path resistance. Settled input current is 0.84 A to 0.87 A in the operating cases, and 1.04 A while one port is shorted. On the adverse 650 µs dip the 2 A clamp saturates. The sweep in [bec-rating](bec-rating/README.md) finds that a 3 A clamp does not saturate: the dip draws 2.81 A, the ports stay at 4.915 V, and the core stays at 3.265 V. A 4 A or 5 A clamp draws the same 2.81 A. The defeated regulator still leaves the port window. The required source rating from this envelope is 3 A. A measured BEC waveform replaces that model rating before the current margin is treated as qualified.
 
 ## 2. Keep the U-DFN regulator and reject the SOT-223 substitute
 
@@ -56,15 +56,15 @@ The TMUX1511 envelope uses 4.5 Ω maximum on resistance, 100 nA powered off-stat
 - Enable stuck high while the MCU pin is high: the ESC pin rises to 3.297 V. The checker flags it. The witness pin, whose MCU side is held low, stays at 0 V.
 - A driven line shorted at the connector collapses that ESC pin to 1.6 mV and leaves the witness pin at 0 V. With the weak 65 Ω driver bound plus the fitted 33 Ω, the pin sources 32.2 mA. A stiff pin, bounded here as a 0 Ω driver, sources 87.9 mA through that same 33 Ω. Both are above the 20 mA per-pin absolute maximum, and above the 8 mA ordinary GPIO source current.
 
-The follow-on sweep in [motor-series](motor-series/README.md) replaces the 33 Ω part for a short lead. A 470 Ω series resistor keeps a stiff-driver short at 6.95 mA and a weak-driver short at 6.12 mA, both inside the 8 mA ordinary GPIO current. A 1.25 µs pulse into an assumed 100 pF lead stays inside ±10% at the 2.0 V and 0.8 V thresholds, and the half-timestep width moves by less than 5 ns. An assumed 470 pF lead and a 1 nF lead miss that pulse window, so this value does not cover a long harness. The 33 Ω control still sources 87.9 mA and is detected.
+The follow-on sweep in [motor-series](motor-series/README.md) replaces the 33 Ω part for a short lead. A 470 Ω series resistor keeps a stiff-driver short at 6.95 mA and a weak-driver short at 6.12 mA, both inside the 8 mA ordinary GPIO current. A 1.25 µs pulse into an assumed 100 pF lead stays inside ±10% at the 2.0 V and 0.8 V thresholds, and the half-timestep width moves by less than 5 ns. The lead sweep in [motor-lead](motor-lead/README.md) extends that result: 470 Ω holds the pulse for both pin bounds up to 150 pF. 180 Ω and 220 Ω extend the lead to 330 pF, with stiff-pin short currents of 17.9 mA and 14.7 mA. Neither covers a 470 pF lead, and a 1 nF lead is outside every surveyed resistor that stays under 20 mA. The 33 Ω control still sources 87.9 mA and is detected.
 
-The switch does the job it was added for: default-off, and powered-off isolation up to 3.6 V. The series resistor is what limits a driven short. A connector TVS does not change that current. Placing the switch is justified, with 470 Ω in series on each motor line for a short harness. The place to put the switch is a repack, with the corridor reserved before the surrounding copper is filled. The three failed routes of the present resistor strip are closed.
+The switch does the job it was added for: default-off, and powered-off isolation up to 3.6 V. The series resistor is what limits a driven short. A connector TVS does not change that current. Placing the switch is justified, with 470 Ω in series on each motor line when the lead is 150 pF or less. A longer lead, up to 330 pF, needs 180 Ω or 220 Ω and accepts a short current of 17.9 mA or 14.7 mA. The place to put the switch is a repack, with the corridor reserved before the surrounding copper is filled. The three failed routes of the present resistor strip are closed.
 
 ## Order of the later layout work
 
 1. Write the U-DFN via field into the layout notes and keep the SOT-223 land off the board.
 2. Repack the west side for the sense switch, then route that candidate in its own copy.
 3. Repack the motor-resistor strip or the flash package, reserve the TMUX1511 site, and route that candidate in its own copy.
-4. Bring a measured BEC current waveform back to the accessory envelope before calling the 2 A clamp closed.
+4. Treat 3 A as the model BEC rating for the adverse dip. A measured BEC waveform replaces that rating before the current margin is called qualified.
 
 USB eye, DShot bit timing, and the 512-draw set wait until those candidates exist. No Gerbers and no merge into the active board come from this review.
