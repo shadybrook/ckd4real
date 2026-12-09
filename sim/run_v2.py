@@ -170,6 +170,23 @@ def exp_recipe():
     return rows
 
 
+def exp_datamatched():
+    """Best recipe when memories are only as locally correlated as real MTL tuning.
+
+    Neighbour (same-electrode) tuning correlation per weight: 1.0 -> 0.91 (the original
+    simulation), 0.9 -> 0.60, 0.7 -> 0.34 (real category-selective pairs on one wire,
+    about 0.30), 0.5 -> 0.16, 0.3 -> 0.05 (real pairs overall, about 0.04).
+    """
+    local = WriteConfig(rule="local_delta", lr=0.1, replay=2, lr_replay=0.1,
+                        gate="observed", gate_thresh=OBS_GATE)
+    rows = []
+    for ne in (64, 256):
+        for w in (1.0, 0.9, 0.7, 0.5, 0.3):
+            tc = TrialConfig(n_elec=ne, radius=0.8 / np.sqrt(ne), smooth_weight=w)
+            rows.append((f"{ne} elec, smooth weight {w}", tc, REALISTIC, local))
+    return rows
+
+
 EXPERIMENTS = {
     "repro": exp_repro,
     "loop": exp_loop,
@@ -181,6 +198,7 @@ EXPERIMENTS = {
     "controls": exp_controls,
     "sequential": exp_sequential,
     "recipe": exp_recipe,
+    "datamatched": exp_datamatched,
 }
 
 COLUMNS = [("new", "new"), ("old", "old"), ("ctrl", "ctrl"), ("nostim", "no-stim"),
