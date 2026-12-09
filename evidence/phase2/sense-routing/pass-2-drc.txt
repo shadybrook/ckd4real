@@ -1,0 +1,46 @@
+** Drc report for Quad-FC-RevB.kicad_pcb **
+** Created on 2026-12-09T10:05:46 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 0 DRC violations **
+
+** Found 7 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(98.9229 mm, 94.4373 mm): Track [VDD] on B.Cu, length 2.9146 mm
+    @(96.8000 mm, 90.1250 mm): Pad 5 [VDD] of U20 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.5750 mm, 85.0000 mm): Track [SENSE_EN] on F.Cu, length 9.0700 mm
+    @(97.8000 mm, 88.3750 mm): Track [SENSE_EN] on B.Cu, length 0.5000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(92.2250 mm, 82.1000 mm): Pad 2 [SENSE_FAULT_N] of R57 on B.Cu
+    @(97.8000 mm, 90.1250 mm): Pad 3 [SENSE_FAULT_N] of U20 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(97.8000 mm, 90.1250 mm): Pad 3 [SENSE_FAULT_N] of U20 on B.Cu
+    @(104.5750 mm, 85.5000 mm): Pad 5 [SENSE_FAULT_N] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(92.2000 mm, 87.0250 mm): Pad 1 [VBAT_SENSE_IN] of R45 on B.Cu
+    @(93.7767 mm, 88.9733 mm): Track [VBAT_SENSE_IN] on B.Cu, length 0.1767 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(98.3000 mm, 88.3750 mm): Pad 9 [IMON_SW] of U20 on B.Cu
+    @(99.9750 mm, 92.3000 mm): Pad 1 [IMON_SW] of R53 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(90.4000 mm, 95.0250 mm): Pad 1 [IMON_BIAS] of R51 on B.Cu
+    @(93.4500 mm, 92.7375 mm): Pad 3 [IMON_BIAS] of D20 on B.Cu
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

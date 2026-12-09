@@ -39,6 +39,6 @@ Source: [sense comparison](../sim-review/sense/comparison.csv).
 
 ## Sequence stop
 
-`cad/Quad-FC-RevB.kicad_pro` is not in this checkout, and no KiCad board file is present. Steps 3 through 10 of the ten-step sequence do not start. Those steps are: read the active board, repack the sense switch, repack the motor corridor with the resistor from this page, merge and record geometry, run the frozen 512-draw set, run the signal checks, count the U-DFN vias, and fill the fab checklist from a real export.
+The Rev B project is now in `cad/`, and step 3 is done ([board readback](board-readback/README.md)). The active board passes ERC, DRC, and parity. It still has 33 Ω motor resistors, no sense switch, no motor isolation switch, and no vias under the AP7361C pad. The sequence stops before step 4, the west-side sense repack, until the user releases its single routing attempt. Steps 5 through 10 follow in order: repack the motor corridor with the resistor from this page, merge and record geometry, run the frozen 512-draw set, run the signal checks, count the U-DFN vias, and fill the fab checklist from a real export.
 
 The 512-draw hash stays `eac667aaa4e8660cf288984049d6525d7949b64c0a7b94afd29380db53e222a5`. No order is placed from this page.

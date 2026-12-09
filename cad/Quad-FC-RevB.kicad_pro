@@ -1,0 +1,20 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_copper_edge_clearance": 0.5,
+        "min_hole_clearance": 0.2,
+        "min_track_width": 0.15
+      }
+    }
+  },
+  "meta": {"filename": "Quad-FC-RevB.kicad_pro", "version": 1},
+  "net_settings": {
+    "classes": [{"name": "Default", "clearance": 0.15, "track_width": 0.15, "via_diameter": 0.55, "via_drill": 0.3}],
+    "meta": {"version": 4},
+    "net_colors": null,
+    "netclass_assignments": null,
+    "netclass_patterns": []
+  }
+}
