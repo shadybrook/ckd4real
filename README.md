@@ -22,6 +22,10 @@ python3 model/bec_rating.py --verify
 python3 model/qualify.py --smoke
 python3 model/qualify.py --verify
 python3 model/qualify.py --official
+python3 model/lead_closed_form.py --verify
+python3 model/bec_startup_probe.py --verify
 ```
+
+Options for moving past the stop, including where the board file was last seen, are in [evidence/phase2/alternatives/](evidence/phase2/alternatives/README.md). They do not change the locked ratings.
 
 `--official` exits without running the 512 draws until a routed board is in the checkout and the set is re-planned. The audit stays unsigned while sense and motor protection are layout-open. No order is placed from the checklist.
