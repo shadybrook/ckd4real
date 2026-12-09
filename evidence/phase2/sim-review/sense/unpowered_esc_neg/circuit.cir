@@ -1,0 +1,54 @@
+* Rev B sense front end. ESTIMATED behavioral envelope.
+* ADG7421F fault trip is VT = 0.1 V beyond the rails. Ron = 23 ohm, the 125 C maximum.
+* Fault response delay is the 1.8 us positive maximum into the 1.8 nF * 1 kohm filter.
+* Divider: 56.2k + 56.2k over 10k, and 15k over 27.4k. Bias is BAV199S through 100k.
+* Unpowered rail. R58 is the 1 kohm bleeder.
+
+R58 vdd 0 1k
+R56 en 0 100k
+C45 vdd 0 100n
+Vbat vbat 0 PWL(0 0 1u 0.0 0.005 0.0)
+R45 vbat midb 56.2k
+R46 midb s1 56.2k
+R47 s1 0 10k
+Dbias1 vdd nb BAV199
+R48 nb s1 100k
+Vesc vesc 0 -25.2
+
+R49 vesc s2 15k
+R50 s2 0 27.4k
+Dbias2 vdd ne BAV199
+R51 ne s2 100k
+.model BAV199 D(Is=1e-14 N=1 Rs=5)
+Benok enok 0 V=0.5*(1+tanh((v(en)-1.3)/0.02))
+Bf1 f1 0 V=0.5*(1+tanh((v(s1)-(v(vdd)+0.1))/0.01))+0.5*(1+tanh((-(v(s1)+0.1))/0.01))
+Bf2 f2 0 V=0.5*(1+tanh((v(s2)-(v(vdd)+0.1))/0.01))+0.5*(1+tanh((-(v(s2)+0.1))/0.01))
+Rd1 f1 fd1 1k
+Cd1 fd1 0 1.8n
+Rd2 f2 fd2 1k
+Cd2 fd2 0 1.8n
+Bg1 g1 0 V=v(enok)*0.5*(1-tanh((v(fd1)-0.5)/0.02))
+Bg2 g2 0 V=v(enok)*0.5*(1-tanh((v(fd2)-0.5)/0.02))
+
+Bsw1 s1 d1 I=(v(s1)-v(d1))*max(v(g1),0)/23
+Bsw2 s2 d2 I=(v(s2)-v(d2))*max(v(g2),0)/23
+R52 d1 adc1 4.7k
+R54 adc1 0 100k
+C46 adc1 0 1e-07
+R53 d2 adc2 4.7k
+R55 adc2 0 100k
+C47 adc2 0 1e-07
+R57 vdd ff 10k
+Bor fault 0 V=max(v(fd1), v(fd2))
+Sff ff 0 fault 0 FFSW
+.model FFSW SW(Vt=0.5 Ron=200 Roff=1G Vh=0.02)
+.ic v(s1)=0 v(s2)=0 v(adc1)=0 v(adc2)=0 v(fd1)=0 v(fd2)=0
+.control
+set wr_vecnames
+set wr_singlescale
+set noaskquit
+tran 1e-06 0.005 0 1e-06 uic
+wrdata trace.txt v(vbat) v(s1) v(adc1) v(vesc) v(s2) v(adc2) v(vdd) v(ff) v(en)
+quit
+.endc
+.end

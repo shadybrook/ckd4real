@@ -1,0 +1,44 @@
+* Rev B motor isolation envelope. ESTIMATED.
+* TMUX1511 Ron 4.5 ohm max. Powered OFF leakage 100 nA. Powered-off leakage 2 uA at 3.6 V.
+* Driver 65 ohm is VDD-1.3 V at 20 mA. Series resistor is 33 ohm. Pulldown is 100 kohm.
+* Channel 2 is the witness. Channels 3 and 4 match channel 2 in this envelope.
+Vdd vdd 0 PWL(0 0 500u 3.3 1.5m 3.3)
+Rgpio en 0 100Meg
+
+R70 en 0 100k
+Rsel en 0 6Meg
+Vdrv drv 0 PWL(0 0 100u 3.3 1.5m 3.3)
+Vsense drv drv2 0
+Rdrv drv2 mcu1 65
+R33 mcu1 sws1 33
+Vmeter meter_nc 0 0
+Rmeter meter_nc 0 1Meg
+
+* Witness driver held low.
+Vdrv2 drv2b 0 0
+Rdrv2 drv2b mcu2 65
+R33b mcu2 sws2 33
+Bon on 0 V=0.5*(1+tanh((v(vdd)-1.5)/0.05))*0.5*(1+tanh((v(en)-1.0)/0.05))
+* Powered-off leakage uses the 2 uA / 3.6 V datasheet maximum. Powered OFF leakage is 100 nA.
+Bsw1 sws1 swd1 I=(v(sws1)-v(swd1))*(v(on)/4.5 + (1-v(on))*(v(vdd)<0.5 ? 2e-6/3.6 : 100e-9/3.3))
+Vsw1 swd1 esc1 0
+Bsw2 sws2 swd2 I=(v(sws2)-v(swd2))*(v(on)/4.5 + (1-v(on))*(v(vdd)<0.5 ? 2e-6/3.6 : 100e-9/3.3))
+Vsw2 swd2 esc2 0
+Rpd1 esc1 0 100k
+Rpd2 esc2 0 100k
+Cesc1 esc1 0 15p
+Cesc2 esc2 0 15p
+
+* Powered-off stimulus. Open when the case is powered.
+Vstim stim 0 0
+Rstim stim esc1 1G
+.ic v(esc1)=0 v(esc2)=0 v(on)=0
+.control
+set wr_vecnames
+set wr_singlescale
+set noaskquit
+tran 1e-06 0.0015 0 1e-06 uic
+wrdata trace.txt v(vdd) v(en) v(esc1) v(esc2) v(mcu1) i(Vsense) i(Vmeter)
+quit
+.endc
+.end

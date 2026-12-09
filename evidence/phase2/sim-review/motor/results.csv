@@ -1,0 +1,9 @@
+case,step,kind,outcome,esc1_max,esc1_late,esc2_max,pin_a,leak_a,command_safe,pin_ok,fault_energy_j
+default_off,1e-06,operating,pass,0.00996876514,0.00996876514,0.0,1.22240714e-07,0.0,True,True,0.0
+driven_short,1e-06,fault,pass,3.29662139,0.00160896909,0.0,0.0321799508,0.0,False,False,3.0737177154898316e-05
+driven_short_half,5e-07,fault,pass,3.29662204,0.00160896967,0.0,0.0321797054,0.0,False,False,3.0739236845236537e-05
+stuck_enable,1e-06,control,control_detected,3.29662065,3.29662063,0.0,3.29698127e-05,0.0,False,True,0.0
+stuck_enable_half,5e-07,control,control_detected,3.29662063,3.29662063,0.0,3.29695425e-05,0.0,False,True,0.0
+supply_ramp,1e-06,operating,pass,0.127707081,0.00996876514,0.0,1.30324733e-06,0.0,True,True,0.0
+unpowered_3v6,1e-06,unpowered,pass,3.60020766,3.59996195,0.0,2.0000787e-06,2.0000787e-06,False,True,0.0
+unpowered_5v_control,1e-06,rating_control,control_detected,5.00028841,4.99994715,0.0,2.77788708e-06,2.77788708e-06,False,True,0.0
