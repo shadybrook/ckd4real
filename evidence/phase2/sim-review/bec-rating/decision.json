@@ -1,0 +1,26 @@
+{
+  "decision": {
+    "rating_a": 3,
+    "cases": [
+      {
+        "profile": "cold_start",
+        "peak_a": 3.0,
+        "peak_phase": "rise",
+        "peak_time_s": 6.27085127e-05,
+        "core_min": 3.298285,
+        "rx_min": 4.97499938,
+        "clamp_saturated": false
+      },
+      {
+        "profile": "dip",
+        "peak_a": 3.0,
+        "peak_phase": "rise",
+        "peak_time_s": 3.29868648e-05,
+        "core_min": 3.265285,
+        "rx_min": 4.91499914,
+        "clamp_saturated": false
+      }
+    ]
+  },
+  "half_step": []
+}

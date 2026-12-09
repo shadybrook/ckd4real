@@ -1,0 +1,183 @@
+--- a/cad/build_layout.py
++++ b/cad/build_layout.py
+@@ -37,6 +37,10 @@
+     "c0805": "Capacitor_SMD:C_0805_2012Metric",
+     "polar": "Capacitor_SMD:CP_Elec_6.3x7.7",
+     "sot23": "Package_TO_SOT_SMD:SOT-23",
++    "esd4": "Quad_Libraries:TI_DQA0010A_ESD",
++    "esd1": "Quad_Libraries:TI_DPY0002A_ESD",
++    "tmux12": "Quad_Libraries:TI_RWB0012A_TMUX1511",
++    "sc70_5": "Package_TO_SOT_SMD:SOT-353_SC-70-5",
+     "sot236": "Package_TO_SOT_SMD:SOT-23-6",
+     "sc70": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+     "clock": "Crystal:Crystal_SMD_5032-4Pin_5.0x3.2mm",
+@@ -115,13 +119,13 @@
+ 
+ def place():
+     mcu = {
+-        1:"BEEP",2:"LED",6:"VDD",10:"GND",11:"VDD",12:"HSE_IN",13:"HSE_OUT",14:"NRST",
++        1:"BEEP",2:"LED",3:"DSHOT_LINK_EN",6:"VDD",10:"GND",11:"VDD",12:"HSE_IN",13:"HSE_OUT",14:"NRST",
+         15:"VMON_ADC",16:"IMON_ADC",19:"GND",20:"VDDA",21:"VDDA",26:"GND",27:"VDD",
+         29:"IMU_SCK",30:"IMU_MISO",31:"IMU_MOSI",32:"IMU_CS",33:"IMU_INT",
+         46:"MAG_SCL",47:"MAG_SDA",48:"VCAP",49:"GND",50:"VDD",51:"FLASH_CS",52:"FLASH_SCK",
+         53:"FLASH_MISO",54:"FLASH_MOSI",55:"CRSF_TX",56:"CRSF_RX",59:"TIM4_SPARE",63:"M1_CPU",64:"M2_CPU",
+         65:"M3_CPU",66:"M4_CPU",68:"VBUS_N",70:"USB_DM",71:"USB_DP",72:"SWDIO",73:"VCAP",
+-        74:"GND",75:"VDD",76:"SWCLK",78:"GPS_TX",79:"GPS_RX",83:"ESC_TLM",86:"AUX_TX",
++        74:"GND",75:"VDD",76:"SWCLK",78:"GPS_TX",79:"GPS_RX",83:"ESC_TLM_MCU",86:"AUX_TX",
+         87:"AUX_RX",94:"BOOT0",95:"BARO_SCL",96:"BARO_SDA",99:"GND",100:"VDD"
+     }
+     add("U1","mcu","STM32H743VIT6",22.25,19.5,0,mcu)
+@@ -170,9 +174,36 @@
+     pair("C32","c0805","10uF 16V",17.0,4.1,0,"V5_GNSS","GND")
+     add("Y1","clock","8 MHz / ABM3B",11.0,21.15,90,{1:"HSE_IN",2:"GND",3:"HSE_OUT",4:"GND"})
+ 
++    # Local transient clamps. Keep each ground via close to the clamp pad.
++    add("D30","esd4","TPD4E05U06DQAR",39.5,17.8,0,
++        {1:"CC1",2:"USB_VBUS",3:"GND",4:"CC2",8:"GND",9:"USB_VBUS"})
++    add("D31","esd4","TPD4E05U06DQAR",27.0,41.45,270,
++        {1:"M1",2:"M2",3:"GND",4:"M3",5:"M4",6:"M4",7:"M3",8:"GND",9:"M2",10:"M1"})
++    add("D32","esd4","TPD4E05U06DQAR",37.5,28.0,0,
++        {1:"CRSF_TX",2:"CRSF_RX",3:"GND",4:"V5_RX",8:"GND"})
++    add("D33","esd4","TPD4E05U06DQAR",19.0,5.0,0,
++        {1:"GPS_TX",2:"GPS_RX",3:"GND",4:"MAG_SCL",5:"MAG_SDA",8:"GND"})
++    pair("D34","esd1","ESD441DPYR",30.5,37.5,0,"ESC_TLM","GND")
++    pair("D35","esd1","ESD441DPYR",15.0,4.0,0,"V5_GNSS","GND")
++    pair("D36","esd1","ESD441DPYR",5.0,29.0,0,"V5_AUX","GND")
++
++    # Powered-off isolation. Do not enable the motor link until timer and
++    # failsafe configuration are complete.
++    add("U30","tmux12","TMUX1511RWBR",33.5,17.5,90,{
++        1:"GND",2:"VDD",3:"M1",4:"M1_ISOLATED",5:"M2",6:"M2_ISOLATED",
++        7:"DSHOT_LINK_EN",8:"DSHOT_LINK_EN",9:"M4_ISOLATED",10:"M4",
++        11:"M3_ISOLATED",12:"M3"})
++    pair("C70","c","100n",33.5,14.25,0,"VDD","GND")
++    pair("R70","r","100k",3.0,15.0,0,"DSHOT_LINK_EN","GND")
++    add("U31","sc70_5","SN74LVC1G17DCKR",31.5,35.0,0,{
++        2:"ESC_TLM_FILTERED",3:"GND",4:"ESC_TLM_MCU",5:"VDD"})
++    pair("R71","r","1k",31.5,36.8,0,"ESC_TLM","ESC_TLM_FILTERED")
++    pair("R72","r","100k",33.3,35.0,0,"ESC_TLM_FILTERED","GND")
++    pair("C71","c","100n",31.5,33.2,0,"VDD","GND")
++
+     # Motor line resistors are near their MCU escape.
+     for index, y in enumerate((19.59,18.36,17.13,15.90), 1):
+-        pair(f"R{index}","r","33R",32.55,y+1.9,0,f"M{index}_CPU",f"M{index}")
++        pair(f"R{index}","r","33R",32.55,y+1.9,0,f"M{index}_CPU",f"M{index}_ISOLATED")
+         pair(f"R{index+4}","r","100k",25.0+index*1.5,34.75,90,f"M{index}","GND")
+     pair("R9","r","5k1",33.0,18.1,90,"CC1","GND")
+     pair("R10","r","5k1",35.2,18.65,90,"CC2","GND")
+--- a/cad/capture_schematic.py
++++ b/cad/capture_schematic.py
+@@ -140,6 +140,20 @@
+     symbols.install_local(box_symbol("TPS2553DBVR","U",
+         [(1,"IN","power_in"),(3,"EN","input"),(5,"ILIM","passive")],
+         [(6,"OUT","power_out"),(4,"FAULT_N","open_collector"),(2,"GND","power_in")],20.32))
++    symbols.install_local(box_symbol("TPD4E05U06_DQA","D",
++        [(1,"IO1","passive"),(2,"IO2","passive"),(4,"IO3","passive"),(5,"IO4","passive")],
++        [(3,"GND","passive"),(8,"GND","passive"),(6,"NC","passive"),(7,"NC","passive"),
++         (9,"NC","passive"),(10,"NC","passive")],20.32))
++    symbols.install_local(box_symbol("ESD441_DPY","D",
++        [(1,"IO","passive")],[(2,"GND","passive")],12.7))
++    symbols.install_local(box_symbol("TMUX1511_RWB","U",
++        [(3,"S1","passive"),(5,"S2","passive"),(12,"S3","passive"),(10,"S4","passive"),
++         (7,"SEL1","input"),(8,"SEL2","input")],
++        [(4,"D1","passive"),(6,"D2","passive"),(11,"D3","passive"),(9,"D4","passive"),
++         (2,"VDD","power_in"),(1,"GND","power_in")],22.86))
++    symbols.install_local(box_symbol("SN74LVC1G17_DCK","U",
++        [(2,"A","input"),(5,"VCC","power_in")],
++        [(4,"Y","output"),(3,"GND","power_in"),(1,"NC","no_connect")],20.32))
+     symbols.install_local(box_symbol("ESC_SH_6","J",[
+         (1,"GND","passive"),(2,"M1","passive"),(3,"M2","passive"),(4,"M3","passive"),
+         (5,"M4","passive"),(6,"ESC_TLM","passive"),("MP","ANCHORS","passive"),
+@@ -164,6 +178,9 @@
+     "Q2": "Transistor_FET:2N7002", "J1": "Connector:USB_C_Receptacle_USB2.0_16P",
+     "J2": f"{MODEL_LIB}:ESC_SH_6", "J3": f"{MODEL_LIB}:CRSF_GH_4", "J4": f"{MODEL_LIB}:GNSS_GH_6",
+     "Y1": "Device:Crystal_GND24", "F1": "Device:Fuse",
++    **{f"D{i}": f"{MODEL_LIB}:TPD4E05U06_DQA" for i in range(30,34)},
++    **{f"D{i}": f"{MODEL_LIB}:ESD441_DPY" for i in range(34,37)},
++    "U30": f"{MODEL_LIB}:TMUX1511_RWB", "U31": f"{MODEL_LIB}:SN74LVC1G17_DCK",
+     "D1": "Device:LED", "D2": "Device:D_Schottky",
+     "Q3": "Transistor_FET:Q_NMOS_GSD", "F2": "Device:Polyfuse",
+     "TP16": "Connector:TestPoint", "TP17": "Connector:TestPoint",
+@@ -255,6 +272,10 @@
+         "D1":(487,267), "R22":(437,267), "TP18":(275,377),
+         "U9":(655,68), "U10":(658,120), "U11":(658,156), "L1":(755,68),
+         "R23":(620,190), "R24":(671,190), "R25":(722,190), "R26":(773,190),
++        "D30":(416,429), "D31":(493,429), "D32":(416,476), "D33":(493,476),
++        "D34":(555,415), "D35":(555,445), "D36":(555,475),
++        "U30":(617,453), "U31":(695,453),
++        "R70":(760,421), "R71":(760,449), "R72":(760,477), "C70":(620,491), "C71":(695,491),
+         "Q3":(662,354), "F2":(620,354), "D2":(709,354),
+         "R27":(753,350), "R28":(791,350), "TP19":(720,391), "TP20":(768,391),
+         **{f"TP{i+21}":(36+i*52,409) for i in range(5)},
+@@ -278,6 +299,7 @@
+     sch.text("Status LED", 408, 250)
+     sch.text("Accessory regulation and port current limits", 600, 32, 2.5)
+     sch.text("External 5 V buzzer", 601, 324)
++    sch.text("Connector transient clamps and ESC power-off isolation", 392, 398)
+     sch.text("Board mounting", 408, 287)
+     sch.text("C1 is fitted off board between the reservoir pads.", 21, 317, 1.6)
+     sch.text("U1 VCAP pads share one internal-regulator rail. See ST AN4938.", 19, 193, 1.6)
+@@ -291,6 +313,9 @@
+             title = (75,27.5)
+         if ref == "J1":
+             title = (397,37)
++        if ref.startswith(("D3", "U3")) and ref not in ("U3", "D3"):
++            cx,cy=coords[ref]
++            title=(cx,cy-14)
+         if ref in ("U2", "U3", "U4", "U7", "U9", "U10", "U11", "J2", "J3", "J4"):
+             cx,cy=coords[ref]
+             title=(cx,cy-15.24)
+--- /dev/null
++++ b/cad/Quad_Libraries.pretty/TI_DPY0002A_ESD.kicad_mod
+@@ -0,0 +1,9 @@
++(footprint "TI_DPY0002A_ESD" (version 20240108) (generator "pcbnew") (layer "F.Cu")
++ (descr "TI 4224561/C; NSMD option; lands 0.3 by 0.5 mm on 0.7 mm pitch")
++ (attr smd)
++ (fp_rect (start -0.5 -0.3) (end 0.5 0.3) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
++ (fp_rect (start -0.85 -0.55) (end 0.85 0.55) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
++ (fp_circle (center -0.65 -0.49) (end -0.5900000000000001 -0.49) (stroke (width 0.10) (type solid)) (fill none) (layer "F.SilkS"))
++ (pad "1" smd roundrect (at -0.35 0) (size 0.3 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.166667) (solder_mask_margin 0.03))
++ (pad "2" smd roundrect (at 0.35 0) (size 0.3 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.166667) (solder_mask_margin 0.03))
++)
+--- /dev/null
++++ b/cad/Quad_Libraries.pretty/TI_DQA0010A_ESD.kicad_mod
+@@ -0,0 +1,17 @@
++(footprint "TI_DQA0010A_ESD" (version 20240108) (generator "pcbnew") (layer "F.Cu")
++ (descr "TI 4220328/A; signal lands 0.565 by 0.2 mm; ground 0.565 by 0.4 mm")
++ (attr smd)
++ (fp_rect (start -0.5 -1.25) (end 0.5 1.25) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
++ (fp_rect (start -0.95 -1.5) (end 0.95 1.5) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
++ (fp_circle (center -0.7 -1.43) (end -0.6399999999999999 -1.43) (stroke (width 0.10) (type solid)) (fill none) (layer "F.SilkS"))
++ (pad "1" smd roundrect (at -0.4175 -1.0) (size 0.565 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "2" smd roundrect (at -0.4175 -0.5) (size 0.565 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "3" smd roundrect (at -0.4175 0.0) (size 0.565 0.4) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.125) (solder_mask_margin 0.03))
++ (pad "4" smd roundrect (at -0.4175 0.5) (size 0.565 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "5" smd roundrect (at -0.4175 1.0) (size 0.565 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "6" smd roundrect (at 0.4175 1.0) (size 0.565 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "7" smd roundrect (at 0.4175 0.5) (size 0.565 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "8" smd roundrect (at 0.4175 0.0) (size 0.565 0.4) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.125) (solder_mask_margin 0.03))
++ (pad "9" smd roundrect (at 0.4175 -0.5) (size 0.565 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "10" smd roundrect (at 0.4175 -1.0) (size 0.565 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++)
+--- /dev/null
++++ b/cad/Quad_Libraries.pretty/TI_RWB0012A_TMUX1511.kicad_mod
+@@ -0,0 +1,19 @@
++(footprint "TI_RWB0012A_TMUX1511" (version 20240108) (generator "pcbnew") (layer "F.Cu")
++ (descr "TI 4221631/B; example preferred NSMD board land pattern")
++ (attr smd)
++ (fp_rect (start -0.8 -0.8) (end 0.8 0.8) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
++ (fp_rect (start -1.25 -1.25) (end 1.25 1.25) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
++ (fp_circle (center -1.04 -0.59) (end -0.98 -0.59) (stroke (width 0.10) (type solid)) (fill none) (layer "F.SilkS"))
++ (pad "1" smd roundrect (at -0.65 -0.2) (size 0.7 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "2" smd roundrect (at -0.65 0.2) (size 0.7 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "3" smd roundrect (at -0.6 0.75) (size 0.2 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "4" smd roundrect (at -0.2 0.75) (size 0.2 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "5" smd roundrect (at 0.2 0.75) (size 0.2 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "6" smd roundrect (at 0.6 0.75) (size 0.2 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "7" smd roundrect (at 0.65 0.2) (size 0.7 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "8" smd roundrect (at 0.65 -0.2) (size 0.7 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "9" smd roundrect (at 0.6 -0.75) (size 0.2 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "10" smd roundrect (at 0.2 -0.75) (size 0.2 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "11" smd roundrect (at -0.2 -0.75) (size 0.2 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++ (pad "12" smd roundrect (at -0.6 -0.75) (size 0.2 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.03))
++)

@@ -1,0 +1,343 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-09T10:01:24",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "Quad-FC-RevB.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [GND] of D31 on B.Cu",
+                    "pos": {
+                        "x": 116.3325,
+                        "y": 108.75
+                    },
+                    "uuid": "ca07defb-23b7-563d-9b56-7ab8e784295f"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 114.5,
+                        "y": 108.65
+                    },
+                    "uuid": "78214597-e1bb-4bb2-b5d2-088d48b610af"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [USB_VBUS] of D30 on B.Cu",
+                    "pos": {
+                        "x": 128.0825,
+                        "y": 86.25
+                    },
+                    "uuid": "1084693d-1cf7-5e76-9373-53796947adce"
+                },
+                {
+                    "description": "Track [USB_VBUS] on F.Cu, length 2.4081 mm",
+                    "pos": {
+                        "x": 128.808,
+                        "y": 86.854
+                    },
+                    "uuid": "7d86852f-7f46-4a3b-8149-0cf8901aa512"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [M1] on F.Cu, length 2.0750 mm",
+                    "pos": {
+                        "x": 115.5,
+                        "y": 108.65
+                    },
+                    "uuid": "3305514d-856e-43cc-84d4-009a1fcb1e37"
+                },
+                {
+                    "description": "Pad 1 [M1] of D31 on B.Cu",
+                    "pos": {
+                        "x": 116.3325,
+                        "y": 109.75
+                    },
+                    "uuid": "742afaef-d0ea-535a-9c23-9869aa4207e6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [M4] of D31 on B.Cu",
+                    "pos": {
+                        "x": 116.3325,
+                        "y": 107.75
+                    },
+                    "uuid": "f99e91ab-8d78-5580-9f62-b2d1dda279db"
+                },
+                {
+                    "description": "Track [M4] on F.Cu, length 0.9825 mm",
+                    "pos": {
+                        "x": 119.1947,
+                        "y": 107.6155
+                    },
+                    "uuid": "3179a81d-9bd4-4fda-bb1d-5290d57e0810"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 10 [M4] of U30 on B.Cu",
+                    "pos": {
+                        "x": 121.75,
+                        "y": 90.05
+                    },
+                    "uuid": "8e21655f-df35-50d7-96df-df5a14df9f71"
+                },
+                {
+                    "description": "Track [M4] on B.Cu, length 2.0365 mm",
+                    "pos": {
+                        "x": 122.231,
+                        "y": 91.262
+                    },
+                    "uuid": "588afadf-5697-47c7-bf42-7cfa5745cd90"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 9 [M4_ISOLATED] of U30 on B.Cu",
+                    "pos": {
+                        "x": 121.75,
+                        "y": 89.65
+                    },
+                    "uuid": "f1749990-78fd-5e5f-9d00-ea85114c2b4f"
+                },
+                {
+                    "description": "Pad 2 [M4_ISOLATED] of R4 on F.Cu",
+                    "pos": {
+                        "x": 123.625,
+                        "y": 92.85
+                    },
+                    "uuid": "7517a50e-f9bd-5af5-aa2a-625aadc8fd05"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [M1_ISOLATED] of U30 on B.Cu",
+                    "pos": {
+                        "x": 120.25,
+                        "y": 90.45
+                    },
+                    "uuid": "6c8fbb22-8224-5c5b-b642-638b9fe579ca"
+                },
+                {
+                    "description": "Pad 2 [M1_ISOLATED] of R1 on F.Cu",
+                    "pos": {
+                        "x": 123.625,
+                        "y": 91.35
+                    },
+                    "uuid": "e42cc3ff-3e64-579d-badd-adcebf113ff6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [M2_ISOLATED] of U30 on B.Cu",
+                    "pos": {
+                        "x": 120.25,
+                        "y": 89.65
+                    },
+                    "uuid": "c9c3d4e2-cedf-5d7a-b53a-d489a1cd6522"
+                },
+                {
+                    "description": "Pad 2 [M2_ISOLATED] of R2 on F.Cu",
+                    "pos": {
+                        "x": 123.625,
+                        "y": 89.75
+                    },
+                    "uuid": "4f85759c-8efe-57bc-8c48-e8d82e5f6300"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [DSHOT_LINK_EN] on B.Cu, length 2.0324 mm",
+                    "pos": {
+                        "x": 105.8243,
+                        "y": 85.1169
+                    },
+                    "uuid": "984265e7-2b40-4552-b08e-f991e46544db"
+                },
+                {
+                    "description": "Pad 7 [DSHOT_LINK_EN] of U30 on B.Cu",
+                    "pos": {
+                        "x": 120.8,
+                        "y": 89.6
+                    },
+                    "uuid": "14c855b3-1c67-5c1e-8e56-b54c1d9eb0ee"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 11 [M3_ISOLATED] of U30 on B.Cu",
+                    "pos": {
+                        "x": 121.75,
+                        "y": 90.45
+                    },
+                    "uuid": "5de6eaf8-237e-5012-b236-c72c3af4d3ac"
+                },
+                {
+                    "description": "Pad 2 [M3_ISOLATED] of R3 on F.Cu",
+                    "pos": {
+                        "x": 123.625,
+                        "y": 88.025
+                    },
+                    "uuid": "dce77ac9-678f-56be-8963-d6edc9a2e331"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [M1] on F.Cu, length 1.8896 mm",
+                    "pos": {
+                        "x": 124.473,
+                        "y": 92.198
+                    },
+                    "uuid": "b6f8c526-b100-4188-8669-9fcef51ecbd4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [M3] on F.Cu, length 0.9149 mm",
+                    "pos": {
+                        "x": 122.7,
+                        "y": 90.3808
+                    },
+                    "uuid": "ee2e1d07-c9f9-4c8f-92d2-5bdde2f8a26b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [M4_ISOLATED] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 123.625,
+                        "y": 92.85
+                    },
+                    "uuid": "5ad5b5ee-ece1-402f-b0b9-1ef343e3830a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [M4] on B.Cu, length 1.0196 mm",
+                    "pos": {
+                        "x": 123.625,
+                        "y": 91.9829
+                    },
+                    "uuid": "c10bcdae-82e2-43bc-85b5-f4a92e9609df"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [ESC_TLM] on B.Cu, length 0.0891 mm",
+                    "pos": {
+                        "x": 119.463,
+                        "y": 107.3449
+                    },
+                    "uuid": "35d7785a-fbb3-45da-9af1-ee963fc5f8c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        }
+    ]
+}
