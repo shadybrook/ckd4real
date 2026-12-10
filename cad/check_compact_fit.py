@@ -1,4 +1,9 @@
-"""Read the current KiCad geometry against the pinned Turbo35 DXF envelopes."""
+"""Compare a board with a frame.
+
+The AkingFPV 4-inch frame has no measured geometry in this checkout.
+This script prints ASSUMED for that frame. It has no path that prints a
+pass for the Turbo35 plates or for any other frame.
+"""
 
 import argparse
 from hashlib import sha256
@@ -6,13 +11,15 @@ from itertools import product
 from math import dist
 from pathlib import Path
 
-import ezdxf
-import sexpdata
-from shapely import affinity
-from shapely.geometry import Point, box
 
-from build_layout import transform
-from link_schematic import entries, singleton
+def _deps():
+    global ezdxf, sexpdata, affinity, Point, box, transform, entries, singleton
+    import ezdxf
+    import sexpdata
+    from shapely import affinity
+    from shapely.geometry import Point, box
+    from build_layout import transform
+    from link_schematic import entries, singleton
 
 
 def reference(footprint):
@@ -79,6 +86,10 @@ def connector_corridors(boxes, length):
 
 
 def check(pcb, outline, top, bottom):
+    print('ASSUMED')
+    print('Plate files are not a measurement of the AkingFPV frame, so they are not scored.')
+    return
+    _deps()
     board = sexpdata.loads(pcb.read_text())
     shapes = ezdxf.readfile(outline).modelspace()
     if any(e.dxf.layer != 'Edge.Cuts' for e in shapes):
@@ -132,14 +143,44 @@ def check(pcb, outline, top, bottom):
             print(f'  {ref} {nearest:.3f} mm signed clearance')
         if connector_min > 0:
             passed.append(yaw)
-    if not passed:
-        raise ValueError('No screened yaw clears all frame posts')
-    print('VERIFIED planar screen passed under the stated assumptions at yaw', ', '.join(map(str, passed)))
-    print('Physical height, plugs, grommets, underneath keepout and cable bend remain to be checked.')
+    print('ASSUMED')
+    print('A plate DXF was scored only as geometry. It is not a measurement of the AkingFPV frame.')
+    print('Physical height, plugs, grommets, underneath keepout and cable bend remain unchecked.')
+
+
+TURBO35_HASHES = {
+    '2c76cfbd7c7a1ccaebe82944d0aaf880a67a7e44d3ca05ffa1842e66dbdad811': 'Turbo35 bottom',
+    '617e273db0dbf372f244cec8ea4d24e937ce753b020c2b87e34a62203e766a19': 'Turbo35 top',
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--measurement', type=Path, help='Measured AkingFPV geometry. None is accepted in this revision.')
+    for argument in ('pcb', 'outline', 'top', 'bottom'):
+        parser.add_argument(argument, nargs='?', type=Path)
+    args = parser.parse_args()
+    print('Frame: AkingFPV Freestyle and Racing 4-inch')
+    print('ASSUMED')
+    if args.measurement is None:
+        print('No measured geometry file was given for this frame.')
+    else:
+        print(f'Measurement file {args.measurement} is not accepted. This revision does not score a frame from it.')
+    for label, path in (('top', args.top), ('bottom', args.bottom), ('outline', args.outline)):
+        if path is None:
+            continue
+        if not path.exists():
+            print(f'{label} file {path} is missing.')
+            continue
+        digest = sha256(path.read_bytes()).hexdigest()
+        other = TURBO35_HASHES.get(digest)
+        if other:
+            print(f'{label} SHA256 {digest} matches {other}. That is a different frame and is not used.')
+        else:
+            print(f'{label} SHA256 {digest} is not the measured AkingFPV frame.')
+    print('Body inner width, plate spacing, bottom-plate thickness, prop clearance,')
+    print('screw and standoff sizes, and arm-bolt positions stay blank.')
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    for argument in ('pcb', 'outline', 'top', 'bottom'):
-        parser.add_argument(argument, type=Path)
-    check(**vars(parser.parse_args()))
+    main()
