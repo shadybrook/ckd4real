@@ -166,6 +166,44 @@ class WindField:
         return u, v, math.exp(lp) * 100, Ta
 
 
+class ForecastField(WindField):
+    """What the balloon's steering logic *believes*: the analysis plus a
+    synthetic forecast error. GFS has no archived pressure-level forecasts at
+    lead time on Open-Meteo, so the error is modelled, not measured:
+
+      * per-component standard deviation `sigma` [m/s] (default 3.5 m/s, about
+        5 m/s vector RMSE: typical of tropical 200-250 hPa winds at 12-24 h lead)
+      * spatial correlation ~0.6 at 275 km (one 1-2-1 filter pass on the 2.5 deg grid)
+      * vertical correlation over ~2 adjacent levels
+      * time correlation: AR(1) on 6-hourly knots, rho = 0.6, linear in between
+    Height and temperature are left exact (they only set pressure).
+    """
+
+    def __init__(self, base: WindField, sigma: float = 3.5, seed: int = 1):
+        self.__dict__.update({k: v for k, v in base.__dict__.items() if k != "f"})
+        self.f = base.f.copy()
+        rng = np.random.default_rng(seed)
+        T, NY, NX, L, _ = self.f.shape
+        step = max(1, int(round(6 * 3600 / self.dt)))
+        knots = np.arange(0, T + step, step)
+        err = np.zeros((len(knots), NY, NX, L, 2))
+        prev = None
+        for k in range(len(knots)):
+            e = rng.standard_normal((NY, NX, L, 2))
+            for ax in (0, 1, 2):
+                e = 0.25 * np.roll(e, 1, ax) + 0.5 * e + 0.25 * np.roll(e, -1, ax)
+            e /= e.std()
+            prev = e if prev is None else 0.6 * prev + 0.8 * e
+            err[k] = prev
+        hours = np.arange(T)
+        kf = hours / step
+        k0 = np.minimum(kf.astype(int), len(knots) - 2)
+        w = (kf - k0)[:, None, None, None, None]
+        e = (1 - w) * err[k0] + w * err[k0 + 1]
+        self.f[..., 0:2] += e * (sigma / e.std())
+        self.sigma = sigma
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 5 and sys.argv[1] == "fetch":
         fetch(sys.argv[2], sys.argv[3], sys.argv[4])

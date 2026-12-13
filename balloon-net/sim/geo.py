@@ -83,6 +83,46 @@ def sun_elevation(t_unix, lat, lon):
     return math.degrees(math.asin(max(-1, min(1, s))))
 
 
+# ---------------------------------------------------------------- geofence
+# Segments of INDIA that are land borders (Pakistan, China, Nepal, Bhutan,
+# Myanmar, Bangladesh): vertices 0..66 plus the closing Sir Creek segment.
+# The rest (66..91) is coastline.
+_COAST_START = INDIA.index((89.1, 22.0))
+_SEG = np.array([(INDIA[i], INDIA[(i + 1) % len(INDIA)]) for i in range(len(INDIA))], float)
+_IS_BORDER = np.array([i < _COAST_START or i == len(INDIA) - 1 for i in range(len(INDIA))])
+
+
+def _seg_dist_m(lat, lon, segs):
+    """Distance [m] from a point to each segment (local equirectangular)."""
+    kx = 111195.0 * math.cos(math.radians(lat))
+    ky = 111195.0
+    a = (segs[:, 0, :] - (lon, lat)) * (kx, ky)
+    b = (segs[:, 1, :] - (lon, lat)) * (kx, ky)
+    ab = b - a
+    tt = np.clip(-(a * ab).sum(1) / np.maximum((ab * ab).sum(1), 1e-9), 0.0, 1.0)
+    c = a + ab * tt[:, None]
+    return np.sqrt((c * c).sum(1))
+
+
+def border_distance(lat, lon):
+    """(distance to nearest land border [m], distance to nearest coast [m])."""
+    d = _seg_dist_m(lat, lon, _SEG)
+    return float(d[_IS_BORDER].min()), float(d[~_IS_BORDER].min())
+
+
+def geofence_violation(lat, lon, border_m=150e3, offshore_m=250e3):
+    """Cut-down rule flown by the payload: terminate within `border_m` of a land
+    border (either side), or more than `offshore_m` out to sea, or anywhere
+    outside India that is not open sea near the coast. Returns a reason or ''."""
+    db, dc = border_distance(lat, lon)
+    if db < border_m:
+        return "geofence_border"
+    if not point_in_poly(lon, lat):
+        if dc > offshore_m or db < dc:
+            return "geofence_sea" if dc > offshore_m else "geofence_border"
+    return ""
+
+
 # ---------------------------------------------------------------- link budget
 F_MHZ = 866.0
 

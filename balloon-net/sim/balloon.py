@@ -21,7 +21,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field, replace
 
-from geo import INDIA, haversine, point_in_poly, sun_elevation
+from geo import INDIA, border_distance, geofence_violation, haversine, point_in_poly, sun_elevation
 
 G = 9.80665
 RU = 8.314462
@@ -57,6 +57,14 @@ class Config:
     max_days: float = 6.0
     z_cover_min: float = 6000.0  # counts as a relay node above this height
     cost_inr: float = 0.0
+    geofence: bool = True        # cut down near land borders / far out to sea
+    perfect_forecast: bool = False  # steer on the analysis itself (optimistic)
+    fleet_aware: bool = False    # steering also spreads the fleet out
+    r_spread: float = 500e3      # m, fleet-aware repulsion radius (~2x coverage radius)
+    w_spread: float = 0.25       # repulsion weight (score is in metres)
+    spread_cap: float = 2.5e5    # repulsion can never outweigh land or geofence terms
+    w_fence: float = 10.0        # geofence-buffer weight
+    fence_buffer: float = 4e5    # m from a land border where the penalty starts
 
 
 PICO = Config(
@@ -70,11 +78,14 @@ VALBAL = Config(
     controlled=True, z_target=16000.0, cost_inr=12980)
 
 VALBAL_STEER = replace(VALBAL, name="valbal-zp-steer", steer=True)
+VALBAL_STEER_PERFECT = replace(VALBAL_STEER, name="valbal-zp-steer-perfect", perfect_forecast=True)
+VALBAL_FLEET = replace(VALBAL_STEER, name="valbal-zp-fleet", fleet_aware=True)
 
 # Monsoon variant: steer inside the 4-8.5 km shear zone (westerly monsoon flow
 # below, tropical easterly jet above). Not modelled: rain/ice loading, convection.
 VALBAL_MONSOON = replace(VALBAL, name="valbal-zp-monsoon", steer=True, z_target=6000.0,
-                         steer_alts=(4000.0, 5500.0, 7000.0, 8500.0), z_cover_min=3500.0)
+                         steer_alts=(4000.0, 5500.0, 7000.0, 8500.0), z_cover_min=3500.0,
+                         fleet_aware=True, r_spread=200e3)
 
 CENTROID = (22.5, 79.0)
 
@@ -86,9 +97,44 @@ def gas_moles_for_launch(cfg: Config, p0=101325.0, T0=300.0):
     return (m_sys + cfg.free_lift) / (M_AIR - M_HE)
 
 
-def fly(cfg: Config, wind, t_launch, lat0, lon0, record_every_s=3600.0):
-    """Simulate one flight. Returns dict with hourly track and end reason."""
+def fly(cfg: Config, wind, t_launch, lat0, lon0, record_every_s=3600.0, forecast=None):
+    """Simulate one flight on its own. Returns dict with hourly track and end reason."""
+    g = fly_gen(cfg, wind, t_launch, lat0, lon0, record_every_s, forecast)
+    try:
+        while True:
+            next(g)
+    except StopIteration as e:
+        return e.value
+
+
+def fly_fleet(cfg: Config, wind, launches, lat0, lon0, forecast=None, record_every_s=3600.0):
+    """Fly a whole fleet in lock-step so fleet-aware steering can see where the
+    other balloons are. Launch times must be multiples of 60 s apart."""
+    fleet = {}
+    gens, out = {}, {}
+    pending = sorted(enumerate(launches), key=lambda x: x[1])
+    t = pending[0][1]
+    while pending or gens:
+        while pending and pending[0][1] <= t + 1:
+            i, tl = pending.pop(0)
+            gens[i] = fly_gen(cfg, wind, tl, lat0, lon0, record_every_s, forecast, fleet, i)
+        for i in list(gens):
+            try:
+                next(gens[i])
+            except StopIteration as e:
+                out[i] = e.value
+                del gens[i]
+                fleet.pop(i, None)
+        t += 60.0
+    return [out[i] for i in range(len(launches))]
+
+
+def fly_gen(cfg, wind, t_launch, lat0, lon0, record_every_s=3600.0, forecast=None,
+            fleet=None, fid=None):
+    """Generator: one 60 s step per next(); returns the flight dict at the end.
+    `fleet` (shared dict id -> (lat, lon, u, v)) holds balloons at float."""
     dt = 60.0
+    fc = wind if (forecast is None or cfg.perfect_forecast) else forecast
     n = gas_moles_for_launch(cfg)
     ballast = cfg.m_ballast
     lat, lon, z = lat0, lon0, 10.0
@@ -137,7 +183,8 @@ def fly(cfg: Config, wind, t_launch, lat0, lon0, record_every_s=3600.0):
                 reached_float = True
             if reached_float:
                 if cfg.steer and t >= next_steer:
-                    z_tgt = choose_altitude(cfg, wind, t, lat, lon)
+                    others = [p for k, p in fleet.items() if k != fid] if (fleet is not None and cfg.fleet_aware) else []
+                    z_tgt = choose_altitude(cfg, fc, t, lat, lon, others=others)
                     next_steer = t + cfg.steer_every_s
                 err = z - z_tgt
                 # velocity set-point: return to target at <= 1 m/s. Short pulses and a
@@ -175,22 +222,45 @@ def fly(cfg: Config, wind, t_launch, lat0, lon0, record_every_s=3600.0):
         if not wind.inside(lat, lon):
             reason = "left_domain"
             break
+        if cfg.geofence and int(t) % 600 == 0:
+            gv = geofence_violation(lat, lon)
+            if gv:
+                reason = gv
+                break
+        if fleet is not None:
+            if z > cfg.z_cover_min:
+                fleet[fid] = (lat, lon, u, v)
+            else:
+                fleet.pop(fid, None)
+        yield
     return dict(cfg=cfg.name, t_launch=t_launch, t_end=t, reason=reason, track=track,
                 valve_s=valve_s, ballast_dropped=drop_kg)
 
 
-def choose_altitude(cfg, wind, t, lat, lon, horizon_s=6 * 3600.0):
-    """Loon-style steering with perfect forecast: pick the altitude whose wind
-    keeps the balloon over India (prefer drifting toward the centroid when
-    outside a 700 km disc around it; otherwise prefer the slowest layer)."""
+def choose_altitude(cfg, wind, t, lat, lon, horizon_s=6 * 3600.0, others=()):
+    """Loon-style steering. `wind` is whatever the balloon believes (the
+    analysis when perfect_forecast, else a ForecastField). Pick the altitude
+    whose 6 h drift keeps the balloon over India and clear of the geofence;
+    prefer drifting toward the centroid when outside a 700 km disc around it
+    (1000 km when fleet-aware), otherwise the slowest layer. Fleet-aware: also
+    penalise ending up within r_spread of where the other floating balloons
+    will be (their position + current wind x horizon)."""
     best, best_score = cfg.z_target, 1e99
+    disc = 1.0e6 if cfg.fleet_aware else 7e5
+    opos = [(la + v * horizon_s / 111195.0,
+             lo + u * horizon_s / (111195.0 * math.cos(math.radians(la)))) for la, lo, u, v in others]
     for za in cfg.steer_alts:
         u, v, _, _ = wind.at(t, lat, lon, za)
         la = lat + v * horizon_s / 111195.0
         lo = lon + u * horizon_s / (111195.0 * math.cos(math.radians(lat)))
         dc = float(haversine(la, lo, *CENTROID))
         on_land = point_in_poly(lo, la, INDIA)
-        score = (0 if on_land else 5e5) + max(0.0, dc - 7e5) + 0.2 * math.hypot(u, v) * horizon_s
+        score = (0 if on_land else 5e5) + max(0.0, dc - disc) + 0.2 * math.hypot(u, v) * horizon_s
+        if cfg.geofence:
+            db, _ = border_distance(la, lo)
+            score += cfg.w_fence * max(0.0, cfg.fence_buffer - db)  # stay well inside the cut-down line
+        rep = sum(max(0.0, cfg.r_spread - float(haversine(la, lo, ola, olo))) for ola, olo in opos)
+        score += min(cfg.w_spread * rep, cfg.spread_cap)
         if score < best_score:
             best, best_score = za, score
     return best

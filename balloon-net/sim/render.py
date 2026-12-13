@@ -20,10 +20,13 @@ LON0, LON1, LAT0, LAT1 = 60.0, 100.0, 5.0, 37.5
 S = 20.0
 W, H = (LON1 - LON0) * S, (LAT1 - LAT0) * S
 COL = {"pico-sp": "#d97706", "valbal-zp": "#2563eb", "valbal-zp-steer": "#059669",
+       "valbal-zp-steer-perfect": "#65a30d", "valbal-zp-fleet": "#7c3aed",
        "valbal-zp-monsoon": "#db2777"}
 LABEL = {"pico-sp": "Tier A pico superpressure, ~12 km, no control",
          "valbal-zp": "Tier B latex + valve/ballast, fixed 16 km",
-         "valbal-zp-steer": "Tier B latex + valve/ballast, steering 13-19 km",
+         "valbal-zp-steer": "Tier B latex + valve/ballast, steering 13-19 km (forecast with error)",
+         "valbal-zp-steer-perfect": "Tier B, steering 13-19 km on a perfect forecast",
+         "valbal-zp-fleet": "Tier B, fleet-aware steering 13-19 km (spreads out)",
          "valbal-zp-monsoon": "Tier B latex + valve/ballast, steering 4-8.5 km (monsoon shear zone)"}
 
 
@@ -36,15 +39,20 @@ def outline_path():
     return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + " Z"
 
 
+SKIP_SVG = {"valbal-zp-steer-perfect"}  # near-identical to valbal-zp-steer on a map
+
+
 def svg(data, name):
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H + 70:.0f}" '
+    cfgs = [c for c in data["configs"] if c not in SKIP_SVG]
+    HH = H + 20 + 17 * len(cfgs)
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {HH:.0f}" '
              f'font-family="system-ui,sans-serif">',
-             f'<rect width="{W:.0f}" height="{H + 70:.0f}" fill="#0b1220"/>',
+             f'<rect width="{W:.0f}" height="{HH:.0f}" fill="#0b1220"/>',
              f'<path d="{outline_path()}" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>']
     for la in range(10, 36, 5):
         parts.append(f'<line x1="0" x2="{W:.0f}" y1="{xy(la, 0)[1]:.0f}" y2="{xy(la, 0)[1]:.0f}" stroke="#1f2937"/>')
-    for cfg, c in data["configs"].items():
-        for tr in c["tracks"]:
+    for cfg in cfgs:
+        for tr in data["configs"][cfg]["tracks"]:
             pts = [xy(p[1], p[2]) for p in tr if p[3] > 3000]
             if len(pts) > 1:
                 d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
@@ -55,7 +63,7 @@ def svg(data, name):
     parts.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="5" fill="#f43f5e"/>')
     parts.append(f'<text x="{sx + 8:.0f}" y="{sy + 4:.0f}" fill="#f8fafc" font-size="13">{site.title()}</text>')
     y = H + 18
-    for cfg in data["configs"]:
+    for cfg in cfgs:
         parts.append(f'<rect x="12" y="{y - 9}" width="14" height="4" fill="{COL[cfg]}"/>'
                      f'<text x="32" y="{y - 4}" fill="#e2e8f0" font-size="12">{LABEL[cfg]}</text>')
         y += 17
@@ -67,7 +75,7 @@ def svg(data, name):
     return p
 
 
-HTML = r"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Balloon relay fleet: Mumbai launches on real GFS winds</title>
+HTML = r"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Balloon relay fleet on real GFS winds</title>
 <style>body{margin:0;background:#0b1220;color:#e2e8f0;font:14px system-ui,sans-serif}
 #bar{padding:8px 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 select,button{background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:4px;padding:4px 8px}
@@ -78,13 +86,13 @@ canvas{display:block;margin:0 auto;max-width:100%}</style></head><body>
 <canvas id="c" width="__W__" height="__H__"></canvas>
 <script>
 const DATA=__DATA__, OUT=__OUTLINE__, S=__S__, LON0=__LON0__, LAT1=__LAT1__;
-const COL={"pico-sp":"#f59e0b","valbal-zp":"#3b82f6","valbal-zp-steer":"#10b981","valbal-zp-monsoon":"#ec4899"};
+const COL={"pico-sp":"#f59e0b","valbal-zp":"#3b82f6","valbal-zp-steer":"#10b981","valbal-zp-steer-perfect":"#84cc16","valbal-zp-fleet":"#a78bfa","valbal-zp-monsoon":"#ec4899"};
 const RCOV={};
 const c=document.getElementById('c'),g=c.getContext('2d');
 const xy=(la,lo)=>[(lo-LON0)*S,(LAT1-la)*S];
 const se=document.getElementById('season'),ce=document.getElementById('cfg');
 Object.keys(DATA).forEach(k=>se.add(new Option(k,k)));
-function fillCfg(){ce.innerHTML='';Object.keys(DATA[se.value].configs).forEach(k=>ce.add(new Option(k,k)));ce.value='valbal-zp-steer';reset();}
+function fillCfg(){ce.innerHTML='';Object.keys(DATA[se.value].configs).forEach(k=>ce.add(new Option(k,k)));ce.value='valbal-zp-fleet';reset();}
 let t=0,t0=0,t1=0,playing=true;
 function reset(){const d=DATA[se.value].configs[ce.value];
  t0=Math.min(...d.tracks.map(tr=>tr[0][0]));t1=Math.max(...d.tracks.map(tr=>tr[tr.length-1][0]));t=t0;}
