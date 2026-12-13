@@ -1,0 +1,151 @@
+"""Per-balloon mass, cost (INR) and power budget for three builds, plus the
+helium/hydrogen needed and the float-volume check.
+
+  python3 sim/mass_cost.py        # prints and writes out/mass_cost.md
+
+Prices are Dec-2026 estimates for small quantities (10-50 units) landed in
+Mumbai: Indian distributors (Robu, Robocraze, Evelta, element14 India) for
+modules, AliExpress/LCSC + ~40% duty/shipping for imports. Treat each as +-30%.
+Edit the tables, not the totals.
+"""
+from __future__ import annotations
+
+import os
+
+M_AIR, M_HE, M_H2 = 0.0289647, 0.0040026, 0.002016
+MOLAR_VOL = 0.02462  # m^3/mol at 300 K, 1 atm
+
+# Gas prices (INR per m^3 at 1 atm), see docs/COST_AND_WEIGHT.md for sources
+HELIUM_INR_M3 = 2000   # 7 m^3 cylinder at ~Rs 14k (IndiaMART listings span Rs 10k-21k)
+HYDROGEN_INR_M3 = 350  # industrial H2 7 m^3 cylinder ~Rs 2-3k; needs PESO-compliant handling
+FILL_LOSS = 1.15       # regulator/line/fill-weight losses
+
+# name, mass g, INR, note
+PICO_PARTS = [
+    ("Envelope: 36in foil, pre-stretched (Qualatex-class, imported)", 30, 600, "superpressure; no valve"),
+    ("MCU+radio: STM32WLE5 module (Seeed Wio-E5 / RAK3172), +22 dBm", 2, 1000, "Wio-E5 has a WPC ETA"),
+    ("GNSS: ATGM336H + 15 mm patch", 5, 450, "pico-flyer standard; high-altitude mode"),
+    ("Solar: 4x 52x19 mm mono cells (~0.4 W)", 5, 300, "taped flat + 1 vertical"),
+    ("Night cell: 1x AAA Li-FeS2 primary (Energizer L91)", 8, 180, "rated to -40 C; duty-cycled RX at night"),
+    ("PCB 0.6 mm 2-layer + passives + LDO + diode-OR", 3, 300, "JLC 5-off amortised"),
+    ("Antenna: 1/4-wave 86 mm wire + radials", 1, 20, ""),
+    ("Geofence cut-down: nichrome on envelope seam + MOSFET", 1, 40, "terminates before borders/sea"),
+    ("Line, tape, mylar sleeve", 2, 50, ""),
+]
+VALBAL_PARTS = [
+    ("Envelope: 350 g latex (Hwoyee/Totex class, imported)", 350, 3800, "zero-pressure below burst"),
+    ("MCU+radio: STM32WLE5 module, +22 dBm", 2, 1000, ""),
+    ("GNSS: u-blox MAX-M10S (airborne <4g mode, 80 km limit)", 4, 1400, "consumer chips cut out >18 km"),
+    ("Baro: MS5611 (10-1200 mbar)", 1, 350, "BME280 bottoms out at 300 hPa (~9 km)"),
+    ("Solar: 2 W ETFE flexible panel", 30, 600, "hangs vertical; ~30% effective"),
+    ("Cell: 1000 mAh LiPo + 0.3 W heater + foam", 25, 450, "no charge below 0 C"),
+    ("Charger: CN3791 MPPT (or BQ25570)", 2, 120, ""),
+    ("Valve: printed neck valve + N20 gearmotor + spring", 50, 450, "ValBal-style"),
+    ("Ballast hopper: printed auger + N20 gearmotor", 35, 350, "dry, sieved sand"),
+    ("Cut-down: 2x nichrome (neck + payload line) + MOSFETs", 3, 100, "two independent terminations"),
+    ("PCB 4-layer + passives + motor drivers", 10, 600, ""),
+    ("Enclosure: 20 mm XPS foam box + foil", 30, 150, ""),
+    ("Parachute 45 cm + 10 m line + radar reflector", 60, 700, "radar reflector per ICAO"),
+    ("Antenna: 1/4-wave + radials", 3, 30, ""),
+]
+VALBAL_BALLAST_G = 500
+PICO_ENV_M3 = 0.20  # 36in foil full volume; assumption, measure in a fill test
+
+
+def gas_needed(m_sys_kg, free_lift_kg, gas="he"):
+    M = M_HE if gas == "he" else M_H2
+    n = (m_sys_kg + free_lift_kg) / (M_AIR - M)
+    return n, n * MOLAR_VOL
+
+
+def float_volume(m_total_kg, rho_air):
+    return m_total_kg / (rho_air * (1 - M_HE / M_AIR))
+
+
+def build(name, parts, ballast_g, free_lift_frac):
+    m_g = sum(p[1] for p in parts) + ballast_g
+    inr = sum(p[2] for p in parts)
+    fl = free_lift_frac * m_g / 1000
+    n, v_he = gas_needed(m_g / 1000, fl, "he")
+    _, v_h2 = gas_needed(m_g / 1000, fl, "h2")
+    return dict(name=name, parts=parts, ballast_g=ballast_g, mass_g=m_g, parts_inr=inr,
+                he_m3=v_he * FILL_LOSS, h2_m3=v_h2 * FILL_LOSS,
+                he_inr=v_he * FILL_LOSS * HELIUM_INR_M3, h2_inr=v_h2 * FILL_LOSS * HYDROGEN_INR_M3,
+                free_lift_g=fl * 1000, mol=n)
+
+
+def power_budget():
+    """mW averages. STM32WL/SX1262 datasheet currents at 3.3 V."""
+    rx_cont = 4.6 * 3.3          # SX1262 RX, DC-DC
+    rx_duty = 0.15 * 4.6 * 3.3   # CAD/duty-cycled listen at night (~15 %)
+    mcu = 0.6 * 3.3
+    gnss_cont = 25 * 3.3
+    gnss_ps = 0.1 * gnss_cont    # 1 fix / 2 min
+    tx_peak = 118 * 3.3          # +22 dBm
+    tx_duty = 0.01               # <=1 % airtime (self-imposed / SRD rule)
+    tx = tx_peak * tx_duty
+    heater_night = 300.0 * 0.4   # 0.3 W, thermostat ~40 % at -50 C ambient
+    valve = 1000 * (10 / 1440)   # 1 W x 10 min per day
+    drop = 500 * (8 / 1440)      # 0.5 W x 8 min per day
+    rows = [
+        ("SX1262 receive (mesh listen)", rx_cont, rx_duty),
+        ("SX1262 transmit +22 dBm, 1% duty", tx, tx),
+        ("MCU (STM32WL) active/sleep mix", mcu, mcu),
+        ("GNSS power-save, 1 fix / 2 min", gnss_ps, gnss_ps),
+        ("Battery heater (ValBal only)", 0.0, heater_night),
+        ("Valve motor (ValBal only, daily avg)", valve, 0.0),
+        ("Ballast motor (ValBal only, daily avg)", 0.0, drop),
+    ]
+    return rows
+
+
+def write():
+    pico = build("Tier A: pico relay (superpressure foil)", PICO_PARTS, 0, 0.10)
+    valbal = build("Tier B: valve + ballast latex (your spec)", VALBAL_PARTS, VALBAL_BALLAST_G, 0.15)
+    L = ["# Mass, cost and power (generated by `sim/mass_cost.py`)", ""]
+    for b in (pico, valbal):
+        L += [f"## {b['name']}", "", "| part | g | ₹ | note |", "|---|---|---|---|"]
+        for p in b["parts"]:
+            L.append(f"| {p[0]} | {p[1]} | {p[2]:,} | {p[3]} |")
+        if b["ballast_g"]:
+            L.append(f"| Ballast: dry sand | {b['ballast_g']} | 0 | 2-3 nights of day/night cycling |")
+        L.append(f"| **System mass (excl. gas)** | **{b['mass_g']}** | **{b['parts_inr']:,}** | |")
+        L += ["", f"- Free lift at launch: {b['free_lift_g']:.0f} g",
+              f"- Helium: {b['he_m3']:.3f} m³ → ₹{b['he_inr']:,.0f}  (hydrogen: {b['h2_m3']:.3f} m³ → ₹{b['h2_inr']:,.0f})",
+              f"- **Total per balloon with helium: ₹{b['parts_inr'] + b['he_inr']:,.0f}**; "
+              f"with hydrogen: ₹{b['parts_inr'] + b['h2_inr']:,.0f}", ""]
+    # float checks
+    m_v = (valbal["mass_g"]) / 1000
+    for h, rho in ((16, 0.166), (19, 0.105)):
+        L.append(f"- Tier B float volume at {h} km (ρ≈{rho} kg/m³): {float_volume(m_v, rho):.1f} m³ "
+                 f"(350 g latex bursts near 36 m³ → fine)")
+    m_p = pico["mass_g"] / 1000 + pico["mol"] * M_HE
+    rho_f = m_p / PICO_ENV_M3
+    L.append(f"- Tier A floats where ρ_air = {rho_f:.3f} kg/m³ ({PICO_ENV_M3} m³ envelope, ASSUMED: measure it) → "
+             f"about {'9-10' if rho_f > 0.40 else '11-13'} km in the tropics")
+    L += ["", "## Power budget (mW average)", "", "| load | day | night |", "|---|---|---|"]
+    rows = power_budget()
+    for r in rows:
+        L.append(f"| {r[0]} | {r[1]:.1f} | {r[2]:.1f} |")
+    day = sum(r[1] for r in rows)
+    night = sum(r[2] for r in rows)
+    pico_day = sum(r[1] for r in rows[:4])
+    pico_night = sum(r[2] for r in rows[:4])
+    L += [f"| **Tier B total** | **{day:.0f}** | **{night:.0f}** |",
+          f"| **Tier A total (no heater/actuators)** | **{pico_day:.0f}** | **{pico_night:.0f}** |", "",
+          f"- Tier B night energy: {night * 12 / 1000:.2f} Wh over 12 h → 1000 mAh LiPo (3.7 Wh) at ~{100 * night * 12 / 3700:.0f}% DoD.",
+          f"- Tier B daily harvest needed: {(day * 12 + night * 12) / 1000 * 1.3:.2f} Wh (30% charge/derating loss) → "
+          "2 W panel at ~30% effective for ~6 h gives ~3.6 Wh.",
+          f"- Tier A night: {pico_night * 12 / 3.0 / 1000 * 1000:.0f} mAh/night at 3 V from the L91 "
+          "(~1200 mAh, half usable at -40 C) → ~{:.0f} nights.".format(600 / (pico_night * 12 / 3.0)),
+          f"- Tier A day: {pico_day:.0f} mW from ~0.4 W of cells (≥4x margin with random panel attitude).", ""]
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "mass_cost.md")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w") as fh:
+        fh.write("\n".join(L))
+    print("\n".join(L))
+    return pico, valbal
+
+
+if __name__ == "__main__":
+    write()
