@@ -19,13 +19,13 @@ import time
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from balloon import (PICO, VALBAL, VALBAL_FLEET, VALBAL_MONSOON, VALBAL_STEER,  # noqa: E402
+from balloon import (PICO, TIER_L, TIER_L_HIGH, VALBAL, VALBAL_FLEET, VALBAL_MONSOON, VALBAL_STEER,  # noqa: E402
                      VALBAL_STEER_PERFECT, fly, fly_fleet)
 from geo import MUMBAI, b2b_range, coverage_radius, haversine, india_cells  # noqa: E402
 from winds import ForecastField, WindField  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
-CONFIGS = [PICO, VALBAL, VALBAL_STEER_PERFECT, VALBAL_STEER, VALBAL_FLEET, VALBAL_MONSOON]
+CONFIGS = [PICO, TIER_L, TIER_L_HIGH, VALBAL, VALBAL_STEER_PERFECT, VALBAL_STEER, VALBAL_FLEET, VALBAL_MONSOON]
 LAUNCH_EVERY_H = 3
 LAUNCH_OFFSET_H = 1.5   # 07:00 IST first slot (light surface winds)
 CADENCES = (1, 2, 4, 8)  # launches/day evaluated (subsets of the 3-hourly set)

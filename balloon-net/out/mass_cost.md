@@ -37,13 +37,38 @@
 | Enclosure: 20 mm XPS foam box + foil | 30 | 150 |  |
 | Parachute 45 cm + 10 m line + radar reflector | 60 | 700 | radar reflector per ICAO |
 | Antenna: 1/4-wave + radials | 3 | 30 |  |
-| Ballast: dry sand | 500 | 0 | 2-3 nights of day/night cycling |
+| Ballast: dry sand | 500 | 0 | day/night cycling (sim: ~50 g/day for Tier L) |
 | **System mass (excl. gas)** | **1105** | **10,100** | |
 
 - Free lift at launch: 166 g
 - Helium: 1.441 m³ → ₹2,883  (hydrogen: 1.335 m³ → ₹467)
 - **Total per balloon with helium: ₹12,983**; with hydrogen: ₹10,567
 
+## Tier L: local polyethylene tetroon + sand doser (hydrogen)
+
+| part | g | ₹ | note |
+|---|---|---|---|
+| Envelope: tetroon, 20 um LLDPE agri film, 4 heat seals, open appendix | 230 | 100 | ~13 m2 of film at ~Rs 250/kg + tape; impulse sealer; floats ~12 km |
+| Flight board L1, JLC-assembled (hw/, Wio-E5 + ATGM336H + 2x DRV8837) | 7 | 1,790 | hw/COST.md, 50 pcs landed |
+| GNSS antenna: 25 mm active patch with U.FL lead | 8 | 150 |  |
+| LoRa antenna: 1/4-wave wire + radials on U.FL pigtail | 3 | 60 |  |
+| Solar: 2x 5 V mini panels (~0.5-1 W, local) | 30 | 250 | zener clamps cold Voc |
+| Night cells: 2x AAA Li-FeS2 (Energizer L92), in series | 15 | 400 | -40 C rated; ~18 nights of relay |
+| Sand doser: printed PETG hopper + rotor (cad/doser.py) | 53 | 60 | PETG ~Rs 1.2/g |
+| Doser motor: N20 gearmotor, ~5-8 rpm at 3.3 V | 10 | 180 | 0.2-0.33 g/s of sand |
+| Doser feedback: magnet + low-voltage hall switch board | 2 | 45 | counts every revolution |
+| Cut-down: 2x nichrome (neck + payload line) | 4 | 40 | board has both MOSFETs |
+| Foam/XPS wrap for cells and board | 10 | 30 |  |
+| Parachute 45 cm (ripstop or PE) + 10 m line | 15 | 80 | for a ~0.2 kg payload after the sand |
+| Line, tape, ties | 6 | 20 |  |
+| Ballast: dry sand | 250 | 0 | day/night cycling (sim: ~50 g/day for Tier L) |
+| **System mass (excl. gas)** | **643** | **3,205** | |
+
+- Free lift at launch: 71 g
+- Helium: 0.810 m³ → ₹1,619  (hydrogen: 0.750 m³ → ₹262)
+- **Total per balloon with helium: ₹4,824**; with hydrogen: ₹3,467
+
+- Tier L float volume at 12 km (ρ≈0.31 kg/m³, hydrogen): 2.23 m³ → tetroon edge 2.65 m (2.19 m³); film full at ~12.5 km
 - Tier B float volume at 16 km (ρ≈0.166 kg/m³): 7.7 m³ (350 g latex bursts near 36 m³ → fine)
 - Tier B float volume at 19 km (ρ≈0.105 kg/m³): 12.2 m³ (350 g latex bursts near 36 m³ → fine)
 - Tier A floats where ρ_air = 0.335 kg/m³ (0.2 m³ envelope, ASSUMED: measure it) → about 11-13 km in the tropics

@@ -19,10 +19,12 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 LON0, LON1, LAT0, LAT1 = 60.0, 100.0, 5.0, 37.5
 S = 20.0
 W, H = (LON1 - LON0) * S, (LAT1 - LAT0) * S
-COL = {"pico-sp": "#d97706", "valbal-zp": "#2563eb", "valbal-zp-steer": "#059669",
+COL = {"pico-sp": "#d97706", "tierL-pe-tetroon": "#0891b2", "tierL-high-steer": "#0d9488", "valbal-zp": "#2563eb", "valbal-zp-steer": "#059669",
        "valbal-zp-steer-perfect": "#65a30d", "valbal-zp-fleet": "#7c3aed",
        "valbal-zp-monsoon": "#db2777"}
 LABEL = {"pico-sp": "Tier A pico superpressure, ~12 km, no control",
+         "tierL-pe-tetroon": "Tier L local PE tetroon + sand doser, ~12 km",
+         "tierL-high-steer": "Tier L+ 4.8 m PE tetroon + vent + sand, steering 14.5-19 km",
          "valbal-zp": "Tier B latex + valve/ballast, fixed 16 km",
          "valbal-zp-steer": "Tier B latex + valve/ballast, steering 13-19 km (forecast with error)",
          "valbal-zp-steer-perfect": "Tier B, steering 13-19 km on a perfect forecast",
@@ -86,7 +88,7 @@ canvas{display:block;margin:0 auto;max-width:100%}</style></head><body>
 <canvas id="c" width="__W__" height="__H__"></canvas>
 <script>
 const DATA=__DATA__, OUT=__OUTLINE__, S=__S__, LON0=__LON0__, LAT1=__LAT1__;
-const COL={"pico-sp":"#f59e0b","valbal-zp":"#3b82f6","valbal-zp-steer":"#10b981","valbal-zp-steer-perfect":"#84cc16","valbal-zp-fleet":"#a78bfa","valbal-zp-monsoon":"#ec4899"};
+const COL={"pico-sp":"#f59e0b","tierL-pe-tetroon":"#22d3ee","tierL-high-steer":"#2dd4bf","valbal-zp":"#3b82f6","valbal-zp-steer":"#10b981","valbal-zp-steer-perfect":"#84cc16","valbal-zp-fleet":"#a78bfa","valbal-zp-monsoon":"#ec4899"};
 const RCOV={};
 const c=document.getElementById('c'),g=c.getContext('2d');
 const xy=(la,lo)=>[(lo-LON0)*S,(LAT1-la)*S];

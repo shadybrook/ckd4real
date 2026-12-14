@@ -1,2 +1,10 @@
 data/gfs/*.npz
 __pycache__/
+# board build intermediates (hw/build.py regenerates them)
+hw/out/gerbers/
+hw/out/route_in.json
+hw/out/pos.csv
+hw/out/courtyards.json
+hw/out/*-backups/
+hw/out/*.kicad_prl
+hw/out/fp-info-cache

@@ -16,6 +16,8 @@ and fly in the analysis; `-perfect` steers on the analysis itself (the old optim
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.9 | 179 | 593 | 20 | 15 | geofence_border 62, geofence_sea 113 |
+| tierL-pe-tetroon | 11.0 | 168 | 554 | 19 | 14 | geofence_border 51, geofence_sea 124 |
+| tierL-high-steer | 18.3 | 253 | 825 | 39 | 33 | ballast_out 25, geofence_border 61, geofence_sea 89 |
 | valbal-zp | 15.6 | 222 | 734 | 25 | 20 | ballast_out 4, geofence_border 77, geofence_sea 94 |
 | valbal-zp-steer-perfect | 18.6 | 256 | 833 | 46 | 38 | ballast_out 3, geofence_border 48, geofence_sea 124 |
 | valbal-zp-steer | 18.5 | 255 | 832 | 45 | 37 | ballast_out 6, geofence_border 53, geofence_sea 116 |
@@ -28,6 +30,14 @@ and fly in the analysis; `-perfect` steers on the analysis itself (the old optim
 | pico-sp | 2 | 1.7 | 3.8% | 2.8% | 5.8% | 98% | 0.7% | 6,160 |
 | pico-sp | 4 | 3.4 | 7.5% | 5.7% | 10.3% | 100% | 3.4% | 12,320 |
 | pico-sp | 8 | 6.6 | 12.2% | 9.5% | 14.7% | 100% | 11.6% | 24,640 |
+| tierL-pe-tetroon | 1 | 0.8 | 1.5% | 0.0% | 2.8% | 69% | 0.3% | 3,600 |
+| tierL-pe-tetroon | 2 | 1.6 | 3.2% | 2.5% | 4.7% | 98% | 0.6% | 7,200 |
+| tierL-pe-tetroon | 4 | 3.2 | 6.2% | 4.8% | 8.1% | 100% | 2.3% | 14,400 |
+| tierL-pe-tetroon | 8 | 6.6 | 10.8% | 7.9% | 13.4% | 100% | 9.6% | 28,800 |
+| tierL-high-steer | 1 | 1.7 | 8.1% | 5.6% | 11.6% | 100% | 3.4% | 4,100 |
+| tierL-high-steer | 2 | 3.3 | 14.0% | 11.0% | 17.7% | 100% | 11.4% | 8,200 |
+| tierL-high-steer | 4 | 6.2 | 18.9% | 15.6% | 22.5% | 100% | 18.9% | 16,400 |
+| tierL-high-steer | 8 | 13.1 | 20.4% | 16.7% | 24.4% | 100% | 20.4% | 32,800 |
 | valbal-zp | 1 | 1.0 | 3.7% | 0.0% | 4.9% | 87% | 0.9% | 12,980 |
 | valbal-zp | 2 | 2.1 | 7.6% | 4.7% | 9.8% | 100% | 2.7% | 25,960 |
 | valbal-zp | 4 | 4.3 | 13.5% | 11.1% | 15.8% | 100% | 11.8% | 51,920 |
@@ -54,6 +64,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | still rising at 8/day (12%) | 6.0/day (₹5.5 L/month) | not reachable | not reachable |
+| tierL-pe-tetroon | still rising at 8/day (11%) | 7.3/day (₹7.9 L/month) | not reachable | not reachable |
+| tierL-high-steer | 20% | 1.2/day (₹1.5 L/month) | not reachable | not reachable |
 | valbal-zp | 20% | 2.8/day (₹10.8 L/month) | not reachable | not reachable |
 | valbal-zp-steer-perfect | 21% | 1.0/day (₹4.1 L/month) | not reachable | not reachable |
 | valbal-zp-steer | 21% | 1.1/day (₹4.2 L/month) | not reachable | not reachable |
@@ -65,6 +77,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.8 | 178 | 589 | 9 | 1 | geofence_sea 175 |
+| tierL-pe-tetroon | 11.1 | 169 | 557 | 8 | 1 | geofence_sea 175 |
+| tierL-high-steer | 14.2 | 206 | 684 | 5 | 1 | geofence_sea 175 |
 | valbal-zp | 15.6 | 222 | 734 | 5 | 1 | geofence_sea 175 |
 | valbal-zp-steer-perfect | 12.6 | 187 | 621 | 6 | 1 | geofence_sea 175 |
 | valbal-zp-steer | 12.6 | 187 | 622 | 6 | 1 | geofence_sea 175 |
@@ -77,6 +91,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 0.6 | 0.3% | 0.0% | 1.3% | 30% | 0.3% | 6,160 |
 | pico-sp | 4 | 1.1 | 0.6% | 0.0% | 1.6% | 59% | 0.6% | 12,320 |
 | pico-sp | 8 | 2.3 | 1.1% | 0.4% | 1.9% | 98% | 1.1% | 24,640 |
+| tierL-pe-tetroon | 1 | 0.3 | 0.1% | 0.0% | 0.4% | 16% | 0.1% | 3,600 |
+| tierL-pe-tetroon | 2 | 0.6 | 0.2% | 0.0% | 0.9% | 28% | 0.2% | 7,200 |
+| tierL-pe-tetroon | 4 | 1.2 | 0.4% | 0.0% | 1.3% | 54% | 0.4% | 14,400 |
+| tierL-pe-tetroon | 8 | 2.4 | 0.8% | 0.1% | 1.4% | 92% | 0.8% | 28,800 |
+| tierL-high-steer | 1 | 0.2 | 0.2% | 0.0% | 0.3% | 12% | 0.2% | 4,100 |
+| tierL-high-steer | 2 | 0.4 | 0.3% | 0.0% | 1.7% | 24% | 0.3% | 8,200 |
+| tierL-high-steer | 4 | 0.8 | 0.7% | 0.0% | 2.1% | 48% | 0.7% | 16,400 |
+| tierL-high-steer | 8 | 1.6 | 1.3% | 0.2% | 2.1% | 95% | 1.3% | 32,800 |
 | valbal-zp | 1 | 0.2 | 0.2% | 0.0% | 0.1% | 11% | 0.2% | 12,980 |
 | valbal-zp | 2 | 0.4 | 0.3% | 0.0% | 1.6% | 24% | 0.3% | 25,960 |
 | valbal-zp | 4 | 0.7 | 0.7% | 0.0% | 2.2% | 48% | 0.7% | 51,920 |
@@ -103,6 +125,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | still rising at 8/day (1%) | not reachable | not reachable | not reachable |
+| tierL-pe-tetroon | still rising at 8/day (1%) | not reachable | not reachable | not reachable |
+| tierL-high-steer | still rising at 8/day (1%) | > 16/day | > 16/day | > 16/day |
 | valbal-zp | still rising at 8/day (1%) | > 16/day | > 16/day | > 16/day |
 | valbal-zp-steer-perfect | still rising at 8/day (1%) | > 16/day | > 16/day | > 16/day |
 | valbal-zp-steer | still rising at 8/day (1%) | > 16/day | > 16/day | > 16/day |
@@ -114,6 +138,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.9 | 179 | 592 | 15 | 13 | geofence_border 168, geofence_sea 7 |
+| tierL-pe-tetroon | 11.0 | 167 | 553 | 15 | 13 | geofence_border 159, geofence_sea 16 |
+| tierL-high-steer | 18.4 | 253 | 826 | 46 | 44 | ballast_out 85, geofence_border 79, geofence_sea 11 |
 | valbal-zp | 15.6 | 222 | 734 | 23 | 20 | geofence_border 140, geofence_sea 35 |
 | valbal-zp-steer-perfect | 18.6 | 256 | 833 | 69 | 67 | ballast_out 90, geofence_border 80, geofence_sea 5 |
 | valbal-zp-steer | 18.6 | 256 | 833 | 67 | 65 | ballast_out 88, geofence_border 81, geofence_sea 6 |
@@ -126,6 +152,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 1.0 | 3.0% | 2.0% | 4.2% | 92% | 0.6% | 6,160 |
 | pico-sp | 4 | 2.1 | 5.9% | 3.1% | 8.0% | 100% | 1.6% | 12,320 |
 | pico-sp | 8 | 4.2 | 11.5% | 8.9% | 13.9% | 100% | 10.4% | 24,640 |
+| tierL-pe-tetroon | 1 | 0.6 | 1.4% | 0.0% | 2.8% | 55% | 0.3% | 3,600 |
+| tierL-pe-tetroon | 2 | 1.1 | 2.7% | 2.1% | 3.8% | 93% | 0.6% | 7,200 |
+| tierL-pe-tetroon | 4 | 2.2 | 5.4% | 2.8% | 7.3% | 100% | 1.3% | 14,400 |
+| tierL-pe-tetroon | 8 | 4.3 | 10.5% | 7.8% | 12.8% | 100% | 9.5% | 28,800 |
+| tierL-high-steer | 1 | 1.8 | 10.1% | 6.2% | 12.4% | 100% | 5.4% | 4,100 |
+| tierL-high-steer | 2 | 3.5 | 16.5% | 12.4% | 19.3% | 100% | 14.4% | 8,200 |
+| tierL-high-steer | 4 | 6.8 | 22.2% | 18.9% | 25.3% | 100% | 22.1% | 16,400 |
+| tierL-high-steer | 8 | 14.7 | 23.9% | 19.9% | 26.9% | 100% | 23.9% | 32,800 |
 | valbal-zp | 1 | 0.9 | 3.8% | 0.0% | 4.9% | 84% | 1.0% | 12,980 |
 | valbal-zp | 2 | 1.8 | 7.6% | 4.7% | 9.7% | 100% | 2.5% | 25,960 |
 | valbal-zp | 4 | 3.7 | 14.3% | 11.5% | 17.5% | 100% | 12.9% | 51,920 |
@@ -152,6 +186,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | still rising at 8/day (12%) | 6.9/day (₹6.4 L/month) | > 16/day | > 16/day |
+| tierL-pe-tetroon | still rising at 8/day (10%) | 7.6/day (₹8.2 L/month) | > 16/day | > 16/day |
+| tierL-high-steer | 24% | 0.9/day (₹1.1 L/month) | not reachable | not reachable |
 | valbal-zp | 25% | 2.7/day (₹10.4 L/month) | not reachable | not reachable |
 | valbal-zp-steer-perfect | 24% | 0.8/day (₹2.9 L/month) | not reachable | not reachable |
 | valbal-zp-steer | 24% | 0.8/day (₹3.1 L/month) | not reachable | not reachable |
@@ -163,6 +199,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.9 | 179 | 593 | 29 | 22 | geofence_border 142, geofence_sea 33 |
+| tierL-pe-tetroon | 11.0 | 168 | 555 | 28 | 21 | ballast_out 3, geofence_border 133, geofence_sea 39 |
+| tierL-high-steer | 17.1 | 239 | 785 | 43 | 34 | ballast_out 114, geofence_border 10, geofence_sea 51 |
 | valbal-zp | 15.6 | 223 | 735 | 42 | 34 | ballast_out 20, geofence_border 75, geofence_sea 80 |
 | valbal-zp-steer-perfect | 17.1 | 240 | 787 | 73 | 66 | ballast_out 135, geofence_border 1, geofence_sea 39 |
 | valbal-zp-steer | 17.2 | 241 | 789 | 70 | 60 | ballast_out 128, geofence_border 2, geofence_sea 45 |
@@ -175,6 +213,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 2.5 | 4.8% | 0.6% | 10.9% | 95% | 2.7% | 6,160 |
 | pico-sp | 4 | 5.1 | 7.8% | 1.0% | 15.2% | 100% | 6.1% | 12,320 |
 | pico-sp | 8 | 10.3 | 10.9% | 1.6% | 17.3% | 100% | 10.6% | 24,640 |
+| tierL-pe-tetroon | 1 | 1.2 | 2.4% | 0.0% | 5.4% | 80% | 0.6% | 3,600 |
+| tierL-pe-tetroon | 2 | 2.7 | 4.7% | 1.4% | 9.5% | 98% | 2.4% | 7,200 |
+| tierL-pe-tetroon | 4 | 5.1 | 7.5% | 2.0% | 13.9% | 100% | 5.5% | 14,400 |
+| tierL-pe-tetroon | 8 | 10.2 | 10.6% | 2.3% | 16.0% | 100% | 10.0% | 28,800 |
+| tierL-high-steer | 1 | 1.7 | 5.8% | 0.2% | 9.4% | 91% | 4.8% | 4,100 |
+| tierL-high-steer | 2 | 3.4 | 9.7% | 1.2% | 15.3% | 97% | 9.3% | 8,200 |
+| tierL-high-steer | 4 | 6.7 | 11.6% | 2.2% | 23.1% | 100% | 11.5% | 16,400 |
+| tierL-high-steer | 8 | 13.7 | 12.4% | 2.5% | 26.1% | 100% | 12.4% | 32,800 |
 | valbal-zp | 1 | 1.7 | 4.5% | 0.0% | 7.8% | 88% | 2.6% | 12,980 |
 | valbal-zp | 2 | 3.6 | 7.7% | 1.2% | 12.5% | 96% | 6.6% | 25,960 |
 | valbal-zp | 4 | 7.5 | 10.3% | 1.6% | 17.8% | 100% | 10.3% | 51,920 |
@@ -201,6 +247,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | 12% | 6.6/day (₹6.1 L/month) | not reachable | not reachable |
+| tierL-pe-tetroon | 12% | 7.3/day (₹7.9 L/month) | not reachable | not reachable |
+| tierL-high-steer | 12% | 2.3/day (₹2.9 L/month) | not reachable | not reachable |
 | valbal-zp | 11% | 3.9/day (₹15.2 L/month) | not reachable | not reachable |
 | valbal-zp-steer-perfect | 12% | 2.0/day (₹7.9 L/month) | not reachable | not reachable |
 | valbal-zp-steer | 13% | 2.0/day (₹7.7 L/month) | not reachable | not reachable |
@@ -212,6 +260,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.8 | 178 | 591 | 10 | 1 | geofence_sea 175 |
+| tierL-pe-tetroon | 11.0 | 168 | 555 | 10 | 1 | geofence_sea 175 |
+| tierL-high-steer | 14.6 | 211 | 699 | 6 | 1 | geofence_sea 175 |
 | valbal-zp | 15.6 | 222 | 734 | 5 | 1 | geofence_sea 175 |
 | valbal-zp-steer-perfect | 12.6 | 187 | 621 | 6 | 1 | geofence_sea 175 |
 | valbal-zp-steer | 12.6 | 187 | 622 | 6 | 1 | geofence_sea 175 |
@@ -224,6 +274,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 0.7 | 0.3% | 0.0% | 1.4% | 34% | 0.3% | 6,160 |
 | pico-sp | 4 | 1.4 | 0.7% | 0.0% | 1.7% | 66% | 0.7% | 12,320 |
 | pico-sp | 8 | 2.8 | 1.2% | 0.4% | 1.9% | 99% | 1.2% | 24,640 |
+| tierL-pe-tetroon | 1 | 0.4 | 0.1% | 0.0% | 0.6% | 18% | 0.1% | 3,600 |
+| tierL-pe-tetroon | 2 | 0.8 | 0.2% | 0.0% | 1.0% | 30% | 0.2% | 7,200 |
+| tierL-pe-tetroon | 4 | 1.5 | 0.5% | 0.0% | 1.3% | 59% | 0.5% | 14,400 |
+| tierL-pe-tetroon | 8 | 3.1 | 0.9% | 0.3% | 1.4% | 95% | 0.9% | 28,800 |
+| tierL-high-steer | 1 | 0.2 | 0.2% | 0.0% | 0.7% | 14% | 0.2% | 4,100 |
+| tierL-high-steer | 2 | 0.5 | 0.4% | 0.0% | 1.9% | 28% | 0.4% | 8,200 |
+| tierL-high-steer | 4 | 0.9 | 0.8% | 0.0% | 2.1% | 55% | 0.8% | 16,400 |
+| tierL-high-steer | 8 | 1.9 | 1.5% | 0.4% | 2.1% | 99% | 1.5% | 32,800 |
 | valbal-zp | 1 | 0.2 | 0.2% | 0.0% | 0.4% | 13% | 0.2% | 12,980 |
 | valbal-zp | 2 | 0.4 | 0.4% | 0.0% | 1.7% | 26% | 0.4% | 25,960 |
 | valbal-zp | 4 | 0.8 | 0.7% | 0.0% | 2.2% | 52% | 0.7% | 51,920 |
@@ -250,6 +308,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | still rising at 8/day (1%) | not reachable | not reachable | not reachable |
+| tierL-pe-tetroon | still rising at 8/day (1%) | not reachable | not reachable | not reachable |
+| tierL-high-steer | still rising at 8/day (1%) | > 16/day | > 16/day | > 16/day |
 | valbal-zp | still rising at 8/day (1%) | > 16/day | > 16/day | > 16/day |
 | valbal-zp-steer-perfect | still rising at 8/day (1%) | > 16/day | > 16/day | > 16/day |
 | valbal-zp-steer | still rising at 8/day (1%) | > 16/day | > 16/day | > 16/day |
@@ -261,6 +321,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.9 | 179 | 594 | 39 | 32 | geofence_border 143, geofence_sea 32 |
+| tierL-pe-tetroon | 11.0 | 168 | 555 | 40 | 34 | geofence_border 150, geofence_sea 25 |
+| tierL-high-steer | 15.5 | 221 | 730 | 41 | 29 | ballast_out 121, geofence_border 3, geofence_sea 51 |
 | valbal-zp | 15.6 | 223 | 735 | 40 | 29 | ballast_out 36, geofence_border 52, geofence_sea 87 |
 | valbal-zp-steer-perfect | 15.7 | 223 | 738 | 70 | 64 | ballast_out 139, geofence_sea 36 |
 | valbal-zp-steer | 15.6 | 223 | 737 | 67 | 60 | ballast_out 127, geofence_border 11, geofence_sea 37 |
@@ -273,6 +335,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 3.4 | 8.3% | 5.1% | 12.0% | 100% | 5.8% | 6,160 |
 | pico-sp | 4 | 6.8 | 12.9% | 8.7% | 16.4% | 100% | 12.6% | 12,320 |
 | pico-sp | 8 | 13.5 | 15.7% | 12.4% | 18.1% | 100% | 15.7% | 24,640 |
+| tierL-pe-tetroon | 1 | 1.8 | 4.3% | 2.6% | 6.7% | 98% | 1.6% | 3,600 |
+| tierL-pe-tetroon | 2 | 3.6 | 7.8% | 5.0% | 11.0% | 100% | 5.2% | 7,200 |
+| tierL-pe-tetroon | 4 | 7.1 | 12.1% | 8.5% | 15.1% | 100% | 12.0% | 14,400 |
+| tierL-pe-tetroon | 8 | 14.1 | 15.0% | 12.1% | 16.9% | 100% | 15.0% | 28,800 |
+| tierL-high-steer | 1 | 2.0 | 6.4% | 3.2% | 9.3% | 100% | 5.8% | 4,100 |
+| tierL-high-steer | 2 | 3.8 | 8.8% | 4.5% | 13.1% | 100% | 8.6% | 8,200 |
+| tierL-high-steer | 4 | 7.9 | 11.7% | 6.6% | 17.7% | 100% | 11.7% | 16,400 |
+| tierL-high-steer | 8 | 16.1 | 12.4% | 6.8% | 18.2% | 100% | 12.4% | 32,800 |
 | valbal-zp | 1 | 2.2 | 6.7% | 0.4% | 13.7% | 96% | 5.7% | 12,980 |
 | valbal-zp | 2 | 4.2 | 9.4% | 0.9% | 18.9% | 99% | 9.2% | 25,960 |
 | valbal-zp | 4 | 8.2 | 11.0% | 2.0% | 20.7% | 100% | 11.0% | 51,920 |
@@ -299,6 +369,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | 17% | 2.7/day (₹2.5 L/month) | not reachable | not reachable |
+| tierL-pe-tetroon | 16% | 2.9/day (₹3.1 L/month) | not reachable | not reachable |
+| tierL-high-steer | 12% | 2.5/day (₹3.0 L/month) | not reachable | not reachable |
 | valbal-zp | 13% | 2.3/day (₹8.9 L/month) | not reachable | not reachable |
 | valbal-zp-steer-perfect | 15% | 1.3/day (₹5.2 L/month) | not reachable | not reachable |
 | valbal-zp-steer | 17% | 1.1/day (₹4.4 L/month) | not reachable | not reachable |
@@ -310,6 +382,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.8 | 177 | 589 | 5 | 0 | geofence_border 49, geofence_sea 126 |
+| tierL-pe-tetroon | 11.3 | 171 | 566 | 4 | 1 | geofence_border 55, geofence_sea 120 |
+| tierL-high-steer | 17.0 | 239 | 783 | 7 | 1 | geofence_border 53, geofence_sea 122 |
 | valbal-zp | 15.5 | 222 | 734 | 5 | 1 | geofence_border 70, geofence_sea 105 |
 | valbal-zp-steer-perfect | 17.1 | 240 | 786 | 7 | 1 | geofence_border 41, geofence_sea 134 |
 | valbal-zp-steer | 17.1 | 239 | 785 | 7 | 1 | geofence_border 51, geofence_sea 124 |
@@ -322,6 +396,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 0.3 | 0.1% | 0.0% | 0.7% | 19% | 0.1% | 6,160 |
 | pico-sp | 4 | 0.6 | 0.2% | 0.0% | 0.9% | 36% | 0.2% | 12,320 |
 | pico-sp | 8 | 1.2 | 0.5% | 0.0% | 1.0% | 69% | 0.5% | 24,640 |
+| tierL-pe-tetroon | 1 | 0.2 | 0.1% | 0.0% | 0.2% | 12% | 0.1% | 3,600 |
+| tierL-pe-tetroon | 2 | 0.3 | 0.1% | 0.0% | 0.5% | 19% | 0.1% | 7,200 |
+| tierL-pe-tetroon | 4 | 0.6 | 0.3% | 0.0% | 1.0% | 38% | 0.3% | 14,400 |
+| tierL-pe-tetroon | 8 | 1.2 | 0.5% | 0.0% | 1.3% | 73% | 0.5% | 28,800 |
+| tierL-high-steer | 1 | 0.3 | 0.3% | 0.0% | 1.5% | 23% | 0.3% | 4,100 |
+| tierL-high-steer | 2 | 0.5 | 0.6% | 0.0% | 2.2% | 44% | 0.6% | 8,200 |
+| tierL-high-steer | 4 | 1.0 | 1.1% | 0.0% | 2.7% | 78% | 1.1% | 16,400 |
+| tierL-high-steer | 8 | 2.0 | 1.9% | 0.7% | 3.2% | 98% | 1.9% | 32,800 |
 | valbal-zp | 1 | 0.2 | 0.2% | 0.0% | 0.9% | 16% | 0.2% | 12,980 |
 | valbal-zp | 2 | 0.4 | 0.4% | 0.0% | 1.9% | 32% | 0.4% | 25,960 |
 | valbal-zp | 4 | 0.8 | 0.8% | 0.0% | 2.1% | 63% | 0.8% | 51,920 |
@@ -348,6 +430,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | still rising at 8/day (0%) | > 16/day | not reachable | not reachable |
+| tierL-pe-tetroon | still rising at 8/day (1%) | not reachable | not reachable | not reachable |
+| tierL-high-steer | still rising at 8/day (2%) | not reachable | not reachable | not reachable |
 | valbal-zp | still rising at 8/day (2%) | not reachable | not reachable | not reachable |
 | valbal-zp-steer-perfect | still rising at 8/day (2%) | not reachable | not reachable | not reachable |
 | valbal-zp-steer | still rising at 8/day (2%) | not reachable | not reachable | not reachable |
@@ -359,6 +443,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.8 | 178 | 590 | 30 | 24 | geofence_border 17, geofence_sea 158 |
+| tierL-pe-tetroon | 11.0 | 168 | 555 | 33 | 27 | geofence_border 26, geofence_sea 149 |
+| tierL-high-steer | 14.8 | 213 | 707 | 19 | 15 | geofence_border 6, geofence_sea 169 |
 | valbal-zp | 15.6 | 222 | 734 | 17 | 13 | geofence_border 10, geofence_sea 165 |
 | valbal-zp-steer-perfect | 12.6 | 187 | 622 | 24 | 19 | geofence_border 10, geofence_sea 165 |
 | valbal-zp-steer | 12.6 | 187 | 622 | 23 | 19 | geofence_border 10, geofence_sea 165 |
@@ -371,6 +457,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 2.3 | 5.6% | 3.7% | 7.0% | 100% | 1.1% | 6,160 |
 | pico-sp | 4 | 4.7 | 10.6% | 9.1% | 12.2% | 100% | 7.7% | 12,320 |
 | pico-sp | 8 | 9.4 | 15.2% | 13.9% | 16.9% | 100% | 15.2% | 24,640 |
+| tierL-pe-tetroon | 1 | 1.3 | 2.9% | 2.4% | 3.9% | 100% | 0.5% | 3,600 |
+| tierL-pe-tetroon | 2 | 2.6 | 5.6% | 4.4% | 7.0% | 100% | 1.0% | 7,200 |
+| tierL-pe-tetroon | 4 | 5.2 | 10.4% | 8.9% | 11.9% | 100% | 7.3% | 14,400 |
+| tierL-pe-tetroon | 8 | 10.4 | 14.7% | 13.2% | 16.5% | 100% | 14.7% | 28,800 |
+| tierL-high-steer | 1 | 0.8 | 2.7% | 0.0% | 4.5% | 77% | 0.6% | 4,100 |
+| tierL-high-steer | 2 | 1.6 | 5.4% | 4.3% | 7.5% | 100% | 1.3% | 8,200 |
+| tierL-high-steer | 4 | 3.2 | 10.7% | 8.7% | 13.6% | 100% | 7.2% | 16,400 |
+| tierL-high-steer | 8 | 6.4 | 16.9% | 15.2% | 19.3% | 100% | 16.9% | 32,800 |
 | valbal-zp | 1 | 0.7 | 2.5% | 0.0% | 4.8% | 69% | 0.6% | 12,980 |
 | valbal-zp | 2 | 1.4 | 5.0% | 3.9% | 6.9% | 100% | 1.2% | 25,960 |
 | valbal-zp | 4 | 2.8 | 10.1% | 8.3% | 12.6% | 100% | 5.6% | 51,920 |
@@ -397,6 +491,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | 21% | 4.0/day (₹3.7 L/month) | not reachable | not reachable |
+| tierL-pe-tetroon | 19% | 4.0/day (₹4.4 L/month) | not reachable | not reachable |
+| tierL-high-steer | still rising at 8/day (17%) | 3.9/day (₹4.8 L/month) | > 16/day | not reachable |
 | valbal-zp | still rising at 8/day (17%) | 4.1/day (₹15.8 L/month) | 13.2/day (₹51.4 L/month) | not reachable |
 | valbal-zp-steer-perfect | 22% | 4.2/day (₹16.3 L/month) | not reachable | not reachable |
 | valbal-zp-steer | still rising at 8/day (15%) | 4.4/day (₹17.1 L/month) | not reachable | not reachable |
@@ -408,6 +504,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.9 | 179 | 592 | 5 | 1 | geofence_border 151, geofence_sea 24 |
+| tierL-pe-tetroon | 11.3 | 171 | 565 | 5 | 1 | geofence_border 153, geofence_sea 22 |
+| tierL-high-steer | 18.3 | 253 | 825 | 18 | 3 | ballast_out 19, geofence_border 88, geofence_sea 68 |
 | valbal-zp | 15.6 | 222 | 734 | 6 | 2 | geofence_border 129, geofence_sea 46 |
 | valbal-zp-steer-perfect | 18.6 | 256 | 833 | 26 | 10 | ballast_out 18, geofence_border 94, geofence_sea 63 |
 | valbal-zp-steer | 18.6 | 255 | 832 | 24 | 6 | ballast_out 16, geofence_border 96, geofence_sea 63 |
@@ -420,6 +518,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 0.3 | 0.3% | 0.0% | 1.3% | 29% | 0.3% | 6,160 |
 | pico-sp | 4 | 0.6 | 0.6% | 0.0% | 1.6% | 55% | 0.6% | 12,320 |
 | pico-sp | 8 | 1.2 | 1.2% | 0.2% | 1.9% | 95% | 1.2% | 24,640 |
+| tierL-pe-tetroon | 1 | 0.2 | 0.2% | 0.0% | 1.0% | 15% | 0.2% | 3,600 |
+| tierL-pe-tetroon | 2 | 0.3 | 0.3% | 0.0% | 1.3% | 27% | 0.3% | 7,200 |
+| tierL-pe-tetroon | 4 | 0.6 | 0.6% | 0.0% | 1.5% | 53% | 0.5% | 14,400 |
+| tierL-pe-tetroon | 8 | 1.2 | 1.1% | 0.1% | 1.7% | 91% | 1.1% | 28,800 |
+| tierL-high-steer | 1 | 0.8 | 1.4% | 0.0% | 3.4% | 54% | 1.4% | 4,100 |
+| tierL-high-steer | 2 | 1.5 | 2.1% | 0.0% | 3.7% | 76% | 2.1% | 8,200 |
+| tierL-high-steer | 4 | 3.0 | 2.9% | 1.0% | 4.2% | 97% | 2.9% | 16,400 |
+| tierL-high-steer | 8 | 5.8 | 3.5% | 2.0% | 4.8% | 100% | 3.5% | 32,800 |
 | valbal-zp | 1 | 0.2 | 0.4% | 0.0% | 2.2% | 21% | 0.4% | 12,980 |
 | valbal-zp | 2 | 0.4 | 0.8% | 0.0% | 2.5% | 41% | 0.8% | 25,960 |
 | valbal-zp | 4 | 0.8 | 1.6% | 0.0% | 2.7% | 77% | 1.6% | 51,920 |
@@ -446,6 +552,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | still rising at 8/day (1%) | > 16/day | not reachable | not reachable |
+| tierL-pe-tetroon | still rising at 8/day (1%) | > 16/day | not reachable | not reachable |
+| tierL-high-steer | 4% | not reachable | not reachable | not reachable |
 | valbal-zp | still rising at 8/day (3%) | not reachable | not reachable | not reachable |
 | valbal-zp-steer-perfect | 4% | not reachable | not reachable | not reachable |
 | valbal-zp-steer | 4% | not reachable | not reachable | not reachable |
@@ -457,6 +565,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.9 | 178 | 591 | 7 | 2 | geofence_border 141, geofence_sea 34 |
+| tierL-pe-tetroon | 11.1 | 169 | 560 | 6 | 2 | geofence_border 141, geofence_sea 34 |
+| tierL-high-steer | 18.2 | 252 | 821 | 30 | 15 | ballast_out 60, geofence_border 34, geofence_sea 81 |
 | valbal-zp | 15.6 | 222 | 734 | 15 | 7 | geofence_border 129, geofence_sea 46 |
 | valbal-zp-steer-perfect | 18.5 | 254 | 829 | 47 | 30 | ballast_out 57, geofence_border 34, geofence_sea 84 |
 | valbal-zp-steer | 18.1 | 250 | 817 | 47 | 29 | ballast_out 62, geofence_border 30, geofence_sea 83 |
@@ -469,6 +579,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 0.5 | 0.4% | 0.0% | 1.6% | 38% | 0.4% | 6,160 |
 | pico-sp | 4 | 1.0 | 0.8% | 0.0% | 1.8% | 62% | 0.8% | 12,320 |
 | pico-sp | 8 | 2.0 | 1.4% | 0.4% | 1.9% | 92% | 1.4% | 24,640 |
+| tierL-pe-tetroon | 1 | 0.3 | 0.2% | 0.0% | 1.2% | 21% | 0.2% | 3,600 |
+| tierL-pe-tetroon | 2 | 0.5 | 0.4% | 0.0% | 1.4% | 37% | 0.4% | 7,200 |
+| tierL-pe-tetroon | 4 | 0.9 | 0.7% | 0.0% | 1.7% | 59% | 0.7% | 14,400 |
+| tierL-pe-tetroon | 8 | 1.9 | 1.3% | 0.3% | 1.8% | 92% | 1.2% | 28,800 |
+| tierL-high-steer | 1 | 1.4 | 4.1% | 0.0% | 10.0% | 85% | 4.0% | 4,100 |
+| tierL-high-steer | 2 | 2.6 | 5.3% | 1.3% | 12.3% | 97% | 5.3% | 8,200 |
+| tierL-high-steer | 4 | 5.4 | 6.7% | 2.4% | 15.0% | 100% | 6.7% | 16,400 |
+| tierL-high-steer | 8 | 10.5 | 7.6% | 3.0% | 17.6% | 100% | 7.6% | 32,800 |
 | valbal-zp | 1 | 0.8 | 1.2% | 0.0% | 3.3% | 48% | 1.2% | 12,980 |
 | valbal-zp | 2 | 1.3 | 1.7% | 0.0% | 4.8% | 71% | 1.7% | 25,960 |
 | valbal-zp | 4 | 2.7 | 2.6% | 0.6% | 5.9% | 92% | 2.6% | 51,920 |
@@ -495,6 +613,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | still rising at 8/day (1%) | not reachable | not reachable | not reachable |
+| tierL-pe-tetroon | still rising at 8/day (1%) | not reachable | not reachable | not reachable |
+| tierL-high-steer | 8% | not reachable | not reachable | not reachable |
 | valbal-zp | 3% | not reachable | not reachable | not reachable |
 | valbal-zp-steer-perfect | 10% | 11.4/day (₹44.5 L/month) | not reachable | not reachable |
 | valbal-zp-steer | 10% | not reachable | not reachable | not reachable |
@@ -506,6 +626,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.8 | 178 | 591 | 39 | 31 | geofence_border 13, geofence_sea 162 |
+| tierL-pe-tetroon | 11.0 | 168 | 555 | 46 | 39 | geofence_border 22, geofence_sea 153 |
+| tierL-high-steer | 15.1 | 217 | 717 | 22 | 18 | geofence_border 4, geofence_sea 171 |
 | valbal-zp | 15.6 | 222 | 734 | 19 | 16 | geofence_border 3, geofence_sea 172 |
 | valbal-zp-steer-perfect | 12.6 | 187 | 622 | 27 | 23 | geofence_border 4, geofence_sea 171 |
 | valbal-zp-steer | 12.6 | 187 | 623 | 26 | 22 | geofence_border 4, geofence_sea 171 |
@@ -518,6 +640,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 3.2 | 7.2% | 5.5% | 9.6% | 100% | 3.9% | 6,160 |
 | pico-sp | 4 | 6.4 | 11.8% | 9.5% | 13.9% | 100% | 11.0% | 12,320 |
 | pico-sp | 8 | 12.8 | 14.7% | 13.5% | 16.1% | 100% | 14.7% | 24,640 |
+| tierL-pe-tetroon | 1 | 2.0 | 4.2% | 2.7% | 6.2% | 100% | 1.3% | 3,600 |
+| tierL-pe-tetroon | 2 | 4.0 | 7.5% | 5.3% | 10.1% | 100% | 4.1% | 7,200 |
+| tierL-pe-tetroon | 4 | 8.0 | 11.7% | 9.3% | 13.8% | 100% | 10.8% | 14,400 |
+| tierL-pe-tetroon | 8 | 16.0 | 14.3% | 12.7% | 16.2% | 100% | 14.3% | 28,800 |
+| tierL-high-steer | 1 | 1.0 | 3.3% | 0.1% | 4.6% | 90% | 0.9% | 4,100 |
+| tierL-high-steer | 2 | 1.9 | 6.6% | 4.5% | 8.5% | 100% | 2.2% | 8,200 |
+| tierL-high-steer | 4 | 3.8 | 12.5% | 10.4% | 14.4% | 100% | 11.4% | 16,400 |
+| tierL-high-steer | 8 | 7.5 | 17.8% | 16.1% | 19.9% | 100% | 17.8% | 32,800 |
 | valbal-zp | 1 | 0.8 | 3.0% | 0.0% | 4.8% | 79% | 0.8% | 12,980 |
 | valbal-zp | 2 | 1.6 | 5.9% | 4.6% | 8.1% | 100% | 1.6% | 25,960 |
 | valbal-zp | 4 | 3.3 | 11.8% | 9.1% | 14.0% | 100% | 10.3% | 51,920 |
@@ -544,6 +674,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | 16% | 3.1/day (₹2.9 L/month) | not reachable | not reachable |
+| tierL-pe-tetroon | 16% | 3.1/day (₹3.4 L/month) | not reachable | not reachable |
+| tierL-high-steer | 25% | 3.2/day (₹3.9 L/month) | not reachable | not reachable |
 | valbal-zp | 26% | 3.4/day (₹13.4 L/month) | > 16/day | not reachable |
 | valbal-zp-steer-perfect | 19% | 3.9/day (₹15.0 L/month) | not reachable | not reachable |
 | valbal-zp-steer | 19% | 4.1/day (₹16.0 L/month) | not reachable | not reachable |
@@ -555,6 +687,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.9 | 179 | 594 | 28 | 21 | geofence_border 155, geofence_sea 20 |
+| tierL-pe-tetroon | 11.0 | 168 | 555 | 30 | 23 | ballast_out 6, geofence_border 153, geofence_sea 16 |
+| tierL-high-steer | 17.0 | 239 | 783 | 49 | 47 | ballast_out 138, geofence_border 14, geofence_sea 23 |
 | valbal-zp | 15.6 | 222 | 735 | 36 | 32 | ballast_out 12, geofence_border 141, geofence_sea 22 |
 | valbal-zp-steer-perfect | 17.1 | 240 | 786 | 78 | 76 | ballast_out 144, geofence_border 15, geofence_sea 16 |
 | valbal-zp-steer | 17.1 | 239 | 785 | 76 | 74 | ballast_out 133, geofence_border 27, geofence_sea 15 |
@@ -567,6 +701,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 1.9 | 2.6% | 0.1% | 5.4% | 90% | 2.6% | 6,160 |
 | pico-sp | 4 | 3.9 | 3.5% | 1.3% | 6.5% | 100% | 3.5% | 12,320 |
 | pico-sp | 8 | 7.8 | 4.2% | 2.0% | 7.4% | 100% | 4.0% | 24,640 |
+| tierL-pe-tetroon | 1 | 1.2 | 1.7% | 0.0% | 3.9% | 73% | 1.6% | 3,600 |
+| tierL-pe-tetroon | 2 | 2.2 | 2.4% | 0.1% | 4.6% | 91% | 2.4% | 7,200 |
+| tierL-pe-tetroon | 4 | 4.3 | 3.0% | 1.1% | 5.6% | 100% | 3.0% | 14,400 |
+| tierL-pe-tetroon | 8 | 8.6 | 3.5% | 1.7% | 5.9% | 100% | 3.5% | 28,800 |
+| tierL-high-steer | 1 | 2.1 | 8.7% | 5.7% | 10.9% | 100% | 8.0% | 4,100 |
+| tierL-high-steer | 2 | 4.1 | 12.3% | 7.5% | 16.7% | 100% | 12.3% | 8,200 |
+| tierL-high-steer | 4 | 8.2 | 14.1% | 7.4% | 21.7% | 100% | 14.1% | 16,400 |
+| tierL-high-steer | 8 | 16.5 | 13.2% | 7.8% | 20.1% | 100% | 13.2% | 32,800 |
 | valbal-zp | 1 | 1.5 | 5.4% | 0.0% | 12.1% | 87% | 4.7% | 12,980 |
 | valbal-zp | 2 | 2.9 | 8.1% | 2.5% | 18.5% | 100% | 8.1% | 25,960 |
 | valbal-zp | 4 | 6.0 | 9.7% | 3.4% | 21.6% | 100% | 9.6% | 51,920 |
@@ -593,6 +735,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | 4% | not reachable | not reachable | not reachable |
+| tierL-pe-tetroon | 3% | not reachable | not reachable | not reachable |
+| tierL-high-steer | 14% | 1.3/day (₹1.5 L/month) | not reachable | not reachable |
 | valbal-zp | 10% | 5.0/day (₹19.4 L/month) | not reachable | not reachable |
 | valbal-zp-steer-perfect | 15% | 1.1/day (₹4.1 L/month) | not reachable | not reachable |
 | valbal-zp-steer | 15% | 1.3/day (₹4.9 L/month) | not reachable | not reachable |
@@ -604,6 +748,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.9 | 178 | 592 | 9 | 7 | geofence_border 173, geofence_sea 2 |
+| tierL-pe-tetroon | 11.1 | 168 | 556 | 8 | 7 | geofence_border 172, geofence_sea 3 |
+| tierL-high-steer | 18.4 | 254 | 827 | 34 | 30 | ballast_out 30, geofence_border 112, geofence_sea 33 |
 | valbal-zp | 15.6 | 222 | 734 | 12 | 11 | geofence_border 153, geofence_sea 22 |
 | valbal-zp-steer-perfect | 18.6 | 256 | 833 | 51 | 43 | ballast_out 42, geofence_border 117, geofence_sea 16 |
 | valbal-zp-steer | 18.6 | 256 | 833 | 47 | 37 | ballast_out 30, geofence_border 126, geofence_sea 19 |
@@ -616,6 +762,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 0.6 | 1.8% | 0.0% | 3.2% | 59% | 0.6% | 6,160 |
 | pico-sp | 4 | 1.2 | 3.5% | 2.9% | 6.1% | 99% | 1.4% | 12,320 |
 | pico-sp | 8 | 2.4 | 7.0% | 5.9% | 9.1% | 100% | 6.0% | 24,640 |
+| tierL-pe-tetroon | 1 | 0.3 | 0.9% | 0.0% | 2.8% | 32% | 0.3% | 3,600 |
+| tierL-pe-tetroon | 2 | 0.6 | 1.6% | 0.0% | 2.8% | 60% | 0.5% | 7,200 |
+| tierL-pe-tetroon | 4 | 1.2 | 3.2% | 2.6% | 5.4% | 98% | 1.1% | 14,400 |
+| tierL-pe-tetroon | 8 | 2.4 | 6.3% | 5.2% | 8.2% | 100% | 5.2% | 28,800 |
+| tierL-high-steer | 1 | 1.3 | 6.5% | 0.0% | 10.9% | 89% | 3.9% | 4,100 |
+| tierL-high-steer | 2 | 2.5 | 10.8% | 6.1% | 14.9% | 100% | 9.4% | 8,200 |
+| tierL-high-steer | 4 | 5.1 | 14.4% | 10.7% | 17.3% | 100% | 14.3% | 16,400 |
+| tierL-high-steer | 8 | 10.3 | 16.3% | 13.3% | 19.1% | 100% | 16.3% | 32,800 |
 | valbal-zp | 1 | 0.5 | 2.0% | 0.0% | 4.8% | 45% | 0.9% | 12,980 |
 | valbal-zp | 2 | 0.9 | 4.1% | 0.0% | 4.9% | 88% | 1.8% | 25,960 |
 | valbal-zp | 4 | 1.9 | 8.2% | 4.7% | 9.7% | 100% | 6.9% | 51,920 |
@@ -642,6 +796,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | still rising at 8/day (7%) | 11.7/day (₹10.8 L/month) | > 16/day | > 16/day |
+| tierL-pe-tetroon | still rising at 8/day (6%) | 13.1/day (₹14.1 L/month) | > 16/day | > 16/day |
+| tierL-high-steer | 16% | 1.8/day (₹2.2 L/month) | not reachable | not reachable |
 | valbal-zp | still rising at 8/day (12%) | 5.5/day (₹21.6 L/month) | not reachable | not reachable |
 | valbal-zp-steer-perfect | 17% | 1.4/day (₹5.4 L/month) | not reachable | not reachable |
 | valbal-zp-steer | 17% | 1.5/day (₹5.8 L/month) | not reachable | not reachable |
@@ -653,6 +809,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | float km | r_cov km | b2b km | mean flight h | h over India | end reasons |
 |---|---|---|---|---|---|---|
 | pico-sp | 11.8 | 178 | 590 | 24 | 16 | geofence_border 19, geofence_sea 156 |
+| tierL-pe-tetroon | 11.0 | 168 | 554 | 28 | 19 | geofence_border 23, geofence_sea 152 |
+| tierL-high-steer | 14.5 | 210 | 696 | 15 | 10 | geofence_border 7, geofence_sea 168 |
 | valbal-zp | 15.6 | 222 | 734 | 13 | 8 | geofence_border 7, geofence_sea 168 |
 | valbal-zp-steer-perfect | 12.6 | 187 | 622 | 18 | 12 | geofence_border 12, geofence_sea 163 |
 | valbal-zp-steer | 12.6 | 187 | 622 | 17 | 12 | geofence_border 9, geofence_sea 166 |
@@ -665,6 +823,14 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | pico-sp | 2 | 2.0 | 4.3% | 3.0% | 6.1% | 100% | 2.9% | 6,160 |
 | pico-sp | 4 | 4.0 | 7.5% | 5.9% | 9.3% | 100% | 7.2% | 12,320 |
 | pico-sp | 8 | 7.9 | 9.3% | 8.2% | 10.8% | 100% | 9.3% | 24,640 |
+| tierL-pe-tetroon | 1 | 1.2 | 2.4% | 1.0% | 3.4% | 95% | 1.0% | 3,600 |
+| tierL-pe-tetroon | 2 | 2.4 | 4.5% | 2.7% | 6.2% | 100% | 3.3% | 7,200 |
+| tierL-pe-tetroon | 4 | 4.7 | 7.3% | 5.7% | 9.0% | 100% | 7.0% | 14,400 |
+| tierL-pe-tetroon | 8 | 9.3 | 8.8% | 7.5% | 10.4% | 100% | 8.8% | 28,800 |
+| tierL-high-steer | 1 | 0.6 | 1.8% | 0.0% | 4.3% | 55% | 1.0% | 4,100 |
+| tierL-high-steer | 2 | 1.2 | 3.6% | 1.3% | 4.7% | 97% | 2.0% | 8,200 |
+| tierL-high-steer | 4 | 2.5 | 7.2% | 4.9% | 9.1% | 100% | 6.7% | 16,400 |
+| tierL-high-steer | 8 | 4.9 | 10.7% | 9.3% | 11.9% | 100% | 10.7% | 32,800 |
 | valbal-zp | 1 | 0.6 | 1.8% | 0.0% | 4.8% | 53% | 1.0% | 12,980 |
 | valbal-zp | 2 | 1.1 | 3.7% | 0.6% | 5.0% | 94% | 2.0% | 25,960 |
 | valbal-zp | 4 | 2.3 | 7.3% | 4.8% | 9.8% | 100% | 6.4% | 51,920 |
@@ -691,6 +857,8 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 | config | fitted ceiling | 10% | 25% | 50% |
 |---|---|---|---|---|
 | pico-sp | 11% | 9.6/day (₹8.9 L/month) | not reachable | not reachable |
+| tierL-pe-tetroon | 10% | 12.4/day (₹13.4 L/month) | not reachable | not reachable |
+| tierL-high-steer | still rising at 8/day (11%) | 6.9/day (₹8.5 L/month) | not reachable | not reachable |
 | valbal-zp | still rising at 8/day (11%) | 6.5/day (₹25.5 L/month) | not reachable | not reachable |
 | valbal-zp-steer-perfect | 12% | 9.4/day (₹36.8 L/month) | not reachable | not reachable |
 | valbal-zp-steer | 12% | 9.6/day (₹37.2 L/month) | not reachable | not reachable |
@@ -703,16 +871,16 @@ Launch rate needed for a target mean coverage (saturating fit over 1/2/4/8 per d
 
 | month | site | best at 1/day | best at 4/day | best at 8/day |
 |---|---|---|---|---|
-| jan2024 | bhubaneswar | valbal-zp-steer 0.3% (gw 0.3%) | valbal-zp-steer 1.2% (gw 1.2%) | valbal-zp-steer 1.9% (gw 1.9%) |
+| jan2024 | bhubaneswar | valbal-zp-steer 0.3% (gw 0.3%) | valbal-zp-steer 1.2% (gw 1.2%) | tierL-high-steer 1.9% (gw 1.9%) |
 | jan2024 | mumbai | valbal-zp-fleet 9.2% (gw 4.5%) | valbal-zp-fleet 19.5% (gw 19.4%) | valbal-zp-fleet 21.9% (gw 21.9%) |
-| jul2024 | bhubaneswar | pico-sp 2.9% (gw 0.5%) | pico-sp 10.6% (gw 7.7%) | valbal-zp 17.4% (gw 17.4%) |
+| jul2024 | bhubaneswar | tierL-pe-tetroon 2.9% (gw 0.5%) | tierL-high-steer 10.7% (gw 7.2%) | valbal-zp 17.4% (gw 17.4%) |
 | jul2024 | mumbai | valbal-zp-monsoon 2.1% (gw 0.9%) | valbal-zp-monsoon 4.9% (gw 4.0%) | valbal-zp-monsoon 8.0% (gw 7.9%) |
 | jan2025 | bhubaneswar | valbal-zp-fleet 1.6% (gw 1.6%) | valbal-zp-fleet 3.2% (gw 3.2%) | valbal-zp-steer 3.7% (gw 3.7%) |
 | jan2025 | mumbai | valbal-zp-fleet 12.6% (gw 7.8%) | valbal-zp-fleet 23.2% (gw 23.0%) | valbal-zp-fleet 27.9% (gw 27.9%) |
 | jan2025 | nagpur | valbal-zp-fleet 7.8% (gw 5.3%) | valbal-zp-fleet 15.7% (gw 15.6%) | valbal-zp-fleet 17.3% (gw 17.3%) |
 | apr2025 | bhubaneswar | valbal-zp-fleet 5.8% (gw 5.4%) | valbal-zp-fleet 9.2% (gw 9.2%) | valbal-zp-fleet 9.9% (gw 9.9%) |
 | apr2025 | mumbai | valbal-zp-fleet 8.4% (gw 7.4%) | valbal-zp-fleet 14.1% (gw 13.9%) | valbal-zp-fleet 15.4% (gw 15.3%) |
-| jul2025 | bhubaneswar | pico-sp 3.8% (gw 1.0%) | pico-sp 11.8% (gw 11.0%) | valbal-zp 17.3% (gw 17.3%) |
+| jul2025 | bhubaneswar | tierL-pe-tetroon 4.2% (gw 1.3%) | tierL-high-steer 12.5% (gw 11.4%) | tierL-high-steer 17.8% (gw 17.8%) |
 | jul2025 | mumbai | valbal-zp-monsoon 2.7% (gw 1.7%) | valbal-zp-monsoon 5.4% (gw 5.1%) | valbal-zp-monsoon 7.9% (gw 7.9%) |
 | jul2025 | nagpur | valbal-zp-monsoon 2.9% (gw 2.0%) | pico-sp 7.5% (gw 7.2%) | valbal-zp 11.3% (gw 11.3%) |
 | oct2025 | bhubaneswar | valbal-zp-fleet 12.3% (gw 11.3%) | valbal-zp-fleet 18.9% (gw 18.9%) | valbal-zp-fleet 19.4% (gw 19.4%) |

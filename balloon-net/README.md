@@ -7,7 +7,7 @@ Feasibility study and first design, Dec 2026. Python 3 and numpy only.
 | question | answer |
 |---|---|
 | Achievable? | **Yes as a seasonal, partial-coverage, low-bandwidth relay network. No as "all of India, all year, from Mumbai alone".** |
-| ₹3–4k per balloon with valve + sand + panel + battery? | **No.** That spec costs **≈ ₹13k** at prototype scale (≈ ₹7k at volume with hydrogen). Helium plus the latex envelope alone use up ₹3–4k. Only a **valve-less, ballast-less pico superpressure balloon fits: ₹3,080**. |
+| ₹3–4k per balloon with valve + sand + panel + battery? | **Yes, with a locally built envelope.** **Tier L** is a heat-sealed LLDPE "tetroon" (₹100 of agri film; its open neck acts as the gas valve), hydrogen, a 3D-printed sand doser and our L1 flight board, for **₹3,467**. It covers about as much as the ₹3k pico, though. **Tier L+** (a 4.8 m tetroon plus a printed vent valve, steering at 14.5–19 km) reaches **80–96 % of the imported-latex Tier B's winter coverage for ≈ ₹4.1k against ₹13k**, if the film survives the −80 °C tropopause (test it in dry ice first). → [docs/TIER_L.md](docs/TIER_L.md) |
 | Anyone doing it in India? | **No persistent LoRa balloon mesh exists.** Closest: Red Balloon Aerospace (superpressure envelopes, 2026), CubeSanchar and Rotbolt (single relay or LoRa flights), IMD radiosondes and the TIFR balloon facility (one-shot science). → [docs/PRIOR_ART.md](docs/PRIOR_ART.md) |
 | Launch from Mumbai realistic? | **Not from the city** (Mumbai CTR/TMA). **Yes from 80–150 km inland**, with DGCA authorisation, an AAI NOTAM, and an IAF air-defence briefing. **Every balloon needs geofenced termination**, because January winds reach the Bangladesh/Myanmar border in 20–50 h. → [docs/REGULATIONS.md](docs/REGULATIONS.md) |
 | How many balloons? | With a 150 km border geofence and forecast error modelled: **1 steered valve/ballast launch a day → 2–3 aloft → 9–13 % of India in winter** (≈ ₹3.9 lakh/month new, ≈ ₹1 lakh with payload reuse). 4 a day → 20–23 %; the ceiling is 22–28 % because every balloon reaches a border or the sea within 1–3 days. **Two sites are needed:** Mumbai Nov–May, **Bhubaneswar Jun–Oct** (monsoon: 11–12 % at 4 ₹3k picos a day, against ≤ 5 % from Mumbai). → [docs/SIMULATION.md](docs/SIMULATION.md) |
@@ -16,10 +16,12 @@ Feasibility study and first design, Dec 2026. Python 3 and numpy only.
 Two surprises from the model, both worth posting about:
 1. **Monsoon flips the sky.** Above 9 km the tropical easterly jet sends Mumbai balloons out over the Arabian Sea. The fix is to *move the launch site east*: from Bhubaneswar the same jet carries balloons west across the whole country. Steering down into the 4–8.5 km shear zone also holds a Mumbai balloon over the Deccan for 3+ days, but covers less.
 2. **The cheap balloon is not the cheap network (in winter).** From Mumbai in January one steered ₹13k balloon a day covers more of India (12.6 %) than four ₹3k pico balloons a day (5.9 %), at about the same daily spend. In the monsoon, from the east coast, the pico wins.
-3. **Smarter steering barely helps.** Forecast error costs under a point, and spreading the fleet out adds only 1–4 points. The winds and the geofence set the ceiling, not the algorithm.
+3. **The ₹100 envelope.** A tetrahedron of agricultural polyethylene, two heat seals and an open neck, does the job of a ₹3,800 imported latex balloon plus its gas valve. Excess gas just spills out the bottom.
+4. **Smarter steering barely helps.** Forecast error costs under a point, and spreading the fleet out adds only 1–4 points. The winds and the geofence set the ceiling, not the algorithm.
 
 ## Recommended plan
 
+0. **Bench (≈ ₹30k): build the L1 board and doser.** Order 10 assembled boards (`hw/fab/`, about ₹25k), print the doser (`cad/`), heat-seal a small tetroon, and run the tests in `docs/TIER_L.md` §5, starting with the dry-ice film test.
 1. **Phase 0 (₹15–25k): two pico flights plus one ground gateway.** Tier A, launched inland of Mumbai in Jan–Mar under a DGCA/AAI NOTAM. It proves the link budget (SF10 at 12 km) and gives the first X content: live map plus "a message relayed 400 km from a ₹3k balloon".
 2. **Phase 1 (₹60–80k): three Tier B valve/ballast flights.** Validate the valve flow, ballast auger, cold battery and ~80 h endurance, and steering against real forecasts. Same paperwork, ask for a **standing approval**.
 3. **Phase 2: network trial.** One steered Tier B launch a day for a month in Nov–Feb, with Meshtastic-compatible firmware (`IN` region) so anyone's ₹2k node can use it. Add an **eastern launch site at Bhubaneswar for Jun–Oct**. Kolkata is too close to Bangladesh for the geofence.
@@ -36,10 +38,13 @@ balloon-net/
 │   ├── REGULATIONS.md      DGCA/AAI/IAF/WPC/PESO, permissions path
 │   ├── SIMULATION.md       model, assumptions, link budget, fleet results
 │   ├── ELECTRONICS.md      block diagram, part choices, power budget
-│   └── COST_AND_WEIGHT.md  mass and INR per part, gas, what to cut
+│   ├── COST_AND_WEIGHT.md  mass and INR per part, gas, what to cut
+│   └── TIER_L.md           local ₹3.5k balloon: tetroon envelope, sand doser, L1 board, test plan
+├── hw/                     L1 flight board: generated KiCad board, router, JLC BOM/CPL/Gerbers, COST.md
+├── cad/                    doser.py (parametric sand hopper + rotary doser) -> stl/, preview.html
 ├── sim/
 │   ├── winds.py            fetch + interpolate archived GFS winds (Open-Meteo)
-│   ├── balloon.py          flight physics: zero-pressure vs superpressure, valve/ballast controller, steering
+│   ├── balloon.py          flight physics: latex, superpressure, open-neck PE; valve/ballast controller, steering
 │   ├── geo.py              India outline, sun elevation, LoRa link budget
 │   ├── fleet.py            Monte Carlo launch cadence → coverage, gateway reach, ₹/day
 │   ├── render.py           SVG trajectory maps + animated HTML replay

@@ -27,12 +27,13 @@ G = 9.80665
 RU = 8.314462
 M_AIR = 0.0289647
 M_HE = 0.0040026
+M_H2 = 0.0020159
 
 
 @dataclass
 class Config:
     name: str
-    envelope: str              # "zp" | "sp"
+    envelope: str              # "zp" latex | "sp" superpressure | "zpo" open-neck polyethylene
     m_envelope: float          # kg
     m_payload: float           # kg, everything except envelope, gas and ballast
     m_ballast: float           # kg at launch
@@ -57,6 +58,7 @@ class Config:
     max_days: float = 6.0
     z_cover_min: float = 6000.0  # counts as a relay node above this height
     cost_inr: float = 0.0
+    gas: str = "he"              # "he" | "h2"
     geofence: bool = True        # cut down near land borders / far out to sea
     perfect_forecast: bool = False  # steer on the analysis itself (optimistic)
     fleet_aware: bool = False    # steering also spreads the fleet out
@@ -87,6 +89,26 @@ VALBAL_MONSOON = replace(VALBAL, name="valbal-zp-monsoon", steer=True, z_target=
                          steer_alts=(4000.0, 5500.0, 7000.0, 8500.0), z_cover_min=3500.0,
                          fleet_aware=True, r_spread=200e3)
 
+# Tier L: locally built. Tetroon (tetrahedron) of 20 um LLDPE agri film, 4 straight
+# heat seals, edge 2.65 m -> 2.19 m^3, 230 g; open appendix at the bottom so it
+# floats where the film is full (~12 km) with no gas valve. Hydrogen. Sand doser
+# drops ballast when it sinks at night. Thermal: clear film, weaker superheat,
+# stronger night cooling. H2 permeation through 20 um PE ~0.35 %/h (10 Barrer).
+TIER_L = Config(
+    name="tierL-pe-tetroon", envelope="zpo", m_envelope=0.230, m_payload=0.170, m_ballast=0.250,
+    free_lift=0.071, v_max=2.19, dT_day=4.0, dT_night=-4.0, leak_per_h=0.0035,
+    controlled=True, z_target=11200.0, band=500.0, vent_kg_s=0.0, drop_kg_s=0.0002,
+    ballast_reserve=0.02, gas="h2", cost_inr=3600, z_cover_min=6000.0)
+
+# Tier L+ (experimental): the same idea sized to be full at ~19 km. 13 m^3 tetroon, 4.8 m edge,
+# ~770 g of 20 um film; adds a printed top vent valve (second DRV8837 on the board) so it can
+# steer 14.5-19 km like Tier B. Main risk: agri LLDPE is not rated for the -75..-85 C tropical
+# tropopause; cold-bend test the film in dry ice (-78 C) before flying it.
+TIER_L_HIGH = replace(TIER_L, name="tierL-high-steer", m_envelope=0.770, m_payload=0.200, m_ballast=0.300,
+                      free_lift=0.127, v_max=13.0, vent_kg_s=0.00001, steer=True, fleet_aware=True,
+                      steer_alts=(14500.0, 16000.0, 17500.0, 18800.0), z_target=17500.0, r_spread=500e3,
+                      cost_inr=4100)
+
 CENTROID = (22.5, 79.0)
 
 
@@ -94,7 +116,11 @@ def gas_moles_for_launch(cfg: Config, p0=101325.0, T0=300.0):
     """Moles of helium so that net lift at launch equals cfg.free_lift."""
     m_sys = cfg.m_envelope + cfg.m_payload + cfg.m_ballast
     # gross lift per mole = (M_AIR - M_HE) kg/mol (same T and p inside/outside)
-    return (m_sys + cfg.free_lift) / (M_AIR - M_HE)
+    return (m_sys + cfg.free_lift) / (M_AIR - gas_m(cfg))
+
+
+def gas_m(cfg):
+    return M_H2 if cfg.gas == "h2" else M_HE
 
 
 def fly(cfg: Config, wind, t_launch, lat0, lon0, record_every_s=3600.0, forecast=None):
@@ -164,6 +190,11 @@ def fly_gen(cfg, wind, t_launch, lat0, lon0, record_every_s=3600.0, forecast=Non
             V = min(V_free, cfg.v_max)
             if V_free > cfg.v_max and (n * RU * Tg / cfg.v_max - p) > cfg.dp_burst:
                 burst, reason = True, "burst"
+        elif cfg.envelope == "zpo":
+            # open appendix: once the film is full, extra gas spills out the bottom duct
+            if V_free > cfg.v_max:
+                n = cfg.v_max * p / (RU * Tg)
+            V = min(V_free, cfg.v_max)
         else:
             V = V_free
             if V > cfg.v_max:
@@ -171,7 +202,7 @@ def fly_gen(cfg, wind, t_launch, lat0, lon0, record_every_s=3600.0, forecast=Non
         if burst:
             break
         rho = p * M_AIR / (RU * Ta)
-        m_tot = cfg.m_envelope + cfg.m_payload + ballast + n * M_HE
+        m_tot = cfg.m_envelope + cfg.m_payload + ballast + n * gas_m(cfg)
         F = rho * V * G - m_tot * G
         r = (3 * V / (4 * math.pi)) ** (1 / 3)
         A = math.pi * r * r
@@ -191,8 +222,8 @@ def fly_gen(cfg, wind, t_launch, lat0, lon0, record_every_s=3600.0, forecast=Non
                 # 20 min lock-out between opposite actions stop vent/drop chatter.
                 w_des = max(-1.0, min(1.0, -err / 1000.0))
                 pulse = 15.0 if abs(err) < 2 * cfg.band and abs(w) < 2.0 else dt
-                if w > w_des + 0.8 and (last_act != "drop" or t - t_act > 1200):
-                    n -= min(cfg.vent_kg_s * pulse / M_HE, 0.5 * n)
+                if cfg.vent_kg_s > 0 and w > w_des + 0.8 and (last_act != "drop" or t - t_act > 1200):
+                    n -= min(cfg.vent_kg_s * pulse / gas_m(cfg), 0.5 * n)
                     valve_s += pulse
                     last_act, t_act = "vent", t
                 elif w < w_des - 0.8 and (last_act != "vent" or t - t_act > 1200):
