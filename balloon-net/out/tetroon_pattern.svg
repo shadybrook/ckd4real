@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#fff"/>
+<style>.f{fill:#dbeefb;stroke:#2a6f97;stroke-width:1.5}.seal{stroke:#d1495b;stroke-width:4;fill:none}.fold{stroke:#2a6f97;stroke-dasharray:5 4;stroke-width:1.5}.t{fill:#222}.s{fill:#555;font-size:11px}.h{font-weight:bold;font-size:13px}</style>
+<text x="20" y="26" class="h">Home tetroon: edge a = 2.81 m, h = 2.43 m. Red = heat seal, dashed = fold.</text>
+<text x="30" y="58" class="h">1. Cut 5.61 × 2.43 m</text>
+<rect x="30" y="70" width="140" height="61" class="f"/>
+<line x1="100" y1="70" x2="100" y2="131" class="fold"/>
+<text x="30" y="147" class="s">2a = 5.61 m (+12 mm overlap)</text>
+<text x="30" y="161" class="s">or 2 pieces a × h, two side seams</text>
+<text x="210" y="58" class="h">2. Fold, seal side</text>
+<rect x="210" y="70" width="70" height="61" class="f"/>
+<line x1="280" y1="70" x2="280" y2="131" class="seal"/>
+<text x="210" y="147" class="s">a tube, lay-flat width a</text>
+<text x="340" y="58" class="h">3. Seal bottom</text>
+<rect x="340" y="70" width="70" height="61" class="f"/>
+<line x1="360" y1="131" x2="410" y2="131" class="seal"/>
+<line x1="340" y1="131" x2="358" y2="131" class="seal"/>
+<rect x="358" y="123" width="2" height="40" fill="#f6e7c1" stroke="#a07c2c"/>
+<text x="340" y="181" class="s">seal in a 10 cm appendix</text>
+<text x="340" y="195" class="s">sleeve, 15 cm from a corner</text>
+<text x="500" y="58" class="h">4. Turn top 90°, seal</text>
+<path d="M500,131 L570,131 L535,70 Z" class="f"/>
+<line x1="520" y1="60" x2="550" y2="80" class="seal"/>
+<text x="500" y="147" class="s">top seal runs front-to-back,</text>
+<text x="500" y="161" class="s">at 90° to the bottom seal:</text>
+<text x="500" y="175" class="s">that makes the tetrahedron</text>
+<text x="700" y="58" class="h">5. Flight: hangs corner-down</text>
+<path d="M820,80 L730,210 L825,320 Z" fill="#cfe6f7" stroke="#2a6f97"/>
+<path d="M820,80 L930,195 L825,320 Z" fill="#b5d8f1" stroke="#2a6f97"/>
+<line x1="730" y1="210" x2="930" y2="195" class="seal"/>
+<line x1="820" y1="80" x2="825" y2="320" stroke="#2a6f97" stroke-dasharray="3 3"/>
+<circle cx="845" cy="140" r="9" fill="#888" stroke="#333"/>
+<text x="858" y="144" class="s">valve (L+ only)</text>
+<path d="M795,290 q-25,10 -30,40" stroke="#a07c2c" stroke-width="5" fill="none"/>
+<text x="705" y="338" class="s">open appendix</text>
+<line x1="825" y1="320" x2="825" y2="390" stroke="#333"/>
+<rect x="803" y="390" width="44" height="30" fill="#4a7c59" stroke="#222"/>
+<text x="853" y="410" class="s">payload + sand (420 g)</text>
+<text x="833" y="318" class="s">tape star</text>
+<text x="20" y="440" class="s">Launch: only 28% full (0.72 m³ H₂), a limp sack. Fill until it lifts a 498 g bucket. It is full at float, and extra gas spills out of the appendix.</text>
+<text x="20" y="458" class="s">Seams: impulse sealer in overlapping bites, or a clothes iron on low over baking paper along a straight edge; packing tape over every seam.</text>
+</svg>
