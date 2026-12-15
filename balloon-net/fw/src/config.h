@@ -33,7 +33,7 @@ typedef struct {
 #define PROFILE_TIER_H { "tierH", true, false, true, 18500.0f, 20000.0f, 15600.0f, 20.0f, 300.0f, 1148.0f, \
                          0.62f, 0.2f, 10.0f, 600, 0, 0, 2400, 2000 }
 /* Tier S: Iridium shepherd (S1 + RockBLOCK), LiPo thresholds. */
-#define PROFILE_TIER_S { "tierS", true, true, true, 18500.0f, 20000.0f, 15600.0f, 20.0f, 300.0f, 1244.0f, \
+#define PROFILE_TIER_S { "tierS", true, true, true, 18500.0f, 20000.0f, 15600.0f, 20.0f, 300.0f, 1300.0f, \
                          0.62f, 0.2f, 14.0f, 600, 900, 1800, 3400, 3200 }
 
 #ifndef FW_PROFILE

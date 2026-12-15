@@ -19,3 +19,5 @@ hw/out-s1/fp-info-cache
 
 # firmware build output
 fw/build/
+# ST sources, fetched by fw/tools/fetch_cube.sh
+fw/third_party/

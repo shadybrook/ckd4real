@@ -1,6 +1,5 @@
-/* main() for the L1 board. Drop into a CubeMX-generated STM32WLE5JC project (replacing its
- * user-code sections) together with src/ and board_stm32wl.c; build with -DFW_PROFILE=PROFILE_TIER_H etc.
- * Not yet built: see board_stm32wl.c STATUS. */
+/* main() for the L1 board. Peripheral set-up is in cube/Src/mx_init.c (CubeMX layout, cube/l1.ioc).
+ * Build: make -C fw stm32 [PROFILE=PROFILE_TIER_S]. Built, not yet run on hardware. */
 #ifdef USE_HAL_DRIVER
 
 #include "../../src/board.h"
@@ -24,6 +23,7 @@ int main(void) {
     app_init(&app, &profile);
     HAL_Delay(2000);   /* let the GNSS boot before sending it the airborne-mode command */
     app_preflight(&app);
+    if (board_id() == 0xFFFF || board_id() == 0) app.st = ST_NOGO;   /* not provisioned: tools/provision.py */
     for (;;) {
         uint32_t t0 = HAL_GetTick();
         app_tick(&app);

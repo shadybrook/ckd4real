@@ -28,11 +28,18 @@ fw/
 │   └── board.h           the hardware interface: everything the core needs from a board
 ├── hal/
 │   ├── sim/              host board: balloon physics, doser, valve rotor, NMEA GNSS, RockBLOCK AT emulator
-│   └── stm32wl/          L1 board on STM32CubeWL (HAL + SubGHz_Phy): pin map, radio, flash log
+│   └── stm32wl/          L1 board: board.h on STM32CubeWL (radio, UARTs, ADC, flash log), main()
+│       ├── cube/         CubeMX-layout set-up code + l1.ioc
+│       ├── libc_min/     the few libc/libm functions the image needs
+│       └── l1_flash.ld   linker script
+├── third_party/          ST HAL, CMSIS, SubGHz_Phy (fetched by tools/fetch_cube.sh, git-ignored)
 ├── tests/
 │   ├── test_unit.c       59 checks: SHA/HMAC vectors, NMEA, fence points, telemetry, commands, estimator...
 │   └── test_flight.c     closed loop: the real app flies the simulated balloon for days
-├── tools/gen_fence.py    sim/geo.py India polygon → src/fence_india.h
+├── tools/
+│   ├── gen_fence.py      sim/geo.py India polygon → src/fence_india.h
+│   ├── fetch_cube.sh     fetch ST's sources at pinned commits
+│   └── provision.py      per-balloon id + HMAC key page
 └── Makefile
 ```
 
@@ -44,7 +51,7 @@ make -C fw test
 
 `make test` needs a C compiler, and nothing else. It builds with `-Wall -Wextra -Werror` and AddressSanitizer + UBSan, then runs:
 
-- **Unit tests:** 59 checks.
+- **Unit tests:** 59 checks, plus 7 for the board's tiny libc (`test_libc_min`).
 - **Tier H flight**, up to 96 h from Mumbai on a steady eastward wind:
   - float in about 2 h;
   - more than 90 % of float time inside 16–21 km, never below FL510;
@@ -69,18 +76,44 @@ make -C fw arm
 
 The core is about 14 KB of flash and 5 KB of RAM; the sand particles are most of the RAM. The Wio-E5 has 256 KB / 64 KB. The Homebrew `arm-none-eabi-gcc` has no newlib, so this compiles the core freestanding (`-DFW_FREESTANDING`) and does not link.
 
+## Building the board image
+
+```bash
+fw/tools/fetch_cube.sh          # once: ST's HAL, CMSIS and SubGHz_Phy, pinned commits, into fw/third_party (11 MB)
+make -C fw stm32                # -> fw/build/stm32/l1.elf, l1.bin, l1.hex
+make -C fw stm32 PROFILE=PROFILE_TIER_S    # or _L, _LP; default PROFILE_TIER_H
+```
+
+Current image (Tier H): **43.6 KB of 192 KB flash, 16.7 KB of 32 KB RAM** (including a 4 KB stack). The top 64 KB of flash holds the flight log and the provisioning page.
+
+How it is put together:
+- **No CubeMX install needed.** `hal/stm32wl/cube/` is the project in the layout CubeMX generates:
+  - `mx_init.c` sets up the clock (MSI 48 MHz locked to the LSE), GPIO, both UARTs, ADC, IWDG, RTC and SUBGHZ;
+  - `stm32wlxx_it.c` holds the interrupt handlers;
+  - `radio_board_if.c` drives the Wio-E5's RF switch (PA4/PA5) and selects its high-power PA and TCXO;
+  - `timer_if.c` is ST's RTC timer server, which the radio driver needs.
+  - `cube/l1.ioc` is the matching CubeMX file, written by hand. Open it in STM32CubeMX to check the pins or to generate an STM32CubeIDE project. CubeMX may ask to migrate it.
+- **No newlib needed.** Homebrew's `arm-none-eabi-gcc` has no C library, so `hal/stm32wl/libc_min/` supplies the string and float functions the firmware and ST's code call.
+  - `make test` checks them against the host libm: worst relative error 2e-7.
+  - The soft-float runtime comes from the compiler's own `libgcc`.
+- **Linker script:** `hal/stm32wl/l1_flash.ld` is ST's STM32WLE5 script, with flash cut to 192 KB and a 4 KB stack.
+
 ## Putting it on the board
 
-`hal/stm32wl/` is written against the STM32CubeWL HAL and SubGHz_Phy, but **not yet built or run on hardware**. To bring it up:
-
-1. In STM32CubeMX, create a project for the STM32WLE5JC with SubGHz_Phy, USART1 (19200), USART2 (9600), ADC, IWDG, RTC and EXTI on PB9. The pin map is at the top of `board_stm32wl.c`.
-2. Add `src/*.c`, `hal/stm32wl/*.c` and `-DFW_PROFILE=PROFILE_TIER_H` (or `_L`, `_LP`, `_S`).
-3. Provision the last flash page with the balloon id and its 32-byte HMAC key.
-4. Check the items marked `VERIFY`:
-   - which STM32 pin drives the module's pin 23 (GNSS_EN_N);
+1. **Flash** `l1.hex` over SWD: STM32CubeProgrammer, or `openocd -f interface/stlink.cfg -f target/stm32wlx.cfg`, using the SWDIO/SWCLK pads (module pins 3 and 4).
+2. **Provision** each balloon with its id and command key:
+   ```bash
+   python3 fw/tools/provision.py 0x0102
+   ```
+   - It writes `fw/build/provision/balloon_0102.hex`, a page at 0x0803F800. Flash it after `l1.hex`.
+   - It also writes `balloon_0102.key`, which the ground station needs to sign commands. Never commit it.
+   - An unprovisioned board reports `NOGO` and won't steer.
+3. **Check the items marked `VERIFY`:**
+   - which STM32 pin drives module pin 23 (GNSS_EN_N; PA0 assumed);
+   - the RF-switch levels and the TCXO voltage, measured as TX power into a dummy load;
    - ADC scaling against VREFINT;
-   - the M10 UBX-ACK for airborne mode.
-5. Bench test order:
+   - that the M10 sends UBX-ACK for airborne mode.
+4. **Bench test, in this order:**
    1. Valve self-test.
    2. Doser pocket count against grams weighed.
    3. Cut-down burn on a test line.

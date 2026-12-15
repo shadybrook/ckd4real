@@ -1,5 +1,5 @@
-/* Portability shim. The core builds hosted (macOS/Linux tests) and freestanding (arm-none-eabi
- * compile check without a C library). The STM32CubeWL project links newlib as usual. */
+/* Portability shim. The core builds hosted (macOS/Linux tests), freestanding (make arm: compile
+ * check), and for the board (make stm32), where hal/stm32wl/libc_min supplies string.h and math.h. */
 #ifndef FW_PORT_H
 #define FW_PORT_H
 

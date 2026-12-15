@@ -1,11 +1,10 @@
 /* L1 board (Wio-E5 = STM32WLE5JC) implementation of board.h, on STM32CubeWL (HAL + SubGHz_Phy).
  *
- * STATUS: written against the CubeWL APIs but not yet built: it needs an STM32CubeIDE / CubeMX
- * project for the STM32WLE5JC (LoRa "SubGHz_Phy" middleware, USART1, USART2, ADC, IWDG, RTC, EXTI)
- * and then a bench bring-up on a real L1. The flight logic in src/ is tested on the host
- * (make -C fw test) against hal/sim/board_sim.c, which implements the same interface.
+ * STATUS: builds into the flashable image with `make -C fw stm32` (ST's HAL + SubGHz_Phy from
+ * fw/third_party, set-up code in cube/). Not yet run on a board: bring-up steps in fw/README.md.
+ * The flight logic in src/ is tested on the host (make -C fw test) against hal/sim/board_sim.c.
  *
- * CubeMX set-up (pins from hw/board_spec.py; module pin in brackets):
+ * Pins (from hw/board_spec.py; module pin in brackets), as set up in cube/Src/mx_init.c:
  *   GPIO out: PC1 M1_IN1 [12], PB6 M1_IN2 [10], PB5 M2_IN1 [11], PB7 M2_IN2 [9], PC0 DRV_SLEEP [13],
  *             PB10 CUT1 [20], PB14 CUT2 [26] (pull-down, default low), PB15 SAT_EN [5] (default low),
  *             GNSS_EN_N [23] (default low = GNSS on)   VERIFY which STM32 pin module pin 23 is
@@ -151,13 +150,30 @@ int8_t board_temp_c(void) {
 #define LOG_SIZE 0x0000F800u
 #define LOG_REC 56u
 static uint32_t log_off;
+static bool log_found;
+#define LOG_SLOTS (LOG_SIZE / LOG_REC)
+/* After a reset, carry on after the newest record instead of overwriting from the start: the first
+ * erased slot that follows a written one is where the ring's head is. */
+static void log_find_head(void) {
+    for (uint32_t i = 0; i < LOG_SLOTS; i++) {
+        const uint8_t *cur = (const uint8_t *)(LOG_BASE + i * LOG_REC);
+        const uint8_t *prev = (const uint8_t *)(LOG_BASE + ((i + LOG_SLOTS - 1) % LOG_SLOTS) * LOG_REC);
+        if (cur[0] == 0xFF && prev[0] == 0xA5) { log_off = i * LOG_REC; return; }
+    }
+    log_off = 0;   /* blank (or completely full) log */
+}
+
 bool board_log_append(const uint8_t *d, size_t n) {
+    if (!log_found) { log_find_head(); log_found = true; }
     uint8_t rec[LOG_REC] = {0xA5, 0x5A, (uint8_t)n};
     memcpy(rec + 6, d, n < LOG_REC - 6 ? n : LOG_REC - 6);
     uint32_t addr = LOG_BASE + log_off;
     HAL_FLASH_Unlock();
-    if (addr % FLASH_PAGE_SIZE == 0) {
-        FLASH_EraseInitTypeDef e = {FLASH_TYPEERASE_PAGES, (addr - FLASH_BASE) / FLASH_PAGE_SIZE, 1};
+    /* erase a page when the record starts in it, or straddles into it, and it is not blank */
+    uint32_t end = addr + LOG_REC - 1;
+    if (addr % FLASH_PAGE_SIZE == 0 || end / FLASH_PAGE_SIZE != addr / FLASH_PAGE_SIZE) {
+        uint32_t pg = addr % FLASH_PAGE_SIZE == 0 ? addr : end - end % FLASH_PAGE_SIZE;
+        FLASH_EraseInitTypeDef e = {FLASH_TYPEERASE_PAGES, (pg - FLASH_BASE) / FLASH_PAGE_SIZE, 1};
         uint32_t bad;
         HAL_FLASHEx_Erase(&e, &bad);
     }
@@ -167,7 +183,7 @@ bool board_log_append(const uint8_t *d, size_t n) {
         HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD, addr + i, w);
     }
     HAL_FLASH_Lock();
-    log_off = (log_off + LOG_REC) % (LOG_SIZE - LOG_SIZE % LOG_REC);
+    log_off = (log_off + LOG_REC) % (LOG_SLOTS * LOG_REC);
     return true;
 }
 
