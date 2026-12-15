@@ -68,6 +68,35 @@
 - Helium: 0.810 m³ → ₹1,619  (hydrogen: 0.750 m³ → ₹262)
 - **Total per balloon with helium: ₹4,824**; with hydrogen: ₹3,467
 
+## Tier S: Iridium shepherd (Tier L + valve + RockBLOCK 9603)
+
+| part | g | ₹ | note |
+|---|---|---|---|
+| Envelope: tetroon, 20 um LDPE, edge 3.12 m (3.6 m3), valve-filled | 338 | 150 | sim/envelope_design.py; full at 12 km |
+| Flight board L1, JLC-assembled (unchanged) | 7 | 1,790 | hw/COST.md, 50 pcs landed |
+| S1 Iridium power board, JLC-assembled (LiPo charger + 5 V boost) | 3 | 380 | hw/COST_S1.md, 50 pcs landed |
+| RockBLOCK 9603 Iridium SBD modem | 39 | 25,000 | ASSUMED price: check Ground Control's list + import duty |
+| Iridium antenna, approved passive patch, SMA | 25 | 4,000 | ASSUMED; a GPS antenna will not do |
+| Cell: 1S 1000 mAh protected LiPo (replaces the AAA pair) | 22 | 400 | charged only above ~0 C (S1 NTC) |
+| Solar: 2x 6 V 1 W panels | 60 | 500 | Iridium ~1.1 Wh/day at 4 messages an hour |
+| Heat shield: Mylar pyramid over board + cell | 8 | 60 | WindBorne's 'Luxor' idea: reflects Earth's IR |
+| GNSS antenna: 25 mm active patch with U.FL lead | 8 | 150 |  |
+| LoRa antenna: 1/4-wave wire + radials on U.FL pigtail | 3 | 60 |  |
+| Vent valve, film mount (cad/valve.py) + N20 + hall + 4-wire lead | 52 | 300 | fill through it; no appendix |
+| Sand doser: printed hopper + rotor, long sand sleeve above it | 55 | 70 | string-bean ballast spreads the mass |
+| Doser motor: N20 gearmotor | 10 | 180 |  |
+| Doser feedback: 4 magnets + hall switch board | 3 | 50 |  |
+| Cut-down: 2x nichrome (neck + payload line) | 4 | 40 |  |
+| Foam/XPS wrap | 10 | 30 |  |
+| Parachute 45 cm + 10 m line | 15 | 80 |  |
+| Line, tape, ties, recovery sticker (QR, 4 languages) | 7 | 25 | 'I am a weather balloon' + return address |
+| Ballast: dry sand | 300 | 0 | day/night cycling (sim: ~50 g/day for Tier L) |
+| **System mass (excl. gas)** | **969** | **33,265** | |
+
+- Free lift at launch: 107 g
+- Helium: 1.220 m³ → ₹2,440  (hydrogen: 1.130 m³ → ₹396)
+- **Total per balloon with helium: ₹35,705**; with hydrogen: ₹33,661
+
 - Tier L float volume at 12 km (ρ≈0.31 kg/m³, hydrogen): 2.23 m³ → tetroon edge 2.65 m (2.19 m³); film full at ~12.5 km
 - Tier B float volume at 16 km (ρ≈0.166 kg/m³): 7.7 m³ (350 g latex bursts near 36 m³ → fine)
 - Tier B float volume at 19 km (ρ≈0.105 kg/m³): 12.2 m³ (350 g latex bursts near 36 m³ → fine)
@@ -91,3 +120,10 @@
 - Tier B daily harvest needed: 2.74 Wh (30% charge/derating loss) → 2 W panel at ~30% effective for ~6 h gives ~3.6 Wh.
 - Tier A night: 66 mAh/night at 3 V from the L91 (~1200 mAh, half usable at -40 C) → ~9 nights.
 - Tier A day: 29 mW from ~0.4 W of cells (≥4x margin with random panel attitude).
+
+## Tier S power (Iridium shepherd)
+
+- RockBLOCK 9603: 40 J per message (ASSUMED), 4/h by day and 2/h at night → 44 mW day, 22 mW night on top of the board's 29/16 mW.
+- Night: 0.46 Wh from the 1000 mAh LiPo (3.7 Wh) → 13 % depth of discharge.
+- Day harvest needed: 2.0 Wh → 2 W of panel at ~30 % effective for ~8 h gives ~4.8 Wh.
+- Airtime is extra: Ground Control charges a monthly line rental plus credits per 50-byte message (check their current price list before budgeting).

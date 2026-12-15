@@ -15,8 +15,9 @@ import sys
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "out")
-NAME = "balloon-net-L1"
+BOARD = os.environ.get("BOARD", "L1")          # L1 flight board, or S1 Iridium power board (hw/build.py S1)
+OUT = os.path.join(HERE, "out" if BOARD == "L1" else "out-" + BOARD.lower())
+NAME = "balloon-net-" + BOARD
 PCB = os.path.join(OUT, NAME + ".kicad_pcb")
 PRO = os.path.join(OUT, NAME + ".kicad_pro")
 FPLIB = os.environ.get("KICAD_FPLIB", "")
@@ -184,11 +185,12 @@ def place():
     zone(board, pcbnew.In1_Cu, nets["GND"], W, H, 0.3, 0, rc)
     # In2: routed signals (no +3V3 plane; +3V3 is a routed 0.3 mm rail)
     # no copper on F.Cu under the Wio-E5 body (its underside has bare test pads)
-    u1 = next(p for p in n["parts"] if p["ref"] == "U1")
-    keepout(board, (u1["x"] - 4.6, u1["y"] - 4.6, u1["x"] + 4.6, u1["y"] + 4.6), [pcbnew.F_Cu], "U1_body")
+    if n["board"].get("wio_keepout", True):
+        u1 = next(p for p in n["parts"] if p["ref"] == "U1")
+        keepout(board, (u1["x"] - 4.6, u1["y"] - 4.6, u1["x"] + 4.6, u1["y"] + 4.6), [pcbnew.F_Cu], "U1_body")
     # title on the back
     t = pcbnew.PCB_TEXT(board)
-    t.SetText("balloon-net L1  LoRa relay + sand doser")
+    t.SetText(n["board"].get("title", "balloon-net L1  LoRa relay + sand doser"))
     t.SetLayer(pcbnew.B_SilkS)
     t.SetMirrored(True)
     t.SetTextSize(pcbnew.VECTOR2I(MM(1.0), MM(1.0)))

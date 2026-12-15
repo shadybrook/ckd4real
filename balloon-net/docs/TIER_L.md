@@ -111,6 +111,15 @@ A 56 × 40 mm, 4-layer board with every part on the top side, made for JLC Econo
 4. In JLC's placement preview, check the **rotation** of the SOT-23, SOT-23-5, SOD-123, SMA and WSON parts.
 5. Check **JLC stock** of the Wio-E5. If they have none, hand-solder it (the pads are castellated) or consign it.
 
+### Iridium add-on: S1 board and Tier S shepherds
+
+Balloons that must report from anywhere get the **S1 board** (`hw/sat_spec.py`, `python3 hw/build.py S1`, fab files in `hw/fab-s1/`).
+- **Board:** 40 × 29 mm, 4 layers, routed by the same script. **DRC: 0 errors, 0 warnings, 0 unconnected.** About **₹380 each at 50** (`hw/COST_S1.md`).
+- **What it does:** charges a 1S LiPo from the panel (with a cold-charge cut-off), powers the L1 through its B+/B− pads, and switches a 5 V boost for a plugged-in RockBLOCK 9603. It also passes the L1's spare UART to the modem.
+- **No L1 change:** the L1 board stays exactly as it is.
+
+The full build of such a balloon, the **Tier S shepherd**, is 969 g and about ₹34k, mostly the modem and its antenna. Wiring, message formats and aircraft avoidance: [COMMS.md](COMMS.md).
+
 ## 4. What it costs per balloon (`out/mass_cost.md`)
 
 | item | g | ₹ |

@@ -76,7 +76,7 @@ Also do a **cold check**. Put a sealed strip in a freezer overnight and bend it 
 7. **Load patch:**
    - At the bottom corner, lay a star of 6 strips of filament tape, each 25 cm long, fanned out across the three faces.
    - Fold the corner over a 5 mm loop of cord and tape it in. This loop carries the payload, so pull-test it at 2 kg.
-8. **Valve (Tier L+ only):** cut a 40 mm hole in the middle of the face opposite the bottom corner. Clamp it with the valve's film clamp ring and butyl tape (see [VALVE_AND_BALLAST.md](VALVE_AND_BALLAST.md)).
+8. **Valve (Tier S and L+ only):** in the middle of the face opposite the bottom corner, first stick down a **stress patch**: a 90 mm disc of packing tape, or two crossed layers. WindBorne does the same before cutting its valve hole. Then cut a 40 mm hole through the patch and clamp the valve with its film clamp ring and butyl tape (see [VALVE_AND_BALLAST.md](VALVE_AND_BALLAST.md)). Tape the valve's wire down the outside of the envelope so it can't snag at launch. Valved balloons have no appendix: see §8.
 
 ## 6. Leak test with air (the day before)
 
@@ -102,6 +102,21 @@ Gas safety:
 - **Helium:** comes from balloon-decor suppliers or industrial gas dealers. You need about 0.8 m³, which is a small cylinder.
 - **Hydrogen:** never fill with hydrogen indoors, on a terrace or near a road. It needs an open field, no sparks, an earthed cylinder and someone who has done it before, as IMD does at its radiosonde stations.
 - **Permission:** the flight itself still needs DGCA/AAI permission and a NOTAM (see the main README). The home build is the easy part; the paperwork is the long pole.
+
+## 8. Valved balloons (Tier S, Tier L+): the WindBorne way
+
+WindBorne fills through the same vent it uses in flight, and its envelopes have no open bottom tube. If a balloon is overfilled, the controller simply vents the extra on the way up. For any balloon with our valve:
+
+- **Leave out the appendix sleeve** in step 4, and seal the bottom seam right across.
+- **Fill through the valve.** Command it open (60° on the rotor) and push a hose over the cage. Fill against the bucket exactly as in §7. Then close it and check that the hall sensor reads "closed" before you let go.
+- **Size it for the extra weight.**
+  - Tier S, with the RockBLOCK, LiPo, panels, valve and 300 g of sand (969 g in all), needs an **edge of 3.12 m** for a 12 km float: cut 6.25 × 2.71 m.
+  - Rerun `sim/mass_cost.py`, which sizes it with `sim/envelope_design.py`, if you change the payload.
+- **Fit a Mylar heat shield**, a small pyramid of space blanket over the board and LiPo, shiny side in. It bounces the Earth's warmth back onto the battery at night.
+- **Spread the sand out:** hang it in a long thin sleeve above the doser, not one heavy lump. If a plane ever hits it, less mass meets the windscreen in one place.
+- **Recovery sticker on every balloon:**
+  - the wording: "I am a weather balloon, not dangerous". In English, Hindi, Marathi and Gujarati, as WindBorne does in five languages;
+  - a QR code to a found-it form, a phone number, and a promise to pay the return postage.
 
 ## Assumptions (ASSUMED in the code)
 

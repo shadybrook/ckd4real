@@ -1,6 +1,7 @@
 """Build the L1 flight board end to end, from hw/board_spec.py to fab files.
 
-    python3 hw/build.py            # ~3 min; needs KiCad 10 (its bundled Python + kicad-cli) and numpy
+    python3 hw/build.py            # L1 flight board, ~3 min; needs KiCad 10 (its bundled Python + kicad-cli) and numpy
+    python3 hw/build.py S1         # S1 Iridium power board (hw/sat_spec.py) -> hw/out-s1/, hw/fab-s1/
 
 Steps: spec -> place (pcbnew) -> extract -> route (route_grid.py, fixed PYTHONHASHSEED) -> apply -> DRC gate
 -> Gerbers/drill zip, JLC BOM + CPL, top/bottom renders, cost table (hw/COST.md).
@@ -18,15 +19,17 @@ import sys
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "out")
-FAB = os.path.join(HERE, "fab")
-NAME = "balloon-net-L1"
+BOARD = (sys.argv[1] if len(sys.argv) > 1 else "L1").upper()
+SPEC = {"L1": "board_spec.py", "S1": "sat_spec.py"}[BOARD]
+OUT = os.path.join(HERE, "out" if BOARD == "L1" else "out-" + BOARD.lower())
+FAB = os.path.join(HERE, "fab" if BOARD == "L1" else "fab-" + BOARD.lower())
+NAME = "balloon-net-" + BOARD
 PCB = os.path.join(OUT, NAME + ".kicad_pcb")
 APP = next(a for a in (os.path.expanduser("~/Applications/KiCad.app"), "/Applications/KiCad.app") if os.path.exists(a))
 CLI = os.path.join(APP, "Contents/MacOS/kicad-cli")
 KPY = glob.glob(os.path.join(APP, "Contents/Frameworks/Python.framework/Versions/*/bin/python3"))[0]
 ENV = dict(os.environ, KICAD_FPLIB=os.path.join(APP, "Contents/SharedSupport/footprints"),
-           ROUTE_MAX_EXPAND=os.environ.get("ROUTE_MAX_EXPAND", "3000000"))
+           ROUTE_MAX_EXPAND=os.environ.get("ROUTE_MAX_EXPAND", "3000000"), BOARD=BOARD)
 
 
 def run(cmd, quiet=False):
@@ -40,7 +43,7 @@ def run(cmd, quiet=False):
 
 def main():
     py = sys.executable
-    run([py, os.path.join(HERE, "board_spec.py")])
+    run([py, os.path.join(HERE, SPEC)])
     run([KPY, os.path.join(HERE, "pcb.py"), "place"])
     run([KPY, os.path.join(HERE, "pcb.py"), "extract"])
     # The router walks Python sets, so its net order follows PYTHONHASHSEED. Pin it for a

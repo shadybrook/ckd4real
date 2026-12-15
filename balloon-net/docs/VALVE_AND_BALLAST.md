@@ -48,6 +48,13 @@ python3 sim/sand_estimate.py           # out/sand_estimate.md + .svg
 - Valve hall sensor to the **SDA pad**, which the firmware sets up as a plain input instead of I²C. Power it from the 3V3 and GND pads next to it.
 - **Wire run:** in film mount the valve is 4–5 m above the payload on Tier L+. Run 4 strands of 0.2 mm enamelled wire along the envelope seam, about 5 g.
 
+**Fill through the valve (valved balloons, as WindBorne does):**
+- **No appendix:** a balloon with this valve doesn't need an open appendix. Command the rotor open, push the fill hose over the cage and fill against the weighed bucket.
+- **Close and check:** close it and confirm that the hall sensor reads closed.
+- **Overfill is safe:** if it was overfilled, the controller vents the extra on the ascent.
+- **Stick a tape stress patch** on the film before cutting the 44 mm hole ([HOME_BUILD.md](HOME_BUILD.md) step 8).
+- **Pre-launch self-test** (WindBorne runs one at the launch rig): open, close and read the hall sensor, then do one doser pocket and check its hall count.
+
 **Before flying it:**
 - **Spin test:** 24 h at −40 °C in a freezer, 500 open/close cycles.
 - **Leak test:** on a sealed test bag, weigh it over 24 h.

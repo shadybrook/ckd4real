@@ -12,6 +12,7 @@ Feasibility study and first design, Dec 2026. Python 3 and numpy only.
 | Launch from Mumbai realistic? | **Not from the city** (Mumbai CTR/TMA). **Yes from 80–150 km inland**, with DGCA authorisation, an AAI NOTAM, and an IAF air-defence briefing. **Every balloon needs geofenced termination**, because January winds reach the Bangladesh/Myanmar border in 20–50 h. → [docs/REGULATIONS.md](docs/REGULATIONS.md) |
 | How many balloons? | With a 150 km border geofence and forecast error modelled: **1 steered valve/ballast launch a day → 2–3 aloft → 9–13 % of India in winter** (≈ ₹3.9 lakh/month new, ≈ ₹1 lakh with payload reuse). 4 a day → 20–23 %; the ceiling is 22–28 % because every balloon reaches a border or the sea within 1–3 days. **Two sites are needed:** Mumbai Nov–May, **Bhubaneswar Jun–Oct** (monsoon: 11–12 % at 4 ₹3k picos a day, against ≤ 5 % from Mumbai). → [docs/SIMULATION.md](docs/SIMULATION.md) |
 | Bandwidth | About 80 short packets per hour per balloon at SF10 and 1 % duty. That supports SOS, texts and telemetry, not internet. |
+| Far-away balloons? | **Iridium "shepherds" (Tier S, ≈ ₹34k)** report from anywhere and take commands. They carry the cheap Tier L fleet's telemetry, heard over LoRa. **No ADS-B on the balloons**: aircraft avoidance runs on the ground from an ADS-B feed, as WindBorne does. → [docs/COMMS.md](docs/COMMS.md) |
 
 Two surprises from the model, both worth posting about:
 1. **Monsoon flips the sky.** Above 9 km the tropical easterly jet sends Mumbai balloons out over the Arabian Sea. The fix is to *move the launch site east*: from Bhubaneswar the same jet carries balloons west across the whole country. Steering down into the 4–8.5 km shear zone also holds a Mumbai balloon over the Deccan for 3+ days, but covers less.
@@ -41,8 +42,10 @@ balloon-net/
 │   ├── COST_AND_WEIGHT.md  mass and INR per part, gas, what to cut
 │   ├── TIER_L.md           local ₹3.5k balloon: tetroon envelope, sand doser, L1 board, test plan
 │   ├── VALVE_AND_BALLAST.md  universal vent valve, sand doser, sand-left estimate without a load cell
-│   └── HOME_BUILD.md       build the tetroon at home from plastic sheet: size, shopping list, sealing, fill by weight
-├── hw/                     L1 flight board: generated KiCad board, router, JLC BOM/CPL/Gerbers, COST.md
+│   ├── HOME_BUILD.md       build the tetroon at home from plastic sheet: size, shopping list, sealing, fill by weight
+│   ├── COMMS.md            Iridium shepherds + LoRa + ground ADS-B: wiring, message formats, aircraft avoidance
+│   └── WINDBORNE_LESSONS.md  what WindBorne Systems does (SmarterEveryDay 318) and what we copied
+├── hw/                     L1 flight board and S1 Iridium power board: generated KiCad boards, router, JLC files, COST*.md
 ├── cad/                    doser.py (sand doser), valve.py (universal vent valve), render.py -> stl/, pictures
 ├── sim/
 │   ├── winds.py            fetch + interpolate archived GFS winds (Open-Meteo)
