@@ -10,8 +10,9 @@ How it works (positive displacement, fails closed):
         |  offset outlet
     [ rotor, 4 pockets ]  <- N20 gear-motor (D-shaft) turns it; each pocket fills
         |  outlet 180 deg away       under the hopper and empties over the outlet
-    spout -> sand falls          a magnet in the rotor passes a hall sensor once per
-                                 revolution, so the board counts exactly what it dropped
+    spout -> sand falls          one magnet per pocket passes a hall sensor, so the board
+                                 counts every pocket it emptied (sim/sand_estimate.py turns
+                                 counts + altitude into grams left, with no load cell)
 
 Prints: hopper body (with top stator and rotor chamber), rotor, bottom plate (outlet,
 motor clip, hall-sensor pocket), lid. Three M2 x 10 screws close the chamber.
@@ -45,6 +46,7 @@ CLEAR = 0.25            # rotor-to-chamber clearance (radial and axial)
 SHAFT_D, SHAFT_FLAT = 3.0, 2.5   # N20 D-shaft
 N20_W, N20_H, N20_L = 12.0, 10.0, 24.0  # N20 gearbox + motor body
 MAGNET_D, MAGNET_H, MAGNET_R = 3.0, 1.5, 19.0
+MAGNETS = POCKETS      # one magnet per pocket: the hall counts every dose, not every turn
 SCREW_D, SCREW_R = 2.2, ROTOR_R + 4.0   # M2 clearance on a bolt circle
 FLOOR = 1.6             # stator plate thickness
 SEG = 96
@@ -101,8 +103,9 @@ def rotor():
         r -= at(cyl(ROTOR_H + 0.2, POCKET_D / 2), POCKET_R * math.cos(a), POCKET_R * math.sin(a), -0.1)
     d = cyl(ROTOR_H + 0.2, SHAFT_D / 2 + 0.1, seg=32) ^ at(Manifold.cube((SHAFT_D + 1, SHAFT_FLAT + 0.1, ROTOR_H + 0.2), True), SHAFT_D / 2 - SHAFT_FLAT / 2 - 0.05, 0, ROTOR_H / 2)
     r -= at(d, 0, 0, -0.1)
-    a = math.pi / POCKETS               # magnet between two pockets, underside
-    r -= at(cyl(MAGNET_H + 0.1, MAGNET_D / 2 + 0.1, seg=24), MAGNET_R * math.cos(a), MAGNET_R * math.sin(a), -0.1)
+    for k in range(MAGNETS):            # magnets between pockets, underside, same polarity up
+        a = math.pi / POCKETS + 2 * math.pi * k / MAGNETS
+        r -= at(cyl(MAGNET_H + 0.1, MAGNET_D / 2 + 0.1, seg=24), MAGNET_R * math.cos(a), MAGNET_R * math.sin(a), -0.1)
     return r
 
 
@@ -155,15 +158,15 @@ def write_stl(m, name):
     return path, v, t
 
 
-def preview(parts, path):
+def preview(parts, path, title="Sand ballast doser", caption="Sand ballast hopper + rotary doser (exploded). Drag to rotate.", zoff=60):
     """Self-contained exploded-view HTML (canvas, flat shading, drag to rotate)."""
     data = []
     for name, (v, t, col) in parts.items():
         data.append({"n": name, "c": col, "v": np.round(v, 2).ravel().tolist(), "t": t.ravel().tolist()})
     import json
-    html = """<!DOCTYPE html><html><head><meta charset="utf-8"><title>Sand ballast doser</title>
+    html = """<!DOCTYPE html><html><head><meta charset="utf-8"><title>__TITLE__</title>
 <style>body{margin:0;background:#0b1220;color:#e2e8f0;font:14px system-ui}#c{display:block;margin:auto;cursor:grab}
-#l{position:absolute;left:12px;top:10px}</style></head><body><div id="l">Sand ballast hopper + rotary doser (exploded). Drag to rotate.<br>
+#l{position:absolute;left:12px;top:10px}</style></head><body><div id="l">__CAPTION__<br>
 <span id="k"></span></div><canvas id="c" width="900" height="760"></canvas><script>
 const P=__DATA__;const cv=document.getElementById('c'),g=cv.getContext('2d');let ay=0.6,ax=-0.45,drag=null,auto=true;
 document.getElementById('k').innerHTML=P.map(p=>`<span style="color:${p.c}">&#9632; ${p.n}</span>`).join(' &nbsp; ');
@@ -172,7 +175,7 @@ onmousemove=e=>{if(!drag)return;ay+=(e.clientX-drag[0])*0.01;ax+=(e.clientY-drag
 function hex(c,f){const n=parseInt(c.slice(1),16);return`rgb(${(n>>16&255)*f|0},${(n>>8&255)*f|0},${(n&255)*f|0})`}
 function frame(){if(auto)ay+=0.004;g.fillStyle='#0b1220';g.fillRect(0,0,cv.width,cv.height);
 const ca=Math.cos(ay),sa=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax),tris=[];
-for(const p of P){const v=p.v,t=p.t,q=[];for(let i=0;i<v.length;i+=3){let x=v[i],y=v[i+1],z=v[i+2]-60;
+for(const p of P){const v=p.v,t=p.t,q=[];for(let i=0;i<v.length;i+=3){let x=v[i],y=v[i+1],z=v[i+2]-ZOFF;
 let X=x*ca-y*sa,Y=x*sa+y*ca;let Y2=Y*cx-z*sx,Z2=Y*sx+z*cx;q.push([X,Y2,Z2])}
 for(let i=0;i<t.length;i+=3){const a=q[t[i]],b=q[t[i+1]],c=q[t[i+2]];
 const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
@@ -182,7 +185,7 @@ tris.sort((m,n)=>m[0]-n[0]);const s=3.6,ox=cv.width/2,oy=cv.height/2;
 for(const [d,a,b,c,col] of tris){g.beginPath();g.moveTo(ox+a[0]*s,oy-a[2]*s);g.lineTo(ox+b[0]*s,oy-b[2]*s);
 g.lineTo(ox+c[0]*s,oy-c[2]*s);g.closePath();g.fillStyle=col;g.strokeStyle=col;g.fill();g.stroke()}requestAnimationFrame(frame)}frame();
 </script></body></html>"""
-    open(path, "w").write(html.replace("__DATA__", json.dumps(data)))
+    open(path, "w").write(html.replace("__DATA__", json.dumps(data)).replace("__TITLE__", title).replace("__CAPTION__", caption).replace("ZOFF", str(zoff)))
 
 
 if __name__ == "__main__":
@@ -203,8 +206,8 @@ if __name__ == "__main__":
     preview(shown, os.path.join(HERE, "preview.html"))
     pocket_cm3 = math.pi * (POCKET_D / 2) ** 2 * ROTOR_H / 1000
     dose = pocket_cm3 * SAND_RHO
-    print(f"printed parts: {total:.0f} g PETG (plus N20 motor ~10 g, magnet, hall board, 3 screws)")
+    print(f"printed parts: {total:.0f} g PETG (plus N20 motor ~10 g, {MAGNETS} magnets, hall board, 3 screws)")
     print(f"hopper: needs {v_need / 1000:.0f} cm^3 for {SAND_G:.0f} g sand, has {v_have / 1000:.0f} cm^3; overall height {top + 8:.0f} mm")
-    print(f"dose: {dose:.2f} g per pocket, {dose * POCKETS:.2f} g per revolution")
+    print(f"dose: {dose:.2f} g per pocket (= per hall count), {dose * POCKETS:.2f} g per revolution")
     for rpm in (5, 8, 15):
         print(f"  N20 at {rpm:2d} rpm -> {dose * POCKETS * rpm / 60:.2f} g/s")

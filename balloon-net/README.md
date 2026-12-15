@@ -39,16 +39,18 @@ balloon-net/
 │   ├── SIMULATION.md       model, assumptions, link budget, fleet results
 │   ├── ELECTRONICS.md      block diagram, part choices, power budget
 │   ├── COST_AND_WEIGHT.md  mass and INR per part, gas, what to cut
-│   └── TIER_L.md           local ₹3.5k balloon: tetroon envelope, sand doser, L1 board, test plan
+│   ├── TIER_L.md           local ₹3.5k balloon: tetroon envelope, sand doser, L1 board, test plan
+│   └── VALVE_AND_BALLAST.md  universal vent valve, sand doser, sand-left estimate without a load cell
 ├── hw/                     L1 flight board: generated KiCad board, router, JLC BOM/CPL/Gerbers, COST.md
-├── cad/                    doser.py (parametric sand hopper + rotary doser) -> stl/, preview.html
+├── cad/                    doser.py (sand doser), valve.py (universal vent valve), render.py -> stl/, pictures
 ├── sim/
 │   ├── winds.py            fetch + interpolate archived GFS winds (Open-Meteo)
 │   ├── balloon.py          flight physics: latex, superpressure, open-neck PE; valve/ballast controller, steering
 │   ├── geo.py              India outline, sun elevation, LoRa link budget
 │   ├── fleet.py            Monte Carlo launch cadence → coverage, gateway reach, ₹/day
 │   ├── render.py           SVG trajectory maps + animated HTML replay
-│   └── mass_cost.py        BOM, mass, gas, power budget → out/mass_cost.md
+│   ├── mass_cost.py        BOM, mass, gas, power budget → out/mass_cost.md
+│   └── sand_estimate.py    grams of sand left from hall counts + altitude (no load cell)
 ├── data/gfs/               cached wind fields (git-ignored, ~16 MB each; refetch with winds.py)
 └── out/                    results.md, mass_cost.md, trajectories_*.svg, animation.html
 ```

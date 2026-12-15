@@ -55,7 +55,7 @@ A **tetroon** is the tetrahedral balloon meteorologists used for constant-level 
 
 - **Positive displacement and fails closed:** with the motor off, nothing can flow. A pocket fills under the hopper outlet and empties over the spout half a turn later. It can't leak sand on the bench, at night or during launch.
 - **Dose:** 0.62 g per pocket, **2.49 g per revolution**. At 5–8 rpm (a high-ratio N20 at 3.3 V) that is 0.2–0.33 g/s, matching the simulator's 0.2 g/s.
-- **Closed loop:** the board counts hall pulses, so it knows exactly how much sand has gone. That is the remaining-ballast estimate, with no guessing from motor run-time.
+- **Closed loop:** one magnet per pocket, so the board counts every pocket it empties. Combined with GPS altitude, that tells it how much sand is left with no load cell. See [VALVE_AND_BALLAST.md](VALVE_AND_BALLAST.md) §3; the same document has the vent valve for Tier L+ and latex balloons.
 - **Prints:** `cad/stl/hopper_body.stl`, `rotor.stl`, `bottom_plate.stl` and `lid.stl`, 53 g of PETG or ASA in total. Don't use PLA, which goes brittle at −50 °C. Use three M2×10 screws, a 3×1.5 mm magnet, and the hopper ears for hanging. The board can be tied to the hopper, so it doubles as the payload frame.
 - **Parametric:** change `SAND_G`, `POCKET_D` or `CONE_ANGLE` at the top of `cad/doser.py` and rerun. `cad/preview.html` is a rotating exploded view.
 - **Sand:** dry, sieved 0.3–0.6 mm sand, oven-dried. Damp sand bridges and freezes. Fines jam the 0.25 mm rotor clearance.
