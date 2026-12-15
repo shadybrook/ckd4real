@@ -19,6 +19,7 @@ Two surprises from the model, both worth posting about:
 2. **The cheap balloon is not the cheap network (in winter).** From Mumbai in January one steered ₹13k balloon a day covers more of India (12.6 %) than four ₹3k pico balloons a day (5.9 %), at about the same daily spend. In the monsoon, from the east coast, the pico wins.
 3. **The ₹100 envelope.** A tetrahedron of agricultural polyethylene, two heat seals and an open neck, does the job of a ₹3,800 imported latex balloon plus its gas valve. Excess gas just spills out the bottom.
 4. **Smarter steering barely helps.** Forecast error costs under a point, and spreading the fleet out adds only 1–4 points. The winds and the geofence set the ceiling, not the algorithm.
+5. **Fly where WindBorne flies.** A 4.9 m, ₹5.4k Tier H tetroon of 15 µm cold-rated film holds 16–20.5 km, above every airliner. From Mumbai in January it covers 13.2 % of India at one launch a day (Tier L+: 10.1 %) and halves border cut-downs. In April and October the stratospheric easterlies push it out to sea, so launch from Bhubaneswar then. → [docs/TIER_H.md](docs/TIER_H.md)
 
 ## Recommended plan
 
@@ -43,8 +44,10 @@ balloon-net/
 │   ├── TIER_L.md           local ₹3.5k balloon: tetroon envelope, sand doser, L1 board, test plan
 │   ├── VALVE_AND_BALLAST.md  universal vent valve, sand doser, sand-left estimate without a load cell
 │   ├── HOME_BUILD.md       build the tetroon at home from plastic sheet: size, shopping list, sealing, fill by weight
+│   ├── TIER_H.md           WindBorne height (16–20.5 km, above FL510): 4.9 m 15 µm tetroon, M10 GNSS, flight results
 │   ├── COMMS.md            Iridium shepherds + LoRa + ground ADS-B: wiring, message formats, aircraft avoidance
 │   └── WINDBORNE_LESSONS.md  what WindBorne Systems does (SmarterEveryDay 318) and what we copied
+├── fw/                     flight firmware for the L1 (STM32WLE5): controller, sand estimator, mesh, Iridium, geofence; `make -C fw test`
 ├── hw/                     L1 flight board and S1 Iridium power board: generated KiCad boards, router, JLC files, COST*.md
 ├── cad/                    doser.py (sand doser), valve.py (universal vent valve), render.py -> stl/, pictures
 ├── sim/
@@ -55,6 +58,7 @@ balloon-net/
 │   ├── render.py           SVG trajectory maps + animated HTML replay
 │   ├── mass_cost.py        BOM, mass, gas, power budget → out/mass_cost.md
 │   ├── sand_estimate.py    grams of sand left from hall counts + altitude (no load cell)
+│   ├── tier_h_compare.py   Tier H vs Tier L+ fleets → out/tier_h.md
 │   └── envelope_design.py  tetroon edge, cut sizes and fill weight for a given film → out/envelope_design.md
 ├── data/gfs/               cached wind fields (git-ignored, ~16 MB each; refetch with winds.py)
 └── out/                    results.md, mass_cost.md, trajectories_*.svg, animation.html

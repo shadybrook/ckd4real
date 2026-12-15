@@ -1,0 +1,179 @@
+/* L1 board (Wio-E5 = STM32WLE5JC) implementation of board.h, on STM32CubeWL (HAL + SubGHz_Phy).
+ *
+ * STATUS: written against the CubeWL APIs but not yet built: it needs an STM32CubeIDE / CubeMX
+ * project for the STM32WLE5JC (LoRa "SubGHz_Phy" middleware, USART1, USART2, ADC, IWDG, RTC, EXTI)
+ * and then a bench bring-up on a real L1. The flight logic in src/ is tested on the host
+ * (make -C fw test) against hal/sim/board_sim.c, which implements the same interface.
+ *
+ * CubeMX set-up (pins from hw/board_spec.py; module pin in brackets):
+ *   GPIO out: PC1 M1_IN1 [12], PB6 M1_IN2 [10], PB5 M2_IN1 [11], PB7 M2_IN2 [9], PC0 DRV_SLEEP [13],
+ *             PB10 CUT1 [20], PB14 CUT2 [26] (pull-down, default low), PB15 SAT_EN [5] (default low),
+ *             GNSS_EN_N [23] (default low = GNSS on)   VERIFY which STM32 pin module pin 23 is
+ *   EXTI:     PB9 HALL [25], falling edge, pull-up (100k on board) -> doser pulses
+ *   GPIO in:  PA15 VALVE_HALL [6], pull-up; low = closed
+ *   USART2:   PA2/PA3 [19/18] 9600 8N1, RX interrupt into a ring (GNSS)
+ *   USART1:   PA9/PA10 [21/27] 19200 8N1, RX interrupt into a ring (RockBLOCK via S1, or debug)
+ *   ADC:      PB3 VBAT_SENSE [8], PB4 VSOL_SENSE [7] (1M/1M dividers), VREFINT, TEMPSENSOR
+ *   IWDG:     ~8 s timeout; RTC + LPTIM for STOP2 sleep between ticks
+ *   Radio:    SubGHz_Phy, 865.0625 MHz (IN865 band), LoRa SF10 BW125 CR4/5, +22 dBm (RFO_HP)
+ *   Flash:    last 64 KB as the flight log ring; one 2 KB page at 0x0803F800 for id + HMAC key
+ */
+#ifdef USE_HAL_DRIVER
+
+#include "../../src/board.h"
+#include "main.h"     /* CubeMX: handles huart1, huart2, hadc, hiwdg, pin defines */
+#include "radio.h"    /* SubGHz_Phy */
+
+#define GNSS_EN_N_PORT GPIOA    /* VERIFY */
+#define GNSS_EN_N_PIN GPIO_PIN_0
+
+extern UART_HandleTypeDef huart1, huart2;
+extern ADC_HandleTypeDef hadc;
+extern IWDG_HandleTypeDef hiwdg;
+
+typedef struct { volatile uint8_t b[512]; volatile uint16_t h, t; } ring_t;
+static ring_t gnss_rx, sat_rx;
+static uint8_t rx1, rx2;
+static volatile uint32_t doser_pulses;
+static volatile bool radio_busy;
+static uint8_t radio_rx[64];
+static volatile int radio_rx_len;
+static volatile int16_t radio_rssi;
+
+static void rput(ring_t *r, uint8_t c) { uint16_t n = (uint16_t)((r->h + 1) % sizeof r->b); if (n != r->t) { r->b[r->h] = c; r->h = n; } }
+static int rget(ring_t *r) { if (r->t == r->h) return -1; int c = r->b[r->t]; r->t = (uint16_t)((r->t + 1) % sizeof r->b); return c; }
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *h) {
+    if (h == &huart2) { rput(&gnss_rx, rx2); HAL_UART_Receive_IT(&huart2, &rx2, 1); }
+    if (h == &huart1) { rput(&sat_rx, rx1); HAL_UART_Receive_IT(&huart1, &rx1, 1); }
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t pin) { if (pin == GPIO_PIN_9) doser_pulses++; }
+
+/* ------------------------------------------------------------------ radio */
+static RadioEvents_t ev;
+static void on_tx_done(void) { radio_busy = false; Radio.Rx(0); }
+static void on_tx_timeout(void) { radio_busy = false; Radio.Rx(0); }
+static void on_rx_done(uint8_t *p, uint16_t n, int16_t rssi, int8_t snr) {
+    (void)snr;
+    if (n <= sizeof radio_rx && !radio_rx_len) { memcpy(radio_rx, p, n); radio_rssi = rssi; radio_rx_len = n; }
+    Radio.Rx(0);
+}
+static void on_rx_error(void) { Radio.Rx(0); }
+
+void board_radio_init(void) {   /* call from main() after MX_SubGHz_Phy_Init() */
+    ev.TxDone = on_tx_done; ev.TxTimeout = on_tx_timeout; ev.RxDone = on_rx_done;
+    ev.RxTimeout = on_rx_error; ev.RxError = on_rx_error;
+    Radio.Init(&ev);
+    Radio.SetChannel(865062500);
+    Radio.SetTxConfig(MODEM_LORA, 22, 0, 0 /* 125 kHz */, 10, 1 /* 4/5 */, 8, false, true, false, 0, false, 3000);
+    Radio.SetRxConfig(MODEM_LORA, 0, 10, 1, 0, 8, 0, false, 0, true, false, 0, false, true);
+    Radio.SetMaxPayloadLength(MODEM_LORA, 64);
+    Radio.Rx(0);
+    HAL_UART_Receive_IT(&huart1, &rx1, 1);
+    HAL_UART_Receive_IT(&huart2, &rx2, 1);
+}
+
+bool board_radio_send(const uint8_t *d, size_t n) {
+    if (radio_busy) return false;
+    radio_busy = true;
+    Radio.Send((uint8_t *)d, (uint8_t)n);
+    return true;
+}
+
+int board_radio_recv(uint8_t *d, size_t max, int16_t *rssi) {
+    int n = radio_rx_len;
+    if (!n || (size_t)n > max) return 0;
+    memcpy(d, radio_rx, (size_t)n);
+    *rssi = radio_rssi;
+    radio_rx_len = 0;
+    return n;
+}
+
+/* ------------------------------------------------------------------ the rest of board.h */
+uint32_t board_millis(void) { return HAL_GetTick(); }
+void board_watchdog_kick(void) { HAL_IWDG_Refresh(&hiwdg); }
+void board_drv_sleep(bool sleep) { HAL_GPIO_WritePin(GPIOC, GPIO_PIN_0, sleep ? GPIO_PIN_RESET : GPIO_PIN_SET); }
+
+void board_motor(int motor, int dir) {   /* DRV8837: IN1/IN2 = 10 forward, 01 reverse, 00 coast */
+    GPIO_TypeDef *p1 = motor == MOTOR_DOSER ? GPIOC : GPIOB, *p2 = GPIOB;
+    uint16_t in1 = motor == MOTOR_DOSER ? GPIO_PIN_1 : GPIO_PIN_5, in2 = motor == MOTOR_DOSER ? GPIO_PIN_6 : GPIO_PIN_7;
+    HAL_GPIO_WritePin(p1, in1, dir > 0 ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(p2, in2, dir < 0 ? GPIO_PIN_SET : GPIO_PIN_RESET);
+}
+
+uint32_t board_doser_pulses(void) { return doser_pulses; }
+bool board_valve_closed(void) { return HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_15) == GPIO_PIN_RESET; }
+void board_cutdown(int which, bool on) {
+    HAL_GPIO_WritePin(GPIOB, which == CUT_NECK ? GPIO_PIN_10 : GPIO_PIN_14, on ? GPIO_PIN_SET : GPIO_PIN_RESET);
+}
+void board_gnss_power(bool on) { HAL_GPIO_WritePin(GNSS_EN_N_PORT, GNSS_EN_N_PIN, on ? GPIO_PIN_RESET : GPIO_PIN_SET); }
+void board_gnss_write(const uint8_t *d, size_t n) { HAL_UART_Transmit(&huart2, (uint8_t *)d, (uint16_t)n, 100); }
+int board_gnss_getc(void) { return rget(&gnss_rx); }
+
+void board_sat_power(bool on) {
+    if (!on) {   /* no back-feed: park PA9 low before cutting the modem's supply */
+        HAL_UART_DeInit(&huart1);
+        GPIO_InitTypeDef g = {GPIO_PIN_9, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL, GPIO_SPEED_FREQ_LOW, 0};
+        HAL_GPIO_Init(GPIOA, &g);
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, GPIO_PIN_RESET);
+    } else {
+        HAL_UART_Init(&huart1);   /* MSP init restores PA9/PA10 to USART1 */
+        HAL_UART_Receive_IT(&huart1, &rx1, 1);
+    }
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_15, on ? GPIO_PIN_SET : GPIO_PIN_RESET);
+}
+void board_sat_write(const uint8_t *d, size_t n) { HAL_UART_Transmit(&huart1, (uint8_t *)d, (uint16_t)n, 200); }
+int board_sat_getc(void) { return rget(&sat_rx); }
+
+static uint16_t adc_mv(uint32_t channel) {
+    ADC_ChannelConfTypeDef c = {0};
+    c.Channel = channel;
+    c.Rank = ADC_REGULAR_RANK_1;
+    c.SamplingTime = ADC_SAMPLINGTIME_COMMON_1;
+    HAL_ADC_ConfigChannel(&hadc, &c);
+    HAL_ADC_Start(&hadc);
+    HAL_ADC_PollForConversion(&hadc, 10);
+    uint32_t raw = HAL_ADC_GetValue(&hadc);
+    HAL_ADC_Stop(&hadc);
+    return (uint16_t)(raw * 3300u / 4095u);   /* VERIFY: scale by VREFINT instead of assuming 3.3 V */
+}
+uint16_t board_vbat_mv(void) { return (uint16_t)(2u * adc_mv(ADC_CHANNEL_2)); }   /* PB3 */
+uint16_t board_vsol_mv(void) { return (uint16_t)(2u * adc_mv(ADC_CHANNEL_3)); }   /* PB4 */
+int8_t board_temp_c(void) {
+    uint16_t mv = adc_mv(ADC_CHANNEL_TEMPSENSOR);
+    return (int8_t)__HAL_ADC_CALC_TEMPERATURE(3300, mv * 4095u / 3300u, ADC_RESOLUTION_12B);
+}
+
+/* Flight log: append-only ring of 56-byte records (50 + 6 header) in the last 64 KB of flash.
+ * Erase-ahead one page before the write pointer reaches it. Recovered boards are read over SWD. */
+#define LOG_BASE 0x08030000u
+#define LOG_SIZE 0x0000F800u
+#define LOG_REC 56u
+static uint32_t log_off;
+bool board_log_append(const uint8_t *d, size_t n) {
+    uint8_t rec[LOG_REC] = {0xA5, 0x5A, (uint8_t)n};
+    memcpy(rec + 6, d, n < LOG_REC - 6 ? n : LOG_REC - 6);
+    uint32_t addr = LOG_BASE + log_off;
+    HAL_FLASH_Unlock();
+    if (addr % FLASH_PAGE_SIZE == 0) {
+        FLASH_EraseInitTypeDef e = {FLASH_TYPEERASE_PAGES, (addr - FLASH_BASE) / FLASH_PAGE_SIZE, 1};
+        uint32_t bad;
+        HAL_FLASHEx_Erase(&e, &bad);
+    }
+    for (uint32_t i = 0; i < LOG_REC; i += 8) {
+        uint64_t w;
+        memcpy(&w, rec + i, 8);
+        HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD, addr + i, w);
+    }
+    HAL_FLASH_Lock();
+    log_off = (log_off + LOG_REC) % (LOG_SIZE - LOG_SIZE % LOG_REC);
+    return true;
+}
+
+#define KEY_PAGE 0x0803F800u   /* id u16 at +0, 32-byte HMAC key at +8, written at provisioning */
+void board_hmac_key(uint8_t key[32]) { memcpy(key, (const void *)(KEY_PAGE + 8), 32); }
+uint16_t board_id(void) { return *(const uint16_t *)KEY_PAGE; }
+uint32_t board_random(void) { return Radio.Random(); }   /* SX126x wideband RSSI noise */
+
+#endif

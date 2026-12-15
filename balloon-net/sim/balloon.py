@@ -109,6 +109,14 @@ TIER_L_HIGH = replace(TIER_L, name="tierL-high-steer", m_envelope=0.770, m_paylo
                       steer_alts=(14500.0, 16000.0, 17500.0, 18800.0), z_target=17500.0, r_spread=500e3,
                       cost_inr=4100)
 
+# Tier H: where WindBorne flies. Steers only above FL510 (15.5 km), so it is above every airliner once it
+# has climbed through. 15 um cold-rated metallocene LLDPE tetroon, edge 4.93 m (14.1 m^3), full at 20.5 km
+# (sim/envelope_design.py, GFS-mean atmosphere); LoRa-only payload with the vent valve and a u-blox MAX-M10S
+# (consumer GNSS chips cut out above 18 km). Our wind data stops at 50 hPa (20.7 km), hence the 20.5 km top.
+TIER_H = replace(TIER_L_HIGH, name="tierH-strato", m_envelope=0.618, m_payload=0.230, m_ballast=0.300,
+                 free_lift=0.126, v_max=14.1, steer_alts=(16000.0, 17500.0, 19000.0, 20500.0), z_target=19000.0,
+                 cost_inr=5200)
+
 CENTROID = (22.5, 79.0)
 
 

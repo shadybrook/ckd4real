@@ -68,11 +68,37 @@
 - Helium: 0.810 m³ → ₹1,619  (hydrogen: 0.750 m³ → ₹262)
 - **Total per balloon with helium: ₹4,824**; with hydrogen: ₹3,467
 
-## Tier S: Iridium shepherd (Tier L + valve + RockBLOCK 9603)
+## Tier H: WindBorne altitude, 16-20.5 km, LoRa only
 
 | part | g | ₹ | note |
 |---|---|---|---|
-| Envelope: tetroon, 20 um LDPE, edge 3.12 m (3.6 m3), valve-filled | 338 | 150 | sim/envelope_design.py; full at 12 km |
+| Envelope: tetroon, 15 um mLLDPE, edge 4.92 m (14.1 m3), valve-filled | 616 | 350 | sim/envelope_design.py; full at 20.5 km |
+| Flight board L1, JLC-assembled, with u-blox MAX-M10S fitted | 7 | 2,890 | hw/COST.md + ~$12.5 for the M10S (ASSUMED) |
+| GNSS antenna: 25 mm active patch with U.FL lead | 8 | 150 |  |
+| LoRa antenna: 1/4-wave wire + radials on U.FL pigtail | 3 | 60 |  |
+| Solar: 2x 5 V mini panels (~0.5-1 W, local) | 30 | 250 |  |
+| Night cells: 2x AAA Li-FeS2 (Energizer L92) | 15 | 400 | rated -40 C: keep them under the shield |
+| Heat shield: Mylar pyramid over board + cells | 8 | 60 | the tropopause crossing is -75 C |
+| Vent valve, film mount (cad/valve.py) + N20 + hall + 4-wire lead | 52 | 300 | fill through it; no appendix |
+| Sand doser: printed hopper + rotor, long sand sleeve above it | 55 | 70 |  |
+| Doser motor: N20 gearmotor | 10 | 180 |  |
+| Doser feedback: 4 magnets + hall switch board | 3 | 50 |  |
+| Cut-down: 2x nichrome (neck + payload line) | 4 | 40 |  |
+| Foam/XPS wrap | 10 | 30 |  |
+| Parachute 45 cm + 10 m line | 15 | 80 |  |
+| Line, tape, ties, recovery sticker (QR, 4 languages) | 7 | 25 |  |
+| Ballast: dry sand | 300 | 0 | day/night cycling (sim: ~50 g/day for Tier L) |
+| **System mass (excl. gas)** | **1143** | **4,935** | |
+
+- Free lift at launch: 126 g
+- Helium: 1.439 m³ → ₹2,878  (hydrogen: 1.333 m³ → ₹467)
+- **Total per balloon with helium: ₹7,813**; with hydrogen: ₹5,402
+
+## Tier S: Iridium shepherd at Tier H altitude (+ S1 + RockBLOCK 9603)
+
+| part | g | ₹ | note |
+|---|---|---|---|
+| Envelope: tetroon, 15 um mLLDPE, edge 5.14 m (16.0 m3), valve-filled | 669 | 350 | sim/envelope_design.py; full at 20.5 km |
 | Flight board L1, JLC-assembled (unchanged) | 7 | 1,790 | hw/COST.md, 50 pcs landed |
 | S1 Iridium power board, JLC-assembled (LiPo charger + 5 V boost) | 3 | 380 | hw/COST_S1.md, 50 pcs landed |
 | RockBLOCK 9603 Iridium SBD modem | 39 | 25,000 | ASSUMED price: check Ground Control's list + import duty |
@@ -91,11 +117,11 @@
 | Parachute 45 cm + 10 m line | 15 | 80 |  |
 | Line, tape, ties, recovery sticker (QR, 4 languages) | 7 | 25 | 'I am a weather balloon' + return address |
 | Ballast: dry sand | 300 | 0 | day/night cycling (sim: ~50 g/day for Tier L) |
-| **System mass (excl. gas)** | **969** | **33,265** | |
+| **System mass (excl. gas)** | **1300** | **33,465** | |
 
-- Free lift at launch: 107 g
-- Helium: 1.220 m³ → ₹2,440  (hydrogen: 1.130 m³ → ₹396)
-- **Total per balloon with helium: ₹35,705**; with hydrogen: ₹33,661
+- Free lift at launch: 143 g
+- Helium: 1.637 m³ → ₹3,273  (hydrogen: 1.516 m³ → ₹531)
+- **Total per balloon with helium: ₹36,738**; with hydrogen: ₹33,996
 
 - Tier L float volume at 12 km (ρ≈0.31 kg/m³, hydrogen): 2.23 m³ → tetroon edge 2.65 m (2.19 m³); film full at ~12.5 km
 - Tier B float volume at 16 km (ρ≈0.166 kg/m³): 7.7 m³ (350 g latex bursts near 36 m³ → fine)

@@ -10,18 +10,18 @@ The balloon floats where the bag is just full. With 170 g of payload and 250 g o
 
 | film (weigh 1 m² to tell) | full at 10 km | full at 12 km |
 |---|---|---|
-| **LDPE/LLDPE 20–25 µm** (18–23 g/m²), the design film | edge 2.48 m, 228 g | **edge 2.81 m, 285 g** |
-| HDPE 10 µm painter's drop cloth (9–10 g/m²) | edge 2.34 m, 120 g | edge 2.60 m, 143 g |
-| LDPE 30 µm drop cloth (~28 g/m²) | edge 2.65 m, 370 g | edge 3.04 m, 480 g |
-| LDPE 50 µm "transparent sheet" (~46 g/m²) | edge 3.05 m, 778 g | too heavy, practice only |
+| **LDPE/LLDPE 20–25 µm** (18–23 g/m²), the design film | edge 2.41 m, 217 g | **edge 2.66 m, 259 g** |
+| HDPE 10 µm painter's drop cloth (9–10 g/m²) | edge 2.28 m, 115 g | edge 2.48 m, 133 g |
+| LDPE 30 µm drop cloth (~28 g/m²) | edge 2.57 m, 349 g | edge 2.87 m, 428 g |
+| LDPE 50 µm "transparent sheet" (~46 g/m²) | edge 2.93 m, 724 g | too heavy, practice only |
 
 Envelope masses include 12 mm seam overlaps, packing tape over the seams, the appendix and the load patches.
 
-**Recommended build: 20–25 µm LDPE, edge 2.81 m.**
-- Cut one sheet **5.63 × 2.44 m** and fold it in half, which needs one side seam. Or cut two pieces of 2.82 × 2.44 m, which need two side seams.
+**Recommended build: 20–25 µm LDPE, edge 2.66 m.**
+- Cut one sheet **5.33 × 2.32 m** and fold it in half, which needs one side seam. Or cut two pieces of 2.67 × 2.32 m, which need two side seams.
 - Volume 2.61 m³, envelope 285 g.
 
-The sim's Tier L assumed a 2.65 m, 230 g envelope (no tape, colder ISA air). A home build comes out heavier, so build 2.81 m for a 12 km float, or accept about 10 km with 2.48 m.
+Sizes use the mean GFS atmosphere over India (−75 °C at the tropopause), not ISA. With it, the home build with tape comes out at 2.66 m, the same as the sim's Tier L (2.65 m); build 2.41 m to accept about 10 km.
 
 The 10 µm drop cloth is the lightest option. However, it is crinkly HDPE that runs from any nick, often has pinholes, and is usually recycled. Use it for a second build once your sealing is good.
 
@@ -63,9 +63,9 @@ Also do a **cold check**. Put a sealed strip in a freezer overnight and bend it 
 
 ## 5. Build (about 2 hours, two people)
 
-1. **Cut** the sheet to 5.63 × 2.44 m. Use masking tape to hold it flat while you mark it.
-2. **Fold** it in half along the long side so it lies flat as 2.82 × 2.44 m.
-3. **Side seam:** seal the open 2.44 m side, 6 mm in from the edge. You now have a flat tube.
+1. **Cut** the sheet to 5.33 × 2.32 m. Use masking tape to hold it flat while you mark it.
+2. **Fold** it in half along the long side so it lies flat as 2.67 × 2.32 m.
+3. **Side seam:** seal the open 2.32 m side, 6 mm in from the edge. You now have a flat tube.
 4. **Bottom seam:** seal one 2.82 m end. While doing this, **seal in the appendix sleeve 15 cm from one corner**: slip 5 cm of the sleeve between the layers and seal across both.
    - That corner becomes the **bottom corner**.
    - Leave 30 cm of sleeve hanging outside, and tie it shut with a twist tie for now.
@@ -91,9 +91,9 @@ Also do a **cold check**. Put a sealed strip in a freezer overnight and bend it 
 
 ## 7. Filling: by weight, not by volume
 
-At launch the balloon is **only 28 % full**: 0.72 m³ H₂ or 0.78 m³ He in a 2.61 m³ bag. It should look like a limp, wrinkled sack. That is correct. The gas expands 3.6× on the climb and fills the bag at float, and any extra gas spills out of the open appendix.
+At launch the balloon is **only 31 % full**: 0.69 m³ H₂ or 0.75 m³ He in a 2.22 m³ bag. It should look like a limp, wrinkled sack. That is correct. The gas expands 3.2× on the climb and fills the bag at float, and any extra gas spills out of the open appendix.
 
-1. **Make up the bucket:** put the payload and sand in it, then add water until the bucket weighs **498 g**. That is payload 170 g + sand 250 g + 11 % free lift on the 705 g system. The envelope lifts itself, so it is not in the bucket.
+1. **Make up the bucket:** put the payload and sand in it, then add water until the bucket weighs **495 g**. That is payload 170 g + sand 250 g + 11 % free lift on the 679 g system. The envelope lifts itself, so it is not in the bucket.
 2. **Tie on:** tie the bucket to the load loop.
 3. **Fill** through the appendix until the bucket *just* leaves the ground and stays up.
 4. **Swap and launch:** take out the water, hang the real payload and sand, and untie the appendix. **The appendix must be open for flight.**
@@ -110,7 +110,8 @@ WindBorne fills through the same vent it uses in flight, and its envelopes have 
 - **Leave out the appendix sleeve** in step 4, and seal the bottom seam right across.
 - **Fill through the valve.** Command it open (60° on the rotor) and push a hose over the cage. Fill against the bucket exactly as in §7. Then close it and check that the hall sensor reads "closed" before you let go.
 - **Size it for the extra weight.**
-  - Tier S, with the RockBLOCK, LiPo, panels, valve and 300 g of sand (969 g in all), needs an **edge of 3.12 m** for a 12 km float: cut 6.25 × 2.71 m.
+  - Tier S now flies at WindBorne height, full at 20.5 km ([TIER_H.md](TIER_H.md)). With the RockBLOCK, LiPo, panels, valve and 300 g of sand (1300 g in all) on 15 µm cold-rated mLLDPE it needs an **edge of 5.14 m**: cut 10.29 × 4.46 m from a 6 m roll. Kept at 12 km on 20 µm LDPE it would be 2.96 m (938 g).
+  - Tier H (LoRa only, 1143 g) is 4.92 m on the same film: cut 9.87 × 4.28 m.
   - Rerun `sim/mass_cost.py`, which sizes it with `sim/envelope_design.py`, if you change the payload.
 - **Fit a Mylar heat shield**, a small pyramid of space blanket over the board and LiPo, shiny side in. It bounces the Earth's warmth back onto the battery at night.
 - **Spread the sand out:** hang it in a long thin sleeve above the doser, not one heavy lump. If a plane ever hits it, less mass meets the windscreen in one place.

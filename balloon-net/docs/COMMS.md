@@ -50,8 +50,8 @@ The RockBLOCK 9603, from Ground Control's spec pages:
 Everything we fly that isn't on a JLCPCB board: the RockBLOCK, the Iridium antenna, the LiPo and the panels.
 
 **Mass and cost** (`out/mass_cost.md`, Tier S):
-- **Mass:** 969 g with 300 g of sand.
-- **Envelope:** 3.12 m tetroon, sized by `sim/envelope_design.py`.
+- **Mass:** 1300 g with 300 g of sand.
+- **Envelope:** 5.14 m tetroon of 15 µm mLLDPE, full at 20.5 km (WindBorne height, [TIER_H.md](TIER_H.md)), sized by `sim/envelope_design.py`.
 - **Cost:** about ₹34k with hydrogen, of which about ₹29k is the RockBLOCK plus antenna. Both prices are ASSUMED; check the live quote.
 - **Airtime:** monthly line rental plus credits per message.
 
@@ -75,10 +75,11 @@ One Iridium credit covers 50 bytes, so every regular report fits in one.
 | 2 | battery mV |
 | 2 | solar mV |
 | 1 | board temperature, °C |
-| 1 | flags: bridge suspected, reserve called, valve fault, geofence, low battery |
+| 1 | flags: bridge suspected, reserve called, valve fault, geofence, low battery, doser fault, no fix, terminated |
 | 2 | current altitude band, low / high (100 m units) |
 | 2 | LoRa messages relayed since the last report |
 | 18 | two neighbour slots: id (2) + compressed lat/lon (6) + altitude (1), for Tier L balloons heard over LoRa |
+| 1 | flight state (low 4 bits) and how the flight ended (high 4 bits) |
 | **50** | |
 
 **Ground → balloon (MT)**
@@ -90,9 +91,12 @@ One Iridium credit covers 50 bytes, so every regular report fits in one.
 | `AVOID` | forbidden band, start, end | from ADS-B conflict checks (§4) |
 | `VENT` | seconds | manual override |
 | `DOSE` | pockets | manual override |
-| `GEOFENCE` | polygon id | switches to a stored fence |
+| `CEIL_RHO` | air density at the balloon, from the GFS analysis | sharpens the sand estimate |
+| `GEOFENCE` | polygon id | switches to a stored fence (planned; not in the firmware yet) |
 | `RELAY` | target id, inner command | sent over LoRa to a Tier L balloon |
 | `CUTDOWN` | code | ends the flight |
+
+The firmware in [`fw/`](../fw/README.md) implements all of these except `GEOFENCE`. Wire format: type (1) · sequence (2) · target id (2, `FFFF` = all) · arguments · MAC (4).
 
 Every MT command carries a sequence number and a 4-byte truncated HMAC with a key held by each balloon. Iridium MT messages can only be queued through Ground Control's authenticated web service, but the HMAC means a leaked account or a replayed packet still can't cut a balloon down. **Commands relayed over LoRa must carry the HMAC**: anyone with a ₹1,500 LoRa module can transmit.
 

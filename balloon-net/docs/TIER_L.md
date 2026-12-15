@@ -35,7 +35,7 @@ A **tetroon** is the tetrahedral balloon meteorologists used for constant-level 
 
 - **Film:** 15–25 µm LLDPE or LDPE agricultural or packaging film, sold by the kilo. Use clear film, not black: black overheats by day and dumps gas. Avoid recycled film, which has gels and pinholes.
 - **Sealing:** an impulse sealer (₹2–4k, a one-time cost) over a long straight edge. Seal on a 10 mm overlap and add PE tape on top for strength.
-- **Building it at home:** [HOME_BUILD.md](HOME_BUILD.md) has the cut sizes, a shopping list, seal practice, the air leak test and filling by weight. With tape and tropical air it comes out at 2.81 m and 285 g for a 12 km float, a little bigger than the 2.65 m above.
+- **Building it at home:** [HOME_BUILD.md](HOME_BUILD.md) has the cut sizes, a shopping list, seal practice, the air leak test and filling by weight. With tape, and the GFS-mean atmosphere over India, it comes out at 2.66 m and 259 g for a 12 km float, the same as the 2.65 m above.
 - **Open appendix:** leave a 30 cm tube open at the bottom corner. As the gas expands on ascent, the envelope fills, and any extra gas spills out the bottom. **This is the "valve" for Tier L**: it cannot jam, freeze or leak, because it has no parts. The balloon floats where the film is full.
 - **Gas:** hydrogen at ₹350/m³ against helium at ₹2,000/m³. A fill needs 0.75 m³ (Tier L) or 1.5 m³ (Tier L+). Hydrogen needs PESO-compliant handling and an open, ventilated launch site, as IMD's radiosonde stations do. H₂ permeates 20 µm PE at about 0.35 %/h, which the simulator includes.
 - **Alternative envelope:** Indian meteorological latex. Pawan Rubber Products lists itself on IndiaMART as a 50-year supplier to meteorological departments (its own claim). Ask them for a quote on 300–600 g balloons. A local latex balloon flies the same L1 board and doser as Tier B, with no import.
@@ -118,7 +118,7 @@ Balloons that must report from anywhere get the **S1 board** (`hw/sat_spec.py`, 
 - **What it does:** charges a 1S LiPo from the panel (with a cold-charge cut-off), powers the L1 through its B+/B− pads, and switches a 5 V boost for a plugged-in RockBLOCK 9603. It also passes the L1's spare UART to the modem.
 - **No L1 change:** the L1 board stays exactly as it is.
 
-The full build of such a balloon, the **Tier S shepherd**, is 969 g and about ₹34k, mostly the modem and its antenna. Wiring, message formats and aircraft avoidance: [COMMS.md](COMMS.md).
+The full build of such a balloon, the **Tier S shepherd**, is 1300 g and about ₹34k, mostly the modem and its antenna. It now flies at WindBorne height, 16–20.5 km, like [Tier H](TIER_H.md). Wiring, message formats and aircraft avoidance: [COMMS.md](COMMS.md).
 
 ## 4. What it costs per balloon (`out/mass_cost.md`)
 
