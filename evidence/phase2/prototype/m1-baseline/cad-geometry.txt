@@ -1,0 +1,28 @@
+file /Users/chintandedhia/100xDevs/flight-computer/ckd4real/cad/Quad-FC-RevB.kicad_pcb
+pads 414
+vias 183
+segments 869
+other_tracks 0
+outline 88.000,68.000 to 134.000,114.000 size 46.000 x 46.000 mm
+pos J1 130.9000 85.6500 90.0
+pos J2 117.0000 110.6500 0.0
+pos J3 130.0000 96.9000 90.0
+pos J4 109.0000 72.2500 180.0
+pos U1 112.2500 89.5000 0.0
+pos U2 111.0000 101.5000 0.0
+pos U5 101.7500 98.2000 90.0
+pos L1 97.7250 97.0000 -90.0
+pos H1 95.7500 75.7500 0.0
+pos H2 126.2500 75.7500 0.0
+pos H3 95.7500 106.2500 0.0
+pos H4 126.2500 106.2500 0.0
+distance U2-U1 12.0649
+distance U2-L1 14.0170
+distance U2-U5 9.8210
+hole H1 from center -15.2500 -15.2500
+hole H2 from center 15.2500 -15.2500
+hole H3 from center -15.2500 15.2500
+hole H4 from center 15.2500 15.2500
+back_silk_past_edge 0
+courtyard_past_edge 1
+PLACEMENT J1 layer 31 2 points (135.075,80.335) (135.075,90.965)

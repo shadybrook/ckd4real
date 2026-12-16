@@ -1,0 +1,130 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-09T14:38:11",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/3539d9b8-7360-5763-a270-8f959f0c4b5a",
+            "violations": [
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U2 Pin 9 [INT2_FSYNC_CLKIN, Bidirectional, Line]",
+                            "pos": {
+                                "x": 185.42,
+                                "y": 68.58
+                            },
+                            "uuid": "2fde9bd4-d0c6-5124-aaeb-cde2bc45091a"
+                        },
+                        {
+                            "description": "Symbol #FLG001 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 430.53,
+                                "y": 201.93
+                            },
+                            "uuid": "6ab980ac-d7a2-5598-ab06-c427f13eb92d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U3 Pin 5 [SDO/SA0, Bidirectional, Line]",
+                            "pos": {
+                                "x": 227.33,
+                                "y": 64.77
+                            },
+                            "uuid": "0049e43e-603b-5661-b79c-e98a768edd0b"
+                        },
+                        {
+                            "description": "Symbol #FLG001 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 430.53,
+                                "y": 201.93
+                            },
+                            "uuid": "6ab980ac-d7a2-5598-ab06-c427f13eb92d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U4 Pin 3 [~{WP}/IO_{2}, Bidirectional, Line]",
+                            "pos": {
+                                "x": 297.18,
+                                "y": 67.31
+                            },
+                            "uuid": "31197129-4e3f-5eba-a314-ce2f724b8961"
+                        },
+                        {
+                            "description": "Symbol U5 Pin 1 [OUT, Power output, Line]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 218.44
+                            },
+                            "uuid": "81c67cdb-dcb5-519b-9d72-786cd7154888"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U4 Pin 7 [~{HOLD}/~{RESET}/IO_{3}, Bidirectional, Line]",
+                            "pos": {
+                                "x": 297.18,
+                                "y": 69.85
+                            },
+                            "uuid": "f8ac3701-e927-5928-8b00-1e78eff7c647"
+                        },
+                        {
+                            "description": "Symbol U5 Pin 1 [OUT, Power output, Line]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 218.44
+                            },
+                            "uuid": "81c67cdb-dcb5-519b-9d72-786cd7154888"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                }
+            ]
+        }
+    ],
+    "source": "Quad-FC-RevB.kicad_sch"
+}

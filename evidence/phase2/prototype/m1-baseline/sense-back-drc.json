@@ -1,0 +1,2900 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-10T13:58:31",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "Pad missing net given by schematic (unconnected-(D20-K2-Pad2))",
+            "items": [
+                {
+                    "description": "Pad 2 [<no net>] of D20 on B.Cu",
+                    "pos": {
+                        "x": 90.8375,
+                        "y": 76.0
+                    },
+                    "uuid": "0f6a05f1-2acc-497b-b843-f5c0a20ee95e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(D20-K4-Pad5))",
+            "items": [
+                {
+                    "description": "Pad 5 [<no net>] of D20 on B.Cu",
+                    "pos": {
+                        "x": 89.1625,
+                        "y": 76.0
+                    },
+                    "uuid": "3f47dd88-221e-4fb6-9913-a00081a6ec99"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Missing footprint D21 (PESD30VL1BLS-QYL)",
+            "items": [],
+            "severity": "warning",
+            "type": "missing_footprint"
+        },
+        {
+            "description": "Missing footprint D22 (PESD30VL1BLS-QYL)",
+            "items": [],
+            "severity": "warning",
+            "type": "missing_footprint"
+        },
+        {
+            "description": "Missing footprint R58 (1k 1%)",
+            "items": [],
+            "severity": "warning",
+            "type": "missing_footprint"
+        }
+    ],
+    "source": "Quad-FC-RevB.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C45 on B.Cu",
+                    "pos": {
+                        "x": 89.225,
+                        "y": 83.5
+                    },
+                    "uuid": "e978263a-a5b2-453d-8863-373d85e781f5"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.768944,
+                        "y": 81.978349
+                    },
+                    "uuid": "7702d1d9-d9a4-4c87-9b0d-eb40dca55d80"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R47 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 82.375
+                    },
+                    "uuid": "94d67d9c-2132-40f9-b6d5-0527f4ed5cf7"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 97.0,
+                        "y": 80.975
+                    },
+                    "uuid": "8715c793-6d24-484f-a0ff-9a09a1570197"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R50 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 76.575
+                    },
+                    "uuid": "12d4d33e-576c-4572-be8e-e69b22d776f9"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 100.388,
+                        "y": 77.6
+                    },
+                    "uuid": "9429b235-5e90-42b4-b2af-cdadbe202b3f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R56 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 85.375
+                    },
+                    "uuid": "f5edf83f-57fe-4f42-92b1-b71662ccf9dd"
+                },
+                {
+                    "description": "Track [GND] on F.Cu, length 0.9491 mm",
+                    "pos": {
+                        "x": 98.8274,
+                        "y": 84.7976
+                    },
+                    "uuid": "edf206ac-07b8-4f65-b979-5fbdf680b34e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 2.0860 mm",
+                    "pos": {
+                        "x": 100.825,
+                        "y": 83.95
+                    },
+                    "uuid": "ea81f2ef-5ca5-4dcc-a187-d9e3635c5d9a"
+                },
+                {
+                    "description": "Pad 2 [GND] of C46 on B.Cu",
+                    "pos": {
+                        "x": 101.625,
+                        "y": 81.2
+                    },
+                    "uuid": "5e5532b4-5564-42b6-b01b-08c40debaa35"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 2.5750 mm",
+                    "pos": {
+                        "x": 102.0,
+                        "y": 88.0
+                    },
+                    "uuid": "9194efb9-2f96-4cc7-974a-8027819d4eef"
+                },
+                {
+                    "description": "Pad 2 [GND] of R55 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 86.675
+                    },
+                    "uuid": "44f729f3-acf9-4d0b-90ee-7b6178f82e46"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C47 on B.Cu",
+                    "pos": {
+                        "x": 104.825,
+                        "y": 81.2
+                    },
+                    "uuid": "09a98150-7bbe-46ed-9e15-80a316489b7d"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 106.75,
+                        "y": 80.8208
+                    },
+                    "uuid": "8a56e205-b48f-484b-a384-ca7896a77296"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R54 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 83.675
+                    },
+                    "uuid": "fef15689-de56-4483-9f05-208eb541d7bf"
+                },
+                {
+                    "description": "Track [GND] on F.Cu, length 1.0042 mm",
+                    "pos": {
+                        "x": 106.75,
+                        "y": 81.825
+                    },
+                    "uuid": "ab91d074-7ca7-4a30-b789-1e68e53326db"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VDD] of D20 on B.Cu",
+                    "pos": {
+                        "x": 90.8375,
+                        "y": 75.35
+                    },
+                    "uuid": "81b738bc-c694-41c7-8ab6-aec7a64cecbb"
+                },
+                {
+                    "description": "Pad 4 [VDD] of D20 on B.Cu",
+                    "pos": {
+                        "x": 89.1625,
+                        "y": 76.65
+                    },
+                    "uuid": "838b6e6b-c556-4923-b51e-b924f021aaaa"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [VDD] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 93.375,
+                        "y": 81.0
+                    },
+                    "uuid": "bfa3c49e-0738-4d89-8ebf-46ff4c20c050"
+                },
+                {
+                    "description": "Pad 1 [VDD] of C45 on B.Cu",
+                    "pos": {
+                        "x": 90.775,
+                        "y": 83.5
+                    },
+                    "uuid": "6d025dc9-9291-4dc1-afeb-bda13eda64f9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [VDD] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 93.375,
+                        "y": 81.0
+                    },
+                    "uuid": "bfa3c49e-0738-4d89-8ebf-46ff4c20c050"
+                },
+                {
+                    "description": "Pad 4 [VDD] of D20 on B.Cu",
+                    "pos": {
+                        "x": 89.1625,
+                        "y": 76.65
+                    },
+                    "uuid": "838b6e6b-c556-4923-b51e-b924f021aaaa"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VDD] of R57 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 90.025
+                    },
+                    "uuid": "e4a446c8-3fb0-4223-bb13-f6ae4f22bed9"
+                },
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.025,
+                        "y": 85.65
+                    },
+                    "uuid": "5b91aebb-90c4-4ed6-b859-81a529d567fe"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [ESC_CURR_IN] of TP11 on F.Cu",
+                    "pos": {
+                        "x": 90.6,
+                        "y": 91.1
+                    },
+                    "uuid": "df603db9-b567-50b0-85b0-c04890efb2a8"
+                },
+                {
+                    "description": "Pad 1 [ESC_CURR_IN] of R49 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 75.325
+                    },
+                    "uuid": "2214253f-928f-4671-a01c-4be116128715"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [SENSE_EN] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 91.625,
+                        "y": 80.0
+                    },
+                    "uuid": "cca6af40-8821-4957-a87c-9de9813a18de"
+                },
+                {
+                    "description": "Track [SENSE_EN] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 91.625,
+                        "y": 80.5
+                    },
+                    "uuid": "970afac0-c93f-44cc-8ee7-d6d035c38205"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [SENSE_EN] of R56 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 87.025
+                    },
+                    "uuid": "3af0ab7d-5620-4928-adce-c28d9f2e3558"
+                },
+                {
+                    "description": "Pad 4 [SENSE_EN] of U1 on F.Cu",
+                    "pos": {
+                        "x": 104.575,
+                        "y": 85.0
+                    },
+                    "uuid": "77fa58b6-d1da-502b-b258-16527fe2bc37"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [SENSE_EN] of R56 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 87.025
+                    },
+                    "uuid": "3af0ab7d-5620-4928-adce-c28d9f2e3558"
+                },
+                {
+                    "description": "Track [SENSE_EN] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 91.625,
+                        "y": 80.5
+                    },
+                    "uuid": "970afac0-c93f-44cc-8ee7-d6d035c38205"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [SENSE_FAULT_N] of R57 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 88.375
+                    },
+                    "uuid": "e4b9bc0d-dd47-404f-9a7e-fa1d7ca0b3e3"
+                },
+                {
+                    "description": "Track [SENSE_FAULT_N] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 93.375,
+                        "y": 80.0
+                    },
+                    "uuid": "144c7739-6e7b-4a79-b155-8cd2f5e09a1a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [SENSE_FAULT_N] of R57 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 88.375
+                    },
+                    "uuid": "e4b9bc0d-dd47-404f-9a7e-fa1d7ca0b3e3"
+                },
+                {
+                    "description": "Pad 5 [SENSE_FAULT_N] of U1 on F.Cu",
+                    "pos": {
+                        "x": 104.575,
+                        "y": 85.5
+                    },
+                    "uuid": "af2baefa-f825-5202-8018-a32d420eca76"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [VMON_ADC] of R52 on B.Cu",
+                    "pos": {
+                        "x": 101.575,
+                        "y": 84.5
+                    },
+                    "uuid": "fd40e6b0-7e3c-4872-812c-b2859f17c552"
+                },
+                {
+                    "description": "Pad 1 [VMON_ADC] of R54 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 85.325
+                    },
+                    "uuid": "5e117013-36b7-4af9-8ecc-84cab01abbf5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VMON_ADC] of C46 on B.Cu",
+                    "pos": {
+                        "x": 103.175,
+                        "y": 81.2
+                    },
+                    "uuid": "4478bfe1-abd5-4489-9522-cf06ab068fcd"
+                },
+                {
+                    "description": "Pad 2 [VMON_ADC] of R52 on B.Cu",
+                    "pos": {
+                        "x": 101.575,
+                        "y": 84.5
+                    },
+                    "uuid": "fd40e6b0-7e3c-4872-812c-b2859f17c552"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 15 [VMON_ADC] of U1 on F.Cu",
+                    "pos": {
+                        "x": 104.575,
+                        "y": 90.5
+                    },
+                    "uuid": "cb4dd733-b3b5-590a-b143-28bbbb2f7c47"
+                },
+                {
+                    "description": "Pad 1 [VMON_ADC] of R54 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 85.325
+                    },
+                    "uuid": "5e117013-36b7-4af9-8ecc-84cab01abbf5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 16 [IMON_ADC] of U1 on F.Cu",
+                    "pos": {
+                        "x": 104.575,
+                        "y": 91.0
+                    },
+                    "uuid": "4f94534f-568a-5889-bfe5-34a58ede0a10"
+                },
+                {
+                    "description": "Pad 1 [IMON_ADC] of R55 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 88.325
+                    },
+                    "uuid": "0fc8c04c-2c2c-4b14-9b59-2a461d7e40c8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [IMON_ADC] of R55 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 88.325
+                    },
+                    "uuid": "0fc8c04c-2c2c-4b14-9b59-2a461d7e40c8"
+                },
+                {
+                    "description": "Pad 2 [IMON_ADC] of R53 on B.Cu",
+                    "pos": {
+                        "x": 101.575,
+                        "y": 87.5
+                    },
+                    "uuid": "6367ce9d-fc02-4b0f-8bc1-59051f6fb2b5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [IMON_ADC] of R55 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 88.325
+                    },
+                    "uuid": "0fc8c04c-2c2c-4b14-9b59-2a461d7e40c8"
+                },
+                {
+                    "description": "Pad 1 [IMON_ADC] of C47 on B.Cu",
+                    "pos": {
+                        "x": 106.375,
+                        "y": 81.2
+                    },
+                    "uuid": "8a89ce76-07b9-45fd-9af8-7b42644bd409"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_SENSE_IN] of TP10 on F.Cu",
+                    "pos": {
+                        "x": 94.0,
+                        "y": 88.75
+                    },
+                    "uuid": "d7337ab0-4229-54e6-b226-f21818e05f4e"
+                },
+                {
+                    "description": "Pad 1 [VBAT_SENSE_IN] of R45 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 75.325
+                    },
+                    "uuid": "428b806a-8654-4d39-978b-f6f8b66b5d25"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [VBAT_DIV_MID] of R45 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 73.675
+                    },
+                    "uuid": "fc722475-3571-4f55-891a-55ef064304b3"
+                },
+                {
+                    "description": "Pad 1 [VBAT_DIV_MID] of R46 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 78.225
+                    },
+                    "uuid": "888f9d26-c69a-4f84-8b13-698d33e1a230"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [IMON_SW] of R53 on B.Cu",
+                    "pos": {
+                        "x": 103.225,
+                        "y": 87.5
+                    },
+                    "uuid": "502c030c-5bc1-439e-9163-23d02cf804d5"
+                },
+                {
+                    "description": "Track [IMON_SW] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 91.625,
+                        "y": 79.5
+                    },
+                    "uuid": "7d75713d-8e42-4f8c-825c-5b1f8885fa40"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [VBAT_BIAS] of D20 on B.Cu",
+                    "pos": {
+                        "x": 89.1625,
+                        "y": 75.35
+                    },
+                    "uuid": "82c2e3e9-c382-46d9-86df-f79634adeef8"
+                },
+                {
+                    "description": "Pad 1 [VBAT_BIAS] of R48 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 84.025
+                    },
+                    "uuid": "ce4fa9fc-bd13-4a0a-acb0-1099702fc6b6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [VBAT_PRE] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 93.375,
+                        "y": 79.0
+                    },
+                    "uuid": "dda74ee0-c1ef-4ce7-a597-c744a3965a08"
+                },
+                {
+                    "description": "Pad 1 [VBAT_PRE] of R47 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 84.025
+                    },
+                    "uuid": "244c7a66-8d81-4bfc-b6fe-d11de16c9a0b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [VBAT_PRE] of R46 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 76.575
+                    },
+                    "uuid": "e0115798-a1b9-4494-9d2e-b07cffb2de71"
+                },
+                {
+                    "description": "Via [VBAT_PRE] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.231055,
+                        "y": 78.02165
+                    },
+                    "uuid": "85313f61-e407-4ff3-b1c2-0e0b11249fb2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_PRE] of R47 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 84.025
+                    },
+                    "uuid": "244c7a66-8d81-4bfc-b6fe-d11de16c9a0b"
+                },
+                {
+                    "description": "Pad 2 [VBAT_PRE] of R48 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 82.375
+                    },
+                    "uuid": "6a01ebf2-9d75-4c9a-a728-54b37e879e29"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [IMON_PRE] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 93.375,
+                        "y": 79.5
+                    },
+                    "uuid": "8184408a-a288-4932-9836-c279d5294d8e"
+                },
+                {
+                    "description": "Pad 2 [IMON_PRE] of R51 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 85.375
+                    },
+                    "uuid": "0608b86c-dbda-49cd-a4e3-c84d37fc7304"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [IMON_PRE] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 93.375,
+                        "y": 79.5
+                    },
+                    "uuid": "8184408a-a288-4932-9836-c279d5294d8e"
+                },
+                {
+                    "description": "Pad 1 [IMON_PRE] of R50 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 78.225
+                    },
+                    "uuid": "cf2481b5-d3f3-489f-8656-b5cbb3212e83"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [IMON_PRE] of R50 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 78.225
+                    },
+                    "uuid": "cf2481b5-d3f3-489f-8656-b5cbb3212e83"
+                },
+                {
+                    "description": "Pad 2 [IMON_PRE] of R49 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 73.675
+                    },
+                    "uuid": "9e944e53-06e0-490d-9dfb-341dc3412611"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [VMON_SW] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 91.625,
+                        "y": 79.0
+                    },
+                    "uuid": "1a0b6e50-fd02-4ff8-92e7-a1e24673452e"
+                },
+                {
+                    "description": "Pad 1 [VMON_SW] of R52 on B.Cu",
+                    "pos": {
+                        "x": 103.225,
+                        "y": 84.5
+                    },
+                    "uuid": "fd768da6-8089-467d-9804-b4c6868ce5d9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [IMON_BIAS] of D20 on B.Cu",
+                    "pos": {
+                        "x": 90.8375,
+                        "y": 76.65
+                    },
+                    "uuid": "64070935-4d84-4f03-94bd-5ac0a0ded882"
+                },
+                {
+                    "description": "Pad 1 [IMON_BIAS] of R51 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 87.025
+                    },
+                    "uuid": "1f6cecd4-a6ba-475a-bb07-36e92a1cbb8e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Items shorting two nets (nets VMON_ADC and VDD)",
+            "items": [
+                {
+                    "description": "Pad 1 [VMON_ADC] of R54 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 85.325
+                    },
+                    "uuid": "5e117013-36b7-4af9-8ecc-84cab01abbf5"
+                },
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 105.5813,
+                        "y": 86.0
+                    },
+                    "uuid": "faa1933b-a5f9-410a-ae9b-a67f0e98f022"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets IMON_SW and BUZ_5V)",
+            "items": [
+                {
+                    "description": "Via [IMON_SW] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.496283,
+                        "y": 78.855019
+                    },
+                    "uuid": "7e799d05-c739-4d15-ba38-a14e686d2584"
+                },
+                {
+                    "description": "Track [BUZ_5V] on F.Cu, length 1.1779 mm",
+                    "pos": {
+                        "x": 90.25,
+                        "y": 79.0733
+                    },
+                    "uuid": "e563b532-7392-4ef5-9bee-1a40aeb437cb"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets BARO_SDA and IMON_PRE)",
+            "items": [
+                {
+                    "description": "Via [BARO_SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 99.8103,
+                        "y": 78.0105
+                    },
+                    "uuid": "427733e1-cb7e-4ea6-a9cb-00be97a849f2"
+                },
+                {
+                    "description": "Pad 1 [IMON_PRE] of R50 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 78.225
+                    },
+                    "uuid": "cf2481b5-d3f3-489f-8656-b5cbb3212e83"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0466 mm)",
+            "items": [
+                {
+                    "description": "Via [VMON_SW] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.768944,
+                        "y": 78.02165
+                    },
+                    "uuid": "311fc5e0-52d9-4d39-94d6-e340ed46f9df"
+                },
+                {
+                    "description": "Pad 2 [BUZ_SW] of D2 on F.Cu",
+                    "pos": {
+                        "x": 90.25,
+                        "y": 77.1
+                    },
+                    "uuid": "6736465e-6d16-503d-adc7-83a144f94a5c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0992 mm)",
+            "items": [
+                {
+                    "description": "Pad 10 [VMON_SW] of U20 on B.Cu",
+                    "pos": {
+                        "x": 91.625,
+                        "y": 79.0
+                    },
+                    "uuid": "333944b1-17b1-451b-981b-de50e2fd31a2"
+                },
+                {
+                    "description": "Track [IMON_SW] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 91.625,
+                        "y": 79.5
+                    },
+                    "uuid": "7d75713d-8e42-4f8c-825c-5b1f8885fa40"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.1022 mm)",
+            "items": [
+                {
+                    "description": "Track [BARO_SDA] on B.Cu, length 2.1374 mm",
+                    "pos": {
+                        "x": 101.3217,
+                        "y": 80.1092
+                    },
+                    "uuid": "6438e432-7af3-4810-a675-e86fefba1659"
+                },
+                {
+                    "description": "Pad 1 [IMON_PRE] of R50 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 78.225
+                    },
+                    "uuid": "cf2481b5-d3f3-489f-8656-b5cbb3212e83"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0603 mm)",
+            "items": [
+                {
+                    "description": "Track [BARO_SDA] on B.Cu, length 0.5873 mm",
+                    "pos": {
+                        "x": 99.8103,
+                        "y": 78.5978
+                    },
+                    "uuid": "5adcda24-ebb6-46d5-9aa3-bfd0971f5d6c"
+                },
+                {
+                    "description": "Pad 1 [IMON_PRE] of R50 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 78.225
+                    },
+                    "uuid": "cf2481b5-d3f3-489f-8656-b5cbb3212e83"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0992 mm)",
+            "items": [
+                {
+                    "description": "Track [IMON_PRE] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 93.375,
+                        "y": 79.5
+                    },
+                    "uuid": "8184408a-a288-4932-9836-c279d5294d8e"
+                },
+                {
+                    "description": "Pad 1 [VBAT_PRE] of U20 on B.Cu",
+                    "pos": {
+                        "x": 93.375,
+                        "y": 79.0
+                    },
+                    "uuid": "eb5dcb8d-5c85-4a0e-9be9-537d830c02ef"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets NRST and VDD)",
+            "items": [
+                {
+                    "description": "Track [NRST] on B.Cu, length 5.5887 mm",
+                    "pos": {
+                        "x": 95.4561,
+                        "y": 89.5982
+                    },
+                    "uuid": "39d6be30-e390-44a0-9f10-25a159c64fb6"
+                },
+                {
+                    "description": "Pad 1 [VDD] of R57 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 90.025
+                    },
+                    "uuid": "e4a446c8-3fb0-4223-bb13-f6ae4f22bed9"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0920 mm)",
+            "items": [
+                {
+                    "description": "Track [HSE_OUT] on B.Cu, length 2.6832 mm",
+                    "pos": {
+                        "x": 104.8171,
+                        "y": 87.0239
+                    },
+                    "uuid": "1b1f830e-38f4-4751-8ef0-d0f0a8b4416a"
+                },
+                {
+                    "description": "Pad 1 [VMON_SW] of R52 on B.Cu",
+                    "pos": {
+                        "x": 103.225,
+                        "y": 84.5
+                    },
+                    "uuid": "fd768da6-8089-467d-9804-b4c6868ce5d9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0920 mm)",
+            "items": [
+                {
+                    "description": "Track [HSE_OUT] on B.Cu, length 2.1290 mm",
+                    "pos": {
+                        "x": 102.9198,
+                        "y": 85.1266
+                    },
+                    "uuid": "4e24e42a-8817-4d12-a93b-c9496be2ce3e"
+                },
+                {
+                    "description": "Pad 1 [VMON_SW] of R52 on B.Cu",
+                    "pos": {
+                        "x": 103.225,
+                        "y": 84.5
+                    },
+                    "uuid": "fd768da6-8089-467d-9804-b4c6868ce5d9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0821 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [IMON_ADC] of R55 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 88.325
+                    },
+                    "uuid": "0fc8c04c-2c2c-4b14-9b59-2a461d7e40c8"
+                },
+                {
+                    "description": "Track [HSE_OUT] on B.Cu, length 1.2087 mm",
+                    "pos": {
+                        "x": 105.6718,
+                        "y": 89.3768
+                    },
+                    "uuid": "7f98fe19-8d71-4ba8-98e4-fa613785cc87"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0992 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [GND] of U20 on B.Cu",
+                    "pos": {
+                        "x": 91.625,
+                        "y": 81.0
+                    },
+                    "uuid": "625c68b5-0732-45c9-9428-4b11246efd39"
+                },
+                {
+                    "description": "Track [SENSE_EN] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 91.625,
+                        "y": 80.5
+                    },
+                    "uuid": "970afac0-c93f-44cc-8ee7-d6d035c38205"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.1438 mm)",
+            "items": [
+                {
+                    "description": "Via [SENSE_FAULT_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.675,
+                        "y": 80.0
+                    },
+                    "uuid": "699a3911-8f15-4929-b3e2-8dc2158ecfed"
+                },
+                {
+                    "description": "Track [BUZ_SW] on F.Cu, length 5.8135 mm",
+                    "pos": {
+                        "x": 91.0767,
+                        "y": 77.1
+                    },
+                    "uuid": "71d4b7f5-565e-4ea0-ad03-f6192ae4e80c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets SENSE_EN and BUZ_5V)",
+            "items": [
+                {
+                    "description": "Via [SENSE_EN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.325,
+                        "y": 80.0
+                    },
+                    "uuid": "4f875620-1f84-48e5-a30f-78aa9f78ae20"
+                },
+                {
+                    "description": "Track [BUZ_5V] on F.Cu, length 0.8267 mm",
+                    "pos": {
+                        "x": 90.25,
+                        "y": 79.9
+                    },
+                    "uuid": "8679c365-6302-441f-8bc0-9d2f6e153108"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets VBAT_PRE and BEEP)",
+            "items": [
+                {
+                    "description": "Pad 2 [VBAT_PRE] of R48 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 82.375
+                    },
+                    "uuid": "6a01ebf2-9d75-4c9a-a728-54b37e879e29"
+                },
+                {
+                    "description": "Track [BEEP] on B.Cu, length 2.2245 mm",
+                    "pos": {
+                        "x": 100.323,
+                        "y": 83.4229
+                    },
+                    "uuid": "de4da3ec-7f74-4819-8cf7-677ac70081d6"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets VBAT_PRE and BEEP)",
+            "items": [
+                {
+                    "description": "Pad 2 [VBAT_PRE] of R48 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 82.375
+                    },
+                    "uuid": "6a01ebf2-9d75-4c9a-a728-54b37e879e29"
+                },
+                {
+                    "description": "Via [BEEP] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 98.75,
+                        "y": 81.85
+                    },
+                    "uuid": "d9a98d74-f7d7-4140-8b96-063449ea7412"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets VDDA and IMON_ADC)",
+            "items": [
+                {
+                    "description": "Track [VDDA] on B.Cu, length 4.6980 mm",
+                    "pos": {
+                        "x": 102.675,
+                        "y": 86.078
+                    },
+                    "uuid": "1ad79171-4090-4a09-8d56-75ec14ad14f6"
+                },
+                {
+                    "description": "Pad 2 [IMON_ADC] of R53 on B.Cu",
+                    "pos": {
+                        "x": 101.575,
+                        "y": 87.5
+                    },
+                    "uuid": "6367ce9d-fc02-4b0f-8bc1-59051f6fb2b5"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets VDD and VDDA)",
+            "items": [
+                {
+                    "description": "Pad 1 [VDD] of R57 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 90.025
+                    },
+                    "uuid": "e4a446c8-3fb0-4223-bb13-f6ae4f22bed9"
+                },
+                {
+                    "description": "Via [VDDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 96.05,
+                        "y": 89.4
+                    },
+                    "uuid": "f540d474-47de-4079-9d65-373c802912ac"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets BUZ_SW and VDD)",
+            "items": [
+                {
+                    "description": "Pad 3 [BUZ_SW] of Q3 on F.Cu",
+                    "pos": {
+                        "x": 95.1875,
+                        "y": 82.0
+                    },
+                    "uuid": "1b6abaf5-8d83-5315-9efd-394cb3b0f47b"
+                },
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.231055,
+                        "y": 81.978349
+                    },
+                    "uuid": "f496497e-0b4b-4dfb-98da-6b58eb463606"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0500 mm)",
+            "items": [
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 97.0,
+                        "y": 82.525
+                    },
+                    "uuid": "91d0608f-13c2-4a29-97a6-5d2e8902d73f"
+                },
+                {
+                    "description": "Pad 2 [GND] of R47 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 82.375
+                    },
+                    "uuid": "94d67d9c-2132-40f9-b6d5-0527f4ed5cf7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets IMON_ADC and VDD)",
+            "items": [
+                {
+                    "description": "Pad 1 [IMON_ADC] of R55 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 88.325
+                    },
+                    "uuid": "0fc8c04c-2c2c-4b14-9b59-2a461d7e40c8"
+                },
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 105.5893,
+                        "y": 88.5004
+                    },
+                    "uuid": "7d015fa0-fc52-449d-af9a-1f11498e3ec4"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets VDD and IMON_ADC)",
+            "items": [
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 106.1729,
+                        "y": 81.9021
+                    },
+                    "uuid": "709334f1-9de9-4ba7-82c5-7516c4057184"
+                },
+                {
+                    "description": "Pad 1 [IMON_ADC] of C47 on B.Cu",
+                    "pos": {
+                        "x": 106.375,
+                        "y": 81.2
+                    },
+                    "uuid": "8a89ce76-07b9-45fd-9af8-7b42644bd409"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0870 mm)",
+            "items": [
+                {
+                    "description": "Track [BUZ_SW] on F.Cu, length 5.8135 mm",
+                    "pos": {
+                        "x": 91.0767,
+                        "y": 77.1
+                    },
+                    "uuid": "71d4b7f5-565e-4ea0-ad03-f6192ae4e80c"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.503716,
+                        "y": 81.14498
+                    },
+                    "uuid": "7c18b1e9-6aa2-43e2-b344-7f718b631276"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets VMON_ADC and ACC_PG)",
+            "items": [
+                {
+                    "description": "Pad 1 [VMON_ADC] of C46 on B.Cu",
+                    "pos": {
+                        "x": 103.175,
+                        "y": 81.2
+                    },
+                    "uuid": "4478bfe1-abd5-4489-9522-cf06ab068fcd"
+                },
+                {
+                    "description": "Track [ACC_PG] on B.Cu, length 5.5741 mm",
+                    "pos": {
+                        "x": 98.5135,
+                        "y": 81.3014
+                    },
+                    "uuid": "877a3995-a086-4837-bf27-247080502b46"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets IMON_PRE and ACC_PG)",
+            "items": [
+                {
+                    "description": "Pad 2 [IMON_PRE] of R51 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 85.375
+                    },
+                    "uuid": "0608b86c-dbda-49cd-a4e3-c84d37fc7304"
+                },
+                {
+                    "description": "Track [ACC_PG] on B.Cu, length 12.0033 mm",
+                    "pos": {
+                        "x": 89.65,
+                        "y": 91.9131
+                    },
+                    "uuid": "a3f4c96f-9551-46a0-98e9-1b6a94691f84"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets ACC_PG and GND)",
+            "items": [
+                {
+                    "description": "Track [ACC_PG] on B.Cu, length 2.7115 mm",
+                    "pos": {
+                        "x": 104.0876,
+                        "y": 82.4988
+                    },
+                    "uuid": "3cc6c4d3-f16b-4faf-a376-a8dcf127318f"
+                },
+                {
+                    "description": "Pad 2 [GND] of R54 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 83.675
+                    },
+                    "uuid": "fef15689-de56-4483-9f05-208eb541d7bf"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0815 mm)",
+            "items": [
+                {
+                    "description": "Via [ACC_PG] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 106.0049,
+                        "y": 84.4161
+                    },
+                    "uuid": "98f6322d-51b9-43b1-b316-c7a4e6b517f4"
+                },
+                {
+                    "description": "Pad 2 [GND] of R54 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 83.675
+                    },
+                    "uuid": "fef15689-de56-4483-9f05-208eb541d7bf"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0992 mm)",
+            "items": [
+                {
+                    "description": "Pad 5 [VDD] of U20 on B.Cu",
+                    "pos": {
+                        "x": 93.375,
+                        "y": 81.0
+                    },
+                    "uuid": "041df1e9-4777-4837-91b8-99d1463c3e74"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 93.375,
+                        "y": 80.5
+                    },
+                    "uuid": "1aa5d76c-4f97-4aa3-8b11-afc8f13ee35d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets IMON_ADC and GND)",
+            "items": [
+                {
+                    "description": "Pad 2 [IMON_ADC] of R53 on B.Cu",
+                    "pos": {
+                        "x": 101.575,
+                        "y": 87.5
+                    },
+                    "uuid": "6367ce9d-fc02-4b0f-8bc1-59051f6fb2b5"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.0,
+                        "y": 88.0
+                    },
+                    "uuid": "f5240c98-473d-47d9-ae0a-b7643a0dfc25"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.1270 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [VDD] of C45 on B.Cu",
+                    "pos": {
+                        "x": 90.775,
+                        "y": 83.5
+                    },
+                    "uuid": "6d025dc9-9291-4dc1-afeb-bda13eda64f9"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 91.575,
+                        "y": 83.0
+                    },
+                    "uuid": "f17fadce-34a5-41c8-a95c-e3c16ab0d3f6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.1399 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 100.825,
+                        "y": 83.95
+                    },
+                    "uuid": "96670019-e5c2-4649-8f3d-5bce3e5d97c6"
+                },
+                {
+                    "description": "Pad 2 [VMON_ADC] of R52 on B.Cu",
+                    "pos": {
+                        "x": 101.575,
+                        "y": 84.5
+                    },
+                    "uuid": "fd40e6b0-7e3c-4872-812c-b2859f17c552"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets GND and IMON_ADC)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 106.75,
+                        "y": 80.8208
+                    },
+                    "uuid": "8a56e205-b48f-484b-a384-ca7896a77296"
+                },
+                {
+                    "description": "Pad 1 [IMON_ADC] of C47 on B.Cu",
+                    "pos": {
+                        "x": 106.375,
+                        "y": 81.2
+                    },
+                    "uuid": "8a89ce76-07b9-45fd-9af8-7b42644bd409"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets GND and BUZ_GATE)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.768944,
+                        "y": 81.978349
+                    },
+                    "uuid": "7702d1d9-d9a4-4c87-9b0d-eb40dca55d80"
+                },
+                {
+                    "description": "Track [BUZ_GATE] on F.Cu, length 2.7577 mm",
+                    "pos": {
+                        "x": 91.875,
+                        "y": 81.05
+                    },
+                    "uuid": "de15a22b-86aa-41f3-8136-06a8db887b71"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0689 mm)",
+            "items": [
+                {
+                    "description": "Pad 3 [BUZ_SW] of Q3 on F.Cu",
+                    "pos": {
+                        "x": 95.1875,
+                        "y": 82.0
+                    },
+                    "uuid": "1b6abaf5-8d83-5315-9efd-394cb3b0f47b"
+                },
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.231055,
+                        "y": 81.978349
+                    },
+                    "uuid": "f496497e-0b4b-4dfb-98da-6b58eb463606"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0817 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_DIV_MID] of R46 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 78.225
+                    },
+                    "uuid": "888f9d26-c69a-4f84-8b13-698d33e1a230"
+                },
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1250 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [VMON_ADC] of R54 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 85.325
+                    },
+                    "uuid": "5e117013-36b7-4af9-8ecc-84cab01abbf5"
+                },
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 105.5813,
+                        "y": 86.0
+                    },
+                    "uuid": "faa1933b-a5f9-410a-ae9b-a67f0e98f022"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [IMON_PRE] of R50 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 78.225
+                    },
+                    "uuid": "cf2481b5-d3f3-489f-8656-b5cbb3212e83"
+                },
+                {
+                    "description": "Via [BARO_SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 99.8103,
+                        "y": 78.0105
+                    },
+                    "uuid": "427733e1-cb7e-4ea6-a9cb-00be97a849f2"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [VDD] of R57 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 90.025
+                    },
+                    "uuid": "e4a446c8-3fb0-4223-bb13-f6ae4f22bed9"
+                },
+                {
+                    "description": "Via [VDDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 96.05,
+                        "y": 89.4
+                    },
+                    "uuid": "f540d474-47de-4079-9d65-373c802912ac"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [IMON_ADC] of R55 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 88.325
+                    },
+                    "uuid": "0fc8c04c-2c2c-4b14-9b59-2a461d7e40c8"
+                },
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 105.5893,
+                        "y": 88.5004
+                    },
+                    "uuid": "7d015fa0-fc52-449d-af9a-1f11498e3ec4"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1250 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R55 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 86.675
+                    },
+                    "uuid": "44f729f3-acf9-4d0b-90ee-7b6178f82e46"
+                },
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 105.5813,
+                        "y": 86.0
+                    },
+                    "uuid": "faa1933b-a5f9-410a-ae9b-a67f0e98f022"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R47 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 82.375
+                    },
+                    "uuid": "94d67d9c-2132-40f9-b6d5-0527f4ed5cf7"
+                },
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 97.0,
+                        "y": 82.525
+                    },
+                    "uuid": "91d0608f-13c2-4a29-97a6-5d2e8902d73f"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0771 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [IMON_ADC] of C47 on B.Cu",
+                    "pos": {
+                        "x": 106.375,
+                        "y": 81.2
+                    },
+                    "uuid": "8a89ce76-07b9-45fd-9af8-7b42644bd409"
+                },
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 106.1729,
+                        "y": 81.9021
+                    },
+                    "uuid": "709334f1-9de9-4ba7-82c5-7516c4057184"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [IMON_ADC] of C47 on B.Cu",
+                    "pos": {
+                        "x": 106.375,
+                        "y": 81.2
+                    },
+                    "uuid": "8a89ce76-07b9-45fd-9af8-7b42644bd409"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 106.75,
+                        "y": 80.8208
+                    },
+                    "uuid": "8a56e205-b48f-484b-a384-ca7896a77296"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0191 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [VBAT_PRE] of R48 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 82.375
+                    },
+                    "uuid": "6a01ebf2-9d75-4c9a-a728-54b37e879e29"
+                },
+                {
+                    "description": "Via [BEEP] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 98.75,
+                        "y": 81.85
+                    },
+                    "uuid": "d9a98d74-f7d7-4140-8b96-063449ea7412"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_SENSE_IN] of R45 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 75.325
+                    },
+                    "uuid": "428b806a-8654-4d39-978b-f6f8b66b5d25"
+                },
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [IMON_ADC] of R53 on B.Cu",
+                    "pos": {
+                        "x": 101.575,
+                        "y": 87.5
+                    },
+                    "uuid": "6367ce9d-fc02-4b0f-8bc1-59051f6fb2b5"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.0,
+                        "y": 88.0
+                    },
+                    "uuid": "f5240c98-473d-47d9-ae0a-b7643a0dfc25"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [BUZ_5V] of D2 on F.Cu",
+                    "pos": {
+                        "x": 90.25,
+                        "y": 79.9
+                    },
+                    "uuid": "cc481981-38a0-56fe-bc10-b7cb01561c02"
+                },
+                {
+                    "description": "Via [SENSE_EN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.325,
+                        "y": 80.0
+                    },
+                    "uuid": "4f875620-1f84-48e5-a30f-78aa9f78ae20"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1716 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [BUZ_SW] of D2 on F.Cu",
+                    "pos": {
+                        "x": 90.25,
+                        "y": 77.1
+                    },
+                    "uuid": "6736465e-6d16-503d-adc7-83a144f94a5c"
+                },
+                {
+                    "description": "Via [VMON_SW] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.768944,
+                        "y": 78.02165
+                    },
+                    "uuid": "311fc5e0-52d9-4d39-94d6-e340ed46f9df"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [VBAT_DIV_MID] of R45 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 73.675
+                    },
+                    "uuid": "fc722475-3571-4f55-891a-55ef064304b3"
+                },
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [VBAT_PRE] of R46 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 76.575
+                    },
+                    "uuid": "e0115798-a1b9-4494-9d2e-b07cffb2de71"
+                },
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "items": [
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                },
+                {
+                    "description": "Footprint R45",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 74.5
+                    },
+                    "uuid": "25938c93-ea8f-47a4-9f60-028a6a655777"
+                }
+            ],
+            "severity": "error",
+            "type": "npth_inside_courtyard"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint R45",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 74.5
+                    },
+                    "uuid": "25938c93-ea8f-47a4-9f60-028a6a655777"
+                },
+                {
+                    "description": "Footprint R46",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 77.4
+                    },
+                    "uuid": "f3d237e0-9638-4b27-91cb-ac5c6b518019"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "items": [
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                },
+                {
+                    "description": "Footprint R46",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 77.4
+                    },
+                    "uuid": "f3d237e0-9638-4b27-91cb-ac5c6b518019"
+                }
+            ],
+            "severity": "error",
+            "type": "npth_inside_courtyard"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint R50",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 77.4
+                    },
+                    "uuid": "a33da506-2137-4f6f-97cb-0a9526d0cd71"
+                },
+                {
+                    "description": "Footprint R49",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 74.5
+                    },
+                    "uuid": "ee2597c9-5f83-4ea0-8ba7-201997688bdf"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                },
+                {
+                    "description": "Pad 1 [VBAT_SENSE_IN] of R45 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 75.325
+                    },
+                    "uuid": "428b806a-8654-4d39-978b-f6f8b66b5d25"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                },
+                {
+                    "description": "Pad 2 [VBAT_DIV_MID] of R45 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 73.675
+                    },
+                    "uuid": "fc722475-3571-4f55-891a-55ef064304b3"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                },
+                {
+                    "description": "Pad 2 [VBAT_PRE] of R46 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 76.575
+                    },
+                    "uuid": "e0115798-a1b9-4494-9d2e-b07cffb2de71"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [VDDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 96.05,
+                        "y": 89.4
+                    },
+                    "uuid": "f540d474-47de-4079-9d65-373c802912ac"
+                },
+                {
+                    "description": "Pad 1 [VDD] of R57 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 90.025
+                    },
+                    "uuid": "e4a446c8-3fb0-4223-bb13-f6ae4f22bed9"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [VDDA] on B.Cu, length 4.6980 mm",
+                    "pos": {
+                        "x": 102.675,
+                        "y": 86.078
+                    },
+                    "uuid": "1ad79171-4090-4a09-8d56-75ec14ad14f6"
+                },
+                {
+                    "description": "Pad 2 [IMON_ADC] of R53 on B.Cu",
+                    "pos": {
+                        "x": 101.575,
+                        "y": 87.5
+                    },
+                    "uuid": "6367ce9d-fc02-4b0f-8bc1-59051f6fb2b5"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.0,
+                        "y": 88.0
+                    },
+                    "uuid": "f5240c98-473d-47d9-ae0a-b7643a0dfc25"
+                },
+                {
+                    "description": "Pad 2 [IMON_ADC] of R53 on B.Cu",
+                    "pos": {
+                        "x": 101.575,
+                        "y": 87.5
+                    },
+                    "uuid": "6367ce9d-fc02-4b0f-8bc1-59051f6fb2b5"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 106.75,
+                        "y": 80.8208
+                    },
+                    "uuid": "8a56e205-b48f-484b-a384-ca7896a77296"
+                },
+                {
+                    "description": "Pad 1 [IMON_ADC] of C47 on B.Cu",
+                    "pos": {
+                        "x": 106.375,
+                        "y": 81.2
+                    },
+                    "uuid": "8a89ce76-07b9-45fd-9af8-7b42644bd409"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [ACC_PG] on B.Cu, length 2.7115 mm",
+                    "pos": {
+                        "x": 104.0876,
+                        "y": 82.4988
+                    },
+                    "uuid": "3cc6c4d3-f16b-4faf-a376-a8dcf127318f"
+                },
+                {
+                    "description": "Pad 2 [GND] of R54 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 83.675
+                    },
+                    "uuid": "fef15689-de56-4483-9f05-208eb541d7bf"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [ACC_PG] on B.Cu, length 5.5741 mm",
+                    "pos": {
+                        "x": 98.5135,
+                        "y": 81.3014
+                    },
+                    "uuid": "877a3995-a086-4837-bf27-247080502b46"
+                },
+                {
+                    "description": "Pad 1 [VMON_ADC] of C46 on B.Cu",
+                    "pos": {
+                        "x": 103.175,
+                        "y": 81.2
+                    },
+                    "uuid": "4478bfe1-abd5-4489-9522-cf06ab068fcd"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [ACC_PG] on B.Cu, length 5.5741 mm",
+                    "pos": {
+                        "x": 98.5135,
+                        "y": 81.3014
+                    },
+                    "uuid": "877a3995-a086-4837-bf27-247080502b46"
+                },
+                {
+                    "description": "Pad 2 [GND] of C46 on B.Cu",
+                    "pos": {
+                        "x": 101.625,
+                        "y": 81.2
+                    },
+                    "uuid": "5e5532b4-5564-42b6-b01b-08c40debaa35"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 106.1729,
+                        "y": 81.9021
+                    },
+                    "uuid": "709334f1-9de9-4ba7-82c5-7516c4057184"
+                },
+                {
+                    "description": "Pad 1 [IMON_ADC] of C47 on B.Cu",
+                    "pos": {
+                        "x": 106.375,
+                        "y": 81.2
+                    },
+                    "uuid": "8a89ce76-07b9-45fd-9af8-7b42644bd409"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [BARO_SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 99.8103,
+                        "y": 78.0105
+                    },
+                    "uuid": "427733e1-cb7e-4ea6-a9cb-00be97a849f2"
+                },
+                {
+                    "description": "Pad 1 [IMON_PRE] of R50 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 78.225
+                    },
+                    "uuid": "cf2481b5-d3f3-489f-8656-b5cbb3212e83"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [BEEP] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 98.75,
+                        "y": 81.85
+                    },
+                    "uuid": "d9a98d74-f7d7-4140-8b96-063449ea7412"
+                },
+                {
+                    "description": "Pad 2 [VBAT_PRE] of R48 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 82.375
+                    },
+                    "uuid": "6a01ebf2-9d75-4c9a-a728-54b37e879e29"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [ACC_PG] on B.Cu, length 12.0033 mm",
+                    "pos": {
+                        "x": 89.65,
+                        "y": 91.9131
+                    },
+                    "uuid": "a3f4c96f-9551-46a0-98e9-1b6a94691f84"
+                },
+                {
+                    "description": "Pad 2 [IMON_PRE] of R51 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 85.375
+                    },
+                    "uuid": "0608b86c-dbda-49cd-a4e3-c84d37fc7304"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 105.5893,
+                        "y": 88.5004
+                    },
+                    "uuid": "7d015fa0-fc52-449d-af9a-1f11498e3ec4"
+                },
+                {
+                    "description": "Pad 1 [IMON_ADC] of R55 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 88.325
+                    },
+                    "uuid": "0fc8c04c-2c2c-4b14-9b59-2a461d7e40c8"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [BEEP] on B.Cu, length 2.2245 mm",
+                    "pos": {
+                        "x": 100.323,
+                        "y": 83.4229
+                    },
+                    "uuid": "de4da3ec-7f74-4819-8cf7-677ac70081d6"
+                },
+                {
+                    "description": "Pad 2 [VBAT_PRE] of R48 on B.Cu",
+                    "pos": {
+                        "x": 99.2,
+                        "y": 82.375
+                    },
+                    "uuid": "6a01ebf2-9d75-4c9a-a728-54b37e879e29"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [SENSE_EN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.325,
+                        "y": 80.0
+                    },
+                    "uuid": "4f875620-1f84-48e5-a30f-78aa9f78ae20"
+                },
+                {
+                    "description": "Pad 1 [BUZ_5V] of D2 on F.Cu",
+                    "pos": {
+                        "x": 90.25,
+                        "y": 79.9
+                    },
+                    "uuid": "cc481981-38a0-56fe-bc10-b7cb01561c02"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [VDD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.231055,
+                        "y": 81.978349
+                    },
+                    "uuid": "f496497e-0b4b-4dfb-98da-6b58eb463606"
+                },
+                {
+                    "description": "Pad 3 [BUZ_SW] of Q3 on F.Cu",
+                    "pos": {
+                        "x": 95.1875,
+                        "y": 82.0
+                    },
+                    "uuid": "1b6abaf5-8d83-5315-9efd-394cb3b0f47b"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [NRST] on B.Cu, length 5.5887 mm",
+                    "pos": {
+                        "x": 95.4561,
+                        "y": 89.5982
+                    },
+                    "uuid": "39d6be30-e390-44a0-9f10-25a159c64fb6"
+                },
+                {
+                    "description": "Pad 1 [VDD] of R57 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 90.025
+                    },
+                    "uuid": "e4a446c8-3fb0-4223-bb13-f6ae4f22bed9"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [SENSE_EN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.496283,
+                        "y": 81.14498
+                    },
+                    "uuid": "530006a7-f659-49c3-9a3f-0ade1d3735be"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [SENSE_FAULT_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.675,
+                        "y": 80.0
+                    },
+                    "uuid": "699a3911-8f15-4929-b3e2-8dc2158ecfed"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [VBAT_PRE] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.231055,
+                        "y": 78.02165
+                    },
+                    "uuid": "85313f61-e407-4ff3-b1c2-0e0b11249fb2"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [IMON_PRE] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.503716,
+                        "y": 78.855019
+                    },
+                    "uuid": "7b00b0dc-839c-47a7-884d-df081b78214d"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [VMON_SW] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 90.768944,
+                        "y": 78.02165
+                    },
+                    "uuid": "311fc5e0-52d9-4d39-94d6-e340ed46f9df"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R53",
+                    "pos": {
+                        "x": 102.4,
+                        "y": 86.07
+                    },
+                    "uuid": "6a6afa3f-61b5-4564-bc99-12dd23e29ad2"
+                },
+                {
+                    "description": "Reference field of R56",
+                    "pos": {
+                        "x": 100.63,
+                        "y": 86.2
+                    },
+                    "uuid": "80d559da-4e56-4f03-b168-5df408989ded"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R52",
+                    "pos": {
+                        "x": 102.4,
+                        "y": 83.07
+                    },
+                    "uuid": "1a476102-b969-4c85-adb6-3e9178079a96"
+                },
+                {
+                    "description": "Reference field of R48",
+                    "pos": {
+                        "x": 100.63,
+                        "y": 83.2
+                    },
+                    "uuid": "c816e9c3-0fcc-4edf-8dd8-039e0460c791"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Polygon of D20 on B.Silkscreen",
+                    "pos": {
+                        "x": 91.18,
+                        "y": 74.91
+                    },
+                    "uuid": "23e7919b-109d-4061-a819-b4a1ec17f8e2"
+                },
+                {
+                    "description": "Reference field of D20",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 74.2
+                    },
+                    "uuid": "9567278a-4e13-442b-8e7d-e60fb47759a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R45",
+                    "pos": {
+                        "x": 97.63,
+                        "y": 74.5
+                    },
+                    "uuid": "05131ca1-fe33-46ec-a54e-b392bf5ed8ac"
+                },
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R46",
+                    "pos": {
+                        "x": 97.63,
+                        "y": 77.4
+                    },
+                    "uuid": "acb215db-f134-4ca1-96a5-dafeb925aaa9"
+                },
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R46 on B.Silkscreen",
+                    "pos": {
+                        "x": 95.6775,
+                        "y": 77.637258
+                    },
+                    "uuid": "2f3408bd-3a42-4f5f-a1ca-d21b34a80432"
+                },
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R46 on B.Silkscreen",
+                    "pos": {
+                        "x": 96.7225,
+                        "y": 77.637258
+                    },
+                    "uuid": "20b9ea0a-d23c-4e74-9abe-360bf19d8285"
+                },
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R45 on B.Silkscreen",
+                    "pos": {
+                        "x": 95.6775,
+                        "y": 74.737258
+                    },
+                    "uuid": "f36f66d7-1a6f-426f-a8f6-4820bf605c4c"
+                },
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R45 on B.Silkscreen",
+                    "pos": {
+                        "x": 96.7225,
+                        "y": 74.737258
+                    },
+                    "uuid": "69c10a07-3f7a-4e67-a5a0-4a1ac44b9f14"
+                },
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 75.75
+                    },
+                    "uuid": "b802eaf1-878c-568f-9abf-40b93b0909d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

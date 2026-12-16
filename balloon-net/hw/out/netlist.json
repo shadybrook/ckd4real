@@ -1,0 +1,1285 @@
+{
+ "board": {
+  "size": [
+   56.0,
+   40.0
+  ],
+  "name": "balloon-net-L1",
+  "corner_r": 2.0
+ },
+ "copper_layers": 4,
+ "plane_nets": {
+  "In1.Cu": "GND"
+ },
+ "power_nets": [
+  "VSYS",
+  "VSOL",
+  "VBAT",
+  "CUT1_N",
+  "CUT2_N"
+ ],
+ "rail_nets": [
+  "GNSS_VCC",
+  "+3V3"
+ ],
+ "pours_after": {
+  "F.Cu": "GND",
+  "B.Cu": "GND"
+ },
+ "nets": [
+  "+3V3",
+  "BOOT",
+  "CUT1_G",
+  "CUT1_N",
+  "CUT2_G",
+  "CUT2_N",
+  "DBG_RX",
+  "DBG_TX",
+  "DRV_SLEEP",
+  "GND",
+  "GNSS_BIAS",
+  "GNSS_EN_N",
+  "GNSS_RF",
+  "GNSS_RX",
+  "GNSS_TX",
+  "GNSS_VCC",
+  "GNSS_VRF",
+  "HALL",
+  "I2C_SCL",
+  "I2C_SDA",
+  "LORA_ANT",
+  "LORA_RF",
+  "M1_A",
+  "M1_B",
+  "M1_IN1",
+  "M1_IN2",
+  "M2_A",
+  "M2_B",
+  "M2_IN1",
+  "M2_IN2",
+  "NRST",
+  "Q2_G",
+  "SWCLK",
+  "SWDIO",
+  "VBAT",
+  "VBAT_SENSE",
+  "VSOL",
+  "VSOL_SENSE",
+  "VSYS"
+ ],
+ "parts": [
+  {
+   "ref": "U1",
+   "fp": "BalloonNet:Wio-E5",
+   "value": "Wio-E5",
+   "x": 12.5,
+   "y": 14.5,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3",
+    "2": "GND",
+    "3": "SWDIO",
+    "4": "SWCLK",
+    "5": "I2C_SCL",
+    "6": "I2C_SDA",
+    "7": "VSOL_SENSE",
+    "8": "VBAT_SENSE",
+    "9": "M2_IN2",
+    "10": "M1_IN2",
+    "11": "M2_IN1",
+    "12": "M1_IN1",
+    "13": "DRV_SLEEP",
+    "14": "GND",
+    "15": "LORA_RF",
+    "16": "GND",
+    "17": "NRST",
+    "18": "GNSS_TX",
+    "19": "GNSS_RX",
+    "20": "CUT1_G",
+    "21": "DBG_TX",
+    "22": "GND",
+    "23": "GNSS_EN_N",
+    "24": "BOOT",
+    "25": "HALL",
+    "26": "CUT2_G",
+    "27": "DBG_RX"
+   },
+   "mpn": "Wio-E5 (113020091)",
+   "lcsc": "C17574499",
+   "note": "WPC ETA India. Footprint drawn from datasheet fig.11 (1.25 mm pitch): VERIFY against Seeed's KiCad library",
+   "bom": true,
+   "mfr": "Seeed"
+  },
+  {
+   "ref": "C1",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "10uF",
+   "x": 7.0,
+   "y": 5.9,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "mpn": "CL10A106KP8NNNC",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "C2",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "x": 10.3,
+   "y": 5.9,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "mpn": "CC0603KRX7R9BB104",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Yageo"
+  },
+  {
+   "ref": "R13",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "10k",
+   "x": 20.0,
+   "y": 5.6,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3",
+    "2": "BOOT"
+   },
+   "mpn": "0603WAF1002T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "C18",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "x": 22.0,
+   "y": 15.5,
+   "rot": 90,
+   "pins": {
+    "1": "NRST",
+    "2": "GND"
+   },
+   "mpn": "CC0603KRX7R9BB104",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Yageo"
+  },
+  {
+   "ref": "R20",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "0R",
+   "x": 22.0,
+   "y": 19.3,
+   "rot": 0,
+   "pins": {
+    "1": "LORA_RF",
+    "2": "LORA_ANT"
+   },
+   "mpn": "0603WAF0000T5E",
+   "lcsc": "",
+   "note": "series element of the pi match; tune on the bench",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "C6",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "DNP",
+   "x": 21.0,
+   "y": 21.9,
+   "rot": 90,
+   "pins": {
+    "1": "LORA_RF",
+    "2": "GND"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "C7",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "DNP",
+   "x": 24.2,
+   "y": 21.9,
+   "rot": 90,
+   "pins": {
+    "1": "LORA_ANT",
+    "2": "GND"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "J2",
+   "fp": "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+   "value": "U.FL LoRa",
+   "x": 27.8,
+   "y": 19.5,
+   "rot": 0,
+   "pins": {
+    "1": "LORA_ANT",
+    "2": "GND"
+   },
+   "mpn": "U.FL-R-SMT-1(10)",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Hirose"
+  },
+  {
+   "ref": "U2",
+   "fp": "RF_GPS:ublox_MAX",
+   "value": "ATGM336H-5N31",
+   "x": 42.5,
+   "y": 13.5,
+   "rot": 0,
+   "pins": {
+    "1": "GND",
+    "2": "GNSS_TX",
+    "3": "GNSS_RX",
+    "6": "+3V3",
+    "7": "GNSS_VCC",
+    "8": "GNSS_VCC",
+    "10": "GND",
+    "11": "GNSS_RF",
+    "12": "GND",
+    "14": "GNSS_VRF"
+   },
+   "mpn": "ATGM336H-5N31",
+   "lcsc": "C90770",
+   "note": "pin map VERIFY against the ATGM336H datasheet (pin 6 V_BCKP kept on +3V3 for hot starts)",
+   "bom": true,
+   "mfr": "ZHONGKEWEI"
+  },
+  {
+   "ref": "C3",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "10uF",
+   "x": 34.6,
+   "y": 13.0,
+   "rot": 90,
+   "pins": {
+    "1": "GNSS_VCC",
+    "2": "GND"
+   },
+   "mpn": "CL10A106KP8NNNC",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "C4",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "x": 34.6,
+   "y": 16.6,
+   "rot": 90,
+   "pins": {
+    "1": "GNSS_VCC",
+    "2": "GND"
+   },
+   "mpn": "CC0603KRX7R9BB104",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Yageo"
+  },
+  {
+   "ref": "Q1",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "value": "AO3401A",
+   "x": 32.0,
+   "y": 9.0,
+   "rot": 0,
+   "pins": {
+    "1": "GNSS_EN_N",
+    "2": "+3V3",
+    "3": "GNSS_VCC"
+   },
+   "mpn": "AO3401A",
+   "lcsc": "",
+   "note": "GNSS power switch, low = on",
+   "bom": true,
+   "mfr": "AOS"
+  },
+  {
+   "ref": "R2",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "100k",
+   "x": 32.0,
+   "y": 12.6,
+   "rot": 90,
+   "pins": {
+    "1": "+3V3",
+    "2": "GNSS_EN_N"
+   },
+   "mpn": "0603WAF1003T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "R1",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "10R",
+   "x": 52.6,
+   "y": 19.2,
+   "rot": 90,
+   "pins": {
+    "1": "GNSS_VRF",
+    "2": "GNSS_BIAS"
+   },
+   "mpn": "0603WAF100KT5E",
+   "lcsc": "",
+   "note": "active-antenna bias; fit 0R-DNP pair for a passive patch",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "L1",
+   "fp": "Inductor_SMD:L_0603_1608Metric",
+   "value": "27nH",
+   "x": 52.6,
+   "y": 22.6,
+   "rot": 90,
+   "pins": {
+    "1": "GNSS_BIAS",
+    "2": "GNSS_RF"
+   },
+   "mpn": "LQG18HN27NJ00D",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Murata"
+  },
+  {
+   "ref": "J3",
+   "fp": "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+   "value": "U.FL GNSS",
+   "x": 52.6,
+   "y": 13.5,
+   "rot": 90,
+   "pins": {
+    "1": "GNSS_RF",
+    "2": "GND"
+   },
+   "mpn": "U.FL-R-SMT-1(10)",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Hirose"
+  },
+  {
+   "ref": "TP1",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "S+",
+   "x": 2.6,
+   "y": 25.0,
+   "rot": 0,
+   "pins": {
+    "1": "VSOL"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP2",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "S-",
+   "x": 2.6,
+   "y": 28.3,
+   "rot": 0,
+   "pins": {
+    "1": "GND"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP3",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "B+",
+   "x": 2.6,
+   "y": 31.6,
+   "rot": 0,
+   "pins": {
+    "1": "VBAT"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP4",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "B-",
+   "x": 2.6,
+   "y": 34.9,
+   "rot": 0,
+   "pins": {
+    "1": "GND"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "D1",
+   "fp": "Diode_SMD:D_SOD-123",
+   "value": "B5819W",
+   "x": 8.0,
+   "y": 30.0,
+   "rot": 0,
+   "pins": {
+    "1": "VSYS",
+    "2": "VSOL"
+   },
+   "mpn": "B5819W",
+   "lcsc": "",
+   "note": "solar -> VSYS (pad 1 = cathode)",
+   "bom": true,
+   "mfr": "CJ"
+  },
+  {
+   "ref": "Q2",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "value": "AO3401A",
+   "x": 8.0,
+   "y": 34.5,
+   "rot": 0,
+   "pins": {
+    "1": "Q2_G",
+    "2": "VSYS",
+    "3": "VBAT"
+   },
+   "mpn": "AO3401A",
+   "lcsc": "",
+   "note": "ideal-diode OR for the primary cells: on in the dark, off when the panel is up; body diode blocks charging",
+   "bom": true,
+   "mfr": "AOS"
+  },
+  {
+   "ref": "R3",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "10k",
+   "x": 12.6,
+   "y": 33.2,
+   "rot": 0,
+   "pins": {
+    "1": "VSOL",
+    "2": "Q2_G"
+   },
+   "mpn": "0603WAF1002T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "R4",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "1M",
+   "x": 12.6,
+   "y": 35.2,
+   "rot": 0,
+   "pins": {
+    "1": "Q2_G",
+    "2": "GND"
+   },
+   "mpn": "0603WAF1004T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "D3",
+   "fp": "Diode_SMD:D_SMA",
+   "value": "5V6 1W",
+   "x": 19.5,
+   "y": 30.5,
+   "rot": 0,
+   "pins": {
+    "1": "VSYS",
+    "2": "GND"
+   },
+   "mpn": "SMAZ5V6-13-F",
+   "lcsc": "",
+   "note": "clamps cold solar Voc below the LDO's 6 V rating",
+   "bom": true,
+   "mfr": "Diodes"
+  },
+  {
+   "ref": "C10",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "value": "22uF",
+   "x": 13.0,
+   "y": 30.0,
+   "rot": 0,
+   "pins": {
+    "1": "VSYS",
+    "2": "GND"
+   },
+   "mpn": "CL21A226MAQNNNE",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "U3",
+   "fp": "Package_TO_SOT_SMD:SOT-23-5",
+   "value": "AP2112K-3.3",
+   "x": 19.0,
+   "y": 25.5,
+   "rot": 0,
+   "pins": {
+    "1": "VSYS",
+    "2": "GND",
+    "3": "VSYS",
+    "5": "+3V3"
+   },
+   "mpn": "AP2112K-3.3TRG1",
+   "lcsc": "",
+   "note": "600 mA LDO; passes VBAT-0.05 V in dropout at night",
+   "bom": true,
+   "mfr": "Diodes"
+  },
+  {
+   "ref": "C8",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "10uF",
+   "x": 17.5,
+   "y": 34.5,
+   "rot": 0,
+   "pins": {
+    "1": "VSYS",
+    "2": "GND"
+   },
+   "mpn": "CL10A106KP8NNNC",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "C9",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "10uF",
+   "x": 21.0,
+   "y": 34.5,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "mpn": "CL10A106KP8NNNC",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "R5",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "1M",
+   "x": 7.5,
+   "y": 25.0,
+   "rot": 0,
+   "pins": {
+    "1": "VBAT",
+    "2": "VBAT_SENSE"
+   },
+   "mpn": "0603WAF1004T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "R6",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "1M",
+   "x": 10.8,
+   "y": 25.0,
+   "rot": 0,
+   "pins": {
+    "1": "VBAT_SENSE",
+    "2": "GND"
+   },
+   "mpn": "0603WAF1004T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "C12",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "x": 14.1,
+   "y": 25.0,
+   "rot": 0,
+   "pins": {
+    "1": "VBAT_SENSE",
+    "2": "GND"
+   },
+   "mpn": "CC0603KRX7R9BB104",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Yageo"
+  },
+  {
+   "ref": "R7",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "1M",
+   "x": 7.5,
+   "y": 26.9,
+   "rot": 0,
+   "pins": {
+    "1": "VSOL",
+    "2": "VSOL_SENSE"
+   },
+   "mpn": "0603WAF1004T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "R8",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "1M",
+   "x": 10.8,
+   "y": 26.9,
+   "rot": 0,
+   "pins": {
+    "1": "VSOL_SENSE",
+    "2": "GND"
+   },
+   "mpn": "0603WAF1004T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "C13",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "x": 14.1,
+   "y": 26.9,
+   "rot": 0,
+   "pins": {
+    "1": "VSOL_SENSE",
+    "2": "GND"
+   },
+   "mpn": "CC0603KRX7R9BB104",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Yageo"
+  },
+  {
+   "ref": "U4",
+   "fp": "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
+   "value": "DRV8837",
+   "x": 27.5,
+   "y": 29.5,
+   "rot": 90,
+   "pins": {
+    "1": "VSYS",
+    "2": "M1_A",
+    "3": "M1_B",
+    "4": "GND",
+    "5": "M1_IN2",
+    "6": "M1_IN1",
+    "7": "DRV_SLEEP",
+    "8": "+3V3",
+    "9": "GND"
+   },
+   "mpn": "DRV8837DSGR",
+   "lcsc": "",
+   "note": "sand doser N20",
+   "bom": true,
+   "mfr": "TI"
+  },
+  {
+   "ref": "C14",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "10uF",
+   "x": 24.4,
+   "y": 29.5,
+   "rot": 90,
+   "pins": {
+    "1": "VSYS",
+    "2": "GND"
+   },
+   "mpn": "CL10A106KP8NNNC",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "C15",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "x": 30.0,
+   "y": 26.8,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "mpn": "CC0603KRX7R9BB104",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Yageo"
+  },
+  {
+   "ref": "TP5",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "M1A",
+   "x": 25.5,
+   "y": 37.0,
+   "rot": 0,
+   "pins": {
+    "1": "M1_A"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP6",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "M1B",
+   "x": 28.8,
+   "y": 37.0,
+   "rot": 0,
+   "pins": {
+    "1": "M1_B"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "U5",
+   "fp": "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
+   "value": "DRV8837",
+   "x": 34.0,
+   "y": 29.5,
+   "rot": 90,
+   "pins": {
+    "1": "VSYS",
+    "2": "M2_A",
+    "3": "M2_B",
+    "4": "GND",
+    "5": "M2_IN2",
+    "6": "M2_IN1",
+    "7": "DRV_SLEEP",
+    "8": "+3V3",
+    "9": "GND"
+   },
+   "mpn": "DRV8837DSGR",
+   "lcsc": "",
+   "note": "optional gas-vent N20 (Tier B); leave unpopulated for Tier L",
+   "bom": true,
+   "mfr": "TI"
+  },
+  {
+   "ref": "C16",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "10uF",
+   "x": 30.9,
+   "y": 29.5,
+   "rot": 90,
+   "pins": {
+    "1": "VSYS",
+    "2": "GND"
+   },
+   "mpn": "CL10A106KP8NNNC",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "C17",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "x": 36.5,
+   "y": 26.8,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "mpn": "CC0603KRX7R9BB104",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Yageo"
+  },
+  {
+   "ref": "TP7",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "M2A",
+   "x": 32.1,
+   "y": 37.0,
+   "rot": 0,
+   "pins": {
+    "1": "M2_A"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP8",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "M2B",
+   "x": 35.4,
+   "y": 37.0,
+   "rot": 0,
+   "pins": {
+    "1": "M2_B"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "Q3",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "value": "AO3400A",
+   "x": 41.0,
+   "y": 26.0,
+   "rot": 0,
+   "pins": {
+    "1": "CUT1_G",
+    "2": "GND",
+    "3": "CUT1_N"
+   },
+   "mpn": "AO3400A",
+   "lcsc": "",
+   "note": "nichrome cut-down 1 (neck / payload line)",
+   "bom": true,
+   "mfr": "AOS"
+  },
+  {
+   "ref": "R9",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "100k",
+   "x": 41.0,
+   "y": 29.3,
+   "rot": 0,
+   "pins": {
+    "1": "CUT1_G",
+    "2": "GND"
+   },
+   "mpn": "0603WAF1003T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "Q4",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "value": "AO3400A",
+   "x": 47.0,
+   "y": 26.0,
+   "rot": 0,
+   "pins": {
+    "1": "CUT2_G",
+    "2": "GND",
+    "3": "CUT2_N"
+   },
+   "mpn": "AO3400A",
+   "lcsc": "",
+   "note": "nichrome cut-down 2 (neck / payload line)",
+   "bom": true,
+   "mfr": "AOS"
+  },
+  {
+   "ref": "R14",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "100k",
+   "x": 47.0,
+   "y": 29.3,
+   "rot": 0,
+   "pins": {
+    "1": "CUT2_G",
+    "2": "GND"
+   },
+   "mpn": "0603WAF1003T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "TP9",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "C1+",
+   "x": 40.0,
+   "y": 37.0,
+   "rot": 0,
+   "pins": {
+    "1": "VSYS"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP10",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "C1-",
+   "x": 43.3,
+   "y": 37.0,
+   "rot": 0,
+   "pins": {
+    "1": "CUT1_N"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP11",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "C2+",
+   "x": 46.6,
+   "y": 37.0,
+   "rot": 0,
+   "pins": {
+    "1": "VSYS"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP12",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "C2-",
+   "x": 49.9,
+   "y": 37.0,
+   "rot": 0,
+   "pins": {
+    "1": "CUT2_N"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "J4",
+   "fp": "Connector_PinHeader_1.27mm:PinHeader_1x07_P1.27mm_Vertical",
+   "value": "SWD/UART",
+   "x": 2.2,
+   "y": 8.0,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3",
+    "2": "SWDIO",
+    "3": "SWCLK",
+    "4": "NRST",
+    "5": "DBG_TX",
+    "6": "DBG_RX",
+    "7": "GND"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "debug: pogo pins or a temporary header",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP13",
+   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+   "value": "BOOT",
+   "x": 19.5,
+   "y": 2.2,
+   "rot": 0,
+   "pins": {
+    "1": "BOOT"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP14",
+   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+   "value": "H+",
+   "x": 22.3,
+   "y": 2.2,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP15",
+   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+   "value": "H-",
+   "x": 25.1,
+   "y": 2.2,
+   "rot": 0,
+   "pins": {
+    "1": "GND"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP16",
+   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+   "value": "HAL",
+   "x": 27.9,
+   "y": 2.2,
+   "rot": 0,
+   "pins": {
+    "1": "HALL"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP17",
+   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+   "value": "SCL",
+   "x": 7.5,
+   "y": 2.2,
+   "rot": 0,
+   "pins": {
+    "1": "I2C_SCL"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP18",
+   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+   "value": "SDA",
+   "x": 10.3,
+   "y": 2.2,
+   "rot": 0,
+   "pins": {
+    "1": "I2C_SDA"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP19",
+   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+   "value": "3V3",
+   "x": 13.1,
+   "y": 2.2,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP20",
+   "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+   "value": "GND",
+   "x": 15.9,
+   "y": 2.2,
+   "rot": 0,
+   "pins": {
+    "1": "GND"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "R10",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "100k",
+   "x": 23.4,
+   "y": 5.6,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3",
+    "2": "HALL"
+   },
+   "mpn": "0603WAF1003T5E",
+   "lcsc": "",
+   "note": "pull-up for an open-drain hall switch on the doser rotor",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "R11",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "4.7k",
+   "x": 13.4,
+   "y": 5.9,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3",
+    "2": "I2C_SCL"
+   },
+   "mpn": "0603WAF4701T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "R12",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "4.7k",
+   "x": 16.6,
+   "y": 5.9,
+   "rot": 0,
+   "pins": {
+    "1": "+3V3",
+    "2": "I2C_SDA"
+   },
+   "mpn": "0603WAF4701T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "H1",
+   "fp": "MountingHole:MountingHole_2.2mm_M2",
+   "value": "lace",
+   "x": 2.8,
+   "y": 2.8,
+   "rot": 0,
+   "pins": {},
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "H2",
+   "fp": "MountingHole:MountingHole_2.2mm_M2",
+   "value": "lace",
+   "x": 53.2,
+   "y": 2.8,
+   "rot": 0,
+   "pins": {},
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "H3",
+   "fp": "MountingHole:MountingHole_2.2mm_M2",
+   "value": "lace",
+   "x": 53.4,
+   "y": 32.0,
+   "rot": 0,
+   "pins": {},
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  }
+ ],
+ "first_nets": [
+  "M1_A",
+  "M1_B",
+  "M2_A",
+  "M2_B",
+  "M1_IN1",
+  "M1_IN2",
+  "M2_IN1",
+  "M2_IN2",
+  "DRV_SLEEP"
+ ]
+}

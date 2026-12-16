@@ -1,0 +1,198 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-09T10:12:11",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "Quad-FC-RevB.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [VDD] on B.Cu, length 2.9146 mm",
+                    "pos": {
+                        "x": 98.9229,
+                        "y": 94.4373
+                    },
+                    "uuid": "f5ca7b28-29ba-4b38-a7b5-d9c406cb78f5"
+                },
+                {
+                    "description": "Pad 5 [VDD] of U20 on B.Cu",
+                    "pos": {
+                        "x": 96.8,
+                        "y": 90.125
+                    },
+                    "uuid": "b091ced6-1f91-50b3-8234-520f9ed30fc9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [SENSE_EN] of U1 on F.Cu",
+                    "pos": {
+                        "x": 104.575,
+                        "y": 85.0
+                    },
+                    "uuid": "77fa58b6-d1da-502b-b258-16527fe2bc37"
+                },
+                {
+                    "description": "Track [SENSE_EN] on B.Cu, length 0.5000 mm",
+                    "pos": {
+                        "x": 97.8,
+                        "y": 88.375
+                    },
+                    "uuid": "8cc24107-e610-415c-a225-b0c7c24c0e22"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [SENSE_FAULT_N] of R57 on B.Cu",
+                    "pos": {
+                        "x": 92.225,
+                        "y": 82.1
+                    },
+                    "uuid": "ae3ab456-6cdd-5a54-abfe-d5e94d9ff666"
+                },
+                {
+                    "description": "Pad 3 [SENSE_FAULT_N] of U20 on B.Cu",
+                    "pos": {
+                        "x": 97.8,
+                        "y": 90.125
+                    },
+                    "uuid": "f7092fa2-1143-5d88-a72a-8236d7993865"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [SENSE_FAULT_N] of U20 on B.Cu",
+                    "pos": {
+                        "x": 97.8,
+                        "y": 90.125
+                    },
+                    "uuid": "f7092fa2-1143-5d88-a72a-8236d7993865"
+                },
+                {
+                    "description": "Pad 5 [SENSE_FAULT_N] of U1 on F.Cu",
+                    "pos": {
+                        "x": 104.575,
+                        "y": 85.5
+                    },
+                    "uuid": "af2baefa-f825-5202-8018-a32d420eca76"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VBAT_SENSE_IN] of R45 on B.Cu",
+                    "pos": {
+                        "x": 92.2,
+                        "y": 87.025
+                    },
+                    "uuid": "aaf69363-4138-5083-8d4a-fd8affe435b8"
+                },
+                {
+                    "description": "Track [VBAT_SENSE_IN] on B.Cu, length 0.1767 mm",
+                    "pos": {
+                        "x": 93.7767,
+                        "y": 88.9733
+                    },
+                    "uuid": "5562493b-224e-458e-9af0-ab02440f1f51"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 9 [IMON_SW] of U20 on B.Cu",
+                    "pos": {
+                        "x": 98.3,
+                        "y": 88.375
+                    },
+                    "uuid": "e8bb0381-a6a1-5b46-b10b-cb4d094303b9"
+                },
+                {
+                    "description": "Pad 1 [IMON_SW] of R53 on B.Cu",
+                    "pos": {
+                        "x": 99.975,
+                        "y": 92.3
+                    },
+                    "uuid": "fa017bcb-f6c8-5013-ac82-30856c08cb59"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [IMON_BIAS] of R51 on B.Cu",
+                    "pos": {
+                        "x": 90.4,
+                        "y": 95.025
+                    },
+                    "uuid": "0b9a731a-e942-5056-80ed-384bd457a46f"
+                },
+                {
+                    "description": "Pad 3 [IMON_BIAS] of D20 on B.Cu",
+                    "pos": {
+                        "x": 93.45,
+                        "y": 92.7375
+                    },
+                    "uuid": "3921a50b-7bb1-59ee-a93e-f61a86ada138"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": []
+}

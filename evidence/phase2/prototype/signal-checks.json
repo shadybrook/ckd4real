@@ -1,0 +1,35 @@
+[
+  {
+    "check": "usb",
+    "result": "geometry missing",
+    "pass": false,
+    "missing": [
+      "width_mm",
+      "spacing_mm",
+      "layer",
+      "length_mm"
+    ]
+  },
+  {
+    "check": "dshot",
+    "result": "geometry missing",
+    "pass": false,
+    "missing": [
+      "width_mm",
+      "spacing_mm",
+      "layer",
+      "length_mm"
+    ]
+  },
+  {
+    "check": "imu_spi",
+    "result": "geometry missing",
+    "pass": false,
+    "missing": [
+      "width_mm",
+      "spacing_mm",
+      "layer",
+      "length_mm"
+    ]
+  }
+]

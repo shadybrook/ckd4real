@@ -1,0 +1,28 @@
+battery
+  nominal ADC offset 0.204462 V, gain 0.066148 V/V
+  nominal tau 1.160 ms, -3 dB 137.2 Hz
+  raw 0.0 V, S 0.159630 to 0.270399 V, ADC 0.152239 to 0.258548 V,
+    raw current -2.410257 to -1.417507 uA, VDD bias 18.959740 to 31.941196 uA
+  raw 16.8 V, S 1.318974 to 1.438250 V, ADC 1.257905 to 1.375212 V,
+    raw current 136.411992 to 137.993232 uA, VDD bias 7.426507 to 20.198254 uA
+  raw 25.2 V, S 1.898622 to 2.022217 V, ADC 1.810715 to 1.933584 V,
+    raw current 205.818192 to 207.701510 uA, VDD bias 1.659648 to 14.327196 uA
+  passive-divider ±25.2 V fault source magnitude ≤2.067158 V
+
+current
+  nominal ADC offset 0.214016 V, gain 0.518826 V/V
+  nominal tau 1.193 ms, -3 dB 133.4 Hz
+  raw 0.0 V, S 0.167091 to 0.283028 V, ADC 0.159356 to 0.270622 V,
+    raw current -18.864982 to -11.141542 uA, VDD bias 18.885665 to 31.813954 uA
+  raw 3.3 V, S 1.957351 to 2.077978 V, ADC 1.866735 to 1.986891 V,
+    raw current 81.483947 to 89.493213 uA, VDD bias 1.155398 to 13.680315 uA
+  passive-divider ±25.2 V fault source magnitude ≤16.310239 V
+
+3 us positive drain step, ADC increase with D=4.115 V and ADC from 0 V: 44.20 mV
+3 us negative drain step, ADC decrease with D=-0.7 V and ADC from 0 V: 7.52 mV
+Charge injection at 40 pC typ and 60 nF min: 0.667 mV
+Settled grounded-supply drain leakage at 2.5 nA and 101.5k: 0.254 mV
+Settled grounded-supply drain leakage at 30 nA and 101.5k: 3.045 mV
+Conservative droop through both bias paths at negative fault with VDD disconnected: 0.189371 V
+Whole 25.2 V across min R49 bound: 42.43 mW
+Whole 25.2 V across one min R45 or R46 bound: 11.32 mW
