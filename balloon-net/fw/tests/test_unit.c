@@ -204,7 +204,8 @@ static void test_iridium(void) {
 
 static void test_mesh(void) {
     sim_reset_tier_h();
-    CHECK(abs((int)lora_toa_ms(57) - 657) <= 2, "time on air 57 B at SF10: %u ms", lora_toa_ms(57));
+    CHECK(abs((int)lora_toa_ms(57, PREAMBLE_DAY) - 657) <= 2, "time on air 57 B at SF10: %u ms", lora_toa_ms(57, PREAMBLE_DAY));
+    CHECK(abs((int)lora_toa_ms(57, PREAMBLE_NIGHT) - 985) <= 2, "with the night preamble: %u ms", lora_toa_ms(57, PREAMBLE_NIGHT));
     mesh_t m;
     mesh_init(&m, 0x0101);
     uint8_t p[MESH_MAX] = {MESH_MAGIC, MESH_TELEM, 3, 0x02, 0x02, 0x09, 0x00};

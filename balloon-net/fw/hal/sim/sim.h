@@ -48,6 +48,15 @@ typedef struct {
     uint32_t ms;
     uint32_t unix0;           /* GNSS time at ms = 0 */
     bool gnss_on, gnss_fail;
+    uint32_t gnss_on_ms, gnss_off_ms;   /* when it was last switched */
+    bool gnss_hot;                      /* fixes flow (hot start done) */
+    /* energy model at 3.3 V, in mJ; currents in sim_reset_tier_h (ASSUMED, datasheet-typical) */
+    bool radio_night;                   /* duty-cycled RX + long preamble */
+    double ma_mcu_run, ma_mcu_sleep, ma_mcu_stop2, ma_gnss, ma_rx, ma_tx;
+    double e_mcu, e_gnss, e_rx, e_tx;         /* whole flight */
+    double en_mcu, en_gnss, en_rx, en_tx;     /* night only (local solar 18:00-06:30) */
+    double night_s;
+    uint32_t deep_ms, idle_ms;
 } sim_t;
 
 extern sim_t SIM;

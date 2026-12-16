@@ -22,6 +22,8 @@
 #include "../../src/board.h"
 #include "main.h"     /* CubeMX: handles huart1, huart2, hadc, hiwdg, pin defines */
 #include "radio.h"    /* SubGHz_Phy */
+#include "stm32_timer.h"
+#include "stm32wlxx_ll_pwr.h"
 
 #define GNSS_EN_N_PORT GPIOA    /* module pin 23 = PA0 */
 #define GNSS_EN_N_PIN GPIO_PIN_0
@@ -51,24 +53,48 @@ void HAL_GPIO_EXTI_Callback(uint16_t pin) { if (pin == GPIO_PIN_9) doser_pulses+
 
 /* ------------------------------------------------------------------ radio */
 static RadioEvents_t ev;
-static void on_tx_done(void) { radio_busy = false; Radio.Rx(0); }
-static void on_tx_timeout(void) { radio_busy = false; Radio.Rx(0); }
+/* Listening: continuous by day; at night 50 ms listen / 290 ms sleep (about 15 %) with a 48-symbol
+ * (393 ms) preamble, which spans sleep + 2 listens (Semtech AN1200.36). Units: 15.625 us radio steps. */
+#define RXDC_RX_STEPS 3200u      /* 50 ms */
+#define RXDC_SLEEP_STEPS 18560u  /* 290 ms */
+static volatile bool radio_night;
+static void radio_config(void) {
+    uint16_t pre = radio_night ? 48 : 8;
+    Radio.SetTxConfig(MODEM_LORA, 22, 0, 0 /* 125 kHz */, 10, 1 /* 4/5 */, pre, false, true, false, 0, false, 3000);
+    Radio.SetRxConfig(MODEM_LORA, 0, 10, 1, 0, pre, 0, false, 0, true, false, 0, false, true);
+}
+static void radio_listen(void) {
+    if (radio_night) Radio.SetRxDutyCycle(RXDC_RX_STEPS, RXDC_SLEEP_STEPS);
+    else Radio.Rx(0);
+}
+static void on_tx_done(void) { radio_busy = false; radio_listen(); }
+static void on_tx_timeout(void) { radio_busy = false; radio_listen(); }
 static void on_rx_done(uint8_t *p, uint16_t n, int16_t rssi, int8_t snr) {
     (void)snr;
     if (n <= sizeof radio_rx && !radio_rx_len) { memcpy(radio_rx, p, n); radio_rssi = rssi; radio_rx_len = n; }
-    Radio.Rx(0);
+    radio_listen();
 }
-static void on_rx_error(void) { Radio.Rx(0); }
+static void on_rx_error(void) { radio_listen(); }
+
+void board_radio_mode(bool night) {
+    if (night == radio_night) return;
+    radio_night = night;
+    if (radio_busy) return;   /* mid-transmission: on_tx_done listens in the new mode, the next send reconfigures */
+    HAL_NVIC_DisableIRQ(SUBGHZ_Radio_IRQn);   /* the RX callbacks also drive the radio */
+    Radio.Standby();
+    radio_config();
+    radio_listen();
+    HAL_NVIC_EnableIRQ(SUBGHZ_Radio_IRQn);
+}
 
 void board_radio_init(void) {   /* call from main() after MX_SubGHz_Phy_Init() */
     ev.TxDone = on_tx_done; ev.TxTimeout = on_tx_timeout; ev.RxDone = on_rx_done;
     ev.RxTimeout = on_rx_error; ev.RxError = on_rx_error;
     Radio.Init(&ev);
     Radio.SetChannel(865062500);
-    Radio.SetTxConfig(MODEM_LORA, 22, 0, 0 /* 125 kHz */, 10, 1 /* 4/5 */, 8, false, true, false, 0, false, 3000);
-    Radio.SetRxConfig(MODEM_LORA, 0, 10, 1, 0, 8, 0, false, 0, true, false, 0, false, true);
+    radio_config();
     Radio.SetMaxPayloadLength(MODEM_LORA, 64);
-    Radio.Rx(0);
+    radio_listen();
     HAL_UART_Receive_IT(&huart1, &rx1, 1);
     HAL_UART_Receive_IT(&huart2, &rx2, 1);
 }
@@ -76,7 +102,11 @@ void board_radio_init(void) {   /* call from main() after MX_SubGHz_Phy_Init() *
 bool board_radio_send(const uint8_t *d, size_t n) {
     if (radio_busy) return false;
     radio_busy = true;
+    HAL_NVIC_DisableIRQ(SUBGHZ_Radio_IRQn);
+    Radio.Standby();
+    radio_config();   /* the preamble follows the current day/night mode */
     Radio.Send((uint8_t *)d, (uint8_t)n);
+    HAL_NVIC_EnableIRQ(SUBGHZ_Radio_IRQn);
     return true;
 }
 
@@ -90,7 +120,8 @@ int board_radio_recv(uint8_t *d, size_t max, int16_t *rssi) {
 }
 
 /* ------------------------------------------------------------------ the rest of board.h */
-uint32_t board_millis(void) { return HAL_GetTick(); }
+/* The RTC (LSE) keeps time through STOP2; SysTick does not. */
+uint32_t board_millis(void) { return UTIL_TIMER_GetCurrentTime(); }
 void board_watchdog_kick(void) { HAL_IWDG_Refresh(&hiwdg); }
 void board_drv_sleep(bool sleep) { HAL_GPIO_WritePin(GPIOC, GPIO_PIN_0, sleep ? GPIO_PIN_RESET : GPIO_PIN_SET); }
 
@@ -106,7 +137,47 @@ bool board_valve_closed(void) { return HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_15) == G
 void board_cutdown(int which, bool on) {
     HAL_GPIO_WritePin(GPIOB, which == CUT_NECK ? GPIO_PIN_10 : GPIO_PIN_14, on ? GPIO_PIN_SET : GPIO_PIN_RESET);
 }
-void board_gnss_power(bool on) { HAL_GPIO_WritePin(GNSS_EN_N_PORT, GNSS_EN_N_PIN, on ? GPIO_PIN_RESET : GPIO_PIN_SET); }
+void board_gnss_power(bool on) {
+    if (!on) {   /* no back-feed into the unpowered receiver: park PA2 (TX) low, PA3 as a pulled-down input */
+        HAL_UART_DeInit(&huart2);
+        GPIO_InitTypeDef g = {GPIO_PIN_2, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL, GPIO_SPEED_FREQ_LOW, 0};
+        HAL_GPIO_Init(GPIOA, &g);
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, GPIO_PIN_RESET);
+        GPIO_InitTypeDef r = {GPIO_PIN_3, GPIO_MODE_INPUT, GPIO_PULLDOWN, GPIO_SPEED_FREQ_LOW, 0};
+        HAL_GPIO_Init(GPIOA, &r);
+        HAL_GPIO_WritePin(GNSS_EN_N_PORT, GNSS_EN_N_PIN, GPIO_PIN_SET);
+    } else {
+        HAL_GPIO_WritePin(GNSS_EN_N_PORT, GNSS_EN_N_PIN, GPIO_PIN_RESET);
+        HAL_UART_Init(&huart2);   /* MSP init restores PA2/PA3 to USART2 */
+        HAL_UART_Receive_IT(&huart2, &rx2, 1);
+    }
+}
+
+/* ------------------------------------------------------------------ idle */
+static UTIL_TIMER_Object_t wake_timer;
+static volatile bool woke;
+static void on_wake(void *ctx) { (void)ctx; woke = true; }
+
+void board_idle(uint32_t ms, bool deep) {
+    static bool made;
+    if (!made) { UTIL_TIMER_Create(&wake_timer, 1000, UTIL_TIMER_ONESHOT, on_wake, NULL); made = true; }
+    if (!deep) {   /* Sleep mode: SysTick wakes the core every ms; UART and EXTI interrupts keep working */
+        uint32_t t0 = board_millis();
+        while (board_millis() - t0 < ms) __WFI();
+        return;
+    }
+    /* STOP2: RTC alarm (wake timer) or the radio IRQ wakes us. Nothing needs a UART (power_step checks),
+     * GPIO outputs hold their level, the IWDG keeps counting (ms <= 1000, timeout 8 s). */
+    woke = false;
+    UTIL_TIMER_StartWithPeriod(&wake_timer, ms);
+    HAL_SuspendTick();
+    LL_PWR_ClearFlag_C1STOP_C1STB();
+    HAL_PWREx_EnterSTOP2Mode(PWR_STOPENTRY_WFI);
+    /* back on MSI (the wake-up clock); restore the 48 MHz tree as ST's examples' clock config */
+    SystemClock_Config();
+    HAL_ResumeTick();
+    if (!woke) UTIL_TIMER_Stop(&wake_timer);
+}
 void board_gnss_write(const uint8_t *d, size_t n) { HAL_UART_Transmit(&huart2, (uint8_t *)d, (uint16_t)n, 100); }
 int board_gnss_getc(void) { return rget(&gnss_rx); }
 

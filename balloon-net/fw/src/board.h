@@ -44,8 +44,16 @@ uint16_t board_vbat_mv(void);
 uint16_t board_vsol_mv(void);
 int8_t board_temp_c(void);                        /* STM32WL internal sensor */
 
+/* Radio listen mode. night = 48-symbol TX preamble and duty-cycled RX (50 ms listen / 290 ms sleep, about
+ * 15 %); day = 8-symbol preamble and continuous RX. A 48-symbol preamble always spans one sleep plus two
+ * listen windows, so a sniffing receiver still catches every packet. */
+void board_radio_mode(bool night);
 bool board_radio_send(const uint8_t *d, size_t n);   /* LoRa SF10/125 kHz, +22 dBm; false if busy */
 int board_radio_recv(uint8_t *d, size_t max, int16_t *rssi); /* bytes received, 0 if none */
+
+/* Wait up to ms or until an interrupt. deep = nothing needs a UART or a running motor, so the MCU may enter
+ * STOP2 (RTC, radio and GPIO keep running; wake by RTC alarm or radio IRQ). */
+void board_idle(uint32_t ms, bool deep);
 
 bool board_log_append(const uint8_t *d, size_t n);   /* flash ring buffer */
 void board_hmac_key(uint8_t key[32]);                /* per-balloon key, from the option-byte page */

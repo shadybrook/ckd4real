@@ -7,17 +7,25 @@ static uint32_t g_unix;   /* wall clock for neighbour ages, set by the app each 
 
 void mesh_note_time(mesh_t *m, uint32_t now_unix) { (void)m; g_unix = now_unix; }
 
-uint32_t lora_toa_ms(size_t pl) {
+uint32_t lora_toa_ms(size_t pl, unsigned preamble) {
     /* Semtech AN1200.13: SF10, BW 125 kHz, CR 4/5, explicit header, CRC on, LDRO off */
     const float tsym = 1024.0f / 125.0f;   /* ms */
     float num = 8.0f * (float)pl - 4.0f * 10 + 28 + 16;
     float sym = num > 0 ? (float)(int)((num + 4.0f * 10 - 1) / (4.0f * 10)) * 5.0f : 0;
-    return (uint32_t)((8 + 4.25f) * tsym + (8 + sym) * tsym + 0.5f);
+    return (uint32_t)(((float)preamble + 4.25f) * tsym + (8 + sym) * tsym + 0.5f);
 }
 
 void mesh_init(mesh_t *m, uint16_t id) {
     memset(m, 0, sizeof *m);
     m->my_id = id;
+    m->preamble = PREAMBLE_DAY;
+}
+
+void mesh_set_night(mesh_t *m, bool night) {
+    uint16_t p = night ? PREAMBLE_NIGHT : PREAMBLE_DAY;
+    if (p == m->preamble) return;
+    m->preamble = p;
+    board_radio_mode(night);
 }
 
 static bool seen(mesh_t *m, uint16_t src, uint16_t seq) {
@@ -31,7 +39,7 @@ static bool seen(mesh_t *m, uint16_t src, uint16_t seq) {
 
 static bool budget(mesh_t *m, size_t n, uint32_t now) {
     if (now - m->air_window_start >= 3600000u) { m->air_window_start = now; m->air_used_ms = 0; }
-    uint32_t t = lora_toa_ms(n);
+    uint32_t t = lora_toa_ms(n, m->preamble);
     if (m->air_used_ms + t > MESH_AIRTIME_MS_PER_H) return false;
     m->air_used_ms += t;
     return true;

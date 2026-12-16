@@ -24,11 +24,7 @@ int main(void) {
     HAL_Delay(2000);   /* let the GNSS boot before sending it the airborne-mode command */
     app_preflight(&app);
     if (board_id() == 0xFFFF || board_id() == 0) app.st = ST_NOGO;   /* not provisioned: tools/provision.py */
-    for (;;) {
-        uint32_t t0 = HAL_GetTick();
-        app_tick(&app);
-        while (HAL_GetTick() - t0 < 100) __WFI();   /* TODO: STOP2 + LPTIM wake for the night budget */
-    }
+    for (;;) board_idle(app_tick(&app), app.pwr.deep_ok);   /* STOP2 when src/power.c allows it */
 }
 
 #endif

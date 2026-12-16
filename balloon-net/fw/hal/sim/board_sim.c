@@ -5,6 +5,7 @@
 
 #include "../../src/atmos.h"
 #include "../../src/board.h"
+#include "../../src/mesh.h"
 #include "sim.h"
 
 sim_t SIM;
@@ -36,6 +37,10 @@ void sim_reset_tier_h(void) {
     SIM.vbat_mv = 3900; SIM.vsol_mv = 0;
     SIM.unix0 = 1768435200u;   /* 2026-01-15 00:00 UTC = 05:30 IST; launch shortly after */
     SIM.gnss_on = true;
+    SIM.gnss_hot = true;
+    SIM.ma_mcu_run = 3.5; SIM.ma_mcu_sleep = 1.5; SIM.ma_mcu_stop2 = 0.002;   /* STM32WL at 48 MHz */
+    SIM.ma_gnss = 12.0;                                                        /* u-blox M10, continuous tracking */
+    SIM.ma_rx = 4.6; SIM.ma_tx = 118.0;                                        /* SX126x LoRa 125 kHz, +22 dBm */
 }
 
 const uint8_t *sim_key(void) {
@@ -60,6 +65,11 @@ static void nmea(const char *body) {
 
 static void gnss_emit(void) {
     if (!SIM.gnss_on) return;
+    /* V_BCKP is kept: a hot start after < 4 h off takes ~2 s, a cold one ~30 s */
+    if (!SIM.gnss_hot) {
+        uint32_t need = SIM.gnss_on_ms - SIM.gnss_off_ms < 4u * 3600000u ? 2000u : 30000u;
+        SIM.gnss_hot = SIM.ms - SIM.gnss_on_ms >= need;
+    }
     uint32_t t = SIM.unix0 + SIM.ms / 1000u;
     unsigned hh = (t / 3600) % 24, mm = (t / 60) % 60, ss = t % 60;
     /* civil date from days since 1970 (Hinnant) */
@@ -71,7 +81,7 @@ static void gnss_emit(void) {
     y += m <= 2;
     double la = fabs(SIM.lat), lo = fabs(SIM.lon);
     char b[120];
-    if (SIM.gnss_fail) {
+    if (SIM.gnss_fail || !SIM.gnss_hot) {
         snprintf(b, sizeof b, "GNGGA,%02u%02u%02u.00,,,,,0,00,,,M,,M,,", hh, mm, ss);
         nmea(b);
         return;
@@ -192,6 +202,13 @@ void sim_advance(uint32_t ms) {
         uint32_t step = 10u - SIM.ms % 10u;
         if (SIM.ms + step > end) step = end - SIM.ms;
         SIM.ms += step;
+        {   /* energy: GNSS and the radio's receiver; MCU and TX are charged in board_idle / board_radio_send */
+            double h = sim_local_hour(), dt = step / 1000.0, k = 3.3 * dt;   /* mA * V * s = mJ */
+            bool night = !(h > 6.5 && h < 18.0);
+            double g = SIM.gnss_on ? SIM.ma_gnss * k : 0, r = SIM.ma_rx * (SIM.radio_night ? 50.0 / 340.0 : 1.0) * k;
+            SIM.e_gnss += g; SIM.e_rx += r;
+            if (night) { SIM.en_gnss += g; SIM.en_rx += r; SIM.night_s += dt; }
+        }
         if (!SIM.valve_stuck) SIM.valve_deg += motor_dir[MOTOR_VALVE] * 0.2 * step;   /* 200 deg/s */
         if (SIM.valve_deg < 0) SIM.valve_deg = 0;
         if (SIM.ms % 1000u == 0) {
@@ -214,7 +231,26 @@ void board_cutdown(int which, bool on) {
     if (on && SIM.cut_on_s[which] == 0) SIM.cut_on_s[which] = 0.001;
     if (!on && SIM.cut_on_s[which] < 3.0) SIM.cut_on_s[which] = 0;
 }
-void board_gnss_power(bool on) { SIM.gnss_on = on; }
+void board_gnss_power(bool on) {
+    if (on == SIM.gnss_on) return;
+    if (on) { SIM.gnss_on_ms = SIM.ms; SIM.gnss_hot = false; }
+    else SIM.gnss_off_ms = SIM.ms;
+    SIM.gnss_on = on;
+}
+
+static bool sim_night(void) { double h = sim_local_hour(); return !(h > 6.5 && h < 18.0); }
+
+void board_idle(uint32_t ms, bool deep) {
+    double k = 3.3 / 1000.0;
+    double e = (SIM.ma_mcu_run * 1.0 + (deep ? SIM.ma_mcu_stop2 : SIM.ma_mcu_sleep) * ms) * k;   /* ~1 ms awake a tick */
+    SIM.e_mcu += e;
+    if (sim_night()) SIM.en_mcu += e;
+    SIM.idle_ms += ms;
+    if (deep) SIM.deep_ms += ms;
+    sim_advance(ms);
+}
+
+void board_radio_mode(bool night) { SIM.radio_night = night; }
 void board_gnss_write(const uint8_t *d, size_t n) { (void)d; (void)n; }
 int board_gnss_getc(void) { return rget(&gnss_rx); }
 void board_sat_power(bool on) { SIM.sat_on = on; if (on) SIM.sat_on_ms = SIM.ms; at_n = 0; wb_expect = -1; }
@@ -243,6 +279,11 @@ uint16_t board_vsol_mv(void) { return SIM.vsol_mv; }
 int8_t board_temp_c(void) { return -20; }
 bool board_radio_send(const uint8_t *d, size_t n) {
     SIM.radio_tx++;
+    {
+        double e = SIM.ma_tx * 3.3 * lora_toa_ms(n, SIM.radio_night ? PREAMBLE_NIGHT : PREAMBLE_DAY) / 1000.0;
+        SIM.e_tx += e;
+        if (sim_night()) SIM.en_tx += e;
+    }
     memcpy(SIM.last_tx, d, n < 64 ? n : 64);
     SIM.last_tx_len = (int)n;
     return true;

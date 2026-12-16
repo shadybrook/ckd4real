@@ -5,15 +5,20 @@
 # Run from balloon-net/:  make -C fw test
 
 CC ?= cc
+BUILD := build
 ARMCC ?= arm-none-eabi-gcc
 ARMSIZE ?= arm-none-eabi-size
 SRC := $(wildcard src/*.c)
 SIM := hal/sim/board_sim.c
 WARN := -std=c11 -Wall -Wextra -Werror -Wshadow -Wno-missing-field-initializers
-HOST := $(WARN) -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer
+# AddressSanitizer when it works on this host (Apple clang 16's ASan aborts at start-up on macOS 27); UBSan always
+ASAN_OK := $(shell mkdir -p $(BUILD) && printf 'int main(void){return 0;}' | \
+             $(CC) -x c -fsanitize=address -o $(BUILD)/.asan_probe - 2>/dev/null && sh -c './$(BUILD)/.asan_probe; exit $$?' >/dev/null 2>&1 && echo yes)
+SAN := $(if $(ASAN_OK),address$(comma)undefined,undefined)
+comma := ,
+HOST := $(WARN) -O1 -g -fsanitize=$(SAN) -fno-sanitize-recover=undefined -fno-omit-frame-pointer
 ARM := $(WARN) -DFW_FREESTANDING -ffreestanding -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -Os \
        -ffunction-sections -fdata-sections
-BUILD := build
 
 .PHONY: test arm stm32 clean
 test: $(BUILD)/test_unit $(BUILD)/test_flight $(BUILD)/test_libc_min

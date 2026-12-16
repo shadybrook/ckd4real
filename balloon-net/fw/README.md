@@ -16,6 +16,7 @@ fw/
 │   ├── flight.c          the app: states, schedules, termination, command handling
 │   ├── control.c         bang-bang band holder (sim's controller), safe floor, reserve, avoid bands
 │   ├── sand.c            200-particle sand-left estimator (counts + dose response + daily ceiling)
+│   ├── power.c           GNSS duty cycle, LoRa night listening, STOP2: the night power budget
 │   ├── actuators.c       doser (pulse-counted, jam reverse) and valve (hall-closed, retries), non-blocking
 │   ├── geofence.c        India polygon + 150 km border / 250 km offshore rule (fence_india.h is generated)
 │   ├── gnss.c            NMEA GGA/RMC parser, vertical speed, airborne-mode commands (ATGM336H, u-blox M10)
@@ -34,7 +35,7 @@ fw/
 │       └── l1_flash.ld   linker script
 ├── third_party/          ST HAL, CMSIS, SubGHz_Phy (fetched by tools/fetch_cube.sh, git-ignored)
 ├── tests/
-│   ├── test_unit.c       59 checks: SHA/HMAC vectors, NMEA, fence points, telemetry, commands, estimator...
+│   ├── test_unit.c       60 checks: SHA/HMAC vectors, NMEA, fence points, telemetry, commands, estimator...
 │   └── test_flight.c     closed loop: the real app flies the simulated balloon for days
 ├── tools/
 │   ├── gen_fence.py      sim/geo.py India polygon → src/fence_india.h
@@ -49,24 +50,49 @@ fw/
 make -C fw test
 ```
 
-`make test` needs a C compiler, and nothing else. It builds with `-Wall -Wextra -Werror` and AddressSanitizer + UBSan, then runs:
+`make test` needs a C compiler, and nothing else. It builds with `-Wall -Wextra -Werror` and UBSan, plus AddressSanitizer where it works. Apple clang 16's ASan aborts at start-up on macOS 27, so the Makefile probes for it first. Then it runs:
 
-- **Unit tests:** 59 checks, plus 7 for the board's tiny libc (`test_libc_min`).
-- **Tier H flight**, up to 96 h from Mumbai on a steady eastward wind:
+- **Unit tests:** 60 checks, plus 7 for the board's tiny libc (`test_libc_min`).
+- **Tier H flight, twice:** once with power saving off for comparison, then on. Up to 96 h from Mumbai on a steady westerly wind:
   - float in about 2 h;
   - more than 90 % of float time inside 16–21 km, never below FL510;
   - cut-down by the offshore geofence over the Bay of Bengal;
-  - the sand estimate within 20 g of the truth.
+  - the sand estimate within 20 g of the truth;
+  - night power cut by more than 60 % against the run without power saving, and under 16 mW, with steering unchanged.
   - It also writes `fw/build/flight_tier_h.csv` (altitude, sand true and estimated, state, every 10 min).
 - **Tier S flight**, 30 h: Iridium reports every 15/30 min, and a `SET_BAND` command queued from the ground mid-flight and applied.
 
 Current result:
 
 ```
-Tier H: float after 2.2 h, max 19744 m, 100 % of float time in 16-21 km, lowest 18595 m after float,
-        0.0 h below FL510, ended geofence_sea at 41.8 h; sand 80 g true vs 99 g est; valve open 377 s
-Tier S: float after 4.4 h, 100 % in band, 93 Iridium reports, band now 17000-18500 m
+Tier H, power saving off: night 60.2 mW (MCU 5.0, GNSS 39.6, RX 15.2, TX 0.4)
+Tier H, power saving on:  night 11.6 mW (MCU 0.8, GNSS 6.5, RX 3.8, TX 0.6), STOP2 39 % of idle
+Tier H: float after 2.2 h, max 19735 m, 100 % of float time in 16-21 km, lowest 18557 m after float,
+        0.0 h below FL510, ended geofence_sea at 41.8 h; sand 80 g true vs 98 g est; valve open 388 s
+Tier S: float after 4.5 h, 100 % in band, 93 Iridium reports, band now 17000-18500 m
 ```
+
+## Power saving (`src/power.c`)
+
+The night battery is what limits a balloon. The policy relaxes only in FLOAT.
+
+| part | by day | at night |
+|---|---|---|
+| GNSS | continuous: the panels pay, and the controller and sand estimator are sharper with it | **one fix window every 2 min**: power on, take 3 fixes (hot start in 1–5 s, since V_BCKP stays powered), power off. Every 6 min on low battery. |
+| LoRa receiver | continuous | **sniffing**: 50 ms listen / 290 ms sleep (15 %), with a 48-symbol preamble on every packet sent at night so sniffing receivers still catch it |
+| MCU | Sleep (WFI), 100 ms ticks | **STOP2** with 1 s ticks whenever the GNSS is off and nothing is moving. The RTC keeps time and the radio IRQ wakes it. |
+
+- **Always at full rate:** pre-flight, ascent, termination and descent, any geofence hit being confirmed, and the 10 min after a sand dose (the estimator measures its effect).
+- **Once landed:** a recovery fix every 30 min.
+- **Clock between windows:** the wall clock is the last GNSS time carried forward on the RTC.
+- **One action per fix:** the controller and the geofence act once per new fix, so a fix is never counted twice.
+
+The simulated board's currents are datasheet-typical and ASSUMED:
+- MCU: 3.5 mA run, 1.5 mA Sleep, 2 µA STOP2;
+- M10 GNSS: 12 mA;
+- radio: 4.6 mA RX, 118 mA TX.
+
+Measure the real board on a bench supply at bring-up. The night preamble costs airtime: a 57-byte packet takes 985 ms instead of 657 ms, and the 1 % budget accounts for it.
 
 The compile check for the STM32WLE5 (Cortex-M4, no FPU, `-Os`):
 
@@ -84,7 +110,7 @@ make -C fw stm32                # -> fw/build/stm32/l1.elf, l1.bin, l1.hex
 make -C fw stm32 PROFILE=PROFILE_TIER_S    # or _L, _LP; default PROFILE_TIER_H
 ```
 
-Current image (Tier H): **43.6 KB of 192 KB flash, 16.7 KB of 32 KB RAM** (including a 4 KB stack). The top 64 KB of flash holds the flight log and the provisioning page.
+Current image (Tier H): **45.1 KB of 192 KB flash, 16.8 KB of 32 KB RAM** (including a 4 KB stack). The top 64 KB of flash holds the flight log and the provisioning page.
 
 How it is put together:
 - **No CubeMX install needed.** `hal/stm32wl/cube/` is the project in the layout CubeMX generates:

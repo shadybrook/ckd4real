@@ -18,24 +18,28 @@ static app_t app;
 typedef struct {
     double t_float_h, t_end_h, z_max, min_after_float, in_band_frac, hours_below_floor;
     double sand_true_end, sand_est_end;
+    double night_mw, night_mcu_mw, night_gnss_mw, night_rx_mw, night_tx_mw, deep_frac, gnss_on_frac;
 } result_t;
 
-static result_t fly(const profile_t *p, double hours, bool tier_s) {
+static result_t fly(const profile_t *p, double hours, bool tier_s, bool save) {
     result_t r = {0};
     r.t_float_h = -1;
     r.min_after_float = 1e9;
     sim_reset_tier_h();
     if (tier_s) { SIM.m_pay = 0.331; SIM.v_max = 14.6; }
     app_init(&app, p);
+    app.pwr.enabled = save;
     CHECK(app_preflight(&app), "%s preflight", p->name);
     long in_band = 0, samples = 0, below = 0;
     bool command_sent = false;
-    FILE *csv = fopen(tier_s ? "fw/build/flight_tier_s.csv" : "fw/build/flight_tier_h.csv", "w");
+    FILE *csv = save ? fopen(tier_s ? "fw/build/flight_tier_s.csv" : "fw/build/flight_tier_h.csv", "w") : NULL;
     if (csv) fprintf(csv, "hour,z_m,vz,lat,lon,sand_true_g,sand_est_g,sand_q05_g,state,valve_open_s\n");
-    for (uint32_t ms = 0; ms < hours * 3600e3; ms += 100) {
-        sim_advance(99);   /* board_watchdog_kick() adds the last ms */
-        app_tick(&app);
-        if (ms % 60000u) continue;
+    uint32_t next_sample = 0;
+    while (SIM.ms < hours * 3600e3) {
+        board_idle(app_tick(&app), app.pwr.deep_ok);   /* the same loop as main_stm32wl.c */
+        if (SIM.ms < next_sample) continue;
+        uint32_t ms = next_sample;
+        next_sample += 60000u;
         double h = ms / 3600e3;
         if (app.st == ST_FLOAT && r.t_float_h < 0) r.t_float_h = h;
         if (SIM.z > r.z_max) r.z_max = SIM.z;
@@ -63,12 +67,25 @@ static result_t fly(const profile_t *p, double hours, bool tier_s) {
     r.hours_below_floor = below / 60.0;
     r.sand_true_end = SIM.ballast_g;
     r.sand_est_end = sand_summary(&app.sand).mean;
+    double ns = SIM.night_s > 0 ? SIM.night_s : 1;   /* mJ / s = mW */
+    r.night_mcu_mw = SIM.en_mcu / ns; r.night_gnss_mw = SIM.en_gnss / ns;
+    r.night_rx_mw = SIM.en_rx / ns; r.night_tx_mw = SIM.en_tx / ns;
+    r.night_mw = r.night_mcu_mw + r.night_gnss_mw + r.night_rx_mw + r.night_tx_mw;
+    r.deep_frac = SIM.idle_ms ? (double)SIM.deep_ms / SIM.idle_ms : 0;
+    r.gnss_on_frac = SIM.ms ? app.pwr.gnss_on_ms_total / (double)SIM.ms : 0;
     return r;
 }
 
 int main(void) {
     profile_t h = PROFILE_TIER_H, s = PROFILE_TIER_S;
-    result_t a = fly(&h, 96, false);
+    result_t o = fly(&h, 96, false, false);   /* power saving off: the comparison */
+    printf("Tier H, power saving off: night %.1f mW (MCU %.1f, GNSS %.1f, RX %.1f, TX %.1f), %.0f %% in band, "
+           "ended %s at %.1f h\n", o.night_mw, o.night_mcu_mw, o.night_gnss_mw, o.night_rx_mw, o.night_tx_mw,
+           100 * o.in_band_frac, app_end_name(app.end), o.t_end_h);
+    result_t a = fly(&h, 96, false, true);
+    printf("Tier H, power saving on:  night %.1f mW (MCU %.1f, GNSS %.1f, RX %.1f, TX %.1f), STOP2 %.0f %% of idle, "
+           "GNSS on %.0f %% of the flight, %u windows\n", a.night_mw, a.night_mcu_mw, a.night_gnss_mw, a.night_rx_mw,
+           a.night_tx_mw, 100 * a.deep_frac, 100 * a.gnss_on_frac, app.pwr.windows);
     printf("Tier H: float after %.1f h, max %.0f m, %.0f %% of float time in 16-21 km, lowest %.0f m after float, "
            "%.1f h below FL510, ended %s at %.1f h; LoRa beacons %d, log records %d; sand %.0f g true vs %.0f g est; "
            "valve open %.0f s; doser %u pockets\n",
@@ -83,8 +100,12 @@ int main(void) {
     CHECK(SIM.released && SIM.landed && SIM.lon > 86.0 && SIM.lon < 90.0, "cut down over the bay: lon %.2f", SIM.lon);
     CHECK(SIM.radio_tx > 100 && SIM.log_records > 100, "beacons and log");
     CHECK(fabs(a.sand_true_end - a.sand_est_end) < 20, "sand estimate within 20 g");
+    CHECK(a.night_mw < 0.4 * o.night_mw, "night power cut by more than 60 %%: %.1f vs %.1f mW", a.night_mw, o.night_mw);
+    CHECK(a.night_mw < 16.0, "night power inside the 16 mW Tier A budget line: %.1f mW", a.night_mw);
+    CHECK(fabs(a.in_band_frac - o.in_band_frac) < 0.05, "steering unchanged: %.0f %% vs %.0f %%",
+          100 * a.in_band_frac, 100 * o.in_band_frac);
 
-    result_t b = fly(&s, 30, true);
+    result_t b = fly(&s, 30, true, true);
     printf("Tier S: float after %.1f h, %.0f %% in band, %d Iridium reports (%d SBDIX), band now %.0f-%.0f m, "
            "ended %s at %.1f h\n", b.t_float_h, 100 * b.in_band_frac, SIM.mo_count, SIM.sbdix_count,
            app.ctl.band_lo, app.ctl.band_hi, app_end_name(app.end), b.t_end_h);

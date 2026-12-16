@@ -24,6 +24,7 @@ void app_init(app_t *a, const profile_t *p) {
     control_init(&a->ctl, p->band_lo_m, p->band_hi_m, p->safe_alt_m);
     iridium_init(&a->ird);
     mesh_init(&a->mesh, a->id);
+    power_init(&a->pwr);
     a->ceil.day = -1;
     board_drv_sleep(true);
     board_cutdown(CUT_NECK, false);
@@ -187,14 +188,16 @@ static void build_telem(app_t *a, telem_t *t, bool with_neighbours) {
 static void every_minute(app_t *a, uint32_t now) {
     const gnss_fix_t *f = &a->gnss.fix;
     bool flying = a->st == ST_ASCENT || a->st == ST_FLOAT;
-    if (f->valid) a->last_fix_unix = a->now_unix;
+    if (f->valid && f->unix) a->last_fix_unix = f->unix;   /* the fix's own time, not the extrapolated clock */
+    bool new_fix = f->valid && f->fix_ms != a->ctl_fix_ms;   /* duty-cycled GNSS: act once per fix */
     if (a->st == ST_PREFLIGHT && f->valid) {
         if (!a->have_ground) { a->ground_alt = f->alt_m; a->have_ground = true; }
         if (f->alt_m > a->ground_alt + 150.0f && f->vz_mps > 1.0f) { a->st = ST_ASCENT; a->launch_unix = a->now_unix; }
     }
     if (flying) {
         /* geofence: the same rule as the simulator, confirmed on consecutive fixes */
-        if (f->valid) {
+        if (f->valid && f->fix_ms != a->fence_fix_ms) {
+            a->fence_fix_ms = f->fix_ms;
             fence_t fz = fence_check(f->lat, f->lon);
             a->fence_hits = fz ? (uint8_t)(a->fence_hits + 1) : 0;
             if (a->fence_hits >= FENCE_CONFIRM) app_terminate(a, fz == FENCE_SEA ? END_GEOFENCE_SEA : END_GEOFENCE_BORDER);
@@ -202,7 +205,8 @@ static void every_minute(app_t *a, uint32_t now) {
         if (a->now_unix - a->launch_unix > (uint32_t)(a->p.max_days * 86400.0f)) app_terminate(a, END_MAX_DAYS);
         if (a->now_unix - a->last_fix_unix > GNSS_LOST_TERMINATE_S) app_terminate(a, END_GNSS_LOST);
     }
-    if ((a->st == ST_ASCENT || a->st == ST_FLOAT) && f->valid) {
+    if ((a->st == ST_ASCENT || a->st == ST_FLOAT) && new_fix) {
+        a->ctl_fix_ms = f->fix_ms;
         sand_summary_t s = sand_summary(&a->sand);
         control_out_t o = control_step(&a->ctl, a->now_unix, f->alt_m, f->vz_mps, a->p.has_valve,
                                        s.q05, a->p.reserve_g, a->p.pocket_g, a->p.drop_g_per_s);
@@ -218,13 +222,16 @@ static void every_minute(app_t *a, uint32_t now) {
     }
 }
 
-void app_tick(app_t *a) {
+uint32_t app_tick(app_t *a) {
     uint32_t now = board_millis();
     board_watchdog_kick();
     int c;
-    while ((c = board_gnss_getc()) >= 0)
-        if (gnss_feed(&a->gnss, (char)c, now) && a->gnss.fix.unix) a->now_unix = a->gnss.fix.unix;
-    if (a->gnss.fix.valid && now - a->gnss.fix.fix_ms > 30000u) a->gnss.fix.valid = false;   /* stale */
+    while ((c = board_gnss_getc()) >= 0) gnss_feed(&a->gnss, (char)c, now);
+    /* wall clock: the last fix's time carried forward on the board clock, so schedules keep running while
+     * the GNSS is off between windows */
+    if (a->gnss.clock_unix) a->now_unix = a->gnss.clock_unix + (now - a->gnss.clock_ms) / 1000u;
+    if (a->gnss.fix.valid && now - a->gnss.fix.fix_ms > power_fix_max_age_ms(&a->pwr)) a->gnss.fix.valid = false;
+    if (!a->vbat_mv || now - a->t_vbat >= 10000u) { a->t_vbat = now; a->vbat_mv = board_vbat_mv(); }
     mesh_note_time(&a->mesh, a->now_unix);
 
     doser_poll(&a->doser, now);
@@ -241,7 +248,7 @@ void app_tick(app_t *a) {
     if (a->st == ST_TERMINATE) termination_step(a, now);
     if (now - a->t_ctl >= CTL_PERIOD_MS) { a->t_ctl = now; every_minute(a, now); }
 
-    uint16_t vb = board_vbat_mv();
+    uint16_t vb = a->vbat_mv;
     bool crit = vb < a->p.vbat_crit_mv;
     uint32_t lora_ms = (uint32_t)a->p.lora_period_s * 1000u * (crit ? 3u : 1u);
     if (now - a->t_lora >= lora_ms) {
@@ -274,4 +281,7 @@ void app_tick(app_t *a) {
         telem_pack(&t, b);
         board_log_append(b, TELEM_LEN);
     }
+    power_step(a, now);
+    a->t_tick_prev = now;
+    return a->pwr.sleep_ms;
 }

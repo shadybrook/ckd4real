@@ -5,7 +5,8 @@
 #include "port.h"
 
 typedef struct {
-    bool valid;          /* GGA fix quality > 0 */
+    bool valid;          /* a fix has been received; the app ages it out (power_fix_max_age_ms) */
+    bool locked;         /* the receiver's latest GGA had a fix */
     float lat, lon;      /* degrees */
     float alt_m;         /* above mean sea level */
     uint8_t sats;
@@ -22,6 +23,7 @@ typedef struct {
     float last_alt;
     uint32_t last_alt_ms;
     bool have_last;
+    uint32_t clock_unix, clock_ms;   /* latest receiver time (RMC or GGA) and the board_millis() it came at */
 } gnss_t;
 
 void gnss_init(gnss_t *g);

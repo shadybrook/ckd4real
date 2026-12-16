@@ -9,6 +9,7 @@
 #include "gnss.h"
 #include "iridium.h"
 #include "mesh.h"
+#include "power.h"
 #include "sand.h"
 #include "telemetry.h"
 
@@ -17,7 +18,7 @@ typedef enum {
     END_NONE, END_GEOFENCE_BORDER, END_GEOFENCE_SEA, END_COMMAND, END_MAX_DAYS, END_GNSS_LOST, END_SAND_OUT
 } end_t;
 
-typedef struct {
+typedef struct app {
     profile_t p;
     state_t st;
     end_t end;
@@ -36,6 +37,10 @@ typedef struct {
     uint32_t launch_unix, now_unix, last_fix_unix;
     uint32_t t_ctl, t_lora, t_sat, t_log, t_fence;   /* board_millis() of the last run */
     uint8_t fence_hits;
+    power_t pwr;
+    uint16_t vbat_mv;                 /* sampled every 10 s */
+    uint32_t t_vbat, t_tick_prev;
+    uint32_t ctl_fix_ms, fence_fix_ms;   /* fix_ms last used by the controller / the geofence */
     /* termination */
     uint32_t t_cut, t_landed_check;
     uint8_t cut_stage;
@@ -47,7 +52,9 @@ typedef struct {
 
 void app_init(app_t *a, const profile_t *p);
 bool app_preflight(app_t *a);   /* self-tests; false = do not launch (ST_NOGO) */
-void app_tick(app_t *a);
+/* One pass of the app. Returns how long the board may idle before the next tick; a->pwr.deep_ok says
+ * whether that idle may be STOP2. The loop is: for (;;) board_idle(app_tick(&a), a.pwr.deep_ok); */
+uint32_t app_tick(app_t *a);
 void app_apply_command(app_t *a, const uint8_t *buf, size_t n);
 void app_terminate(app_t *a, end_t why);
 const char *app_end_name(end_t e);

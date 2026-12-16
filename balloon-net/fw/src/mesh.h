@@ -19,6 +19,7 @@ typedef struct { uint16_t id; float lat, lon, alt; uint32_t t; bool reported; } 
 
 typedef struct {
     uint16_t my_id, seq;
+    uint16_t preamble;        /* symbols, PREAMBLE_DAY or PREAMBLE_NIGHT (mesh_set_night) */
     struct { uint16_t src, seq; } dup[MESH_DUP];
     uint8_t dup_i;
     uint8_t q[MESH_MAX];      /* one pending relay */
@@ -33,8 +34,11 @@ typedef struct {
     bool cmd_ready;
 } mesh_t;
 
-uint32_t lora_toa_ms(size_t payload);   /* SF10, 125 kHz, CR 4/5, 8-symbol preamble, explicit header, CRC */
+#define PREAMBLE_DAY 8u
+#define PREAMBLE_NIGHT 48u
+uint32_t lora_toa_ms(size_t payload, unsigned preamble);   /* SF10, 125 kHz, CR 4/5, explicit header, CRC */
 void mesh_init(mesh_t *m, uint16_t id);
+void mesh_set_night(mesh_t *m, bool night);   /* long preamble + sniffing receiver; also sets the board's radio */
 bool mesh_send(mesh_t *m, uint8_t type, const uint8_t *payload, size_t n, uint32_t now);
 void mesh_poll(mesh_t *m, uint32_t now, float my_lat, float my_lon);
 /* Copy up to two not-yet-reported neighbours heard in the last 30 min (Tier S report slots). */

@@ -67,14 +67,17 @@ static bool parse(gnss_t *g, char *s, uint32_t now_ms) {
     if (!memcmp(type, "RMC", 3) && n >= 10) {
         if (strlen(f[9]) == 6) {
             g->date_days = days_from_civil(2000 + atoi2(f[9] + 4), (unsigned)atoi2(f[9] + 2), (unsigned)atoi2(f[9]));
-            if (strlen(f[1]) >= 6) g->fix.unix = g->date_days * 86400u + tod_s(f[1]);
+            if (strlen(f[1]) >= 6) { g->clock_unix = g->date_days * 86400u + tod_s(f[1]); g->clock_ms = now_ms; }
+            if (strlen(f[1]) >= 6 && !g->fix.unix) g->fix.unix = g->clock_unix;
         }
         return false;
     }
     if (!memcmp(type, "GGA", 3) && n >= 10) {
         int q = f[6][0] ? f[6][0] - '0' : 0;
-        if (q <= 0 || !f[2][0] || !f[4][0] || !f[9][0]) { g->fix.valid = false; return false; }
+        /* no fix: keep the last one (its age decides whether it still counts) */
+        if (q <= 0 || !f[2][0] || !f[4][0] || !f[9][0]) { g->fix.locked = false; return false; }
         g->fix.valid = true;
+        g->fix.locked = true;
         g->fix.lat = coord(f[2], f[3], 2);
         g->fix.lon = coord(f[4], f[5], 3);
         g->fix.alt_m = atof_simple(f[9]);
@@ -84,6 +87,8 @@ static bool parse(gnss_t *g, char *s, uint32_t now_ms) {
             uint32_t t = g->date_days * 86400u + tod_s(f[1]);
             if (g->fix.unix && t + 43200u < g->fix.unix) t += 86400u;   /* midnight roll before the next RMC */
             g->fix.unix = t;
+            g->clock_unix = t;
+            g->clock_ms = now_ms;
         }
         if (g->have_last) {
             float dt = (float)(now_ms - g->last_alt_ms) / 1000.0f;
