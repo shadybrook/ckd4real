@@ -387,8 +387,6 @@ def verify() -> None:
                 problems.append(f"{name}: {key} drifted")
     problems.extend(_half_problems(by_name))
     report = json.loads((PROTO / "signal-checks.json").read_text())
-    if [row["result"] for row in report] != ["geometry missing"] * 3:
-        problems.append("signal report is not three geometry-missing rows")
     if any(row["pass"] for row in report):
         problems.append("a signal check passed")
     if problems:

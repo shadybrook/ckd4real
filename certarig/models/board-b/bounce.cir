@@ -1,0 +1,34 @@
+* Board B 1S power path (buckboost). OCV 3.3 V, load bounce, reservoir 100 uF. ESTIMATED.
+* Cell 45 mOhm + 20 mOhm lead/connector, 2 uH. LM66100 79 mOhm. LDO 0.23 ohm slope. FC 250 mA + 50 mA step.
+Vocv cell 0 DC 3.3
+Rint cell n1 0.065
+Lw n1 bat 2u
+Imotor bat 0 PWL(0 0 1m 4 40m 4)
+* Bounce: battery path opens (100 ohm) for 1 ms starting at 20 ms.
+Vctl ctl 0 PWL(0 1 20m 1 20.01m 0 21m 0 21.01m 1 40m 1)
+Ssw bat fc ctl 0 swpath
+.model swpath sw vt=0.5 vh=0.1 ron=1m roff=100
+Cin fc 0 10u
+* LM66100 ideal diode: conducts forward only.
+Sdio fc res fc res swdio
+.model swdio sw vt=0.004 vh=0.002 ron=0.079 roff=1e6
+Cres res 0 100u IC=3.25
+* Buck-boost (TPS63802 class): 3.30 V while Vin > 1.8 V (smooth UVLO), 90% efficiency, 30 mOhm output.
+Bbb bb_i 0 V = 3.30 * 0.5 * (1 + tanh((V(res) - 1.80) / 0.03))
+Rbb bb_i bb_o 0.03
+Vsns bb_o vdd DC 0
+Bq res 0 I = (V(vdd) * I(Vsns)) / (0.9 * max(V(res), 1.0)) + 15u
+Cout vdd 0 10u IC=3.2
+Vfcl lvl 0 PWL(0 0.25 5m 0.25 5.01m 0.30 40m 0.30)
+* FC load: set current while VDD is up, fading to zero as VDD collapses (no negative rails).
+Bfc vdd 0 I = V(lvl) * 0.5 * (1 + tanh((V(vdd) - 1.2) / 0.1))
+.options method=gear reltol=1e-4
+.control
+set wr_vecnames
+set wr_singlescale
+set noaskquit
+tran 2e-06 0.04 0 2e-06 uic
+wrdata trace.txt v(vdd) v(res) v(bat)
+quit
+.endc
+.end

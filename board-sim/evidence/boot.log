@@ -1,0 +1,780 @@
+[23:57:51.5047] [INFO] Loaded monitor commands from: /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/third-party/Renode.app/Contents/MacOS/scripts/monitor.py
+Renode, version 1.17.1 (1.17.1+20261123gite91f8232b)
+
+(monitor) i @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/ev idence/boot.resc
+[23:57:51.6285] [INFO] Including script(s): /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/boot.resc
+[23:57:51.6419] [INFO] System bus created.
+[23:57:52.7058] [WARNING] Translation cache size 536870912 is larger than maximum allowed 134217728. It will be clamped to maximum
+[23:57:53.2168] [INFO] Pseudorandom Number Generator was created with seed: 1493012454
+[23:57:53.3503] [INFO] sysbus: Loading block of 664 bytes length at 0x8000000.
+[23:57:53.3545] [INFO] sysbus: Loading block of 548328 bytes length at 0x8040000.
+[23:57:53.3548] [INFO] sysbus: Loading block of 19208 bytes length at 0x80C5DE8.
+[23:57:53.3549] [INFO] sysbus: Loading block of 3153 bytes length at 0x80CA8F0.
+[23:57:53.3549] [INFO] sysbus: Loading block of 7912 bytes length at 0x80CB541.
+[23:57:53.3549] [INFO] sysbus: Loading block of 4 bytes length at 0x80CD429.
+[23:57:53.3549] [INFO] sysbus: Loading block of 64712 bytes length at 0x80CD429.
+[23:57:53.3549] [INFO] sysbus: Loading block of 15116 bytes length at 0x80CD42D.
+[23:57:53.3549] [INFO] sysbus: Loading block of 864 bytes length at 0x80CD42D.
+[23:57:53.3549] [INFO] sysbus: Loading block of 19776 bytes length at 0x80CD6CD.
+[23:57:53.3549] [INFO] sysbus: Loading block of 2048 bytes length at 0x20003B10.
+[23:57:53.3550] [INFO] sysbus: Loading block of 6964 bytes length at 0x24016C60.
+[23:57:53.3550] [INFO] sysbus: Loading block of 1029 bytes length at 0x38000000.
+[23:57:53.3862] [INFO] Script: MARKER FLASH_0x08000000
+0x2001FFF8
+[23:57:53.3942] [INFO] Script: MARKER FLASH_0x08040000
+0x7A034A19
+[23:57:53.8758] [INFO] Script: MARKER PC_BEFORE
+0x0
+[23:57:53.8782] [INFO] Script: MARKER STEP_1ms
+[23:57:53.9425] [INFO] cpu: Setting initial values: PC = 0x80AD4E1, SP = 0x2001FFF8.
+[23:57:53.9441] [INFO] quadfc: Machine started.
+[23:57:53.9942] [INFO] quadfc: Machine paused.
+[23:57:53.9947] [INFO] Script: MARKER PC_1ms
+0x80ad528
+[23:57:53.9955] [INFO] Script: MARKER STEP_10ms
+[23:57:53.9963] [INFO] quadfc: Machine resumed.
+[23:57:54.0268] [WARNING] rcc: Unhandled write to offset 0x2C. Unhandled bits: [16-24] when writing value 0x0. Tags: DIVP1EN (0x0), DIVQ1EN (0x0), DIVR1EN (0x0), DIVP2EN (0x0), DIVQ2EN (0x0), DIVR2EN (0x0), DIVP3EN (0x0), DIVQ3EN (0x0), DIVR3EN (0x0).
+[23:57:54.0272] [WARNING] rcc: Wrong configuration of DIVN1. Assigned value 0
+[23:57:54.0284] [WARNING] sysbus: [cpu: 0x8045624] (tag: 'GPV_matrix_(AXIM)') WriteDoubleWord to non existing peripheral at 0x51008108, value 0x1.
+[23:57:54.0366] [WARNING] syscfg: Unhandled read from offset 0x2C.
+[23:57:54.0367] [WARNING] syscfg: Unhandled write to offset 0x2C, value 0x0.
+[23:57:54.0368] [WARNING] syscfg: Unhandled read from offset 0x2C.
+[23:57:54.0373] [WARNING] sysbus: [cpu: 0x80456B2] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:57:54.0373] [WARNING] syscfg: Unhandled read from offset 0x2C.
+[23:57:54.0373] [WARNING] syscfg: Unhandled write to offset 0x2C, value 0x0.
+[23:57:54.0373] [WARNING] syscfg: Unhandled read from offset 0x2C.
+[23:57:54.0421] [WARNING] rcc: Unhandled write to offset 0x2C. Unhandled bits: [3] when writing value 0x1FF0008. Tags: PLL1GRE (0x2).
+[23:57:54.0422] [WARNING] rcc: Unhandled write to offset 0x2C. Unhandled bits: [0] when writing value 0x1FF0001. Tags: PLL1FRACEN (0x1).
+[23:57:54.0453] [WARNING] syscfg: Unhandled read from offset 0x20.
+[23:57:54.0453] [WARNING] syscfg: Unhandled write to offset 0x20, value 0x1.
+[23:57:54.0586] [INFO] quadfc: Machine paused.
+[23:57:54.0587] [INFO] Script: MARKER PC_10ms
+0x8045a1c
+[23:57:54.0593] [INFO] Script: MARKER STEP_100ms
+[23:57:54.0598] [INFO] quadfc: Machine resumed.
+[23:57:54.0633] [WARNING] rcc: Unhandled write to offset 0x54. Unhandled bits: [20-21] when writing value 0x300000. Tags: USBSEL (0x3).
+[23:57:54.0638] [WARNING] sysbus: [cpu: 0x8045A78] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:57:54.0638] [WARNING] sysbus: [cpu: 0x8045A88] (tag: 'CRS') WriteDoubleWord to non existing peripheral at 0x40008404, value 0x22BB7F.
+[23:57:54.0638] [WARNING] sysbus: [cpu: 0x8045A8A] (tag: 'CRS') ReadDoubleWord from non existing peripheral at 0x40008400, returning 0x00000000.
+[23:57:54.0639] [WARNING] sysbus: [cpu: 0x8045A94] (tag: 'CRS') WriteDoubleWord to non existing peripheral at 0x40008400, value 0x2000.
+[23:57:54.0639] [WARNING] sysbus: [cpu: 0x8045A96] (tag: 'CRS') ReadDoubleWord from non existing peripheral at 0x40008400, returning 0x00000000.
+[23:57:54.0639] [WARNING] sysbus: [cpu: 0x8045A9C] (tag: 'CRS') WriteDoubleWord to non existing peripheral at 0x40008400, value 0x60.
+[23:57:54.0641] [WARNING] rcc: Unhandled write to offset 0x58. Unhandled bits: [17] when writing value 0x20000. Tags: ADCSEL (0x2).
+[23:57:54.0644] [WARNING] rcc: Unhandled write to offset 0x10. Unhandled bits: [20, 24] when writing value 0x110001B. Tags: MCO1PRE (0x4), MCO1 (0x4).
+[23:57:54.0645] [WARNING] rcc: Unhandled write to offset 0x10. Unhandled bits: [25-30] when writing value 0x7E00001B. Tags: MCO2PRE (0xF), MCO2 (0x3).
+[23:57:54.0660] [WARNING] cpu: Trying to enable instruction cache, but it's not supported
+[23:57:54.0765] [INFO] cpu: HIT main
+[23:57:54.0786] [INFO] cpu: HIT systemInit
+[23:57:54.0793] [WARNING] sysbus: [cpu: 0x8041144] WriteDoubleWord to non existing peripheral at 0xE0000FB0, value 0xC5ACCE55.
+[23:57:54.0843] [WARNING] flashController: Unhandled write to offset 0xC. Unhandled bits: [4-5] when writing value 0x0. Tags: PSIZE1 (0x0).
+[23:57:54.1307] [WARNING] dma1: Unhandled write to offset 0x24. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[23:57:54.1311] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [0-4] when writing value 0x3F. Tags: CFEIF0 (0x1), RESERVED (0x1), CDMEIF0 (0x1), CTEIF0 (0x1), CHTIF0 (0x1).
+[23:57:54.1318] [WARNING] dma1: Unhandled write to offset 0x10. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[23:57:54.1321] [WARNING] dma1: Unhandled write to offset 0x24. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[23:57:54.1321] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [0-4] when writing value 0x3F. Tags: CFEIF0 (0x1), RESERVED (0x1), CDMEIF0 (0x1), CTEIF0 (0x1), CHTIF0 (0x1).
+[23:57:54.1348] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [8] when writing value 0x100. Tags: Output Idle state 1 (OC1 output) (OIS1) (0x1).
+[23:57:54.1353] [WARNING] timer8: Unhandled write to offset 0x18. Unhandled bits: [3] when writing value 0x68. Tags: Output compare 1 preload enable (OC1PE) (0x1).
+[23:57:54.1353] [WARNING] dma1: Unhandled write to offset 0x10. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[23:57:54.1361] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [8] when writing value 0x100. Tags: Output Idle state 1 (OC1 output) (OIS1) (0x1).
+[23:57:54.1362] [WARNING] timer8: Unhandled write to offset 0x18. Unhandled bits: [3] when writing value 0x68. Tags: Output compare 1 preload enable (OC1PE) (0x1).
+[23:57:54.1366] [WARNING] timer8: Unhandled write to offset 0x44. Unhandled bits: [15] when writing value 0x8000. Tags: Main Output Enable (MOE) (0x1).
+[23:57:54.1386] [WARNING] dma1: Unhandled write to offset 0x3C. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[23:57:54.1386] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [6, 8-10] when writing value 0xF40. Tags: CFEIF1 (0x1), CDMEIF1 (0x1), CTEIF1 (0x1), CHTIF1 (0x1).
+[23:57:54.1387] [WARNING] dma1: Unhandled write to offset 0x28. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[23:57:54.1387] [WARNING] dma1: Unhandled write to offset 0x3C. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[23:57:54.1388] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [6, 8-10] when writing value 0xF40. Tags: CFEIF1 (0x1), CDMEIF1 (0x1), CTEIF1 (0x1), CHTIF1 (0x1).
+[23:57:54.1390] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [10] when writing value 0x400. Tags: Output Idle state 2 (OC2 output) (OIS2) (0x1).
+[23:57:54.1391] [WARNING] timer8: Unhandled write to offset 0x18. Unhandled bits: [11] when writing value 0x6860. Tags: Output compare 2 preload enable (OC2PE) (0x1).
+[23:57:54.1391] [WARNING] dma1: Unhandled write to offset 0x28. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[23:57:54.1394] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [10] when writing value 0x400. Tags: Output Idle state 2 (OC2 output) (OIS2) (0x1).
+[23:57:54.1395] [WARNING] timer8: Unhandled write to offset 0x18. Unhandled bits: [11] when writing value 0x6860. Tags: Output compare 2 preload enable (OC2PE) (0x1).
+[23:57:54.1398] [WARNING] timer8: Unhandled write to offset 0x44. Unhandled bits: [15] when writing value 0x8000. Tags: Main Output Enable (MOE) (0x1).
+[23:57:54.1417] [WARNING] dma1: Unhandled write to offset 0x54. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[23:57:54.1417] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [16-20] when writing value 0x3F0000. Tags: CFEIF2 (0x1), RESERVED (0x1), CDMEIF2 (0x1), CTEIF2 (0x1), CHTIF2 (0x1).
+[23:57:54.1418] [WARNING] dma1: Unhandled write to offset 0x40. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[23:57:54.1419] [WARNING] dma1: Unhandled write to offset 0x54. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[23:57:54.1419] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [16-20] when writing value 0x3F0000. Tags: CFEIF2 (0x1), RESERVED (0x1), CDMEIF2 (0x1), CTEIF2 (0x1), CHTIF2 (0x1).
+[23:57:54.1421] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [12] when writing value 0x1000. Tags: Output Idle state 3 (OC3 output) (OIS3) (0x1).
+[23:57:54.1422] [WARNING] timer8: Unhandled write to offset 0x1C. Unhandled bits: [3] when writing value 0x68. Tags: Output compare 3 preload enable (OC3PE) (0x1).
+[23:57:54.1422] [WARNING] dma1: Unhandled write to offset 0x40. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[23:57:54.1424] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [12] when writing value 0x1000. Tags: Output Idle state 3 (OC3 output) (OIS3) (0x1).
+[23:57:54.1426] [WARNING] timer8: Unhandled write to offset 0x1C. Unhandled bits: [3] when writing value 0x68. Tags: Output compare 3 preload enable (OC3PE) (0x1).
+[23:57:54.1429] [WARNING] timer8: Unhandled write to offset 0x44. Unhandled bits: [15] when writing value 0x8000. Tags: Main Output Enable (MOE) (0x1).
+[23:57:54.1449] [WARNING] dma1: Unhandled write to offset 0x6C. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[23:57:54.1449] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [22, 24-26] when writing value 0xF400000. Tags: CFEIF3 (0x1), CDMEIF3 (0x1), CTEIF3 (0x1), CHTIF3 (0x1).
+[23:57:54.1450] [WARNING] dma1: Unhandled write to offset 0x58. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[23:57:54.1451] [WARNING] dma1: Unhandled write to offset 0x6C. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[23:57:54.1451] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [22, 24-26] when writing value 0xF400000. Tags: CFEIF3 (0x1), CDMEIF3 (0x1), CTEIF3 (0x1), CHTIF3 (0x1).
+[23:57:54.1453] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [14] when writing value 0x4000. Tags: Output Idle state 4 (OC4 output) (OIS4) (0x1).
+[23:57:54.1454] [WARNING] timer8: Unhandled write to offset 0x1C. Unhandled bits: [11] when writing value 0x6860. Tags: Output compare 4 preload enable (OC4PE) (0x1).
+[23:57:54.1454] [WARNING] dma1: Unhandled write to offset 0x58. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[23:57:54.1456] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [14] when writing value 0x4000. Tags: Output Idle state 4 (OC4 output) (OIS4) (0x1).
+[23:57:54.1458] [WARNING] timer8: Unhandled write to offset 0x1C. Unhandled bits: [11] when writing value 0x6860. Tags: Output compare 4 preload enable (OC4PE) (0x1).
+[23:57:54.1461] [WARNING] timer8: Unhandled write to offset 0x44. Unhandled bits: [15] when writing value 0x8000. Tags: Main Output Enable (MOE) (0x1).
+[23:57:54.1466] [WARNING] gpioPortE: Unhandled write to offset 0x4. Unhandled bits: [2] when writing value 0x4. Tags: OT2 (0x1).
+[23:57:54.1503] [WARNING] spi1: Unhandled write to offset 0xC. Unhandled bits: [31] when writing value 0x80400000. Tags: AFCNTR (0x1).
+[23:57:54.1510] [WARNING] spi1: Unhandled write to offset 0x8. Unhandled bits: [29] when writing value 0x20000007. Tags: MBR (0x2).
+[23:57:54.1512] [WARNING] spi1: Unhandled write to offset 0x0. Unhandled bits: [12] when writing value 0x1000. Tags: SSI (0x1).
+[23:57:54.1513] [WARNING] spi1: Unhandled write to offset 0xC. Unhandled bits: [24-26] when writing value 0x7400000. Tags: CPHA (0x1), CPOL (0x1), SSM (0x1).
+[23:57:54.1535] [WARNING] spi2: Unhandled write to offset 0xC. Unhandled bits: [31] when writing value 0x80400000. Tags: AFCNTR (0x1).
+[23:57:54.1537] [WARNING] spi2: Unhandled write to offset 0x8. Unhandled bits: [29] when writing value 0x20000007. Tags: MBR (0x2).
+[23:57:54.1537] [WARNING] spi2: Unhandled write to offset 0x0. Unhandled bits: [12] when writing value 0x1000. Tags: SSI (0x1).
+[23:57:54.1537] [WARNING] spi2: Unhandled write to offset 0xC. Unhandled bits: [24-26] when writing value 0x7400000. Tags: CPHA (0x1), CPOL (0x1), SSM (0x1).
+[23:57:54.1541] [WARNING] gpioPortA: Unhandled write to offset 0x4. Unhandled bits: [12] when writing value 0x1000. Tags: OT12 (0x1).
+[23:57:58.1365] [INFO] quadfc: Machine paused.
+[23:57:58.1373] [INFO] Script: MARKER PC_100ms
+0x8046432
+[23:57:58.1394] [INFO] Script: MARKER STEP_1s
+[23:57:58.1404] [INFO] quadfc: Machine resumed.
+[23:58:01.8016] [WARNING] usb2: Unhandled write to offset 0xC. Unhandled bits: [6] when writing value 0x1440. Tags: Full speed serial transceiver mode select (PHYSEL) (0x1).
+[23:58:01.8027] [WARNING] usb2: Unhandled write to offset 0x10. Unhandled bits: [0] when writing value 0x80000001. Tags: Core soft reset (CSRST) (0x1).
+[23:58:01.8028] [WARNING] usb2: Unhandled write to offset 0x38. Unhandled bits: [16] when writing value 0x10000. Tags: Power down of FS PHY (PWRDWN) (0x1).
+[23:58:02.6067] [WARNING] usb2: Unhandled write to offset 0x104. Unhandled bits: [10, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[23:58:02.6067] [WARNING] usb2: Unhandled write to offset 0x108. Unhandled bits: [9-10, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[23:58:02.6068] [WARNING] usb2: Unhandled write to offset 0x10C. Unhandled bits: [11, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[23:58:02.6068] [WARNING] usb2: Unhandled write to offset 0x110. Unhandled bits: [9, 11, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[23:58:02.6068] [WARNING] usb2: Unhandled write to offset 0x114. Unhandled bits: [10-11, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[23:58:02.6068] [WARNING] usb2: Unhandled write to offset 0x118. Unhandled bits: [9-11, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[23:58:02.6068] [WARNING] usb2: Unhandled write to offset 0x11C. Unhandled bits: [12, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[23:58:02.6068] [WARNING] usb2: Unhandled write to offset 0x120. Unhandled bits: [9, 12, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[23:58:02.6070] [WARNING] usb2: Unhandled write to offset 0x0. Unhandled bits: [6] when writing value 0x10040. Tags: B-peripheral sesssion valid override enable (BVALOEN) (0x1).
+[23:58:02.6070] [WARNING] usb2: Unhandled write to offset 0x0. Unhandled bits: [7] when writing value 0x10080. Tags: B-peripheral sesssion valid override value (BVALOVAL) (0x1).
+[23:58:02.6070] [WARNING] usb2: Unhandled write to offset 0xE00. Unhandled bits: [15-17, 19, 29] when writing value 0x0. Tags: RESERVED (0x0).
+[23:58:02.6071] [WARNING] usb2: Unhandled write to offset 0x800. Unhandled bits: [0-1] when writing value 0x2200003. Tags: Device speed (DSPD) (0x3).
+[23:58:02.6078] [WARNING] usb2: Unhandled write to offset 0x908. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[23:58:02.6079] [WARNING] usb2: Unhandled write to offset 0x928. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[23:58:02.6079] [WARNING] usb2: Unhandled write to offset 0x948. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[23:58:02.6080] [WARNING] usb2: Unhandled write to offset 0x968. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[23:58:02.6080] [WARNING] usb2: Unhandled write to offset 0x988. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[23:58:02.6080] [WARNING] usb2: Unhandled write to offset 0x9A8. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[23:58:02.6080] [WARNING] usb2: Unhandled write to offset 0x9C8. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[23:58:02.6080] [WARNING] usb2: Unhandled write to offset 0x9E8. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[23:58:02.6081] [WARNING] usb2: Unhandled write to offset 0xA08. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[23:58:02.6081] [WARNING] usb2: Unhandled write to offset 0xB08. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[23:58:02.6081] [WARNING] usb2: Unhandled write to offset 0xB28. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[23:58:02.6082] [WARNING] usb2: Unhandled write to offset 0xB48. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[23:58:02.6082] [WARNING] usb2: Unhandled write to offset 0xB68. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[23:58:02.6082] [WARNING] usb2: Unhandled write to offset 0xB88. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[23:58:02.6083] [WARNING] usb2: Unhandled write to offset 0xBA8. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[23:58:02.6083] [WARNING] usb2: Unhandled write to offset 0xBC8. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[23:58:02.6083] [WARNING] usb2: Unhandled write to offset 0xBE8. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[23:58:02.6084] [WARNING] usb2: Unhandled write to offset 0xC08. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[23:58:02.6087] [WARNING] usb2: Unhandled write to offset 0x14. Unhandled bits: [0-1, 3, 6-11, 14-17, 20-25, 27-29, 31] when writing value 0xBFFFFFFF. Tags: Current mode of operation (CMOD) (0x1), Mode mismatch (MMIS) (0x1), Start of frame (SOF) (0x1), Global IN non-periodic NAK effective (GINAKEFF) (0x1), Global OUT NAK effective (GONAKEFF) (0x1), RESERVED (0x3), Early suspend (ESUSP) (0x1), USB suspend (USBSUSP) (0x1), Isochronous OUT packet dropped (ISOODRP) (0x1), End of periodic frame (EOPF) (0x1), RESERVED (0x3), Incomplete isochronous IN transfer (IISOIXFR) (0x1), Incomplete periodic/isochronous OUT transfer (IPXFR/INCOMPISOOUT) (0x1), Data fetch suspended (DATAFSUSP) (0x1), Reset detected (RSTDET) (0x1), RESERVED (0x7), LPM (LPMINT) (0x1), Connector ID status change (CIDSCHG) (0x1), RESERVED (0x1), Wake-up detected (WKUPINT) (0x1).
+[23:58:02.6088] [WARNING] usb2: Unhandled write to offset 0x18. Unhandled bits: [11, 20-21, 31] when writing value 0x803C3810. Tags: USB suspend (USBSUSP) (0x1), Incomplete isochronous IN transfer (IISOIXFR) (0x1), Incomplete periodic/isochronous OUT transfer (IPXFR/INCOMPISOOUT) (0x1), Wake-up detected (WKUPINT) (0x1).
+[23:58:02.6699] [WARNING] usb2: Unhandled write to offset 0x24. Unhandled bits: [7] when writing value 0x80. Tags: Rx FIFO depth (RXFD) (0x80).
+[23:58:02.6699] [WARNING] usb2: Unhandled write to offset 0x28. Unhandled bits: [9, 22, 25] when writing value 0x400000. Tags: Tx FIFO 0 start address (TX0FSA) (0x0), Tx FIFO 0 address (TX0FD) (0x40).
+[23:58:02.6700] [WARNING] usb2: Unhandled write to offset 0x104. Unhandled bits: [9-10, 23, 25] when writing value 0x800200. Tags: Tx Fifo address (INEPTXSA) (0x200), Tx Fifo depth (INEPTXFD) (0x80).
+[23:58:05.6021] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [8] when writing value 0x100. Tags: OT8 (0x1).
+[23:58:05.6027] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [9] when writing value 0x200. Tags: OT9 (0x1).
+[23:58:05.6065] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [8] when writing value 0x100. Tags: OT8 (0x1).
+[23:58:05.6066] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [9] when writing value 0x200. Tags: OT9 (0x1).
+[23:58:05.6077] [WARNING] i2c1: Unhandled write to offset 0x10. Unhandled bits: [2, 5, 10-11, 17, 20-22, 28] when writing value 0x10720C24. Tags: SCLL (0x24), SCLH (0xC), SDADEL (0x2), SCLDEL (0x7), PRESC (0x1).
+[23:58:05.6082] [INFO] i2c1: Slave address 1: 0x0, mode: 7-bit, status: disabled
+[23:58:05.6082] [INFO] i2c1: Slave address 1: 0x0, mode: 7-bit, status: disabled
+[23:58:05.6086] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [10] when writing value 0x400. Tags: OT10 (0x1).
+[23:58:05.6087] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [11] when writing value 0x800. Tags: OT11 (0x1).
+[23:58:05.6120] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [10] when writing value 0x400. Tags: OT10 (0x1).
+[23:58:05.6121] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [11] when writing value 0x800. Tags: OT11 (0x1).
+[23:58:05.6125] [WARNING] i2c2: Unhandled write to offset 0x10. Unhandled bits: [2, 5, 10-11, 17, 20-22, 28] when writing value 0x10720C24. Tags: SCLL (0x24), SCLH (0xC), SDADEL (0x2), SCLDEL (0x7), PRESC (0x1).
+[23:58:05.6125] [INFO] i2c2: Slave address 1: 0x0, mode: 7-bit, status: disabled
+[23:58:05.6125] [INFO] i2c2: Slave address 1: 0x0, mode: 7-bit, status: disabled
+[23:58:05.6161] [WARNING] adcM1S2: Unhandled write to offset 0xC. Unhandled bits: [21] when writing value 0x200000. Tags: JQM (0x1).
+[23:58:05.6177] [WARNING] adcM1S2: Unhandled write to offset 0x0. Unhandled bits: [10] when writing value 0x7FF. Tags: JQOVF (0x1).
+[23:58:05.6178] [WARNING] adcM1S2: Unhandled write to offset 0x8. Unhandled bits: [29] when writing value 0x2FC00000. Tags: RESERVED (0x1).
+[23:58:05.6178] [WARNING] adcM1S2: Unhandled write to offset 0xC. Unhandled bits: [31] when writing value 0x80000000. Tags: JQDIS (0x1).
+[23:58:05.6180] [WARNING] adc3: Unhandled write to offset 0xC. Unhandled bits: [21] when writing value 0x200000. Tags: JQM (0x1).
+[23:58:05.6181] [WARNING] adc3: Unhandled write to offset 0x0. Unhandled bits: [10] when writing value 0x7FF. Tags: JQOVF (0x1).
+[23:58:05.6181] [WARNING] adc3: Unhandled write to offset 0x8. Unhandled bits: [29] when writing value 0x2FC00000. Tags: RESERVED (0x1).
+[23:58:05.6181] [WARNING] adc3: Unhandled write to offset 0xC. Unhandled bits: [31] when writing value 0x80000000. Tags: JQDIS (0x1).
+[23:58:05.6206] [WARNING] sysbus: [cpu: 0x80A5D7A] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:58:05.6208] [WARNING] sysbus: [cpu: 0x80A60AA] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:58:05.6209] [WARNING] adcM1S2: Unhandled write to offset 0x8. Unhandled bits: [31] when writing value 0x9FC00100. Tags: ADCAL (0x1).
+[23:58:05.6210] [WARNING] adcM1S2: Unhandled write to offset 0x18. Unhandled bits: [1-2] when writing value 0x6. Tags: SMP10 (0x6).
+[23:58:05.6210] [WARNING] sysbus: [cpu: 0x80A64D0] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:58:05.6211] [WARNING] adcM1S2: Unhandled write to offset 0x18. Unhandled bits: [4-5] when writing value 0x30. Tags: SMP11 (0x6).
+[23:58:05.6212] [WARNING] sysbus: [cpu: 0x80A64D0] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:58:05.6214] [WARNING] dma2: Unhandled write to offset 0x24. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[23:58:05.6216] [WARNING] dma2: Unhandled write to offset 0x8. Unhandled bits: [0-4] when writing value 0x3F. Tags: CFEIF0 (0x1), RESERVED (0x1), CDMEIF0 (0x1), CTEIF0 (0x1), CHTIF0 (0x1).
+[23:58:05.6219] [WARNING] sysbus: [cpu: 0x809C69A] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:58:05.6219] [WARNING] dma2: Unhandled write to offset 0x10. Unhandled bits: [8, 16] when writing value 0x12D00. Tags: CIRC (0x1), PL (0x1).
+[23:58:05.6219] [WARNING] dma2: Unhandled write to offset 0x8. Unhandled bits: [0-4] when writing value 0x3F. Tags: CFEIF0 (0x1), RESERVED (0x1), CDMEIF0 (0x1), CTEIF0 (0x1), CHTIF0 (0x1).
+[23:58:05.6242] [WARNING] sysbus: [cpu: 0x80A5D7A] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:58:05.6242] [WARNING] sysbus: [cpu: 0x80A60AA] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:58:05.6243] [WARNING] adc3: Unhandled write to offset 0x8. Unhandled bits: [31] when writing value 0x9FC00100. Tags: ADCAL (0x1).
+[23:58:05.6243] [WARNING] adc3: Unhandled write to offset 0x18. Unhandled bits: [24-26] when writing value 0x7000000. Tags: SMP18 (0x7).
+[23:58:05.6243] [WARNING] sysbus: [cpu: 0x80A64D0] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:58:05.6244] [WARNING] adc3: Unhandled write to offset 0x308. Unhandled bits: [23] when writing value 0x830000. Tags: TSEN (0x1).
+[23:58:05.6282] [WARNING] adc3: Unhandled write to offset 0x18. Unhandled bits: [27-29] when writing value 0x38000000. Tags: RESERVED (0x7).
+[23:58:05.6282] [WARNING] sysbus: [cpu: 0x80A64D0] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:58:05.6283] [WARNING] adc3: Unhandled write to offset 0x308. Unhandled bits: [22] when writing value 0x430000. Tags: VREFEN (0x1).
+[23:58:05.6283] [WARNING] adc3: Unhandled write to offset 0x18. Unhandled bits: [21-23] when writing value 0xE00000. Tags: SMP17 (0x7).
+[23:58:05.6283] [WARNING] sysbus: [cpu: 0x80A64D0] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[23:58:05.6284] [WARNING] adc3: Unhandled write to offset 0x308. Unhandled bits: [24] when writing value 0x1030000. Tags: VBATEN (0x1).
+[23:58:06.6553] [WARNING] spi1: Unhandled write to offset 0x8. Unhandled bits: [29-30] when writing value 0x60000007. Tags: MBR (0x6).
+[23:58:06.6583] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[23:58:06.6583] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1). (33)
+[23:58:07.1254] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[23:58:07.1254] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1). (13)
+[23:58:07.8950] [WARNING] i2c1: Unknown slave at address 118.
+[23:58:07.8951] [WARNING] i2c1: Unhandled write to offset 0x4. Unhandled bits: [31] when writing value 0x800120EC. Tags: RESERVED (0x10).
+[23:58:20.9053] [WARNING] usart3: Unhandled write to offset 0x0. Unhandled bits: [4] when writing value 0x13D. Tags: IDLEIE (0x1).
+[23:58:21.8665] [INFO] quadfc: Machine paused.
+[23:58:21.8675] [INFO] Script: MARKER PC_1s
+0x804643c
+[23:58:21.8690] [INFO] Script: MARKER STEP_10s
+[23:58:21.8696] [INFO] quadfc: Machine resumed.
+[23:58:22.2013] [WARNING] spi2: Unhandled write to offset 0x8. Unhandled bits: [30] when writing value 0x40000007. Tags: MBR (0x4).
+[23:58:22.2014] [WARNING] spi2: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[23:58:22.2014] [WARNING] spi2: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[23:58:22.2065] [WARNING] dma1: Unhandled write to offset 0xC. Unhandled bits: [9-10] when writing value 0xE00. Tags: CTEIF5 (0x1), CHTIF5 (0x1).
+[23:58:22.2065] [WARNING] dma1: Unhandled write to offset 0xC. Unhandled bits: [3-4] when writing value 0x38. Tags: CTEIF4 (0x1), CHTIF4 (0x1).
+[23:58:22.2071] [WARNING] dma1: Unhandled write to offset 0xC. Unhandled bits: [25-26] when writing value 0xE000000. Tags: CTEIF7 (0x1), CHTIF7 (0x1).
+[23:58:22.2071] [WARNING] dma1: Unhandled write to offset 0xC. Unhandled bits: [19-20] when writing value 0x380000. Tags: CTEIF6 (0x1), CHTIF6 (0x1).
+[23:58:22.2133] [INFO] cpu: HIT tasksInit
+[23:58:22.2164] [INFO] cpu: HIT scheduler
+[23:58:22.2164] [INFO] cpu: HIT scheduler (498)
+[23:58:22.7428] [INFO] cpu: HIT scheduler
+[23:58:22.7428] [INFO] cpu: HIT scheduler (223)
+[23:58:23.2620] [INFO] cpu: HIT scheduler
+[23:58:23.2620] [INFO] cpu: HIT scheduler (151)
+[23:58:23.7792] [INFO] cpu: HIT scheduler
+[23:58:23.7792] [INFO] cpu: HIT scheduler (133)
+[23:58:24.3066] [INFO] cpu: HIT scheduler
+[23:58:24.3066] [INFO] cpu: HIT scheduler (109)
+[23:58:24.8164] [INFO] cpu: HIT scheduler
+[23:58:24.8164] [INFO] cpu: HIT scheduler (112)
+[23:58:25.3915] [INFO] cpu: HIT scheduler
+[23:58:25.3915] [INFO] cpu: HIT scheduler (89)
+[23:58:25.8950] [INFO] cpu: HIT scheduler
+[23:58:25.8950] [INFO] cpu: HIT scheduler (83)
+[23:58:26.4138] [INFO] cpu: HIT scheduler
+[23:58:26.4138] [INFO] cpu: HIT scheduler (82)
+[23:58:26.9414] [INFO] cpu: HIT scheduler
+[23:58:26.9414] [INFO] cpu: HIT scheduler (70)
+[23:58:27.4412] [INFO] cpu: HIT scheduler
+[23:58:27.4412] [INFO] cpu: HIT scheduler (70)
+[23:58:27.9479] [INFO] cpu: HIT scheduler
+[23:58:27.9479] [INFO] cpu: HIT scheduler (69)
+[23:58:28.4672] [INFO] cpu: HIT scheduler
+[23:58:28.4672] [INFO] cpu: HIT scheduler (66)
+[23:58:28.9906] [INFO] cpu: HIT scheduler
+[23:58:28.9906] [INFO] cpu: HIT scheduler (68)
+[23:58:29.5635] [INFO] cpu: HIT scheduler
+[23:58:29.5635] [INFO] cpu: HIT scheduler (58)
+[23:58:30.0670] [INFO] cpu: HIT scheduler
+[23:58:30.0670] [INFO] cpu: HIT scheduler (57)
+[23:58:30.5930] [INFO] cpu: HIT scheduler
+[23:58:30.5930] [INFO] cpu: HIT scheduler (22)
+[23:58:31.1460] [INFO] cpu: HIT scheduler
+[23:58:31.1460] [INFO] cpu: HIT scheduler (34)
+[23:58:31.6382] [INFO] cpu: HIT scheduler
+[23:58:31.6382] [INFO] cpu: HIT scheduler (48)
+[23:58:32.2012] [INFO] cpu: HIT scheduler
+[23:58:32.2012] [INFO] cpu: HIT scheduler (49)
+[23:58:32.7180] [INFO] cpu: HIT scheduler
+[23:58:32.7180] [INFO] cpu: HIT scheduler (49)
+[23:58:33.2264] [INFO] cpu: HIT scheduler
+[23:58:33.2264] [INFO] cpu: HIT scheduler (53)
+[23:58:33.7891] [INFO] cpu: HIT scheduler
+[23:58:33.7891] [INFO] cpu: HIT scheduler (48)
+[23:58:34.3108] [INFO] cpu: HIT scheduler
+[23:58:34.3108] [INFO] cpu: HIT scheduler (45)
+[23:58:34.8125] [INFO] cpu: HIT scheduler
+[23:58:34.8125] [INFO] cpu: HIT scheduler (45)
+[23:58:35.3326] [INFO] cpu: HIT scheduler
+[23:58:35.3326] [INFO] cpu: HIT scheduler (48)
+[23:58:35.9057] [INFO] cpu: HIT scheduler
+[23:58:35.9057] [INFO] cpu: HIT scheduler (43)
+[23:58:36.4210] [INFO] cpu: HIT scheduler
+[23:58:36.4210] [INFO] cpu: HIT scheduler (47)
+[23:58:36.9951] [INFO] cpu: HIT scheduler
+[23:58:36.9951] [INFO] cpu: HIT scheduler (45)
+[23:58:37.5644] [INFO] cpu: HIT scheduler
+[23:58:37.5644] [INFO] cpu: HIT scheduler (39)
+[23:58:38.0757] [INFO] cpu: HIT scheduler
+[23:58:38.0757] [INFO] cpu: HIT scheduler (42)
+[23:58:38.6248] [INFO] cpu: HIT scheduler
+[23:58:38.6248] [INFO] cpu: HIT scheduler (40)
+[23:58:39.1552] [INFO] cpu: HIT scheduler
+[23:58:39.1552] [INFO] cpu: HIT scheduler (42)
+[23:58:39.7203] [INFO] cpu: HIT scheduler
+[23:58:39.7203] [INFO] cpu: HIT scheduler (36)
+[23:58:40.2211] [INFO] cpu: HIT scheduler
+[23:58:40.2211] [INFO] cpu: HIT scheduler (39)
+[23:58:40.7610] [INFO] cpu: HIT scheduler
+[23:58:40.7610] [INFO] cpu: HIT scheduler (40)
+[23:58:41.3327] [INFO] cpu: HIT scheduler
+[23:58:41.3327] [INFO] cpu: HIT scheduler (35)
+[23:58:41.8425] [INFO] cpu: HIT scheduler
+[23:58:41.8425] [INFO] cpu: HIT scheduler (34)
+[23:58:42.3466] [INFO] cpu: HIT scheduler
+[23:58:42.3466] [INFO] cpu: HIT scheduler (38)
+[23:58:42.9167] [INFO] cpu: HIT scheduler
+[23:58:42.9167] [INFO] cpu: HIT scheduler (34)
+[23:58:43.4328] [INFO] cpu: HIT scheduler
+[23:58:43.4328] [INFO] cpu: HIT scheduler (38)
+[23:58:44.0138] [INFO] cpu: HIT scheduler
+[23:58:44.0138] [INFO] cpu: HIT scheduler (33)
+[23:58:44.5335] [INFO] cpu: HIT scheduler
+[23:58:44.5335] [INFO] cpu: HIT scheduler (31)
+[23:58:45.0233] [INFO] cpu: HIT scheduler
+[23:58:45.0233] [INFO] cpu: HIT scheduler (32)
+[23:58:45.5347] [INFO] cpu: HIT scheduler
+[23:58:45.5347] [INFO] cpu: HIT scheduler (31)
+[23:58:46.0402] [INFO] cpu: HIT scheduler
+[23:58:46.0402] [INFO] cpu: HIT scheduler (35)
+[23:58:46.6190] [INFO] cpu: HIT scheduler
+[23:58:46.6190] [INFO] cpu: HIT scheduler (31)
+[23:58:47.1471] [INFO] cpu: HIT scheduler
+[23:58:47.1471] [INFO] cpu: HIT scheduler (28)
+[23:58:47.6469] [INFO] cpu: HIT scheduler
+[23:58:47.6469] [INFO] cpu: HIT scheduler (24)
+[23:58:48.1797] [INFO] cpu: HIT scheduler
+[23:58:48.1797] [INFO] cpu: HIT scheduler (32)
+[23:58:48.7299] [INFO] cpu: HIT scheduler
+[23:58:48.7299] [INFO] cpu: HIT scheduler (30)
+[23:58:49.2625] [INFO] cpu: HIT scheduler
+[23:58:49.2625] [INFO] cpu: HIT scheduler (32)
+[23:58:49.8269] [INFO] cpu: HIT scheduler
+[23:58:49.8269] [INFO] cpu: HIT scheduler (28)
+[23:58:50.3352] [INFO] cpu: HIT scheduler
+[23:58:50.3352] [INFO] cpu: HIT scheduler (27)
+[23:58:50.8409] [INFO] cpu: HIT scheduler
+[23:58:50.8409] [INFO] cpu: HIT scheduler (27)
+[23:58:51.3427] [INFO] cpu: HIT scheduler
+[23:58:51.3427] [INFO] cpu: HIT scheduler (28)
+[23:58:51.8735] [INFO] cpu: HIT scheduler
+[23:58:51.8735] [INFO] cpu: HIT scheduler (29)
+[23:58:52.4207] [INFO] cpu: HIT scheduler
+[23:58:52.4207] [INFO] cpu: HIT scheduler (27)
+[23:58:52.9440] [INFO] cpu: HIT scheduler
+[23:58:52.9440] [INFO] cpu: HIT scheduler (30)
+[23:58:53.5226] [INFO] cpu: HIT scheduler
+[23:58:53.5226] [INFO] cpu: HIT scheduler (29)
+[23:58:54.0891] [INFO] cpu: HIT scheduler
+[23:58:54.0891] [INFO] cpu: HIT scheduler (25)
+[23:58:54.5972] [INFO] cpu: HIT scheduler
+[23:58:54.5972] [INFO] cpu: HIT scheduler (27)
+[23:58:55.1368] [INFO] cpu: HIT scheduler
+[23:58:55.1368] [INFO] cpu: HIT scheduler (29)
+[23:58:55.7159] [INFO] cpu: HIT scheduler
+[23:58:55.7159] [INFO] cpu: HIT scheduler (25)
+[23:58:56.2272] [INFO] cpu: HIT scheduler
+[23:58:56.2272] [INFO] cpu: HIT scheduler (25)
+[23:58:56.7422] [INFO] cpu: HIT scheduler
+[23:58:56.7422] [INFO] cpu: HIT scheduler (28)
+[23:58:57.3253] [INFO] cpu: HIT scheduler
+[23:58:57.3253] [INFO] cpu: HIT scheduler (23)
+[23:58:57.8126] [INFO] cpu: HIT scheduler
+[23:58:57.8126] [INFO] cpu: HIT scheduler (24)
+[23:58:58.3201] [INFO] cpu: HIT scheduler
+[23:58:58.3201] [INFO] cpu: HIT scheduler (24)
+[23:58:58.8328] [INFO] cpu: HIT scheduler
+[23:58:58.8328] [INFO] cpu: HIT scheduler (26)
+[23:58:59.3899] [INFO] cpu: HIT scheduler
+[23:58:59.3899] [INFO] cpu: HIT scheduler (23)
+[23:58:59.8895] [INFO] cpu: HIT scheduler
+[23:58:59.8895] [INFO] cpu: HIT scheduler (24)
+[23:59:00.4149] [INFO] cpu: HIT scheduler
+[23:59:00.4149] [INFO] cpu: HIT scheduler (25)
+[23:59:00.9649] [INFO] cpu: HIT scheduler
+[23:59:00.9649] [INFO] cpu: HIT scheduler (22)
+[23:59:01.4563] [INFO] cpu: HIT scheduler
+[23:59:01.4563] [INFO] cpu: HIT scheduler (23)
+[23:59:01.9803] [INFO] cpu: HIT scheduler
+[23:59:01.9803] [INFO] cpu: HIT scheduler (22)
+[23:59:02.4784] [INFO] cpu: HIT scheduler
+[23:59:02.4784] [INFO] cpu: HIT scheduler (26)
+[23:59:03.0689] [INFO] cpu: HIT scheduler
+[23:59:03.0689] [INFO] cpu: HIT scheduler (22)
+[23:59:03.5689] [INFO] cpu: HIT scheduler
+[23:59:03.5689] [INFO] cpu: HIT scheduler (25)
+[23:59:04.1526] [INFO] cpu: HIT scheduler
+[23:59:04.1526] [INFO] cpu: HIT scheduler (21)
+[23:59:04.6399] [INFO] cpu: HIT scheduler
+[23:59:04.6399] [INFO] cpu: HIT scheduler (22)
+[23:59:05.1508] [INFO] cpu: HIT scheduler
+[23:59:05.1508] [INFO] cpu: HIT scheduler (25)
+[23:59:05.7329] [INFO] cpu: HIT scheduler
+[23:59:05.7329] [INFO] cpu: HIT scheduler (22)
+[23:59:06.2527] [INFO] cpu: HIT scheduler
+[23:59:06.2527] [INFO] cpu: HIT scheduler (21)
+[23:59:06.7650] [INFO] cpu: HIT scheduler
+[23:59:06.7650] [INFO] cpu: HIT scheduler (25)
+[23:59:07.3567] [INFO] cpu: HIT scheduler
+[23:59:07.3567] [INFO] cpu: HIT scheduler (21)
+[23:59:07.8738] [INFO] cpu: HIT scheduler
+[23:59:07.8738] [INFO] cpu: HIT scheduler (20)
+[23:59:08.3574] [INFO] cpu: HIT scheduler
+[23:59:08.3574] [INFO] cpu: HIT scheduler (21)
+[23:59:08.8672] [INFO] cpu: HIT scheduler
+[23:59:08.8672] [INFO] cpu: HIT scheduler (23)
+[23:59:09.4272] [INFO] cpu: HIT scheduler
+[23:59:09.4272] [INFO] cpu: HIT scheduler (24)
+[23:59:10.0092] [INFO] cpu: HIT scheduler
+[23:59:10.0092] [INFO] cpu: HIT scheduler (21)
+[23:59:10.5244] [INFO] cpu: HIT scheduler
+[23:59:10.5244] [INFO] cpu: HIT scheduler (21)
+[23:59:11.0432] [INFO] cpu: HIT scheduler
+[23:59:11.0432] [INFO] cpu: HIT scheduler (19)
+[23:59:11.5322] [INFO] cpu: HIT scheduler
+[23:59:11.5322] [INFO] cpu: HIT scheduler (21)
+[23:59:12.0547] [INFO] cpu: HIT scheduler
+[23:59:12.0547] [INFO] cpu: HIT scheduler (20)
+[23:59:12.5578] [INFO] cpu: HIT scheduler
+[23:59:12.5578] [INFO] cpu: HIT scheduler (23)
+[23:59:13.1362] [INFO] cpu: HIT scheduler
+[23:59:13.1362] [INFO] cpu: HIT scheduler (20)
+[23:59:13.6430] [INFO] cpu: HIT scheduler
+[23:59:13.6430] [INFO] cpu: HIT scheduler (22)
+[23:59:14.2091] [INFO] cpu: HIT scheduler
+[23:59:14.2091] [INFO] cpu: HIT scheduler (21)
+[23:59:14.7477] [INFO] cpu: HIT scheduler
+[23:59:14.7477] [INFO] cpu: HIT scheduler (20)
+[23:59:15.2644] [INFO] cpu: HIT scheduler
+[23:59:15.2644] [INFO] cpu: HIT scheduler (19)
+[23:59:15.7594] [INFO] cpu: HIT scheduler
+[23:59:15.7594] [INFO] cpu: HIT scheduler (20)
+[23:59:16.2832] [INFO] cpu: HIT scheduler
+[23:59:16.2832] [INFO] cpu: HIT scheduler (22)
+[23:59:16.8708] [INFO] cpu: HIT scheduler
+[23:59:16.8708] [INFO] cpu: HIT scheduler (21)
+[23:59:17.4323] [INFO] cpu: HIT scheduler
+[23:59:17.4323] [INFO] cpu: HIT scheduler (19)
+[23:59:17.9488] [INFO] cpu: HIT scheduler
+[23:59:17.9488] [INFO] cpu: HIT scheduler (19)
+[23:59:18.4559] [INFO] cpu: HIT scheduler
+[23:59:18.4559] [INFO] cpu: HIT scheduler (20)
+[23:59:18.9867] [INFO] cpu: HIT scheduler
+[23:59:18.9867] [INFO] cpu: HIT scheduler (18)
+[23:59:19.4858] [INFO] cpu: HIT scheduler
+[23:59:19.4858] [INFO] cpu: HIT scheduler (19)
+[23:59:19.9948] [INFO] cpu: HIT scheduler
+[23:59:19.9948] [INFO] cpu: HIT scheduler (20)
+[23:59:20.5435] [INFO] cpu: HIT scheduler
+[23:59:20.5435] [INFO] cpu: HIT scheduler (18)
+[23:59:21.0362] [INFO] cpu: HIT scheduler
+[23:59:21.0362] [INFO] cpu: HIT scheduler (19)
+[23:59:21.5549] [INFO] cpu: HIT scheduler
+[23:59:21.5549] [INFO] cpu: HIT scheduler (18)
+[23:59:22.0469] [INFO] cpu: HIT scheduler
+[23:59:22.0469] [INFO] cpu: HIT scheduler (18)
+[23:59:22.5437] [INFO] cpu: HIT scheduler
+[23:59:22.5437] [INFO] cpu: HIT scheduler (21)
+[23:59:23.1309] [INFO] cpu: HIT scheduler
+[23:59:23.1309] [INFO] cpu: HIT scheduler (19)
+[23:59:23.6586] [INFO] cpu: HIT scheduler
+[23:59:23.6586] [INFO] cpu: HIT scheduler (18)
+[23:59:24.1728] [INFO] cpu: HIT scheduler
+[23:59:24.1728] [INFO] cpu: HIT scheduler (18)
+[23:59:24.6759] [INFO] cpu: HIT scheduler
+[23:59:24.6759] [INFO] cpu: HIT scheduler (21)
+[23:59:25.2632] [INFO] cpu: HIT scheduler
+[23:59:25.2632] [INFO] cpu: HIT scheduler (20)
+[23:59:25.8333] [INFO] cpu: HIT scheduler
+[23:59:25.8333] [INFO] cpu: HIT scheduler (20)
+[23:59:26.4101] [INFO] cpu: HIT scheduler
+[23:59:26.4101] [INFO] cpu: HIT scheduler (18)
+[23:59:26.9219] [INFO] cpu: HIT scheduler
+[23:59:26.9219] [INFO] cpu: HIT scheduler (20)
+[23:59:27.4976] [INFO] cpu: HIT scheduler
+[23:59:27.4976] [INFO] cpu: HIT scheduler (20)
+[23:59:28.0723] [INFO] cpu: HIT scheduler
+[23:59:28.0723] [INFO] cpu: HIT scheduler (18)
+[23:59:28.5943] [INFO] cpu: HIT scheduler
+[23:59:28.5943] [INFO] cpu: HIT scheduler (18)
+[23:59:29.1268] [INFO] cpu: HIT scheduler
+[23:59:29.1268] [INFO] cpu: HIT scheduler (18)
+[23:59:29.6508] [INFO] cpu: HIT scheduler
+[23:59:29.6508] [INFO] cpu: HIT scheduler (17)
+[23:59:30.1468] [INFO] cpu: HIT scheduler
+[23:59:30.1468] [INFO] cpu: HIT scheduler (19)
+[23:59:30.7022] [INFO] cpu: HIT scheduler
+[23:59:30.7022] [INFO] cpu: HIT scheduler (17)
+[23:59:31.2006] [INFO] cpu: HIT scheduler
+[23:59:31.2006] [INFO] cpu: HIT scheduler (12)
+[23:59:32.1451] [INFO] cpu: HIT scheduler
+[23:59:32.1451] [INFO] cpu: HIT scheduler (2)
+[23:59:33.2916] [INFO] cpu: HIT scheduler
+[23:59:33.2916] [INFO] cpu: HIT scheduler (12)
+[23:59:33.8110] [INFO] cpu: HIT scheduler
+[23:59:33.8110] [INFO] cpu: HIT scheduler (11)
+[23:59:34.3996] [INFO] cpu: HIT scheduler
+[23:59:34.3996] [INFO] cpu: HIT scheduler (14)
+[23:59:34.8860] [INFO] cpu: HIT scheduler
+[23:59:34.8860] [INFO] cpu: HIT scheduler (16)
+[23:59:35.4047] [INFO] cpu: HIT scheduler
+[23:59:35.4047] [INFO] cpu: HIT scheduler (12)
+[23:59:35.8985] [INFO] cpu: HIT scheduler
+[23:59:35.8985] [INFO] cpu: HIT scheduler (19)
+[23:59:36.4755] [INFO] cpu: HIT scheduler
+[23:59:36.4755] [INFO] cpu: HIT scheduler (17)
+[23:59:36.9969] [INFO] cpu: HIT scheduler
+[23:59:36.9969] [INFO] cpu: HIT scheduler (16)
+[23:59:37.4888] [INFO] cpu: HIT scheduler
+[23:59:37.4888] [INFO] cpu: HIT scheduler (19)
+[23:59:38.0696] [INFO] cpu: HIT scheduler
+[23:59:38.0696] [INFO] cpu: HIT scheduler (17)
+[23:59:38.6181] [INFO] cpu: HIT scheduler
+[23:59:38.6181] [INFO] cpu: HIT scheduler (16)
+[23:59:39.1383] [INFO] cpu: HIT scheduler
+[23:59:39.1383] [INFO] cpu: HIT scheduler (15)
+[23:59:39.6718] [INFO] cpu: HIT scheduler
+[23:59:39.6718] [INFO] cpu: HIT scheduler (14)
+[23:59:40.2553] [INFO] cpu: HIT scheduler
+[23:59:40.2553] [INFO] cpu: HIT scheduler (16)
+[23:59:40.8227] [INFO] cpu: HIT scheduler
+[23:59:40.8227] [INFO] cpu: HIT scheduler (15)
+[23:59:41.3367] [INFO] cpu: HIT scheduler
+[23:59:41.3367] [INFO] cpu: HIT scheduler (15)
+[23:59:41.9259] [INFO] cpu: HIT scheduler
+[23:59:41.9259] [INFO] cpu: HIT scheduler (11)
+[23:59:42.4905] [INFO] cpu: HIT scheduler
+[23:59:42.4905] [INFO] cpu: HIT scheduler (15)
+[23:59:43.0368] [INFO] cpu: HIT scheduler
+[23:59:43.0368] [INFO] cpu: HIT scheduler (18)
+[23:59:43.6165] [INFO] cpu: HIT scheduler
+[23:59:43.6165] [INFO] cpu: HIT scheduler (16)
+[23:59:44.1283] [INFO] cpu: HIT scheduler
+[23:59:44.1283] [INFO] cpu: HIT scheduler (16)
+[23:59:44.6507] [INFO] cpu: HIT scheduler
+[23:59:44.6507] [INFO] cpu: HIT scheduler (16)
+[23:59:45.1656] [INFO] cpu: HIT scheduler
+[23:59:45.1656] [INFO] cpu: HIT scheduler (18)
+[23:59:45.7405] [INFO] cpu: HIT scheduler
+[23:59:45.7405] [INFO] cpu: HIT scheduler (9)
+[23:59:46.2777] [INFO] cpu: HIT scheduler
+[23:59:46.2777] [INFO] cpu: HIT scheduler (5)
+[23:59:46.8459] [INFO] cpu: HIT scheduler
+[23:59:46.8459] [INFO] cpu: HIT scheduler (14)
+[23:59:47.3526] [INFO] cpu: HIT scheduler
+[23:59:47.3526] [INFO] cpu: HIT scheduler (18)
+[23:59:47.9569] [INFO] cpu: HIT scheduler
+[23:59:47.9569] [INFO] cpu: HIT scheduler (17)
+[23:59:48.5164] [INFO] cpu: HIT scheduler
+[23:59:48.5164] [INFO] cpu: HIT scheduler (15)
+[23:59:49.0230] [INFO] cpu: HIT scheduler
+[23:59:49.0230] [INFO] cpu: HIT scheduler (15)
+[23:59:49.5249] [INFO] cpu: HIT scheduler
+[23:59:49.5249] [INFO] cpu: HIT scheduler (15)
+[23:59:50.0236] [INFO] cpu: HIT scheduler
+[23:59:50.0236] [INFO] cpu: HIT scheduler (18)
+[23:59:50.6159] [INFO] cpu: HIT scheduler
+[23:59:50.6159] [INFO] cpu: HIT scheduler (16)
+[23:59:51.1499] [INFO] cpu: HIT scheduler
+[23:59:51.1499] [INFO] cpu: HIT scheduler (15)
+[23:59:51.6620] [INFO] cpu: HIT scheduler
+[23:59:51.6620] [INFO] cpu: HIT scheduler (15)
+[23:59:52.1655] [INFO] cpu: HIT scheduler
+[23:59:52.1655] [INFO] cpu: HIT scheduler (16)
+[23:59:52.7049] [INFO] cpu: HIT scheduler
+[23:59:52.7049] [INFO] cpu: HIT scheduler (17)
+[23:59:53.2797] [INFO] cpu: HIT scheduler
+[23:59:53.2797] [INFO] cpu: HIT scheduler (15)
+[23:59:53.7878] [INFO] cpu: HIT scheduler
+[23:59:53.7878] [INFO] cpu: HIT scheduler (16)
+[23:59:54.3275] [INFO] cpu: HIT scheduler
+[23:59:54.3275] [INFO] cpu: HIT scheduler (15)
+[23:59:54.8354] [INFO] cpu: HIT scheduler
+[23:59:54.8354] [INFO] cpu: HIT scheduler (15)
+[23:59:55.3496] [INFO] cpu: HIT scheduler
+[23:59:55.3496] [INFO] cpu: HIT scheduler (17)
+[23:59:55.9263] [INFO] cpu: HIT scheduler
+[23:59:55.9263] [INFO] cpu: HIT scheduler (15)
+[23:59:56.4494] [INFO] cpu: HIT scheduler
+[23:59:56.4494] [INFO] cpu: HIT scheduler (17)
+[23:59:57.0308] [INFO] cpu: HIT scheduler
+[23:59:57.0308] [INFO] cpu: HIT scheduler (16)
+[23:59:57.5939] [INFO] cpu: HIT scheduler
+[23:59:57.5939] [INFO] cpu: HIT scheduler (14)
+[23:59:58.0845] [INFO] cpu: HIT scheduler
+[23:59:58.0845] [INFO] cpu: HIT scheduler (16)
+[23:59:58.6362] [INFO] cpu: HIT scheduler
+[23:59:58.6362] [INFO] cpu: HIT scheduler (15)
+[23:59:59.1587] [INFO] cpu: HIT scheduler
+[23:59:59.1587] [INFO] cpu: HIT scheduler (15)
+[23:59:59.6802] [INFO] cpu: HIT scheduler
+[23:59:59.6802] [INFO] cpu: HIT scheduler (14)
+[00:00:00.2362] [INFO] cpu: HIT scheduler
+[00:00:00.2362] [INFO] cpu: HIT scheduler (17)
+[00:00:00.8463] [INFO] cpu: HIT scheduler
+[00:00:00.8463] [INFO] cpu: HIT scheduler (16)
+[00:00:01.4084] [INFO] cpu: HIT scheduler
+[00:00:01.4084] [INFO] cpu: HIT scheduler (15)
+[00:00:01.9381] [INFO] cpu: HIT scheduler
+[00:00:01.9381] [INFO] cpu: HIT scheduler (15)
+[00:00:02.4672] [INFO] cpu: HIT scheduler
+[00:00:02.4672] [INFO] cpu: HIT scheduler (14)
+[00:00:02.9710] [INFO] cpu: HIT scheduler
+[00:00:02.9710] [INFO] cpu: HIT scheduler (12)
+[00:00:03.5495] [INFO] cpu: HIT scheduler
+[00:00:03.5495] [INFO] cpu: HIT scheduler (15)
+[00:00:04.0877] [INFO] cpu: HIT scheduler
+[00:00:04.0877] [INFO] cpu: HIT scheduler (13)
+[00:00:04.5633] [INFO] cpu: HIT scheduler
+[00:00:04.5633] [INFO] cpu: HIT scheduler (14)
+[00:00:05.1444] [INFO] cpu: HIT scheduler
+[00:00:05.1444] [INFO] cpu: HIT scheduler (11)
+[00:00:05.6323] [INFO] cpu: HIT scheduler
+[00:00:05.6323] [INFO] cpu: HIT scheduler (15)
+[00:00:06.2003] [INFO] cpu: HIT scheduler
+[00:00:06.2003] [INFO] cpu: HIT scheduler (14)
+[00:00:06.7202] [INFO] cpu: HIT scheduler
+[00:00:06.7202] [INFO] cpu: HIT scheduler (16)
+[00:00:07.3006] [INFO] cpu: HIT scheduler
+[00:00:07.3006] [INFO] cpu: HIT scheduler (15)
+[00:00:07.8461] [INFO] cpu: HIT scheduler
+[00:00:07.8461] [INFO] cpu: HIT scheduler (14)
+[00:00:08.3688] [INFO] cpu: HIT scheduler
+[00:00:08.3688] [INFO] cpu: HIT scheduler (15)
+[00:00:08.9240] [INFO] cpu: HIT scheduler
+[00:00:08.9240] [INFO] cpu: HIT scheduler (14)
+[00:00:09.4536] [INFO] cpu: HIT scheduler
+[00:00:09.4536] [INFO] cpu: HIT scheduler (16)
+[00:00:10.0416] [INFO] cpu: HIT scheduler
+[00:00:10.0416] [INFO] cpu: HIT scheduler (14)
+[00:00:10.5641] [INFO] cpu: HIT scheduler
+[00:00:10.5641] [INFO] cpu: HIT scheduler (14)
+[00:00:11.0839] [INFO] cpu: HIT scheduler
+[00:00:11.0839] [INFO] cpu: HIT scheduler (13)
+[00:00:11.5724] [INFO] cpu: HIT scheduler
+[00:00:11.5724] [INFO] cpu: HIT scheduler (13)
+[00:00:12.0643] [INFO] cpu: HIT scheduler
+[00:00:12.0643] [INFO] cpu: HIT scheduler (14)
+[00:00:12.5880] [INFO] cpu: HIT scheduler
+[00:00:12.5880] [INFO] cpu: HIT scheduler (15)
+[00:00:13.1519] [INFO] cpu: HIT scheduler
+[00:00:13.1519] [INFO] cpu: HIT scheduler (13)
+[00:00:13.6457] [INFO] cpu: HIT scheduler
+[00:00:13.6457] [INFO] cpu: HIT scheduler (15)
+[00:00:14.2111] [INFO] cpu: HIT scheduler
+[00:00:14.2111] [INFO] cpu: HIT scheduler (15)
+[00:00:14.7789] [INFO] cpu: HIT scheduler
+[00:00:14.7789] [INFO] cpu: HIT scheduler (15)
+[00:00:15.3562] [INFO] cpu: HIT scheduler
+[00:00:15.3562] [INFO] cpu: HIT scheduler (15)
+[00:00:15.9337] [INFO] cpu: HIT scheduler
+[00:00:15.9337] [INFO] cpu: HIT scheduler (15)
+[00:00:16.5081] [INFO] cpu: HIT scheduler
+[00:00:16.5081] [INFO] cpu: HIT scheduler (15)
+[00:00:17.0849] [INFO] cpu: HIT scheduler
+[00:00:17.0849] [INFO] cpu: HIT scheduler (13)
+[00:00:17.5890] [INFO] cpu: HIT scheduler
+[00:00:17.5890] [INFO] cpu: HIT scheduler (14)
+[00:00:18.1367] [INFO] cpu: HIT scheduler
+[00:00:18.1367] [INFO] cpu: HIT scheduler (13)
+[00:00:18.6468] [INFO] cpu: HIT scheduler
+[00:00:18.6468] [INFO] cpu: HIT scheduler (15)
+[00:00:19.2379] [INFO] cpu: HIT scheduler
+[00:00:19.2379] [INFO] cpu: HIT scheduler (13)
+[00:00:19.7452] [INFO] cpu: HIT scheduler
+[00:00:19.7452] [INFO] cpu: HIT scheduler (15)
+[00:00:20.3323] [INFO] cpu: HIT scheduler
+[00:00:20.3323] [INFO] cpu: HIT scheduler (14)
+[00:00:20.9001] [INFO] cpu: HIT scheduler
+[00:00:20.9001] [INFO] cpu: HIT scheduler (13)
+[00:00:21.4152] [INFO] cpu: HIT scheduler
+[00:00:21.4152] [INFO] cpu: HIT scheduler (13)
+[00:00:21.9309] [INFO] cpu: HIT scheduler
+[00:00:21.9309] [INFO] cpu: HIT scheduler (13)
+[00:00:22.4446] [INFO] cpu: HIT scheduler
+[00:00:22.4446] [INFO] cpu: HIT scheduler (13)
+[00:00:22.9594] [INFO] cpu: HIT scheduler
+[00:00:22.9594] [INFO] cpu: HIT scheduler (13)
+[00:00:23.4848] [INFO] cpu: HIT scheduler
+[00:00:23.4848] [INFO] cpu: HIT scheduler (12)
+[00:00:23.9756] [INFO] cpu: HIT scheduler
+[00:00:23.9756] [INFO] cpu: HIT scheduler (13)
+[00:00:24.5250] [INFO] cpu: HIT scheduler
+[00:00:24.5250] [INFO] cpu: HIT scheduler (15)
+[00:00:25.1208] [INFO] cpu: HIT scheduler
+[00:00:25.1208] [INFO] cpu: HIT scheduler (12)
+[00:00:25.6049] [INFO] cpu: HIT scheduler
+[00:00:25.6049] [INFO] cpu: HIT scheduler (13)
+[00:00:26.1290] [INFO] cpu: HIT scheduler
+[00:00:26.1290] [INFO] cpu: HIT scheduler (15)
+[00:00:26.7287] [INFO] cpu: HIT scheduler
+[00:00:26.7287] [INFO] cpu: HIT scheduler (13)
+[00:00:27.2540] [INFO] cpu: HIT scheduler
+[00:00:27.2540] [INFO] cpu: HIT scheduler (13)
+[00:00:27.7815] [INFO] cpu: HIT scheduler
+[00:00:27.7815] [INFO] cpu: HIT scheduler (12)
+[00:00:28.2784] [INFO] cpu: HIT scheduler
+[00:00:28.2784] [INFO] cpu: HIT scheduler (12)
+[00:00:28.7718] [INFO] cpu: HIT scheduler
+[00:00:28.7718] [INFO] cpu: HIT scheduler (12)
+[00:00:29.2690] [INFO] cpu: HIT scheduler
+[00:00:29.2690] [INFO] cpu: HIT scheduler (13)
+[00:00:29.8064] [INFO] cpu: HIT scheduler
+[00:00:29.8064] [INFO] cpu: HIT scheduler (13)
+[00:00:30.3438] [INFO] cpu: HIT scheduler
+[00:00:30.3438] [INFO] cpu: HIT scheduler (14)
+[00:00:30.9192] [INFO] cpu: HIT scheduler
+[00:00:30.9192] [INFO] cpu: HIT scheduler (14)
+[00:00:31.5029] [INFO] cpu: HIT scheduler
+[00:00:31.5029] [INFO] cpu: HIT scheduler (14)
+[00:00:32.1044] [INFO] cpu: HIT scheduler
+[00:00:32.1044] [INFO] cpu: HIT scheduler (13)
+[00:00:32.6472] [INFO] cpu: HIT scheduler
+[00:00:32.6472] [INFO] cpu: HIT scheduler (13)
+[00:00:33.1889] [INFO] cpu: HIT scheduler
+[00:00:33.1889] [INFO] cpu: HIT scheduler (14)
+[00:00:33.7686] [INFO] cpu: HIT scheduler
+[00:00:33.7686] [INFO] cpu: HIT scheduler (12)
+[00:00:34.2714] [INFO] cpu: HIT scheduler
+[00:00:34.2714] [INFO] cpu: HIT scheduler (12)
+[00:00:34.7836] [INFO] cpu: HIT scheduler
+[00:00:34.7836] [INFO] cpu: HIT scheduler (12)
+[00:00:35.2889] [INFO] cpu: HIT scheduler
+[00:00:35.2889] [INFO] cpu: HIT scheduler (14)
+[00:00:35.8801] [INFO] cpu: HIT scheduler
+[00:00:35.8801] [INFO] cpu: HIT scheduler (13)
+[00:00:36.4380] [INFO] cpu: HIT scheduler
+[00:00:36.4380] [INFO] cpu: HIT scheduler (12)
+[00:00:36.9629] [INFO] cpu: HIT scheduler
+[00:00:36.9629] [INFO] cpu: HIT scheduler (14)
+[00:00:37.5600] [INFO] cpu: HIT scheduler
+[00:00:37.5600] [INFO] cpu: HIT scheduler (12)
+[00:00:38.0752] [INFO] cpu: HIT scheduler
+[00:00:38.0752] [INFO] cpu: HIT scheduler (13)
+[00:00:38.6363] [INFO] cpu: HIT scheduler
+[00:00:38.6363] [INFO] cpu: HIT scheduler (12)
+[00:00:39.1511] [INFO] cpu: HIT scheduler
+[00:00:39.1511] [INFO] cpu: HIT scheduler (13)
+[00:00:39.7139] [INFO] cpu: HIT scheduler
+[00:00:39.7139] [INFO] cpu: HIT scheduler (12)
+[00:00:40.2315] [INFO] cpu: HIT scheduler
+[00:00:40.2315] [INFO] cpu: HIT scheduler (12)
+[00:00:40.7524] [INFO] cpu: HIT scheduler
+[00:00:40.7524] [INFO] cpu: HIT scheduler (12)
+[00:00:41.2739] [INFO] cpu: HIT scheduler
+[00:00:41.2739] [INFO] cpu: HIT scheduler (12)
+[00:00:41.7944] [INFO] cpu: HIT scheduler
+[00:00:41.7944] [INFO] cpu: HIT scheduler (12)
+[00:00:42.3175] [INFO] cpu: HIT scheduler
+[00:00:42.3175] [INFO] cpu: HIT scheduler (11)
+[00:00:42.8024] [INFO] cpu: HIT scheduler
+[00:00:42.8024] [INFO] cpu: HIT scheduler (12)
+[00:00:43.3364] [INFO] cpu: HIT scheduler
+[00:00:43.3364] [INFO] cpu: HIT scheduler (13)
+[00:00:43.9079] [INFO] cpu: HIT scheduler
+[00:00:43.9079] [INFO] cpu: HIT scheduler (11)
+[00:00:44.4013] [INFO] cpu: HIT scheduler
+[00:00:44.4013] [INFO] cpu: HIT scheduler (12)
+[00:00:44.9592] [INFO] cpu: HIT scheduler
+[00:00:44.9592] [INFO] cpu: HIT scheduler (12)
+[00:00:45.4929] [INFO] cpu: HIT scheduler
+[00:00:45.4929] [INFO] cpu: HIT scheduler (11)
+[00:00:45.9869] [INFO] cpu: HIT scheduler
+[00:00:45.9869] [INFO] cpu: HIT scheduler (12)
+[00:00:46.5246] [INFO] cpu: HIT scheduler
+[00:00:46.5246] [INFO] cpu: HIT scheduler (12)
+[00:00:47.0626] [INFO] cpu: HIT scheduler
+[00:00:47.0626] [INFO] cpu: HIT scheduler (13)
+[00:00:47.6447] [INFO] cpu: HIT scheduler
+[00:00:47.6447] [INFO] cpu: HIT scheduler (11)
+[00:00:48.1376] [INFO] cpu: HIT scheduler
+[00:00:48.1376] [INFO] cpu: HIT scheduler (11)
+[00:00:48.6470] [INFO] cpu: HIT scheduler
+
+WALL_CLOCK_CAP 180s

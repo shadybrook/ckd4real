@@ -1,0 +1,295 @@
+[00:41:43.4860] [INFO] Loaded monitor commands from: /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/third-party/Renode.app/Contents/MacOS/scripts/monitor.py
+Renode, version 1.17.1 (1.17.1+20261123gite91f8232b)
+
+(monitor) i $CWD/evidence/gyro-boot-1s.resc
+[00:41:43.6070] [INFO] Including script(s): /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/gyro-boot-1s.resc
+[00:41:45.1153] [INFO] System bus created.
+[00:41:45.8266] [WARNING] Translation cache size 536870912 is larger than maximum allowed 134217728. It will be clamped to maximum
+[00:41:46.2975] [INFO] Pseudorandom Number Generator was created with seed: 1326585846
+[00:41:46.4446] [INFO] sysbus: Loading block of 664 bytes length at 0x8000000.
+[00:41:46.4486] [INFO] sysbus: Loading block of 548328 bytes length at 0x8040000.
+[00:41:46.4489] [INFO] sysbus: Loading block of 19208 bytes length at 0x80C5DE8.
+[00:41:46.4490] [INFO] sysbus: Loading block of 3153 bytes length at 0x80CA8F0.
+[00:41:46.4490] [INFO] sysbus: Loading block of 7912 bytes length at 0x80CB541.
+[00:41:46.4490] [INFO] sysbus: Loading block of 4 bytes length at 0x80CD429.
+[00:41:46.4490] [INFO] sysbus: Loading block of 64712 bytes length at 0x80CD429.
+[00:41:46.4490] [INFO] sysbus: Loading block of 15116 bytes length at 0x80CD42D.
+[00:41:46.4490] [INFO] sysbus: Loading block of 864 bytes length at 0x80CD42D.
+[00:41:46.4491] [INFO] sysbus: Loading block of 19776 bytes length at 0x80CD6CD.
+[00:41:46.4491] [INFO] sysbus: Loading block of 2048 bytes length at 0x20003B10.
+[00:41:46.4491] [INFO] sysbus: Loading block of 6964 bytes length at 0x24016C60.
+[00:41:46.4491] [INFO] sysbus: Loading block of 1029 bytes length at 0x38000000.
+[00:41:46.8282] [INFO] Script: MARKER STEP_100ms
+[00:41:46.9033] [INFO] cpu: Setting initial values: PC = 0x80AD4E1, SP = 0x2001FFF8.
+[00:41:46.9051] [INFO] quadfc: Machine started.
+[00:41:46.9730] [WARNING] rcc: Unhandled write to offset 0x2C. Unhandled bits: [16-24] when writing value 0x0. Tags: DIVP1EN (0x0), DIVQ1EN (0x0), DIVR1EN (0x0), DIVP2EN (0x0), DIVQ2EN (0x0), DIVR2EN (0x0), DIVP3EN (0x0), DIVQ3EN (0x0), DIVR3EN (0x0).
+[00:41:46.9735] [WARNING] rcc: Wrong configuration of DIVN1. Assigned value 0
+[00:41:46.9747] [WARNING] sysbus: [cpu: 0x8045624] (tag: 'GPV_matrix_(AXIM)') WriteDoubleWord to non existing peripheral at 0x51008108, value 0x1.
+[00:41:46.9824] [WARNING] syscfg: Unhandled read from offset 0x2C.
+[00:41:46.9826] [WARNING] syscfg: Unhandled write to offset 0x2C, value 0x0.
+[00:41:46.9826] [WARNING] syscfg: Unhandled read from offset 0x2C.
+[00:41:46.9831] [WARNING] sysbus: [cpu: 0x80456B2] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:46.9831] [WARNING] syscfg: Unhandled read from offset 0x2C.
+[00:41:46.9831] [WARNING] syscfg: Unhandled write to offset 0x2C, value 0x0.
+[00:41:46.9831] [WARNING] syscfg: Unhandled read from offset 0x2C.
+[00:41:46.9879] [WARNING] rcc: Unhandled write to offset 0x2C. Unhandled bits: [3] when writing value 0x1FF0008. Tags: PLL1GRE (0x2).
+[00:41:46.9879] [WARNING] rcc: Unhandled write to offset 0x2C. Unhandled bits: [0] when writing value 0x1FF0001. Tags: PLL1FRACEN (0x1).
+[00:41:46.9908] [WARNING] syscfg: Unhandled read from offset 0x20.
+[00:41:46.9909] [WARNING] syscfg: Unhandled write to offset 0x20, value 0x1.
+[00:41:47.0202] [WARNING] rcc: Unhandled write to offset 0x54. Unhandled bits: [20-21] when writing value 0x300000. Tags: USBSEL (0x3).
+[00:41:47.0206] [WARNING] sysbus: [cpu: 0x8045A78] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:47.0207] [WARNING] sysbus: [cpu: 0x8045A88] (tag: 'CRS') WriteDoubleWord to non existing peripheral at 0x40008404, value 0x22BB7F.
+[00:41:47.0207] [WARNING] sysbus: [cpu: 0x8045A8A] (tag: 'CRS') ReadDoubleWord from non existing peripheral at 0x40008400, returning 0x00000000.
+[00:41:47.0207] [WARNING] sysbus: [cpu: 0x8045A94] (tag: 'CRS') WriteDoubleWord to non existing peripheral at 0x40008400, value 0x2000.
+[00:41:47.0207] [WARNING] sysbus: [cpu: 0x8045A96] (tag: 'CRS') ReadDoubleWord from non existing peripheral at 0x40008400, returning 0x00000000.
+[00:41:47.0207] [WARNING] sysbus: [cpu: 0x8045A9C] (tag: 'CRS') WriteDoubleWord to non existing peripheral at 0x40008400, value 0x60.
+[00:41:47.0209] [WARNING] rcc: Unhandled write to offset 0x58. Unhandled bits: [17] when writing value 0x20000. Tags: ADCSEL (0x2).
+[00:41:47.0212] [WARNING] rcc: Unhandled write to offset 0x10. Unhandled bits: [20, 24] when writing value 0x110001B. Tags: MCO1PRE (0x4), MCO1 (0x4).
+[00:41:47.0213] [WARNING] rcc: Unhandled write to offset 0x10. Unhandled bits: [25-30] when writing value 0x7E00001B. Tags: MCO2PRE (0xF), MCO2 (0x3).
+[00:41:47.0228] [WARNING] cpu: Trying to enable instruction cache, but it's not supported
+[00:41:47.0325] [INFO] cpu: HIT main
+[00:41:47.0343] [WARNING] sysbus: [cpu: 0x8041144] WriteDoubleWord to non existing peripheral at 0xE0000FB0, value 0xC5ACCE55.
+[00:41:47.0398] [WARNING] flashController: Unhandled write to offset 0xC. Unhandled bits: [4-5] when writing value 0x0. Tags: PSIZE1 (0x0).
+[00:41:47.0793] [WARNING] dma1: Unhandled write to offset 0x24. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[00:41:47.0797] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [0-4] when writing value 0x3F. Tags: CFEIF0 (0x1), RESERVED (0x1), CDMEIF0 (0x1), CTEIF0 (0x1), CHTIF0 (0x1).
+[00:41:47.0803] [WARNING] dma1: Unhandled write to offset 0x10. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[00:41:47.0806] [WARNING] dma1: Unhandled write to offset 0x24. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[00:41:47.0807] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [0-4] when writing value 0x3F. Tags: CFEIF0 (0x1), RESERVED (0x1), CDMEIF0 (0x1), CTEIF0 (0x1), CHTIF0 (0x1).
+[00:41:47.0831] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [8] when writing value 0x100. Tags: Output Idle state 1 (OC1 output) (OIS1) (0x1).
+[00:41:47.0836] [WARNING] timer8: Unhandled write to offset 0x18. Unhandled bits: [3] when writing value 0x68. Tags: Output compare 1 preload enable (OC1PE) (0x1).
+[00:41:47.0836] [WARNING] dma1: Unhandled write to offset 0x10. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[00:41:47.0843] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [8] when writing value 0x100. Tags: Output Idle state 1 (OC1 output) (OIS1) (0x1).
+[00:41:47.0845] [WARNING] timer8: Unhandled write to offset 0x18. Unhandled bits: [3] when writing value 0x68. Tags: Output compare 1 preload enable (OC1PE) (0x1).
+[00:41:47.0849] [WARNING] timer8: Unhandled write to offset 0x44. Unhandled bits: [15] when writing value 0x8000. Tags: Main Output Enable (MOE) (0x1).
+[00:41:47.0867] [WARNING] dma1: Unhandled write to offset 0x3C. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[00:41:47.0868] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [6, 8-10] when writing value 0xF40. Tags: CFEIF1 (0x1), CDMEIF1 (0x1), CTEIF1 (0x1), CHTIF1 (0x1).
+[00:41:47.0868] [WARNING] dma1: Unhandled write to offset 0x28. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[00:41:47.0869] [WARNING] dma1: Unhandled write to offset 0x3C. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[00:41:47.0869] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [6, 8-10] when writing value 0xF40. Tags: CFEIF1 (0x1), CDMEIF1 (0x1), CTEIF1 (0x1), CHTIF1 (0x1).
+[00:41:47.0871] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [10] when writing value 0x400. Tags: Output Idle state 2 (OC2 output) (OIS2) (0x1).
+[00:41:47.0872] [WARNING] timer8: Unhandled write to offset 0x18. Unhandled bits: [11] when writing value 0x6860. Tags: Output compare 2 preload enable (OC2PE) (0x1).
+[00:41:47.0872] [WARNING] dma1: Unhandled write to offset 0x28. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[00:41:47.0874] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [10] when writing value 0x400. Tags: Output Idle state 2 (OC2 output) (OIS2) (0x1).
+[00:41:47.0876] [WARNING] timer8: Unhandled write to offset 0x18. Unhandled bits: [11] when writing value 0x6860. Tags: Output compare 2 preload enable (OC2PE) (0x1).
+[00:41:47.0878] [WARNING] timer8: Unhandled write to offset 0x44. Unhandled bits: [15] when writing value 0x8000. Tags: Main Output Enable (MOE) (0x1).
+[00:41:47.0896] [WARNING] dma1: Unhandled write to offset 0x54. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[00:41:47.0897] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [16-20] when writing value 0x3F0000. Tags: CFEIF2 (0x1), RESERVED (0x1), CDMEIF2 (0x1), CTEIF2 (0x1), CHTIF2 (0x1).
+[00:41:47.0897] [WARNING] dma1: Unhandled write to offset 0x40. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[00:41:47.0898] [WARNING] dma1: Unhandled write to offset 0x54. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[00:41:47.0898] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [16-20] when writing value 0x3F0000. Tags: CFEIF2 (0x1), RESERVED (0x1), CDMEIF2 (0x1), CTEIF2 (0x1), CHTIF2 (0x1).
+[00:41:47.0900] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [12] when writing value 0x1000. Tags: Output Idle state 3 (OC3 output) (OIS3) (0x1).
+[00:41:47.0901] [WARNING] timer8: Unhandled write to offset 0x1C. Unhandled bits: [3] when writing value 0x68. Tags: Output compare 3 preload enable (OC3PE) (0x1).
+[00:41:47.0902] [WARNING] dma1: Unhandled write to offset 0x40. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[00:41:47.0904] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [12] when writing value 0x1000. Tags: Output Idle state 3 (OC3 output) (OIS3) (0x1).
+[00:41:47.0905] [WARNING] timer8: Unhandled write to offset 0x1C. Unhandled bits: [3] when writing value 0x68. Tags: Output compare 3 preload enable (OC3PE) (0x1).
+[00:41:47.0908] [WARNING] timer8: Unhandled write to offset 0x44. Unhandled bits: [15] when writing value 0x8000. Tags: Main Output Enable (MOE) (0x1).
+[00:41:47.0927] [WARNING] dma1: Unhandled write to offset 0x6C. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[00:41:47.0927] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [22, 24-26] when writing value 0xF400000. Tags: CFEIF3 (0x1), CDMEIF3 (0x1), CTEIF3 (0x1), CHTIF3 (0x1).
+[00:41:47.0928] [WARNING] dma1: Unhandled write to offset 0x58. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[00:41:47.0929] [WARNING] dma1: Unhandled write to offset 0x6C. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[00:41:47.0929] [WARNING] dma1: Unhandled write to offset 0x8. Unhandled bits: [22, 24-26] when writing value 0xF400000. Tags: CFEIF3 (0x1), CDMEIF3 (0x1), CTEIF3 (0x1), CHTIF3 (0x1).
+[00:41:47.0930] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [14] when writing value 0x4000. Tags: Output Idle state 4 (OC4 output) (OIS4) (0x1).
+[00:41:47.0932] [WARNING] timer8: Unhandled write to offset 0x1C. Unhandled bits: [11] when writing value 0x6860. Tags: Output compare 4 preload enable (OC4PE) (0x1).
+[00:41:47.0932] [WARNING] dma1: Unhandled write to offset 0x58. Unhandled bits: [17] when writing value 0x25440. Tags: PL (0x2).
+[00:41:47.0934] [WARNING] timer8: Unhandled write to offset 0x4. Unhandled bits: [14] when writing value 0x4000. Tags: Output Idle state 4 (OC4 output) (OIS4) (0x1).
+[00:41:47.0936] [WARNING] timer8: Unhandled write to offset 0x1C. Unhandled bits: [11] when writing value 0x6860. Tags: Output compare 4 preload enable (OC4PE) (0x1).
+[00:41:47.0939] [WARNING] timer8: Unhandled write to offset 0x44. Unhandled bits: [15] when writing value 0x8000. Tags: Main Output Enable (MOE) (0x1).
+[00:41:47.0944] [WARNING] gpioPortE: Unhandled write to offset 0x4. Unhandled bits: [2] when writing value 0x4. Tags: OT2 (0x1).
+[00:41:47.0969] [WARNING] spi1: Unhandled write to offset 0xC. Unhandled bits: [31] when writing value 0x80400000. Tags: AFCNTR (0x1).
+[00:41:47.0970] [WARNING] spi1: Unhandled write to offset 0x8. Unhandled bits: [29] when writing value 0x20000007. Tags: MBR (0x2).
+[00:41:47.0971] [WARNING] spi1: Unhandled write to offset 0x0. Unhandled bits: [12] when writing value 0x1000. Tags: SSI (0x1).
+[00:41:47.0971] [WARNING] spi1: Unhandled write to offset 0xC. Unhandled bits: [24-26] when writing value 0x7400000. Tags: CPHA (0x1), CPOL (0x1), SSM (0x1).
+[00:41:47.0986] [WARNING] spi2: Unhandled write to offset 0xC. Unhandled bits: [31] when writing value 0x80400000. Tags: AFCNTR (0x1).
+[00:41:47.0987] [WARNING] spi2: Unhandled write to offset 0x8. Unhandled bits: [29] when writing value 0x20000007. Tags: MBR (0x2).
+[00:41:47.0987] [WARNING] spi2: Unhandled write to offset 0x0. Unhandled bits: [12] when writing value 0x1000. Tags: SSI (0x1).
+[00:41:47.0987] [WARNING] spi2: Unhandled write to offset 0xC. Unhandled bits: [24-26] when writing value 0x7400000. Tags: CPHA (0x1), CPOL (0x1), SSM (0x1).
+[00:41:47.0990] [WARNING] gpioPortA: Unhandled write to offset 0x4. Unhandled bits: [12] when writing value 0x1000. Tags: OT12 (0x1).
+[00:41:55.0400] [WARNING] usb2: Unhandled write to offset 0xC. Unhandled bits: [6] when writing value 0x1440. Tags: Full speed serial transceiver mode select (PHYSEL) (0x1).
+[00:41:55.0413] [WARNING] usb2: Unhandled write to offset 0x10. Unhandled bits: [0] when writing value 0x80000001. Tags: Core soft reset (CSRST) (0x1).
+[00:41:55.0414] [WARNING] usb2: Unhandled write to offset 0x38. Unhandled bits: [16] when writing value 0x10000. Tags: Power down of FS PHY (PWRDWN) (0x1).
+[00:41:55.9005] [WARNING] usb2: Unhandled write to offset 0x104. Unhandled bits: [10, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[00:41:55.9006] [WARNING] usb2: Unhandled write to offset 0x108. Unhandled bits: [9-10, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[00:41:55.9006] [WARNING] usb2: Unhandled write to offset 0x10C. Unhandled bits: [11, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[00:41:55.9006] [WARNING] usb2: Unhandled write to offset 0x110. Unhandled bits: [9, 11, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[00:41:55.9006] [WARNING] usb2: Unhandled write to offset 0x114. Unhandled bits: [10-11, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[00:41:55.9006] [WARNING] usb2: Unhandled write to offset 0x118. Unhandled bits: [9-11, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[00:41:55.9006] [WARNING] usb2: Unhandled write to offset 0x11C. Unhandled bits: [12, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[00:41:55.9007] [WARNING] usb2: Unhandled write to offset 0x120. Unhandled bits: [9, 12, 25] when writing value 0x0. Tags: Tx Fifo address (INEPTXSA) (0x0), Tx Fifo depth (INEPTXFD) (0x0).
+[00:41:55.9008] [WARNING] usb2: Unhandled write to offset 0x0. Unhandled bits: [6] when writing value 0x10040. Tags: B-peripheral sesssion valid override enable (BVALOEN) (0x1).
+[00:41:55.9008] [WARNING] usb2: Unhandled write to offset 0x0. Unhandled bits: [7] when writing value 0x10080. Tags: B-peripheral sesssion valid override value (BVALOVAL) (0x1).
+[00:41:55.9009] [WARNING] usb2: Unhandled write to offset 0xE00. Unhandled bits: [15-17, 19, 29] when writing value 0x0. Tags: RESERVED (0x0).
+[00:41:55.9009] [WARNING] usb2: Unhandled write to offset 0x800. Unhandled bits: [0-1] when writing value 0x2200003. Tags: Device speed (DSPD) (0x3).
+[00:41:55.9017] [WARNING] usb2: Unhandled write to offset 0x908. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[00:41:55.9017] [WARNING] usb2: Unhandled write to offset 0x928. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[00:41:55.9017] [WARNING] usb2: Unhandled write to offset 0x948. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[00:41:55.9018] [WARNING] usb2: Unhandled write to offset 0x968. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[00:41:55.9018] [WARNING] usb2: Unhandled write to offset 0x988. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[00:41:55.9018] [WARNING] usb2: Unhandled write to offset 0x9A8. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[00:41:55.9019] [WARNING] usb2: Unhandled write to offset 0x9C8. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[00:41:55.9019] [WARNING] usb2: Unhandled write to offset 0x9E8. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[00:41:55.9019] [WARNING] usb2: Unhandled write to offset 0xA08. Unhandled bits: [2-6, 8-9, 11-15] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Timeout condition (TOC) (0x1), IN token received when Tx Fifo empty (ITTXFE) (0x1), IN token received with EP mismatch (INEPNM) (0x1), IN endpoint NAK effective (INEPNE) (0x1), Buffer not available (BNA) (0x1), Packet dropped status (PKTDRPSTS) (0x1), RESERVED (0x1), Negative acknowledge (NAK) (0x1), RESERVED (0x3).
+[00:41:55.9020] [WARNING] usb2: Unhandled write to offset 0xB08. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[00:41:55.9020] [WARNING] usb2: Unhandled write to offset 0xB28. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[00:41:55.9020] [WARNING] usb2: Unhandled write to offset 0xB48. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[00:41:55.9020] [WARNING] usb2: Unhandled write to offset 0xB68. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[00:41:55.9021] [WARNING] usb2: Unhandled write to offset 0xB88. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[00:41:55.9021] [WARNING] usb2: Unhandled write to offset 0xBA8. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[00:41:55.9022] [WARNING] usb2: Unhandled write to offset 0xBC8. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[00:41:55.9022] [WARNING] usb2: Unhandled write to offset 0xBE8. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[00:41:55.9022] [WARNING] usb2: Unhandled write to offset 0xC08. Unhandled bits: [2, 4-6, 8-9, 11-14] when writing value 0xFB7F. Tags: AHB error (AHBERR) (0x1), Out token received when endpoint disabled (OTEPDIS) (0x1), Status phase received for control write (STSPHSRX) (0x1), Back-to-back SETUP packets received (B2BSTUP) (0x1), Buffer not available (BNA) (0x1), RESERVED (0x1), Babble error (BERR) (0x1), Negative acknowledge (NAK) (0x1), Not yet (NYET) (0x1).
+[00:41:55.9136] [WARNING] usb2: Unhandled write to offset 0x14. Unhandled bits: [0-1, 3, 6-11, 14-17, 20-25, 27-29, 31] when writing value 0xBFFFFFFF. Tags: Current mode of operation (CMOD) (0x1), Mode mismatch (MMIS) (0x1), Start of frame (SOF) (0x1), Global IN non-periodic NAK effective (GINAKEFF) (0x1), Global OUT NAK effective (GONAKEFF) (0x1), RESERVED (0x3), Early suspend (ESUSP) (0x1), USB suspend (USBSUSP) (0x1), Isochronous OUT packet dropped (ISOODRP) (0x1), End of periodic frame (EOPF) (0x1), RESERVED (0x3), Incomplete isochronous IN transfer (IISOIXFR) (0x1), Incomplete periodic/isochronous OUT transfer (IPXFR/INCOMPISOOUT) (0x1), Data fetch suspended (DATAFSUSP) (0x1), Reset detected (RSTDET) (0x1), RESERVED (0x7), LPM (LPMINT) (0x1), Connector ID status change (CIDSCHG) (0x1), RESERVED (0x1), Wake-up detected (WKUPINT) (0x1).
+[00:41:55.9137] [WARNING] usb2: Unhandled write to offset 0x18. Unhandled bits: [11, 20-21, 31] when writing value 0x803C3810. Tags: USB suspend (USBSUSP) (0x1), Incomplete isochronous IN transfer (IISOIXFR) (0x1), Incomplete periodic/isochronous OUT transfer (IPXFR/INCOMPISOOUT) (0x1), Wake-up detected (WKUPINT) (0x1).
+[00:41:55.9771] [WARNING] usb2: Unhandled write to offset 0x24. Unhandled bits: [7] when writing value 0x80. Tags: Rx FIFO depth (RXFD) (0x80).
+[00:41:55.9772] [WARNING] usb2: Unhandled write to offset 0x28. Unhandled bits: [9, 22, 25] when writing value 0x400000. Tags: Tx FIFO 0 start address (TX0FSA) (0x0), Tx FIFO 0 address (TX0FD) (0x40).
+[00:41:55.9772] [WARNING] usb2: Unhandled write to offset 0x104. Unhandled bits: [9-10, 23, 25] when writing value 0x800200. Tags: Tx Fifo address (INEPTXSA) (0x200), Tx Fifo depth (INEPTXFD) (0x80).
+[00:41:58.9270] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [8] when writing value 0x100. Tags: OT8 (0x1).
+[00:41:58.9275] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [9] when writing value 0x200. Tags: OT9 (0x1).
+[00:41:58.9313] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [8] when writing value 0x100. Tags: OT8 (0x1).
+[00:41:58.9314] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [9] when writing value 0x200. Tags: OT9 (0x1).
+[00:41:58.9325] [WARNING] i2c1: Unhandled write to offset 0x10. Unhandled bits: [2, 5, 10-11, 17, 20-22, 28] when writing value 0x10720C24. Tags: SCLL (0x24), SCLH (0xC), SDADEL (0x2), SCLDEL (0x7), PRESC (0x1).
+[00:41:58.9333] [INFO] i2c1: Slave address 1: 0x0, mode: 7-bit, status: disabled
+[00:41:58.9333] [INFO] i2c1: Slave address 1: 0x0, mode: 7-bit, status: disabled
+[00:41:58.9336] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [10] when writing value 0x400. Tags: OT10 (0x1).
+[00:41:58.9337] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [11] when writing value 0x800. Tags: OT11 (0x1).
+[00:41:58.9370] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [10] when writing value 0x400. Tags: OT10 (0x1).
+[00:41:58.9371] [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [11] when writing value 0x800. Tags: OT11 (0x1).
+[00:41:58.9374] [WARNING] i2c2: Unhandled write to offset 0x10. Unhandled bits: [2, 5, 10-11, 17, 20-22, 28] when writing value 0x10720C24. Tags: SCLL (0x24), SCLH (0xC), SDADEL (0x2), SCLDEL (0x7), PRESC (0x1).
+[00:41:58.9374] [INFO] i2c2: Slave address 1: 0x0, mode: 7-bit, status: disabled
+[00:41:58.9374] [INFO] i2c2: Slave address 1: 0x0, mode: 7-bit, status: disabled
+[00:41:58.9400] [WARNING] adcM1S2: Unhandled write to offset 0xC. Unhandled bits: [21] when writing value 0x200000. Tags: JQM (0x1).
+[00:41:58.9416] [WARNING] adcM1S2: Unhandled write to offset 0x0. Unhandled bits: [10] when writing value 0x7FF. Tags: JQOVF (0x1).
+[00:41:58.9420] [WARNING] adcM1S2: Unhandled write to offset 0x8. Unhandled bits: [29] when writing value 0x2FC00000. Tags: RESERVED (0x1).
+[00:41:58.9422] [WARNING] adcM1S2: Unhandled write to offset 0xC. Unhandled bits: [31] when writing value 0x80000000. Tags: JQDIS (0x1).
+[00:41:58.9424] [WARNING] adc3: Unhandled write to offset 0xC. Unhandled bits: [21] when writing value 0x200000. Tags: JQM (0x1).
+[00:41:58.9425] [WARNING] adc3: Unhandled write to offset 0x0. Unhandled bits: [10] when writing value 0x7FF. Tags: JQOVF (0x1).
+[00:41:58.9426] [WARNING] adc3: Unhandled write to offset 0x8. Unhandled bits: [29] when writing value 0x2FC00000. Tags: RESERVED (0x1).
+[00:41:58.9426] [WARNING] adc3: Unhandled write to offset 0xC. Unhandled bits: [31] when writing value 0x80000000. Tags: JQDIS (0x1).
+[00:41:58.9452] [WARNING] sysbus: [cpu: 0x80A5D7A] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:58.9455] [WARNING] sysbus: [cpu: 0x80A60AA] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:58.9456] [WARNING] adcM1S2: Unhandled write to offset 0x8. Unhandled bits: [31] when writing value 0x9FC00100. Tags: ADCAL (0x1).
+[00:41:58.9457] [WARNING] adcM1S2: Unhandled write to offset 0x18. Unhandled bits: [1-2] when writing value 0x6. Tags: SMP10 (0x6).
+[00:41:58.9457] [WARNING] sysbus: [cpu: 0x80A64D0] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:58.9459] [WARNING] adcM1S2: Unhandled write to offset 0x18. Unhandled bits: [4-5] when writing value 0x30. Tags: SMP11 (0x6).
+[00:41:58.9459] [WARNING] sysbus: [cpu: 0x80A64D0] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:58.9461] [WARNING] dma2: Unhandled write to offset 0x24. Unhandled bits: [5] when writing value 0x21. Tags: FS (0x4).
+[00:41:58.9463] [WARNING] dma2: Unhandled write to offset 0x8. Unhandled bits: [0-4] when writing value 0x3F. Tags: CFEIF0 (0x1), RESERVED (0x1), CDMEIF0 (0x1), CTEIF0 (0x1), CHTIF0 (0x1).
+[00:41:58.9466] [WARNING] sysbus: [cpu: 0x809C69A] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:58.9466] [WARNING] dma2: Unhandled write to offset 0x10. Unhandled bits: [8, 16] when writing value 0x12D00. Tags: CIRC (0x1), PL (0x1).
+[00:41:58.9467] [WARNING] dma2: Unhandled write to offset 0x8. Unhandled bits: [0-4] when writing value 0x3F. Tags: CFEIF0 (0x1), RESERVED (0x1), CDMEIF0 (0x1), CTEIF0 (0x1), CHTIF0 (0x1).
+[00:41:58.9490] [WARNING] sysbus: [cpu: 0x80A5D7A] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:58.9490] [WARNING] sysbus: [cpu: 0x80A60AA] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:58.9491] [WARNING] adc3: Unhandled write to offset 0x8. Unhandled bits: [31] when writing value 0x9FC00100. Tags: ADCAL (0x1).
+[00:41:58.9492] [WARNING] adc3: Unhandled write to offset 0x18. Unhandled bits: [24-26] when writing value 0x7000000. Tags: SMP18 (0x7).
+[00:41:58.9492] [WARNING] sysbus: [cpu: 0x80A64D0] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:58.9493] [WARNING] adc3: Unhandled write to offset 0x308. Unhandled bits: [23] when writing value 0x830000. Tags: TSEN (0x1).
+[00:41:58.9534] [WARNING] adc3: Unhandled write to offset 0x18. Unhandled bits: [27-29] when writing value 0x38000000. Tags: RESERVED (0x7).
+[00:41:58.9534] [WARNING] sysbus: [cpu: 0x80A64D0] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:58.9535] [WARNING] adc3: Unhandled write to offset 0x308. Unhandled bits: [22] when writing value 0x430000. Tags: VREFEN (0x1).
+[00:41:58.9535] [WARNING] adc3: Unhandled write to offset 0x18. Unhandled bits: [21-23] when writing value 0xE00000. Tags: SMP17 (0x7).
+[00:41:58.9535] [WARNING] sysbus: [cpu: 0x80A64D0] ReadDoubleWord from non existing peripheral at 0x5C001000.
+[00:41:58.9536] [WARNING] adc3: Unhandled write to offset 0x308. Unhandled bits: [24] when writing value 0x1030000. Tags: VBATEN (0x1).
+[00:41:59.9842] [WARNING] spi1: Unhandled write to offset 0x8. Unhandled bits: [29-30] when writing value 0x60000007. Tags: MBR (0x6).
+[00:41:59.9868] [INFO] spi1.gyro: GYRO_TX 0x76
+[00:41:59.9883] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:41:59.9885] [INFO] spi1.gyro: GYRO_TX 0x00
+[00:41:59.9885] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:41:59.9886] [INFO] spi1.gyro: GYRO_TX 0x11
+[00:41:59.9887] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:41:59.9887] [INFO] spi1.gyro: GYRO_TX 0x01
+[00:41:59.9887] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.0282] [INFO] spi1.gyro: GYRO_TX 0x4E
+[00:42:00.0282] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.0282] [INFO] spi1.gyro: GYRO_TX 0x00
+[00:42:00.0282] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.0702] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.0702] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.0702] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.0703] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.1007] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.1007] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.1007] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.1008] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.1279] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.1279] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.1279] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.1280] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.1592] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.1592] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.1593] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.1593] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.1856] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.1856] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.1857] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.1857] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.2120] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.2120] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.2121] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.2121] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.2384] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.2384] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.2384] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.2384] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.2650] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.2650] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.2650] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.2650] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.3063] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.3064] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.3064] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.3064] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.3338] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.3339] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.3339] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.3339] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.3613] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.3613] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.3613] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.3614] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.3881] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.3881] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.3882] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.3882] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.4194] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.4194] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.4194] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.4194] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.4467] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.4467] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.4467] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.4467] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.4739] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.4739] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.4740] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.4740] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.5013] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.5013] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.5013] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.5013] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.5282] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.5282] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.5282] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.5283] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.5545] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.5545] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.5545] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.5545] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.5928] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.5928] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.5928] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.5929] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.6202] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.6203] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.6203] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.6203] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.6476] [INFO] spi1.gyro: GYRO_TX 0xF5
+[00:42:00.6476] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:00.6476] [INFO] spi1.gyro: GYRO_TX 0xFF
+[00:42:00.6476] [WARNING] spi1: Unhandled write to offset 0x18. Unhandled bits: [4] when writing value 0x10. Tags: TXTFC (0x1).
+[00:42:01.2372] [WARNING] i2c1: Unknown slave at address 118.
+[00:42:01.2372] [WARNING] i2c1: Unhandled write to offset 0x4. Unhandled bits: [31] when writing value 0x800120EC. Tags: RESERVED (0x10).
+[00:42:14.5369] [WARNING] usart3: Unhandled write to offset 0x0. Unhandled bits: [4] when writing value 0x13D. Tags: IDLEIE (0x1).
+[00:42:15.5213] [INFO] quadfc: Machine paused.
+[00:42:15.5232] [INFO] Script: MARKER DONE_1s
+0x804643c
+Renode is quitting
+[00:42:15.5983] [INFO] quadfc: Disposed.

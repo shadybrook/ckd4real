@@ -1,0 +1,138 @@
+{
+  "source": "/Users/chintandedhia/100xDevs/flight-computer/rev-c/rework/cad/Quad-FC-RevC.kicad_pcb",
+  "parts_mm": {
+    "J1": {
+      "width_mm": 10.64,
+      "height_mm": 8.94,
+      "depth_mm": 8.94,
+      "length_mm": 10.64
+    },
+    "J2": {
+      "width_mm": 9.8,
+      "height_mm": 6.56,
+      "depth_mm": 6.56,
+      "length_mm": 9.8
+    },
+    "U1": {
+      "width_mm": 17.46,
+      "height_mm": 17.46,
+      "depth_mm": 17.46,
+      "length_mm": 17.46
+    },
+    "J4": {
+      "width_mm": 11.96,
+      "height_mm": 6.4,
+      "depth_mm": 6.4,
+      "length_mm": 11.96
+    },
+    "J3": {
+      "width_mm": 9.46,
+      "height_mm": 6.4,
+      "depth_mm": 6.4,
+      "length_mm": 9.46
+    }
+  },
+  "mount_mm": 25.5,
+  "hole_keepout_radius_mm": 2.0,
+  "copper_edge_mm": 0.5,
+  "whoop_outline_limit_mm": 32.0,
+  "whoop_limit_note": "ASSUMED. 32 mm is the largest square treated as a whoop-class outline in this screen. It is not a measured bay.",
+  "fits_inside_whoop_limit": false,
+  "smallest_square_mm": 35.0,
+  "smallest_boxes": {
+    "U1": [
+      7.27,
+      7.77,
+      24.73,
+      25.23
+    ],
+    "J1": [
+      25.56,
+      11.18,
+      34.5,
+      21.82
+    ],
+    "J4": [
+      0.5,
+      10.52,
+      6.9,
+      22.48
+    ],
+    "J2": [
+      11.1,
+      0.5,
+      20.9,
+      7.06
+    ],
+    "J3": [
+      11.27,
+      28.1,
+      20.73,
+      34.5
+    ]
+  },
+  "samples": [
+    {
+      "outline_mm": 28.0,
+      "whoop_class": true,
+      "fits_five": false
+    },
+    {
+      "outline_mm": 30.0,
+      "whoop_class": true,
+      "fits_five": false
+    },
+    {
+      "outline_mm": 32.0,
+      "whoop_class": true,
+      "fits_five": false
+    },
+    {
+      "outline_mm": 35.0,
+      "whoop_class": false,
+      "fits_five": true,
+      "boxes": {
+        "U1": [
+          7.27,
+          7.77,
+          24.73,
+          25.23
+        ],
+        "J1": [
+          25.56,
+          11.18,
+          34.5,
+          21.82
+        ],
+        "J4": [
+          0.5,
+          10.52,
+          6.9,
+          22.48
+        ],
+        "J2": [
+          11.1,
+          0.5,
+          20.9,
+          7.06
+        ],
+        "J3": [
+          11.27,
+          28.1,
+          20.73,
+          34.5
+        ]
+      }
+    },
+    {
+      "outline_mm": 36.0,
+      "whoop_class": false,
+      "fits_five": true
+    },
+    {
+      "outline_mm": 46.0,
+      "whoop_class": false,
+      "fits_five": true
+    }
+  ]
+}

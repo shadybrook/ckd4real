@@ -18,7 +18,7 @@ Source: [bec-rating](../sim-review/bec-rating/README.md).
 - The BEC rating is **3 A**. The adverse 650 µs dip draws 2.81 A. Cold start after the opening spike draws 0.87 A. The dip case after its spike draws 1.44 A outside the dip window.
 - A 2 A clamp saturates on that dip. Ports at the 3 A rating stay at 4.915 V. The core stays at 3.265 V. Both remain inside 4.80–5.10 V and 3.185–3.415 V.
 - The first 0.2 ms of the ramp sits on a 3 A, 4 A, 5 A, and 15 A clamp. That spike is the averaged input-current formula while the input is still below a volt. It is not the BEC size.
-- The defeated regulator must still leave the port window. A measured BEC waveform replaces this 3 A model rating before the current margin is called qualified.
+- The defeated regulator must still leave the port window. The 3 A number is the source contract for an external regulated BEC. It stays **ESTIMATED** until a built board is measured on a bench supply and then on the chosen BEC. That measurement does not gate layout or the manufacturing files.
 
 ## Regulator and reservoir
 

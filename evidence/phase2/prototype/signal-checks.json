@@ -1,35 +1,38 @@
 [
   {
     "check": "usb",
-    "result": "geometry missing",
+    "result": "geometry recorded, electrical check not run",
     "pass": false,
-    "missing": [
-      "width_mm",
-      "spacing_mm",
-      "layer",
-      "length_mm"
-    ]
+    "missing": [],
+    "geometry": {
+      "width_mm": 0.15,
+      "spacing_mm": 0.5,
+      "layer": "F.Cu and B.Cu",
+      "length_mm": 8.416
+    }
   },
   {
     "check": "dshot",
-    "result": "geometry missing",
+    "result": "geometry recorded; series resistor is 470 ohm, matching the locked value for a lead of 150 pF or less; bit timing was not run",
     "pass": false,
-    "missing": [
-      "width_mm",
-      "spacing_mm",
-      "layer",
-      "length_mm"
-    ]
+    "missing": [],
+    "geometry": {
+      "width_mm": 0.15,
+      "spacing_mm": 0.302,
+      "layer": "F.Cu and B.Cu",
+      "length_mm": 56.937
+    }
   },
   {
     "check": "imu_spi",
-    "result": "geometry missing",
+    "result": "geometry recorded, electrical check not run",
     "pass": false,
-    "missing": [
-      "width_mm",
-      "spacing_mm",
-      "layer",
-      "length_mm"
-    ]
+    "missing": [],
+    "geometry": {
+      "width_mm": 0.15,
+      "spacing_mm": 0.371,
+      "layer": "F.Cu and B.Cu",
+      "length_mm": 9.145
+    }
   }
 ]

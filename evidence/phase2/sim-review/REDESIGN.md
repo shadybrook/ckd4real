@@ -20,7 +20,7 @@ The 650 µs dip pulls the reservoir to 3.835 V and leaves 0.477 V between the LD
 
 No output-capacitance change comes out of this envelope. The slow 20 µs loop bound, which is not the primary gate, still bottoms at 4.865 V. Forced-PWM switching ripple is not in the averaged model. The datasheet's 50 mV figure is the PFM comparator ripple and was not applied.
 
-The BEC model is a current clamp behind the development path resistance. Settled input current is 0.84 A to 0.87 A in the operating cases, and 1.04 A while one port is shorted. On the adverse 650 µs dip the 2 A clamp saturates and the dip draws 2.81 A. Cold start and that dip were rerun at 3 A, 4 A, and 5 A. The first 0.2 ms of the ramp sits on whichever clamp is fitted, including a 15 A probe, because the averaged input-current formula runs away while the input is still below a volt. That spike is not the BEC size. After it, cold start draws 0.87 A and the dip draws 2.81 A, with the ports at 4.915 V and the core at 3.265 V. The required source rating from this envelope stays 3 A. The defeated regulator still leaves the port window. A measured BEC waveform replaces that model rating before the current margin is treated as qualified. [bec-rating](bec-rating/README.md).
+The BEC model is a current clamp behind the development path resistance. Settled input current is 0.84 A to 0.87 A in the operating cases, and 1.04 A while one port is shorted. On the adverse 650 µs dip the 2 A clamp saturates and the dip draws 2.81 A. Cold start and that dip were rerun at 3 A, 4 A, and 5 A. The first 0.2 ms of the ramp sits on whichever clamp is fitted, including a 15 A probe, because the averaged input-current formula runs away while the input is still below a volt. That spike is not the BEC size. After it, cold start draws 0.87 A and the dip draws 2.81 A, with the ports at 4.915 V and the core at 3.265 V. The required source rating from this envelope stays 3 A. The defeated regulator still leaves the port window. The 3 A figure is the external-BEC source contract and stays estimated until a built board is measured. That measurement is bring-up, not a layout gate. [bec-rating](bec-rating/README.md).
 
 ## 2. Keep the U-DFN regulator and reject the SOT-223 substitute
 
@@ -65,6 +65,6 @@ The switch does the job it was added for: default-off, and powered-off isolation
 1. Write the U-DFN via field into the layout notes and keep the SOT-223 land off the board.
 2. Repack the west side for the sense switch, then route that candidate in its own copy.
 3. Repack the motor-resistor strip or the flash package, reserve the TMUX1511 site, and route that candidate in its own copy.
-4. Treat 3 A as the model BEC rating for the adverse dip. A measured BEC waveform replaces that rating before the current margin is called qualified.
+4. Treat 3 A as the external-BEC source contract for the adverse dip. The number stays estimated until bring-up on a built board.
 
 USB eye, DShot bit timing, and the 512-draw set wait until those candidates exist. No Gerbers and no merge into the active board come from this review.

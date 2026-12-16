@@ -1,0 +1,14 @@
+[00:01:35.1409] [INFO] Loaded monitor commands from: /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/third-party/Renode.app/Contents/MacOS/scripts/monitor.py
+Renode, version 1.17.1 (1.17.1+20261123gite91f8232b)
+
+(monitor) i $CWD/evidence/attach.resc
+[00:01:35.2523] [INFO] Including script(s): /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/attach.resc
+[00:01:35.2657] [INFO] System bus created.
+[00:01:36.0831] [WARNING] Translation cache size 536870912 is larger than maximum allowed 134217728. It will be clamped to maximum
+[00:01:37.3456] [INFO] Pseudorandom Number Generator was created with seed: 1055555380
+There was an error executing command 'machine LoadPlatformDescription @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/sensors-attach.repl': 
+Error E05: Register 'spi1' of type 'Antmicro.Renode.Peripherals.SPI.STM32H7_SPI' does not provide an interface to register 'gyro' of type 'Antmicro.Renode.Peripherals.Python.PythonPeripheral'.
+At /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/sensors-attach.repl:1:33:
+gyro: Python.PythonPeripheral @ spi1 0
+                                ^^^^^
+(quadfc) [00:01:37.5953] [INFO] quadfc: Disposed.

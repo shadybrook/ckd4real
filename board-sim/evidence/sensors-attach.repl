@@ -1,0 +1,14 @@
+gyro: Python.PythonPeripheral @ spi1 0
+    size: 0x100
+    initable: false
+    filename: "/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/sim/sensors/renode_peripheral.py"
+
+flash: Python.PythonPeripheral @ spi2 0
+    size: 0x100
+    initable: false
+    filename: "/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/sim/sensors/renode_peripheral.py"
+
+baro: Python.PythonPeripheral @ i2c1 0x76
+    size: 0x100
+    initable: false
+    filename: "/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/sim/sensors/renode_peripheral.py"

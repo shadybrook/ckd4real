@@ -1,0 +1,11 @@
+[00:23:30.3016] [INFO] Loaded monitor commands from: /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/third-party/Renode.app/Contents/MacOS/scripts/monitor.py
+Renode, version 1.17.1 (1.17.1+20261123gite91f8232b)
+
+(monitor) i $CWD/evidence/spi-slave.resc
+[00:23:30.4136] [INFO] Including script(s): /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/spi-slave.resc
+[00:23:30.4260] [INFO] System bus created.
+[00:23:31.2087] [WARNING] Translation cache size 536870912 is larger than maximum allowed 134217728. It will be clamped to maximum
+[00:23:31.7091] [INFO] Pseudorandom Number Generator was created with seed: 993147723
+[00:23:31.8091] [INFO] Script: SPI_REGISTERED GenericSpiFlash
+Renode is quitting
+[00:23:31.8848] [INFO] quadfc: Disposed.

@@ -1,0 +1,40 @@
+[23:48:36.3984] [INFO] Loaded monitor commands from: /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/third-party/Renode.app/Contents/MacOS/scripts/monitor.py
+Renode, version 1.17.1 (1.17.1+20261123gite91f8232b)
+
+(monitor) i @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/ev idence/boot.resc
+[23:48:36.5136] [INFO] Including script(s): /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/boot.resc
+[23:48:36.5272] [INFO] System bus created.
+[23:48:37.3370] [WARNING] Translation cache size 536870912 is larger than maximum allowed 134217728. It will be clamped to maximum
+[23:48:37.8873] [INFO] Pseudorandom Number Generator was created with seed: 80675076
+[23:48:38.0157] [INFO] sysbus: Loading block of 664 bytes length at 0x8000000.
+[23:48:38.0198] [INFO] sysbus: Loading block of 548328 bytes length at 0x8040000.
+[23:48:38.0201] [INFO] sysbus: Loading block of 19208 bytes length at 0x80C5DE8.
+[23:48:38.0202] [INFO] sysbus: Loading block of 3153 bytes length at 0x80CA8F0.
+[23:48:38.0202] [INFO] sysbus: Loading block of 7912 bytes length at 0x80CB541.
+[23:48:38.0202] [INFO] sysbus: Loading block of 4 bytes length at 0x80CD429.
+[23:48:38.0202] [INFO] sysbus: Loading block of 64712 bytes length at 0x80CD429.
+[23:48:38.0202] [INFO] sysbus: Loading block of 15116 bytes length at 0x80CD42D.
+[23:48:38.0202] [INFO] sysbus: Loading block of 864 bytes length at 0x80CD42D.
+[23:48:38.0202] [INFO] sysbus: Loading block of 19776 bytes length at 0x80CD6CD.
+[23:48:38.0203] [INFO] sysbus: Loading block of 2048 bytes length at 0x20003B10.
+[23:48:38.0203] [INFO] sysbus: Loading block of 6964 bytes length at 0x24016C60.
+[23:48:38.0203] [INFO] sysbus: Loading block of 1029 bytes length at 0x38000000.
+[23:48:38.0490] [INFO] Script: MARKER FLASH_0x08000000
+0x2001FFF8
+[23:48:38.0569] [INFO] Script: MARKER FLASH_0x08040000
+0x7A034A19
+[23:48:38.4884] [INFO] Script: MARKER PC_BEFORE
+0x0
+[23:48:38.4908] [INFO] Script: MARKER STEP_1ms
+[23:48:38.5656] [INFO] cpu: Setting initial values: PC = 0x80AD4E1, SP = 0x2001FFF8.
+[23:48:38.5671] [INFO] quadfc: Machine started.
+[23:48:38.6154] [INFO] quadfc: Machine paused.
+[23:48:38.6159] [INFO] Script: MARKER PC_1ms
+0x80ad528
+[23:48:38.6166] [INFO] Script: MARKER STEP_10ms
+[23:48:38.6174] [INFO] quadfc: Machine resumed.
+[23:48:38.6278] [ERROR] cpu: CPU abort [PC=0x8045570]: MPU: Trying to use non-existent MPU region. Number of regions: 16, faulting region number: 16.
+[23:48:38.6285] [ERROR] quadfc: This machine has aborted. Emulation cannot continue until this machine is removed.
+[23:48:38.6286] [INFO] quadfc: Machine paused.
+
+WALL_CLOCK_CAP 180s

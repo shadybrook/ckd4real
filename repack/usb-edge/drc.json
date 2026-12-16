@@ -1,0 +1,889 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-10T15:23:00",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "Quad-FC-RevB.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Items shorting two nets (nets GND and CC1)",
+            "items": [
+                {
+                    "description": "PTH pad SH [GND] of J1",
+                    "pos": {
+                        "x": 126.695,
+                        "y": 89.97
+                    },
+                    "uuid": "6b9a691e-203d-5ef9-88a8-90eea3ce1710"
+                },
+                {
+                    "description": "Track [CC1] on B.Cu, length 4.0248 mm",
+                    "pos": {
+                        "x": 125.787,
+                        "y": 93.1377
+                    },
+                    "uuid": "6deddede-1d13-4fad-bb61-7c948696ecb1"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1905 mm)",
+            "items": [
+                {
+                    "description": "Track [CC1] on B.Cu, length 3.1296 mm",
+                    "pos": {
+                        "x": 125.787,
+                        "y": 89.1129
+                    },
+                    "uuid": "8681d1e3-10d4-401a-a74e-076e72adc003"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 88.54
+                    },
+                    "uuid": "94a0c0c1-881a-548d-baad-1234648d4f95"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Track [USB_VBUS] on F.Cu, length 1.1000 mm",
+                    "pos": {
+                        "x": 127.22,
+                        "y": 88.05
+                    },
+                    "uuid": "eee54f7f-a0fc-4afc-8d4e-5bb21fbe138d"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 88.54
+                    },
+                    "uuid": "94a0c0c1-881a-548d-baad-1234648d4f95"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0906 mm)",
+            "items": [
+                {
+                    "description": "Track [USB_VBUS] on F.Cu, length 0.3920 mm",
+                    "pos": {
+                        "x": 127.22,
+                        "y": 88.05
+                    },
+                    "uuid": "d0ec04ea-0d3d-42ff-a2b4-1255f5c54cf0"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 88.54
+                    },
+                    "uuid": "94a0c0c1-881a-548d-baad-1234648d4f95"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Via [USB_DM] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 126.27,
+                        "y": 85.4
+                    },
+                    "uuid": "1a44880a-9f3d-48c3-9860-9a7e323f0043"
+                },
+                {
+                    "description": "Pad B6 [USB_DP] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 84.9
+                    },
+                    "uuid": "f8a0a72f-39b8-5442-81ef-85e8ec2c3359"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0916 mm)",
+            "items": [
+                {
+                    "description": "Via [USB_DP] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 125.5,
+                        "y": 85.9
+                    },
+                    "uuid": "0662f9d3-ac4c-4460-984f-fd75cc9855eb"
+                },
+                {
+                    "description": "Pad A7 [USB_DM] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 85.4
+                    },
+                    "uuid": "30d6a05c-e273-5e1c-ad0f-21f4abb00998"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0906 mm)",
+            "items": [
+                {
+                    "description": "Track [USB_VBUS] on F.Cu, length 0.3920 mm",
+                    "pos": {
+                        "x": 127.612,
+                        "y": 83.25
+                    },
+                    "uuid": "52f57885-9efc-421c-9e5a-0d28d7c38ad1"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 82.76
+                    },
+                    "uuid": "19456074-a173-5282-a6a7-1ac9ac47d5ef"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Via [CC2] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 126.22,
+                        "y": 83.9
+                    },
+                    "uuid": "2196c9e1-c675-4382-80b9-4d75fbd9d60a"
+                },
+                {
+                    "description": "Pad A8 [unconnected-(J1-SBU1-PadA8)] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 84.4
+                    },
+                    "uuid": "415cb17e-eabd-56e1-a01a-be9c6a4ce2e8"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0262 mm)",
+            "items": [
+                {
+                    "description": "Track [USB_VBUS] on F.Cu, length 1.8550 mm",
+                    "pos": {
+                        "x": 125.533,
+                        "y": 82.7732
+                    },
+                    "uuid": "7dfc2209-afb3-4f9c-bf3b-351222cf2268"
+                },
+                {
+                    "description": "Pad A12 [GND] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 82.45
+                    },
+                    "uuid": "fc414c3a-9132-5a6c-a511-8e14055ecc07"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0916 mm)",
+            "items": [
+                {
+                    "description": "Via [USB_DP] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 125.5,
+                        "y": 84.9
+                    },
+                    "uuid": "0fcf556c-2b36-410a-b01a-54534d519136"
+                },
+                {
+                    "description": "Pad A8 [unconnected-(J1-SBU1-PadA8)] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 84.4
+                    },
+                    "uuid": "415cb17e-eabd-56e1-a01a-be9c6a4ce2e8"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Pad A5 [CC1] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 86.9
+                    },
+                    "uuid": "37a77f8c-7933-58c6-944b-dc6d34c5e63e"
+                },
+                {
+                    "description": "Via [USB_DM] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 126.27,
+                        "y": 86.4
+                    },
+                    "uuid": "af8b7168-cad3-4562-a08f-73d227c52d72"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Track [USB_VBUS] on F.Cu, length 1.1000 mm",
+                    "pos": {
+                        "x": 127.22,
+                        "y": 83.25
+                    },
+                    "uuid": "4465235c-43ca-4852-80da-79504f530518"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 82.76
+                    },
+                    "uuid": "19456074-a173-5282-a6a7-1ac9ac47d5ef"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0262 mm)",
+            "items": [
+                {
+                    "description": "Track [USB_VBUS] on F.Cu, length 0.6737 mm",
+                    "pos": {
+                        "x": 126.009,
+                        "y": 83.25
+                    },
+                    "uuid": "13a24198-0043-4d48-a5e6-f528e11d06c1"
+                },
+                {
+                    "description": "Pad A12 [GND] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 82.45
+                    },
+                    "uuid": "fc414c3a-9132-5a6c-a511-8e14055ecc07"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Track [USB_VBUS] on F.Cu, length 1.1000 mm",
+                    "pos": {
+                        "x": 127.22,
+                        "y": 83.25
+                    },
+                    "uuid": "37ed12c7-8d05-403c-a79f-31bef283a005"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 82.76
+                    },
+                    "uuid": "19456074-a173-5282-a6a7-1ac9ac47d5ef"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Track [USB_VBUS] on F.Cu, length 1.2110 mm",
+                    "pos": {
+                        "x": 127.22,
+                        "y": 83.25
+                    },
+                    "uuid": "09296191-cf3c-48f7-b407-189fd3834200"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 82.76
+                    },
+                    "uuid": "19456074-a173-5282-a6a7-1ac9ac47d5ef"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0816 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.5480 mm",
+                    "pos": {
+                        "x": 127.066,
+                        "y": 89.004
+                    },
+                    "uuid": "ccc23912-480f-40c6-9792-ad3aa4e5f008"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 88.54
+                    },
+                    "uuid": "94a0c0c1-881a-548d-baad-1234648d4f95"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 1.1000 mm",
+                    "pos": {
+                        "x": 127.22,
+                        "y": 82.45
+                    },
+                    "uuid": "82da2563-c3a5-44b5-94ef-a3d282fa25a6"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 82.76
+                    },
+                    "uuid": "19456074-a173-5282-a6a7-1ac9ac47d5ef"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 1.1000 mm",
+                    "pos": {
+                        "x": 127.22,
+                        "y": 88.85
+                    },
+                    "uuid": "6a362840-c83b-4b34-80a2-4d7ab9b6694c"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 88.54
+                    },
+                    "uuid": "94a0c0c1-881a-548d-baad-1234648d4f95"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets GND and USB_VBUS)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 1.6674 mm",
+                    "pos": {
+                        "x": 126.379,
+                        "y": 89.004
+                    },
+                    "uuid": "65b6a77d-ef67-455d-8076-167bc7cd772a"
+                },
+                {
+                    "description": "Pad A4 [USB_VBUS] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 88.05
+                    },
+                    "uuid": "68972240-c794-5926-bb05-4d7adc0571b7"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.2178 mm",
+                    "pos": {
+                        "x": 127.22,
+                        "y": 88.85
+                    },
+                    "uuid": "4e8954ee-13f0-4fa0-afc9-346437c714da"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 88.54
+                    },
+                    "uuid": "94a0c0c1-881a-548d-baad-1234648d4f95"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.9926 mm",
+                    "pos": {
+                        "x": 126.518,
+                        "y": 81.7483
+                    },
+                    "uuid": "13ddb613-4727-46f6-839a-54bc8d7c069d"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 127.195,
+                        "y": 82.76
+                    },
+                    "uuid": "19456074-a173-5282-a6a7-1ac9ac47d5ef"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0150 mm)",
+            "items": [
+                {
+                    "description": "Pad A1 [GND] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 88.85
+                    },
+                    "uuid": "0aa87b57-4528-5aec-af57-37e76fc65edd"
+                },
+                {
+                    "description": "Pad 1 [CC2] of R10 on F.Cu",
+                    "pos": {
+                        "x": 125.2,
+                        "y": 89.475
+                    },
+                    "uuid": "87046e06-206b-5830-bda9-044eef5acd1c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets USB_VBUS and GND)",
+            "items": [
+                {
+                    "description": "Pad A4 [USB_VBUS] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 88.05
+                    },
+                    "uuid": "68972240-c794-5926-bb05-4d7adc0571b7"
+                },
+                {
+                    "description": "Pad 2 [GND] of R10 on F.Cu",
+                    "pos": {
+                        "x": 125.2,
+                        "y": 87.825
+                    },
+                    "uuid": "b37ab96f-bad1-569e-8947-4fb3e8392902"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets unconnected-(J1-SBU2-PadB8) and GND)",
+            "items": [
+                {
+                    "description": "Pad B8 [unconnected-(J1-SBU2-PadB8)] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 87.4
+                    },
+                    "uuid": "5226a345-6eae-5e40-85ea-f39abc5474b4"
+                },
+                {
+                    "description": "Pad 2 [GND] of R10 on F.Cu",
+                    "pos": {
+                        "x": 125.2,
+                        "y": 87.825
+                    },
+                    "uuid": "b37ab96f-bad1-569e-8947-4fb3e8392902"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets USB_VBUS and GND)",
+            "items": [
+                {
+                    "description": "Pad B9 [USB_VBUS] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 88.05
+                    },
+                    "uuid": "81cddc27-154d-57e7-a6e9-a9611661202c"
+                },
+                {
+                    "description": "Pad 2 [GND] of R10 on F.Cu",
+                    "pos": {
+                        "x": 125.2,
+                        "y": 87.825
+                    },
+                    "uuid": "b37ab96f-bad1-569e-8947-4fb3e8392902"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0150 mm)",
+            "items": [
+                {
+                    "description": "Pad B12 [GND] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 88.85
+                    },
+                    "uuid": "7f534ab3-ebbc-52d5-9c95-7cee3d399e1e"
+                },
+                {
+                    "description": "Pad 1 [CC2] of R10 on F.Cu",
+                    "pos": {
+                        "x": 125.2,
+                        "y": 89.475
+                    },
+                    "uuid": "87046e06-206b-5830-bda9-044eef5acd1c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1500 mm; actual 0.0321 mm)",
+            "items": [
+                {
+                    "description": "PTH pad SH [GND] of J1",
+                    "pos": {
+                        "x": 126.695,
+                        "y": 89.97
+                    },
+                    "uuid": "6b9a691e-203d-5ef9-88a8-90eea3ce1710"
+                },
+                {
+                    "description": "Pad 1 [CC2] of R10 on F.Cu",
+                    "pos": {
+                        "x": 125.2,
+                        "y": 89.475
+                    },
+                    "uuid": "87046e06-206b-5830-bda9-044eef5acd1c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 129.8,
+                        "y": 85.65
+                    },
+                    "uuid": "0f23729c-d1ea-5806-8868-6e869b467476"
+                },
+                {
+                    "description": "Footprint R10",
+                    "pos": {
+                        "x": 125.2,
+                        "y": 88.65
+                    },
+                    "uuid": "55ed2a89-9e2f-5ffc-b7fd-338146054572"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH pad SH [GND] of J1",
+                    "pos": {
+                        "x": 126.695,
+                        "y": 89.97
+                    },
+                    "uuid": "6b9a691e-203d-5ef9-88a8-90eea3ce1710"
+                },
+                {
+                    "description": "Footprint R10",
+                    "pos": {
+                        "x": 125.2,
+                        "y": 88.65
+                    },
+                    "uuid": "55ed2a89-9e2f-5ffc-b7fd-338146054572"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad A4 [USB_VBUS] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 88.05
+                    },
+                    "uuid": "68972240-c794-5926-bb05-4d7adc0571b7"
+                },
+                {
+                    "description": "Pad 2 [GND] of R10 on F.Cu",
+                    "pos": {
+                        "x": 125.2,
+                        "y": 87.825
+                    },
+                    "uuid": "b37ab96f-bad1-569e-8947-4fb3e8392902"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad B8 [unconnected-(J1-SBU2-PadB8)] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 87.4
+                    },
+                    "uuid": "5226a345-6eae-5e40-85ea-f39abc5474b4"
+                },
+                {
+                    "description": "Pad 2 [GND] of R10 on F.Cu",
+                    "pos": {
+                        "x": 125.2,
+                        "y": 87.825
+                    },
+                    "uuid": "b37ab96f-bad1-569e-8947-4fb3e8392902"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad B9 [USB_VBUS] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 88.05
+                    },
+                    "uuid": "81cddc27-154d-57e7-a6e9-a9611661202c"
+                },
+                {
+                    "description": "Pad 2 [GND] of R10 on F.Cu",
+                    "pos": {
+                        "x": 125.2,
+                        "y": 87.825
+                    },
+                    "uuid": "b37ab96f-bad1-569e-8947-4fb3e8392902"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 1.6674 mm",
+                    "pos": {
+                        "x": 126.379,
+                        "y": 89.004
+                    },
+                    "uuid": "65b6a77d-ef67-455d-8076-167bc7cd772a"
+                },
+                {
+                    "description": "Pad A4 [USB_VBUS] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 88.05
+                    },
+                    "uuid": "68972240-c794-5926-bb05-4d7adc0571b7"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 1.6674 mm",
+                    "pos": {
+                        "x": 126.379,
+                        "y": 89.004
+                    },
+                    "uuid": "65b6a77d-ef67-455d-8076-167bc7cd772a"
+                },
+                {
+                    "description": "Pad B9 [USB_VBUS] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 88.05
+                    },
+                    "uuid": "81cddc27-154d-57e7-a6e9-a9611661202c"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [CC1] on B.Cu, length 4.0248 mm",
+                    "pos": {
+                        "x": 125.787,
+                        "y": 93.1377
+                    },
+                    "uuid": "6deddede-1d13-4fad-bb61-7c948696ecb1"
+                },
+                {
+                    "description": "PTH pad SH [GND] of J1",
+                    "pos": {
+                        "x": 126.695,
+                        "y": 89.97
+                    },
+                    "uuid": "6b9a691e-203d-5ef9-88a8-90eea3ce1710"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R10 on F.Silkscreen",
+                    "pos": {
+                        "x": 125.7225,
+                        "y": 88.887258
+                    },
+                    "uuid": "a22b1468-0068-4c5d-8136-2b3965184548"
+                },
+                {
+                    "description": "Pad A1 [GND] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 88.85
+                    },
+                    "uuid": "0aa87b57-4528-5aec-af57-37e76fc65edd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R10 on F.Silkscreen",
+                    "pos": {
+                        "x": 125.7225,
+                        "y": 88.887258
+                    },
+                    "uuid": "a22b1468-0068-4c5d-8136-2b3965184548"
+                },
+                {
+                    "description": "Pad B12 [GND] of J1 on F.Cu",
+                    "pos": {
+                        "x": 126.12,
+                        "y": 88.85
+                    },
+                    "uuid": "7f534ab3-ebbc-52d5-9c95-7cee3d399e1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

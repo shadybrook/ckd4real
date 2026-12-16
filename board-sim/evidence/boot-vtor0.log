@@ -1,0 +1,64 @@
+[23:48:01.8354] [INFO] Loaded monitor commands from: /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/third-party/Renode.app/Contents/MacOS/scripts/monitor.py
+Renode, version 1.17.1 (1.17.1+20261123gite91f8232b)
+
+(monitor) i @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/ev idence/boot.resc
+[23:48:01.9482] [INFO] Including script(s): /Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/boot.resc
+[23:48:01.9603] [INFO] System bus created.
+[23:48:02.7902] [WARNING] Translation cache size 536870912 is larger than maximum allowed 134217728. It will be clamped to maximum
+[23:48:03.3517] [INFO] Pseudorandom Number Generator was created with seed: 1110193417
+[23:48:03.4701] [INFO] sysbus: Loading block of 664 bytes length at 0x8000000.
+[23:48:03.4743] [INFO] sysbus: Loading block of 548328 bytes length at 0x8040000.
+[23:48:03.4746] [INFO] sysbus: Loading block of 19208 bytes length at 0x80C5DE8.
+[23:48:03.4746] [INFO] sysbus: Loading block of 3153 bytes length at 0x80CA8F0.
+[23:48:03.4746] [INFO] sysbus: Loading block of 7912 bytes length at 0x80CB541.
+[23:48:03.4746] [INFO] sysbus: Loading block of 4 bytes length at 0x80CD429.
+[23:48:03.4746] [INFO] sysbus: Loading block of 64712 bytes length at 0x80CD429.
+[23:48:03.4747] [INFO] sysbus: Loading block of 15116 bytes length at 0x80CD42D.
+[23:48:03.4747] [INFO] sysbus: Loading block of 864 bytes length at 0x80CD42D.
+[23:48:03.4747] [INFO] sysbus: Loading block of 19776 bytes length at 0x80CD6CD.
+[23:48:03.4747] [INFO] sysbus: Loading block of 2048 bytes length at 0x20003B10.
+[23:48:03.4747] [INFO] sysbus: Loading block of 6964 bytes length at 0x24016C60.
+[23:48:03.4747] [INFO] sysbus: Loading block of 1029 bytes length at 0x38000000.
+[23:48:03.5048] [INFO] Script: MARKER FLASH_0x08000000
+0x2001FFF8
+[23:48:03.5125] [INFO] Script: MARKER FLASH_0x08040000
+0x7A034A19
+[23:48:03.9122] [INFO] Script: MARKER PC_BEFORE
+0x0
+[23:48:03.9164] [INFO] Script: MARKER STEP_1ms
+[23:48:03.9933] [INFO] cpu: Guessing VectorTableOffset value to be 0x0.
+[23:48:04.0042] [INFO] cpu: Setting initial values: PC = 0x0, SP = 0x0.
+[23:48:04.0056] [INFO] quadfc: Machine started.
+[23:48:04.0259] [WARNING] sysbus: [cpu: 0x0] WriteDoubleWord to non existing peripheral at 0xFFFFFFFC, value 0x40000000.
+[23:48:04.0260] [WARNING] sysbus: [cpu: 0x0] WriteDoubleWord to non existing peripheral at 0xFFFFFFF8, value 0x0.
+[23:48:04.0260] [WARNING] sysbus: [cpu: 0x0] WriteDoubleWord to non existing peripheral at 0xFFFFFFF4, value 0x0.
+[23:48:04.0260] [WARNING] sysbus: [cpu: 0x0] WriteDoubleWord to non existing peripheral at 0xFFFFFFF0, value 0x0.
+[23:48:04.0260] [WARNING] sysbus: [cpu: 0x0] WriteDoubleWord to non existing peripheral at 0xFFFFFFEC, value 0x0.
+[23:48:04.0260] [WARNING] sysbus: [cpu: 0x0] WriteDoubleWord to non existing peripheral at 0xFFFFFFE8, value 0x0.
+[23:48:04.0260] [WARNING] sysbus: [cpu: 0x0] WriteDoubleWord to non existing peripheral at 0xFFFFFFE4, value 0x0.
+[23:48:04.0260] [WARNING] sysbus: [cpu: 0x0] WriteDoubleWord to non existing peripheral at 0xFFFFFFE0, value 0x0.
+[23:48:04.0401] [INFO] quadfc: Machine paused.
+[23:48:04.0406] [INFO] Script: MARKER PC_1ms
+0xeffffffe
+[23:48:04.0415] [INFO] Script: MARKER STEP_10ms
+[23:48:04.0424] [INFO] quadfc: Machine resumed.
+[23:48:04.0434] [INFO] quadfc: Machine paused.
+[23:48:04.0434] [INFO] Script: MARKER PC_10ms
+0xeffffffe
+[23:48:04.0440] [INFO] Script: MARKER STEP_100ms
+[23:48:04.0444] [INFO] quadfc: Machine resumed.
+[23:48:04.1104] [INFO] quadfc: Machine paused.
+[23:48:04.1105] [INFO] Script: MARKER PC_100ms
+0xeffffffe
+[23:48:04.1110] [INFO] Script: MARKER STEP_1s
+[23:48:04.1115] [INFO] quadfc: Machine resumed.
+[23:48:05.0116] [INFO] quadfc: Machine paused.
+[23:48:05.0119] [INFO] Script: MARKER PC_1s
+0xeffffffe
+[23:48:05.0128] [INFO] Script: MARKER STEP_10s
+[23:48:05.0134] [INFO] quadfc: Machine resumed.
+[23:48:14.0144] [INFO] quadfc: Machine paused.
+[23:48:14.0159] [INFO] Script: MARKER PC_10s
+0xeffffffe
+Renode is quitting
+[23:48:14.1309] [INFO] quadfc: Disposed.

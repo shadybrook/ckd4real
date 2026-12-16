@@ -1,0 +1,8 @@
+spimem: Memory.MappedMemory @ sysbus 0xA0000000
+    size: 0x1000
+
+flashprobe: SPI.GenericSpiFlash @ spi1
+    underlyingMemory: spimem
+    manufacturerId: 0xEF
+    memoryType: 0x40
+    capacityCode: 0x18

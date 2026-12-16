@@ -1,0 +1,6 @@
+include @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/sim/renode/Icm42688Spi.cs
+mach create "quadfc"
+machine LoadPlatformDescription @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/sim/renode/generated/quad-fc.repl
+machine LoadPlatformDescriptionFromString "gyro: SPI.Icm42688Spi @ spi1"
+log "GYRO_REGISTERED"
+quit

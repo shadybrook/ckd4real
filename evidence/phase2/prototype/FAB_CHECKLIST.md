@@ -1,6 +1,6 @@
 # Rev B prototype checklist
 
-Status: not a release. The KiCad board is not in this checkout, so this file has no Gerbers, no drill hashes, and no released bill of materials. The rows below are the package a later clean export has to fill. No order is placed from this file.
+Status: not a release. A merged board that passes ERC, DRC, opens, and parity gets its copper, drill, paste, pick-and-place, and outline exported into the rows below and hashed. No order is placed from this file. Buying boards is a separate decision.
 
 ## Candidate parts
 

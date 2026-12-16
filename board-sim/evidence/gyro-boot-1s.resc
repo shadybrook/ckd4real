@@ -1,0 +1,14 @@
+include @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/sim/renode/Icm42688Spi.cs
+mach create "quadfc"
+machine LoadPlatformDescription @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/sim/renode/generated/quad-fc.repl
+machine LoadPlatformDescriptionFromString "gyro: SPI.Icm42688Spi @ spi1"
+sysbus LoadELF @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/quadfc_h743.elf
+cpu VectorTableOffset 0x08000000
+cpu AddHook 0x080ad580 "self.InfoLog('HIT main')"
+cpu AddHook 0x0805b06c "self.InfoLog('HIT tasksInit')"
+cpu AddHook 0x00001150 "self.InfoLog('HIT scheduler'); machine.PauseAndRequestEmulationPause()"
+log "MARKER STEP_100ms"
+emulation RunFor "1.0"
+log "MARKER DONE_1s"
+cpu PC
+quit

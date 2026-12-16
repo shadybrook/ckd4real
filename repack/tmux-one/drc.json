@@ -1,0 +1,330 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-10T16:51:28",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Footprint U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "b7f4a94a-98e4-4237-83ea-7db19c06d6d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        }
+    ],
+    "source": "Quad-FC-RevB.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint TP2",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 104.7
+                    },
+                    "uuid": "16acf7bb-8b1f-5f9c-8e5e-44536046d2f8"
+                },
+                {
+                    "description": "Footprint U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "b7f4a94a-98e4-4237-83ea-7db19c06d6d9"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "b7f4a94a-98e4-4237-83ea-7db19c06d6d9"
+                },
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": 95.75,
+                        "y": 106.25
+                    },
+                    "uuid": "da319036-b538-5cc9-a655-47db53855153"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "5b05ef8d-7e15-436b-9efa-108f1e50265f"
+                },
+                {
+                    "description": "Circle of TP17 on F.Silkscreen",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 106.0
+                    },
+                    "uuid": "b5b6e09d-9944-4950-8fb1-281d00dc9306"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "5b05ef8d-7e15-436b-9efa-108f1e50265f"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U30 on F.Cu",
+                    "pos": {
+                        "x": 91.85,
+                        "y": 103.7
+                    },
+                    "uuid": "e233e110-4555-4fd5-a800-0aec3d523d31"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "5b05ef8d-7e15-436b-9efa-108f1e50265f"
+                },
+                {
+                    "description": "Pad 1 [<no net>] of U30 on F.Cu",
+                    "pos": {
+                        "x": 91.85,
+                        "y": 103.3
+                    },
+                    "uuid": "591cbe14-3e5d-485b-8160-79265a06b9ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "5b05ef8d-7e15-436b-9efa-108f1e50265f"
+                },
+                {
+                    "description": "Pad 4 [<no net>] of U30 on F.Cu",
+                    "pos": {
+                        "x": 92.3,
+                        "y": 104.25
+                    },
+                    "uuid": "ba13914d-8635-42c7-b357-ed7e6441ab99"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "5b05ef8d-7e15-436b-9efa-108f1e50265f"
+                },
+                {
+                    "description": "Pad 5 [<no net>] of U30 on F.Cu",
+                    "pos": {
+                        "x": 92.7,
+                        "y": 104.25
+                    },
+                    "uuid": "619fa501-b4dd-4c47-b654-7d2b518ef71f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "5b05ef8d-7e15-436b-9efa-108f1e50265f"
+                },
+                {
+                    "description": "Pad 9 [<no net>] of U30 on F.Cu",
+                    "pos": {
+                        "x": 93.1,
+                        "y": 102.75
+                    },
+                    "uuid": "c3e6ec22-20c2-4caf-97de-7aa0e53ce007"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "5b05ef8d-7e15-436b-9efa-108f1e50265f"
+                },
+                {
+                    "description": "Pad 10 [<no net>] of U30 on F.Cu",
+                    "pos": {
+                        "x": 92.7,
+                        "y": 102.75
+                    },
+                    "uuid": "bee0e3c3-fa42-44dd-aa69-f54780904515"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "5b05ef8d-7e15-436b-9efa-108f1e50265f"
+                },
+                {
+                    "description": "Pad 11 [<no net>] of U30 on F.Cu",
+                    "pos": {
+                        "x": 92.3,
+                        "y": 102.75
+                    },
+                    "uuid": "5c61a934-ba02-48d7-92d7-dbeaf9ab6f67"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "5b05ef8d-7e15-436b-9efa-108f1e50265f"
+                },
+                {
+                    "description": "Pad 8 [<no net>] of U30 on F.Cu",
+                    "pos": {
+                        "x": 93.15,
+                        "y": 103.3
+                    },
+                    "uuid": "fe2362f6-be94-442c-9d53-3d6395fbbe10"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U30",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 103.5
+                    },
+                    "uuid": "5b05ef8d-7e15-436b-9efa-108f1e50265f"
+                },
+                {
+                    "description": "Pad 7 [<no net>] of U30 on F.Cu",
+                    "pos": {
+                        "x": 93.15,
+                        "y": 103.7
+                    },
+                    "uuid": "6dc64db2-6e00-4b8f-8a3a-aeae92ef6430"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

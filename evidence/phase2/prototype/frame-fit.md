@@ -1,6 +1,6 @@
-# Frame fit, 46 × 46 mm outline
+# Frame fit
 
-10 December 2026. The board outline below is the Edge.Cuts rectangle read from `cad/Quad-FC-RevB.kicad_pcb`. The frame is the AkingFPV Freestyle and Racing 4-inch. No drawing or measurement of that frame is in this checkout.
+10 December 2026. The frame is the AkingFPV Freestyle and Racing 4-inch. No drawing or measurement of that frame is in this checkout. The signed outline is 47.200 × 46.000 mm. Blank cells stay blank. The [fit sheet](frame-fit-drawing.html) still shows the earlier 46 mm square and should be read with this table.
 
 `python3 cad/check_compact_fit.py` prints ASSUMED. Its output is [fit-script.txt](m1-baseline/fit-script.txt). It does not score the Turbo35 plates, and it has no path that accepts another frame as this one.
 
@@ -8,7 +8,7 @@
 
 | Item | Value | Method |
 | --- | --- | --- |
-| Board outline | 46.000 × 46.000 mm, from (88.000, 68.000) to (134.000, 114.000) | KiCad pcbnew read of the Edge.Cuts rectangle. [cad-geometry.txt](m1-baseline/cad-geometry.txt) |
+| Board outline | 47.200 × 46.000 mm, from (88.000, 68.000) to (135.200, 114.000) | Signed outline change, 10 December 2026. Only the right Edge.Cuts line moved. Parts did not move. |
 | Mounting holes on this board | 30.50 mm pattern. Centers are 15.250 mm from the board center. Drill 4.0 mm on H1 (`MountingHole_4mm`) | Same read |
 | Wheelbase | 180 mm | Page-stated. Not measured here |
 | Plate material | 3K carbon, CNC aluminum bottom plate | Page-stated. Not measured here |
@@ -17,12 +17,12 @@
 | Motors | 11XX to 15XX | Page-stated. Not measured here |
 | Top and middle plates | 2 mm | Page-stated. Not measured here |
 | Arms | 4 mm | Page-stated. Not measured here |
-| Body inner width |  | ASSUMED. Blank until a drawing or a measurement |
-| Plate spacing |  | ASSUMED. Blank until a drawing or a measurement |
+| Body inner width | Bay must clear 47.2 mm by 46.0 mm, plus the plug | Design target for this board. Not a measurement of the frame. A frame made for a 36 mm stack can be too narrow. |
+| Plate spacing | Stack height target 25 mm | Design target. Roma F4 publishes 25 mm and Japalura publishes 28 mm. Neither number was measured on this frame. |
 | Bottom-plate thickness |  | ASSUMED. Blank until a drawing or a measurement |
 | Prop clearance |  | ASSUMED. Blank until a drawing or a measurement |
-| Screw and standoff sizes |  | ASSUMED. Blank until a drawing or a measurement |
-| Arm-bolt positions |  | ASSUMED. Blank until a drawing or a measurement |
+| Screw and standoff sizes | M3 on the 30.5 mm pattern this board already drills | The pattern is the usual stack. Standoff length is not measured. |
+| Arm-bolt positions |  | [TBD]. These bolts are not on this board. Coordinates are not invented. |
 | Plug length |  | ASSUMED. Blank until the connector in this aircraft is measured |
 | Bend radius |  | ASSUMED. Blank until that connector is measured |
 | Antenna separation |  | ASSUMED. Blank until the frame drawing exists |
@@ -37,9 +37,9 @@ The 46 mm board is centered at (111, 91). A 36 mm board on that same center woul
 
 J1 is at x = 130.900 mm. That origin is outside the 129 mm edge of the 36 mm comparison. Keeping the connectors where they are on a 36 mm outline needs a new floorplan and a signature. This note does not authorize that change.
 
-## J1 courtyard on the 46 mm outline
+## J1 courtyard
 
-The same geometry read puts two points of the J1 front courtyard at x = 135.075 mm. The outline ends at x = 134.000 mm, so the courtyard crosses the right edge by 1.075 mm. Back-side silk does not cross the outline. The fresh DRC on `cad/` reported 0 violations, so the project rules do not flag this overhang. Under the plan's geometric check it is a placement fault. J1 was not moved.
+The courtyard still ends at x = 135.075 mm. The signed change moved the right Edge.Cuts line to x = 135.200 mm and did not move J1. The courtyard is 0.125 mm inside the new edge. The copy's DRC was 0 violations, 0 opens, and 0 parity misses.
 
 ## Message to the seller
 

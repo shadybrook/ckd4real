@@ -1,0 +1,5 @@
+mach create "quadfc"
+machine LoadPlatformDescription @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/sim/renode/generated/quad-fc.repl
+machine LoadPlatformDescription @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/sensors-attach.repl
+log "ATTACH_OK"
+quit

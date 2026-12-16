@@ -1,0 +1,44 @@
+{
+  "source": "cad/Quad-FC-RevB.kicad_pcb",
+  "board": "Verified baseline. The sense switch is not fitted. The motor series resistors are still 33 ohm.",
+  "usb": {
+    "width_mm": 0.15,
+    "spacing_mm": 0.5,
+    "layer": "F.Cu and B.Cu",
+    "length_mm": 8.416,
+    "dp_length_mm": 8.002,
+    "dm_length_mm": 8.416,
+    "mismatch_mm": 0.414,
+    "via_transitions": 2,
+    "note": "Planar centreline lengths are the verified pair in evidence/phase2/current-cad/usb-geometry.txt. Spacing is the minimum same-layer centreline gap. No stack-up is recorded, so this is not an eye."
+  },
+  "dshot": {
+    "width_mm": 0.15,
+    "spacing_mm": 0.302,
+    "layer": "F.Cu and B.Cu",
+    "length_mm": 56.937,
+    "series_ohm": 33,
+    "locked_series_ohm": 470,
+    "lead_pf": 150,
+    "lines_mm": {
+      "M1": 56.937,
+      "M2": 54.242,
+      "M3": 44.22,
+      "M4": 37.781
+    },
+    "note": "Lengths are the summed segments of each motor net. Spacing is the closest same-layer gap, M3 to M4. The locked series resistor is 470 ohm."
+  },
+  "imu_spi": {
+    "width_mm": 0.15,
+    "spacing_mm": 0.371,
+    "layer": "F.Cu and B.Cu",
+    "length_mm": 9.145,
+    "lines_mm": {
+      "IMU_SCK": 6.275,
+      "IMU_MOSI": 4.352,
+      "IMU_MISO": 4.239,
+      "IMU_CS": 9.145
+    },
+    "note": "Lengths are summed segments. Spacing is SCK to CS, the closest pair. No stack-up is recorded, so this is not a timing pass."
+  }
+}

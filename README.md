@@ -24,4 +24,4 @@ python3 model/qualify.py --verify
 python3 model/qualify.py --official
 ```
 
-`--official` exits without running the 512 draws until a routed board is in the checkout and the set is re-planned. The audit stays unsigned while sense and motor protection are layout-open. No order is placed from the checklist.
+`--official` exits without running the 512 draws until a routed board is in the checkout and the set is re-planned. The audit is the traceability checklist. A signature is required before a locked number changes and before an order. Manufacturing files are exported after a clean merged board. No order is placed from the checklist.

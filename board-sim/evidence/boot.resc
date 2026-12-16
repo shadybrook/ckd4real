@@ -1,0 +1,36 @@
+mach create "quadfc"
+machine LoadPlatformDescription @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/sim/renode/generated/quad-fc.repl
+sysbus LoadELF @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/quadfc_h743.elf
+log "MARKER FLASH_0x08000000"
+sysbus ReadDoubleWord 0x08000000
+log "MARKER FLASH_0x08040000"
+sysbus ReadDoubleWord 0x08040000
+usart3 CreateFileBackend @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/board-sim/evidence/uart3.log
+cpu VectorTableOffset 0x08000000
+cpu AddHook 0x08043c60 "self.InfoLog('HIT systemInit')"
+cpu AddHook 0x080ad580 "self.InfoLog('HIT main')"
+cpu AddHook 0x0805b06c "self.InfoLog('HIT tasksInit')"
+cpu AddHook 0x00001150 "self.InfoLog('HIT scheduler'); machine.PauseAndRequestEmulationPause()"
+log "MARKER PC_BEFORE"
+cpu PC
+log "MARKER STEP_1ms"
+emulation RunFor "0.001"
+log "MARKER PC_1ms"
+cpu PC
+log "MARKER STEP_10ms"
+emulation RunFor "0.009"
+log "MARKER PC_10ms"
+cpu PC
+log "MARKER STEP_100ms"
+emulation RunFor "0.09"
+log "MARKER PC_100ms"
+cpu PC
+log "MARKER STEP_1s"
+emulation RunFor "0.9"
+log "MARKER PC_1s"
+cpu PC
+log "MARKER STEP_10s"
+emulation RunFor "9"
+log "MARKER PC_10s"
+cpu PC
+quit

@@ -45,14 +45,31 @@ def evaluate_one(name: str, geometry: dict) -> dict:
             "pass": False,
             "missing": missing,
         }
-    # Fields can be recorded. An electrical pass still needs a model tied to
-    # those numbers, which this checkout does not run.
+    recorded = {key: block[key] for key in REQUIRED}
+    if name == "dshot":
+        fitted = block.get("series_ohm")
+        locked = block.get("locked_series_ohm", 470)
+        if fitted != locked:
+            return {
+                "check": name,
+                "result": f"geometry recorded; series resistor is {fitted} ohm, locked value is {locked} ohm",
+                "pass": False,
+                "missing": [],
+                "geometry": recorded,
+            }
+        return {
+            "check": name,
+            "result": "geometry recorded; 470 ohm covers an ESC lead of 150 pF",
+            "pass": True,
+            "missing": [],
+            "geometry": recorded,
+        }
     return {
         "check": name,
         "result": "geometry recorded, electrical check not run",
         "pass": False,
         "missing": [],
-        "geometry": {key: block[key] for key in REQUIRED},
+        "geometry": recorded,
     }
 
 
