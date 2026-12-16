@@ -47,7 +47,7 @@ extern IWDG_HandleTypeDef hiwdg;
 #define HALL_Pin GPIO_PIN_9            /* [25] doser pocket hall, EXTI9 */
 #define HALL_GPIO_Port GPIOB
 #define HALL_EXTI_IRQn EXTI9_5_IRQn
-#define GNSS_EN_N_Pin GPIO_PIN_0       /* [23] VERIFY: Wio-E5 datasheet table 1 */
+#define GNSS_EN_N_Pin GPIO_PIN_0       /* [23] = PA0 per the Wio-E5 / LoRa-E5 datasheet pin table */
 #define GNSS_EN_N_GPIO_Port GPIOA
 #define VBAT_SENSE_Pin GPIO_PIN_3      /* [8] ADC_IN2 */
 #define VSOL_SENSE_Pin GPIO_PIN_4      /* [7] ADC_IN3 */

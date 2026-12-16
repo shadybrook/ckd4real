@@ -10,7 +10,7 @@
  *   I2C_SDA PA15 (6)                   valve hall switch (used as a GPIO), low = valve closed
  *   I2C_SCL PB15 (5)                   S1 board EN (used as a GPIO), high = RockBLOCK powered
  *   CUT1_G PB10 (20), CUT2_G PB14 (26) nichrome cut-downs (neck, payload line), high = burn
- *   GNSS_EN_N (23)                     AO3401A GNSS power switch, low = on   (VERIFY the STM32 pin)
+ *   GNSS_EN_N (23)                     AO3401A GNSS power switch, low = on   (PA0)
  *   USART2 PA2/PA3 (19/18)             GNSS, 9600 8N1 NMEA
  *   USART1 PA9/PA10 (21/27)            debug header J4, or the RockBLOCK via S1 at 19200 8N1
  *   VBAT_SENSE PB3 (8), VSOL_SENSE PB4 (7)  1M/1M dividers, ADC

@@ -38,7 +38,7 @@ The full parts lists are in `out/mass_cost.md`. At launch the bag looks almost e
   - A sample must pass the dry-ice bend test, folded at −78 °C without cracking. The tropopause over India averages −75 °C, and ordinary LDPE goes brittle there.
   - Make the stress patch on the film before cutting the valve hole, as WindBorne does.
 - **GNSS: a u-blox MAX-M10S** in place of the ATGM336H.
-  - Under the COCOM limit, consumer GNSS stops reporting above 18 km. The M10 in *airborne <2g* mode works to 80 km.
+  - Under the COCOM limit, consumer GNSS stops reporting above 18 km. In *airborne <1g* mode (dynamic model 6) the M10 keeps a fix well above our 20.5 km ceiling (u-blox lists 50 km for the airborne models on the M8; confirm the M10 figure in its integration manual).
   - The M10S fits the L1's u-blox MAX footprint.
   - The firmware sends the mode command at boot (`gnss_airborne_cmd`). Check that the M10 answers with UBX-ACK. The CASIC command for the ATGM336H stays for Tier L.
 - **Mylar shield** over the board and cells. The climb crosses −75 °C.

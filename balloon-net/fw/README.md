@@ -108,11 +108,11 @@ How it is put together:
    - It writes `fw/build/provision/balloon_0102.hex`, a page at 0x0803F800. Flash it after `l1.hex`.
    - It also writes `balloon_0102.key`, which the ground station needs to sign commands. Never commit it.
    - An unprovisioned board reports `NOGO` and won't steer.
-3. **Check the items marked `VERIFY`:**
-   - which STM32 pin drives module pin 23 (GNSS_EN_N; PA0 assumed);
-   - the RF-switch levels and the TCXO voltage, measured as TX power into a dummy load;
-   - ADC scaling against VREFINT;
-   - that the M10 sends UBX-ACK for airborne mode.
+3. **Check on the bench:**
+   - TX power into a dummy load. The RF switch (PA4/PA5) and the TCXO set-up follow RIOT's and Seeed's LoRa-E5 ports; the TCXO control voltage (1.7 V) is the one unconfirmed value.
+   - The M10 answers the airborne-mode VALSET with UBX-ACK-ACK.
+   - The ATGM336H's reply to `$PCAS11,5`. That sentence is not in the public CASIC v3.6 protocol, but Tier L floats inside the default model's limits anyway.
+   - Settled from datasheets: GNSS_EN_N is PA0 (module pin 23). Battery, solar and temperature readings are scaled by the factory VREFINT calibration.
 4. **Bench test, in this order:**
    1. Valve self-test.
    2. Doser pocket count against grams weighed.

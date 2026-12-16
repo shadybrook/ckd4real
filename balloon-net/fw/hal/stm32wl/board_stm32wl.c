@@ -7,7 +7,7 @@
  * Pins (from hw/board_spec.py; module pin in brackets), as set up in cube/Src/mx_init.c:
  *   GPIO out: PC1 M1_IN1 [12], PB6 M1_IN2 [10], PB5 M2_IN1 [11], PB7 M2_IN2 [9], PC0 DRV_SLEEP [13],
  *             PB10 CUT1 [20], PB14 CUT2 [26] (pull-down, default low), PB15 SAT_EN [5] (default low),
- *             GNSS_EN_N [23] (default low = GNSS on)   VERIFY which STM32 pin module pin 23 is
+ *             GNSS_EN_N [23] = PA0 (default low = GNSS on; Wio-E5 / LoRa-E5 datasheet pin table)
  *   EXTI:     PB9 HALL [25], falling edge, pull-up (100k on board) -> doser pulses
  *   GPIO in:  PA15 VALVE_HALL [6], pull-up; low = closed
  *   USART2:   PA2/PA3 [19/18] 9600 8N1, RX interrupt into a ring (GNSS)
@@ -23,7 +23,7 @@
 #include "main.h"     /* CubeMX: handles huart1, huart2, hadc, hiwdg, pin defines */
 #include "radio.h"    /* SubGHz_Phy */
 
-#define GNSS_EN_N_PORT GPIOA    /* VERIFY */
+#define GNSS_EN_N_PORT GPIOA    /* module pin 23 = PA0 */
 #define GNSS_EN_N_PIN GPIO_PIN_0
 
 extern UART_HandleTypeDef huart1, huart2;
@@ -125,23 +125,40 @@ void board_sat_power(bool on) {
 void board_sat_write(const uint8_t *d, size_t n) { HAL_UART_Transmit(&huart1, (uint8_t *)d, (uint16_t)n, 200); }
 int board_sat_getc(void) { return rget(&sat_rx); }
 
-static uint16_t adc_mv(uint32_t channel) {
+static uint32_t adc_raw(uint32_t channel) {   /* averaged over 4 conversions */
     ADC_ChannelConfTypeDef c = {0};
     c.Channel = channel;
     c.Rank = ADC_REGULAR_RANK_1;
     c.SamplingTime = ADC_SAMPLINGTIME_COMMON_1;
-    HAL_ADC_ConfigChannel(&hadc, &c);
-    HAL_ADC_Start(&hadc);
-    HAL_ADC_PollForConversion(&hadc, 10);
-    uint32_t raw = HAL_ADC_GetValue(&hadc);
-    HAL_ADC_Stop(&hadc);
-    return (uint16_t)(raw * 3300u / 4095u);   /* VERIFY: scale by VREFINT instead of assuming 3.3 V */
+    if (HAL_ADC_ConfigChannel(&hadc, &c) != HAL_OK) return 0;
+    uint32_t sum = 0;
+    for (int i = 0; i < 4; i++) {
+        HAL_ADC_Start(&hadc);
+        HAL_ADC_PollForConversion(&hadc, 10);
+        sum += HAL_ADC_GetValue(&hadc);
+        HAL_ADC_Stop(&hadc);
+    }
+    return sum / 4u;
 }
-uint16_t board_vbat_mv(void) { return (uint16_t)(2u * adc_mv(ADC_CHANNEL_2)); }   /* PB3 */
-uint16_t board_vsol_mv(void) { return (uint16_t)(2u * adc_mv(ADC_CHANNEL_3)); }   /* PB4 */
-int8_t board_temp_c(void) {
-    uint16_t mv = adc_mv(ADC_CHANNEL_TEMPSENSOR);
-    return (int8_t)__HAL_ADC_CALC_TEMPERATURE(3300, mv * 4095u / 3300u, ADC_RESOLUTION_12B);
+
+/* The ADC reference is the 3.3 V rail, which sags with a cold cell and a busy modem. Measure it against
+ * VREFINT (factory-calibrated in system memory) on every reading instead of assuming 3300 mV. */
+static uint32_t vdda_mv(void) {
+    uint32_t r = adc_raw(ADC_CHANNEL_VREFINT);
+    return r ? __HAL_ADC_CALC_VREFANALOG_VOLTAGE(r, ADC_RESOLUTION_12B) : 3300u;
+}
+
+static uint16_t pin_mv(uint32_t channel) {
+    uint32_t vref = vdda_mv();
+    return (uint16_t)__HAL_ADC_CALC_DATA_TO_VOLTAGE(vref, adc_raw(channel), ADC_RESOLUTION_12B);
+}
+
+uint16_t board_vbat_mv(void) { return (uint16_t)(2u * pin_mv(ADC_CHANNEL_2)); }   /* PB3, 1M/1M divider */
+uint16_t board_vsol_mv(void) { return (uint16_t)(2u * pin_mv(ADC_CHANNEL_3)); }   /* PB4, 1M/1M divider */
+int8_t board_temp_c(void) {   /* die temperature, factory two-point calibration */
+    uint32_t vref = vdda_mv();
+    int32_t t = __HAL_ADC_CALC_TEMPERATURE(vref, adc_raw(ADC_CHANNEL_TEMPSENSOR), ADC_RESOLUTION_12B);
+    return (int8_t)CLAMP(t, -100, 120);
 }
 
 /* Flight log: append-only ring of 56-byte records (50 + 6 header) in the last 64 KB of flash.

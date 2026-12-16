@@ -116,7 +116,9 @@ bool gnss_feed(gnss_t *g, char c, uint32_t now_ms) {
 
 size_t gnss_airborne_cmd(bool ublox, uint8_t *out) {
     if (!ublox) {
-        /* CASIC (AT6558 in the ATGM336H): $PCAS11,<mode>; 5 = airborne <1 g. VERIFY in the CASIC manual. */
+        /* CASIC (AT6558 in the ATGM336H): $PCAS11,<mode>; 5 = airborne <1 g. UNVERIFIED: $PCAS11 is not in
+         * the public CASIC protocol v3.6. Tier L floats at 12 km, inside the default model's limits, and an
+         * unknown sentence is ignored, so a wrong guess costs nothing. Check the module's reply on the bench. */
         const char *body = "PCAS11,5";
         uint8_t ck = 0;
         size_t n = 0;
@@ -127,8 +129,8 @@ size_t gnss_airborne_cmd(bool ublox, uint8_t *out) {
         out[n++] = '\r'; out[n++] = '\n';
         return n;
     }
-    /* UBX-CFG-VALSET (0x06 0x8A), RAM layer, key CFG-NAVSPG-DYNMODEL 0x20110021 = 6 (airborne <1 g).
-     * VERIFY the key id in the u-blox M10 interface description. */
+    /* UBX-CFG-VALSET (0x06 0x8A): version 0, layers = RAM, 2 reserved, key CFG-NAVSPG-DYNMODEL 0x20110021
+     * (little-endian), value 6 = airborne <1 g (7 = <2 g, 8 = <4 g). Expect UBX-ACK-ACK (05 01) back. */
     static const uint8_t body[] = {0x06, 0x8A, 9, 0, 0x00, 0x01, 0x00, 0x00, 0x21, 0x00, 0x11, 0x20, 6};
     uint8_t a = 0, b = 0;
     size_t n = 0;

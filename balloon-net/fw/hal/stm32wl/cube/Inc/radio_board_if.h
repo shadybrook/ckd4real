@@ -1,5 +1,6 @@
-/* Radio board interface for the Wio-E5: RF switch on PA4/PA5, high-power PA only, TCXO.
- * Values follow Seeed's LoRa-E5 port of the CubeWL examples. VERIFY on the bench (TX power into a load). */
+/* Radio board interface for the Wio-E5: RF switch on PA4/PA5 (RX: PA4=1 PA5=0; TX RFO_HP: PA4=0 PA5=1;
+ * RFO_LP not wired), as RIOT's lora-e5-dev board and the kewl.org Wio-E5 notes. TCXO powered from PB0
+ * (VDD_TCXO) inside the module. Measure TX power into a dummy load at bring-up. */
 #ifndef RADIO_BOARD_IF_H
 #define RADIO_BOARD_IF_H
 #include "platform.h"
