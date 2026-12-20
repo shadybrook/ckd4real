@@ -1,0 +1,121 @@
+"""Checks for estimator.py on synthetic frames (no rendering, runs in a second).
+
+The stuck-match cases are the ones the S0 batch showed the stage-2 gate cannot reject.
+Run: python test_estimator.py   (exits non-zero on the first failure)
+"""
+
+import math
+
+import numpy as np
+
+from estimator import FilterConfig, run_filter
+from gates import GateConfig, apply_gates
+
+GATES = GateConfig(ncc_best_min=0.2, ncc_margin_min=0.15, agree_max_m=math.inf)   # frozen s0_v2 values
+RATE, SPEED, RADIUS = 2.0, 10.0, 250.0
+
+
+def check(cond, msg):
+    if not cond:
+        raise AssertionError(msg)
+    print("  ok:", msg)
+
+
+def flight(seconds=190.0, seed=3, fix_every=1, fix_sigma=1.2):
+    """Circle at 10 m/s, VIO with run_s0's error model, a good map fix on every fix_every-th frame."""
+    rng = np.random.default_rng(seed)
+    w = SPEED / RADIUS
+    frames, odo, prev = [], None, None
+    for i in range(int(seconds * RATE)):
+        t = i / RATE
+        p = np.array([500 + RADIUS * math.cos(w * t), 500 + RADIUS * math.sin(w * t)])
+        if odo is None:
+            odo = p.copy()
+        else:
+            ang = math.radians(0.5) / 60.0 * t
+            c, s = math.cos(ang), math.sin(ang)
+            d = (p - prev) * 1.01
+            odo = odo + np.array([c * d[0] - s * d[1], s * d[0] + c * d[1]]) + rng.normal(0, 0.05, 2)
+        prev = p
+        f = dict(t=t, true_x=p[0], true_y=p[1], odo_x=float(odo[0]), odo_y=float(odo[1]), v2_reason="no_fix",
+                 v2_est_x=None, v2_est_y=None, v2_raw_std=0.0, v2_ncc_best=0.0, v2_ncc_second=0.0,
+                 v2_ncc_margin=0.0, v2_agree_m=0.0)
+        if i % fix_every == 0:
+            z = p + rng.normal(0, fix_sigma, 2)
+            f.update(v2_reason="", v2_est_x=float(z[0]), v2_est_y=float(z[1]), v2_raw_std=20.0,
+                     v2_ncc_best=0.5, v2_ncc_second=0.2, v2_ncc_margin=0.3, v2_agree_m=0.0)
+        frames.append(f)
+    return frames
+
+
+def wrong(frames, i0, n, offset):
+    """A confident wrong match stuck on the same wrong place (truth + constant offset) for n frames."""
+    for j in range(i0, i0 + n):
+        f = frames[j]
+        f.update(v2_reason="", v2_est_x=f["true_x"] + offset[0], v2_est_y=f["true_y"] + offset[1],
+                 v2_raw_std=20.0, v2_ncc_best=0.5, v2_ncc_second=0.2, v2_ncc_margin=0.3, v2_agree_m=0.0)
+    return frames
+
+
+def err(frames, out, i):
+    return math.hypot(out[i]["est_x"] - frames[i]["true_x"], out[i]["est_y"] - frames[i]["true_y"])
+
+
+def run(frames, init_err=(18.0, -12.0), init_sigma=20.0):
+    init = (frames[0]["true_x"] + init_err[0], frames[0]["true_y"] + init_err[1])
+    return run_filter(frames, init, init_sigma, FilterConfig(), GATES)
+
+
+def main():
+    print("estimator:")
+    fr = flight()
+    out = run(fr)
+    e = [err(fr, out, i) for i in range(40, len(fr))]
+    check(max(e) < 3.0, f"converges from a 22 m initial error; error after 20 s max {max(e):.2f} m")
+    check(all(err(fr, out, i) < out[i]["pl"] for i in range(len(fr))), "error stays inside the protection level")
+
+    fr = wrong(flight(), 100, 3, (30.0, 0.0))
+    out = run(fr)
+    check(not any(out[j]["used"] for j in range(100, 103)) and all(out[j]["reason"] == "innovation_gate"
+                                                                   for j in range(100, 103)),
+          "a 3-frame stuck 30 m wrong match is rejected on every frame")
+    check(apply_gates(fr, GATES)[101]["accepted"], "(the stage-2 gate alone accepts the same burst: the bug fixed)")
+
+    fr = wrong(flight(), 100, 40, (0.0, -15.0))
+    out = run(fr)
+    check(not any(out[j]["used"] for j in range(100, 140)), "a 20 s stuck 15 m wrong match is rejected throughout")
+    check(all(out[j]["used"] for j in range(141, 150)), "real fixes are accepted again right after it")
+    check(max(err(fr, out, i) for i in range(100, 150)) < 3.0, "the estimate is not pulled toward it (< 3 m)")
+
+    fr = wrong(flight(), 100, 1, (25.0, 0.0))
+    out = run(fr)
+    check(not out[100]["used"], "a lone 25 m outlier is rejected")
+
+    fr = flight()
+    for f in fr:
+        if f["v2_est_x"] is not None:
+            f["v2_est_x"] += 3.5
+    out = run(fr)
+    used = sum(o["used"] for o in out[40:])
+    check(used == len(fr) - 40, f"a constant 3.5 m map bias passes the gate ({used} of {len(fr) - 40} used): "
+                                "no gate can see map bias")
+
+    fr = flight()
+    for f in fr[120:240]:
+        f.update(v2_reason="no_fix", v2_est_x=None, v2_est_y=None)
+    out = run(fr)
+    e60 = err(fr, out, 239)
+    check(out[239]["pl"] > out[119]["pl"] and e60 < out[239]["pl"],
+          f"60 s without fixes: PL grows {out[119]['pl']:.1f} -> {out[239]['pl']:.1f} m and covers the "
+          f"error ({e60:.1f} m)")
+
+    fr = flight(fix_every=1)
+    a = run(fr)
+    fr2 = wrong(flight(fix_every=1), 200, 30, (40.0, 40.0))
+    b = run(fr2)
+    check(all(a[i] == b[i] for i in range(200)), "causal: changing frames after k changes nothing before k")
+    print("ALL ESTIMATOR CHECKS PASSED")
+
+
+if __name__ == "__main__":
+    main()

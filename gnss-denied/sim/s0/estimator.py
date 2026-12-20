@@ -1,0 +1,115 @@
+"""Causal navigation filter: VIO odometry + map fixes, with innovation gating and a protection level.
+
+Why: the odometry-consistency gate (gates.py stage 2) only asks "does this fix agree with an
+earlier fix?". A wrong match that repeats (stuck on the wrong place) agrees with itself, so the
+S0 batch showed every such burst getting through. A filter asks "does this fix agree with where
+the vehicle IS, given everything so far?". A stuck wrong match is far from the propagated state
+on every frame, so it is rejected for as long as it lasts.
+
+State s = [x, y, theta, k] (ENU metres, VIO heading error in rad, VIO scale error).
+VIO reports increments d = (1 + k) R(theta) d_true + noise (typical VIO: yaw and scale drift).
+To first order d_true = d - k d - theta J d, with J = [[0, -1], [1, 0]], so the model is linear:
+    p_k = p_{k-1} + d - [J d, d] [theta, k]^T
+theta and k are random walks. Map fixes measure p with sigma_fix per axis.
+
+Gating, per stage-1 candidate (gates.stage1, unchanged thresholds):
+    nu = z - p,  S = H P H^T + R,  accept if nu^T S^-1 nu < chi2_gate (2 dof, 99.9 %: 13.82)
+While acquiring (position sigma > acquire_sigma_m) a fix must ALSO have odometry support from an
+earlier stage-1 candidate (the stage-2 rule), because a wide gate alone would let the first
+wrong fix in.
+Protection level: pl = pl_k * sqrt(largest eigenvalue of the position covariance) + map_bias_bound_m.
+With pl_k = 6 a Gaussian 2D error exceeds the first term with probability exp(-18) ~ 1.5e-8. The
+second term is the map's own georeferencing error, which no fix and no gate can see (the 2018 Kelso
+map is 3.5 m off): 6 m, NAIP's horizontal accuracy spec (also used in verify_kelso.py). Whether real
+errors respect the PL is what the batch measures (misleading information = error > pl).
+
+Every number below is set from the S0 models and the s0_v2 calibration run, before any batch run:
+  sigma_fix 1.5 m   (v2 on `drift`: median radial error 1.4 m -> about 1.2 m per axis, rounded up)
+  odometry 0.05 m per step + 1 % of the step (run_s0 ODO_STEP_SIGMA_M, ODO_SCALE_ERR)
+  theta random walk 0.2 deg/sqrt(s) (run_s0's drift is 0.5 deg/min, about 1.5 deg over one loop)
+"""
+
+from dataclasses import dataclass, asdict
+import math
+
+import numpy as np
+
+from gates import GateConfig, stage1
+
+J = np.array([[0.0, -1.0], [1.0, 0.0]])
+
+
+@dataclass(frozen=True)
+class FilterConfig:
+    sigma_fix_m: float = 1.5
+    odo_step_sigma_m: float = 0.05
+    odo_rel_sigma: float = 0.01
+    theta0_sigma_deg: float = 2.0
+    theta_rw_deg_per_sqrt_s: float = 0.2
+    scale0_sigma: float = 0.03
+    scale_rw_per_sqrt_s: float = 0.001
+    chi2_gate: float = 13.82
+    acquire_sigma_m: float = 5.0
+    support_window_s: float = 10.0
+    support_consistency_m: float = 6.0
+    pl_k: float = 6.0
+    map_bias_bound_m: float = 6.0
+
+    def as_dict(self):
+        return asdict(self)
+
+
+def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig(),
+               gate_cfg: GateConfig = GateConfig()):
+    """frames: time-ordered dicts (evaluate_v2.load rows). Uses only odo_x/y, t, stage-1 features
+    and v2_est_x/y; never truth. Returns one dict per frame: est_x, est_y, pl, sigma, used, reason."""
+    s = np.array([init_xy[0], init_xy[1], 0.0, 0.0])
+    P = np.diag([init_sigma_m ** 2, init_sigma_m ** 2, math.radians(cfg.theta0_sigma_deg) ** 2,
+                 cfg.scale0_sigma ** 2])
+    H = np.zeros((2, 4)); H[0, 0] = H[1, 1] = 1.0
+    R = np.eye(2) * cfg.sigma_fix_m ** 2
+    q_th, q_k = math.radians(cfg.theta_rw_deg_per_sqrt_s) ** 2, cfg.scale_rw_per_sqrt_s ** 2
+    history = []        # stage-1 candidates: (t, fx, fy, ox, oy)
+    out, prev = [], None
+    for f in frames:
+        t = f["t"]
+        if prev is not None:
+            d = np.array([f["odo_x"] - prev["odo_x"], f["odo_y"] - prev["odo_y"]])
+            dt = t - prev["t"]
+            F = np.eye(4)
+            F[0:2, 2] = -(J @ d)
+            F[0:2, 3] = -d
+            s = s.copy()
+            s[0:2] = s[0:2] + d - (J @ d) * s[2] - d * s[3]
+            sig = cfg.odo_step_sigma_m + cfg.odo_rel_sigma * float(np.hypot(*d))
+            Q = np.diag([sig ** 2, sig ** 2, q_th * dt, q_k * dt])
+            P = F @ P @ F.T + Q
+        prev = f
+        ok, reason = stage1(f, gate_cfg)
+        used = False
+        if ok:
+            z = np.array([f["v2_est_x"], f["v2_est_y"]])
+            history = [h for h in history if t - h[0] <= cfg.support_window_s]
+            support = sum(1 for (_, hx, hy, hox, hoy) in history
+                          if math.hypot((z[0] - hx) - (f["odo_x"] - hox), (z[1] - hy) - (f["odo_y"] - hoy))
+                          < cfg.support_consistency_m)
+            history.append((t, z[0], z[1], f["odo_x"], f["odo_y"]))
+            nu = z - s[0:2]
+            S = H @ P @ H.T + R
+            d2 = float(nu @ np.linalg.solve(S, nu))
+            acquiring = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) > cfg.acquire_sigma_m
+            if d2 >= cfg.chi2_gate:
+                reason = "innovation_gate"
+            elif acquiring and support < 1:
+                reason = "acquiring_no_support"
+            else:
+                K = P @ H.T @ np.linalg.inv(S)
+                s = s + K @ nu
+                P = (np.eye(4) - K @ H) @ P
+                P = 0.5 * (P + P.T)
+                used, reason = True, None
+        sigma = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
+        pl = cfg.pl_k * sigma + cfg.map_bias_bound_m
+        out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl,
+                        used=used, reason=reason, theta_deg=math.degrees(s[2]), scale=float(s[3])))
+    return out

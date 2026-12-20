@@ -208,3 +208,51 @@ What it shows:
   on its innovation against the propagated state (S1, with IMU/VIO), or require support from fixes older
   than a burst can be. Before S1, add a stuck-match test to `test_s0.py`.
 - Cost to real fixes: at most 4.3% lost (dunes, where real fixes are few), 0% in `gps`, `drift`, `mixed`.
+
+## Step 1: navigation filter with innovation gating (`estimator.py`, `test_estimator.py`, `evaluate_estimator.py`)
+
+Why: the batch showed the stage-2 gate passes any wrong match that repeats. `estimator.py` is a
+causal Kalman filter over VIO odometry and map fixes. It also estimates the VIO's heading and scale
+drift, gates every fix on its innovation (chi-square 99.9%), and reports a protection level
+`PL = 6 sigma + 6 m` (6 m = NAIP's georeferencing spec, the map error no gate can see). Stage-1
+thresholds are unchanged. Filter numbers come from the S0 noise models and the `drift`
+calibration run, set before scoring. Scored on the same 160 batch loops, every frame, alert limit 10 m:
+
+| Scenario | Nav error med / p95 / max (m) | Frames > 10 m | MI (err > PL) | HMI | PL < 10 m |
+|---|---|---|---|---|---|
+| `gps` | 0.5 / 1.3 / 2.9 | 0 | 0 | 0 | 79% |
+| `drift` | 0.6 / 1.4 / 3.7 | 0 | 0 | 0 | 73% |
+| `kelso_mixed_2020` | 0.7 / 1.4 / 3.1 | 0 | 0 | 0 | 89% |
+| `kelso_mixed_2018` | 3.5 / 5.0 / 6.3 | 0 | 0 | 0 | 88% |
+| `drift_hard` | 5.2 / 40.6 / 63.3 | 699 (8 loops) | 0 | 0 | 0.1% |
+| `kelso_dunes_2020` | 5.6 / 14.8 / 16.7 | 802 (8 loops) | 0 | 0 | 1.2% |
+| `kelso_dunes_2018` | 6.6 / 18.0 / 23.9 | 576 (5 loops) | 0 | 0 | 0.5% |
+
+- Fused error is about half the single-fix error (p95 1.4 m vs 3.3 m) where fixes are frequent.
+- **No misleading output in any natural run**: whenever the error was large (dunes, `drift_hard`),
+  the PL said so. In those runs the system is honest but unavailable.
+
+Injected confident wrong fixes (10–60 m, same method as the batch, plus a 10 s stuck match):
+
+| | Frequent fixes (`gps`, `drift`, `mixed` x3) | Sparse fixes (dunes x2, `drift_hard`) |
+|---|---|---|
+| stuck 3 frames, used / (stage-2 gate) | **0 / 2,778** (1,854) | 292 / 1,674 (1,116) |
+| stuck 10 s, used / (stage-2 gate) | **0 / 11,280** (10,717) | 1,946 / 6,820 (6,479) |
+| HMI frames | 0 | 897 |
+
+- **Where fixes are frequent, the stuck-match hole is closed:** 0 wrong fixes used, against about 12,600
+  through the stage-2 gate.
+- **Where fixes are rare it is not.** Every wrong fix got in while the filter's own sigma was large
+  (median 16 m, after long gaps without fixes), so a 10–60 m wrong match fell inside the gate, and
+  the rest of a stuck burst followed it. Geometry alone cannot tell a persistent, self-consistent wrong
+  match from the truth when the vehicle itself is uncertain. Defences, for the next steps: keep sigma
+  small without imagery (terrain-relative cues such as a laser altimeter against the DEM, a better
+  VIO model), require longer support while uncertain, carry several hypotheses instead of one, and
+  confirm with a second, independent matcher.
+- This injection is adversarial (a confident wrong fix every ~13 s). In the natural runs, stage 1 passed
+  none of about 11,000 candidates over 10 m. The natural rate is what bounds real-world HMI, and 160
+  loops are too few to bound it at the 1e-4 level.
+- **Availability vs the alert limit:** with a 6 m map term, PL < 10 m needs sigma < 0.67 m, which is why
+  availability is 73–89% even where errors are small. A 10 m alert limit needs maps georeferenced
+  better than NAIP's 6 m spec (measured: 0.4 m for 2020, 3.5 m for 2018), or a larger limit. This
+  goes into locking S1's X, Y and the false-fix limit.
