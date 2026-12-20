@@ -1,0 +1,53 @@
+{
+  "name": "garden_city",
+  "lon": -100.84375,
+  "lat": 37.96875,
+  "nominal_lonlat": [
+    -100.85,
+    37.95
+  ],
+  "terrain": "built",
+  "split": "dev",
+  "note": "small town: houses, school, sports fields, KS",
+  "epsg": 26914,
+  "top_left_utm": [
+    337548.6,
+    4204450.8
+  ],
+  "bbox_utm": "337548.6,4203451.2,338548.2,4204450.8",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/337548.6,4203451.2,338548.2,4204450.8/1666x1666.png?collection=naip&item=ks_m_3710002_nw_14_030_20250511&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "ks_m_3710002_nw_14_030_20250511",
+      "datetime": "2025-05-11T16:00:00.000000Z",
+      "gsd": 0.3,
+      "bytes": 5776820,
+      "sha256": "edaf5283222e2b9e5b6e4d0030632535119632d770c0bb65ccb3a4324b7ab357"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/337548.6,4203451.2,338548.2,4204450.8/1666x1666.png?collection=naip&item=ks_m_3710002_nw_14_030_20230717_20231113&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "ks_m_3710002_nw_14_030_20230717_20231113",
+      "datetime": "2023-07-17T16:00:00Z",
+      "gsd": 0.3,
+      "bytes": 5196308,
+      "sha256": "e5da626c655af88c1d34b1e5908d34c43e281af9faf14dac858f96d42afae682"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/337548.6,4203451.2,338548.2,4204450.8/1666x1666.tif?collection=3dep-seamless&item=n38w101-13&assets=data&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "n38w101-13",
+      "bytes": 22214814,
+      "sha256": "d2ee1c44642b9a3aaebd2993c3d97779dbf39188a2771ad7a612fa924a7b21e2"
+    }
+  },
+  "dem_range_m": [
+    852.1417236328125,
+    863.5304565429688
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:30:58Z"
+}

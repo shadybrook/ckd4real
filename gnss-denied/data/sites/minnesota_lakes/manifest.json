@@ -1,0 +1,53 @@
+{
+  "name": "minnesota_lakes",
+  "lon": -92.46875,
+  "lat": 47.78125,
+  "nominal_lonlat": [
+    -92.5,
+    47.8
+  ],
+  "terrain": "forest",
+  "split": "test",
+  "note": "forest, bog, clearings, MN",
+  "epsg": 26915,
+  "top_left_utm": [
+    539296.2,
+    5292624.0
+  ],
+  "bbox_utm": "539296.2,5291624.4,540295.8,5292624.0",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/539296.2,5291624.4,540295.8,5292624.0/1666x1666.png?collection=naip&item=mn_m_4709213_sw_15_060_20250926&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "mn_m_4709213_sw_15_060_20250926",
+      "datetime": "2025-09-26T16:00:00.000000Z",
+      "gsd": 0.6,
+      "bytes": 7300707,
+      "sha256": "7bae64a65af07ad54bf7eb624e193db973c6f828472547ba6244dfec6adadb9a"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/539296.2,5291624.4,540295.8,5292624.0/1666x1666.png?collection=naip&item=mn_m_4709213_sw_15_030_20230830_20240201&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "mn_m_4709213_sw_15_030_20230830_20240201",
+      "datetime": "2023-08-30T16:00:00Z",
+      "gsd": 0.3,
+      "bytes": 6980204,
+      "sha256": "7b7f5ec6b839cf7130ba338db88f5a93c94b854c72fd5d2a4c7d493a7ece21e7"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/539296.2,5291624.4,540295.8,5292624.0/1666x1666.tif?collection=3dep-seamless&item=n48w093-13&assets=data&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "n48w093-13",
+      "bytes": 22214814,
+      "sha256": "47b7d6d251c3e2c800f5c2761f41cfc6053403fb3e697f00115fc123c803f58c"
+    }
+  },
+  "dem_range_m": [
+    419.42315673828125,
+    446.9184265136719
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:04Z"
+}

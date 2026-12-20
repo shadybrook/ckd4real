@@ -1,0 +1,53 @@
+{
+  "name": "west_texas",
+  "lon": -101.46875,
+  "lat": 31.03125,
+  "nominal_lonlat": [
+    -101.5,
+    31.0
+  ],
+  "terrain": "grassland",
+  "split": "dev",
+  "note": "scrub rangeland with tracks, TX",
+  "epsg": 26914,
+  "top_left_utm": [
+    263860.8,
+    3436183.1999999997
+  ],
+  "bbox_utm": "263860.8,3435183.6,264860.4,3436183.2",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/263860.8,3435183.6,264860.4,3436183.2/1666x1666.png?collection=naip&item=tx_m_3110161_sw_14_060_20240910&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "tx_m_3110161_sw_14_060_20240910",
+      "datetime": "2024-09-10T16:00:00.000000Z",
+      "gsd": 0.6,
+      "bytes": 5983448,
+      "sha256": "7b467e66d8f5cd490f7c972a81250693d349b7c9cb2708db1c3d5fa0956c5cd5"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/263860.8,3435183.6,264860.4,3436183.2/1666x1666.png?collection=naip&item=tx_m_3110161_sw_14_060_20220924&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "tx_m_3110161_sw_14_060_20220924",
+      "datetime": "2022-09-24T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 5765266,
+      "sha256": "1b7ba889c8350e7cea92619f149181dc58826ddfd676885654472df9824ee279"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/263860.8,3435183.6,264860.4,3436183.2/1666x1666.tif?collection=3dep-seamless&item=n32w102-13&assets=data&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "n32w102-13",
+      "bytes": 22214814,
+      "sha256": "96105bb7c8af1e2f79c5b07ba831a5737f088c7e3078fc3537e9ddca16c45fe7"
+    }
+  },
+  "dem_range_m": [
+    786.5903930664062,
+    826.5382080078125
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:01Z"
+}

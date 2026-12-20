@@ -1,0 +1,53 @@
+{
+  "name": "bonneville",
+  "lon": -113.84375,
+  "lat": 40.78125,
+  "nominal_lonlat": [
+    -113.85,
+    40.77
+  ],
+  "terrain": "playa",
+  "split": "test",
+  "note": "near-featureless salt flat, UT (negative control)",
+  "epsg": 26912,
+  "top_left_utm": [
+    259533.0,
+    4518865.2
+  ],
+  "bbox_utm": "259533.0,4517865.6,260532.6,4518865.2",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/259533.0,4517865.6,260532.6,4518865.2/1666x1666.png?collection=naip&item=ut_m_4011310_sw_12_060_20240630&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "ut_m_4011310_sw_12_060_20240630",
+      "datetime": "2024-06-30T16:00:00.000000Z",
+      "gsd": 0.6,
+      "bytes": 2495060,
+      "sha256": "38ff906313cc3afad5fbdf21fc0bc2591971f6f02cf6ea87e1e78330035a53a9"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/259533.0,4517865.6,260532.6,4518865.2/1666x1666.png?collection=naip&item=ut_m_4011310_sw_12_060_20210925&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "ut_m_4011310_sw_12_060_20210925",
+      "datetime": "2021-09-25T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 1701801,
+      "sha256": "daa8e4f8691888f2a94005383401f0c1c4a7252128ff3f25e1a1df8e956f0599"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/259533.0,4517865.6,260532.6,4518865.2/1666x1666.tif?collection=3dep-seamless&item=n41w114-13&assets=data&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "n41w114-13",
+      "bytes": 22214814,
+      "sha256": "85141ac3ff19282318ff1cbb5d6af5c18ddcc8053cad870d4cc268320f13d2b9"
+    }
+  },
+  "dem_range_m": [
+    1285.6671142578125,
+    1285.6671142578125
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:30:55Z"
+}

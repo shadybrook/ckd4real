@@ -1,0 +1,53 @@
+{
+  "name": "mississippi_delta",
+  "lon": -90.96875,
+  "lat": 33.03125,
+  "nominal_lonlat": [
+    -91.0,
+    33.0
+  ],
+  "terrain": "farmland",
+  "split": "test",
+  "note": "flooded fields (world) vs bare fields (map), MS",
+  "epsg": 26915,
+  "top_left_utm": [
+    689200.2,
+    3657084.6
+  ],
+  "bbox_utm": "689200.2,3656085.0,690199.8,3657084.6",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/689200.2,3656085.0,690199.8,3657084.6/1666x1666.png?collection=naip&item=ms_m_3309057_sw_15_030_20250625&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "ms_m_3309057_sw_15_030_20250625",
+      "datetime": "2025-06-25T16:00:00.000000Z",
+      "gsd": 0.3,
+      "bytes": 3437955,
+      "sha256": "3968efd45cd3fd7afc8bfb412ce97a21cf906abe55b9a2f763c17e76c344f2ab"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/689200.2,3656085.0,690199.8,3657084.6/1666x1666.png?collection=naip&item=ms_m_3309057_sw_15_060_20230814_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "ms_m_3309057_sw_15_060_20230814_20240104",
+      "datetime": "2023-08-14T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 3634154,
+      "sha256": "16dab7e3ae2ba23489eb0425252e189c24479afff363480b8ce2b4e9ea7ea71a"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/689200.2,3656085.0,690199.8,3657084.6/1666x1666.tif?collection=3dep-seamless&item=n34w091-13&assets=data&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "n34w091-13",
+      "bytes": 22214814,
+      "sha256": "51b2e844bb6b4ab30c03b6ad32b146337ed7c799522b6b977ca19a9b5f6733ab"
+    }
+  },
+  "dem_range_m": [
+    30.270015716552734,
+    33.35242462158203
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:07Z"
+}

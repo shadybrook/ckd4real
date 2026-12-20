@@ -1,0 +1,53 @@
+{
+  "name": "badlands",
+  "lon": -102.21875,
+  "lat": 43.84375,
+  "nominal_lonlat": [
+    -102.25,
+    43.85
+  ],
+  "terrain": "rugged",
+  "split": "dev",
+  "note": "eroded badlands, SD",
+  "epsg": 26913,
+  "top_left_utm": [
+    723072.6,
+    4858779.0
+  ],
+  "bbox_utm": "723072.6,4857779.4,724072.2,4858779.0",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/723072.6,4857779.4,724072.2,4858779.0/1666x1666.png?collection=naip&item=sd_m_4310215_nw_13_030_20250906&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26913&dst_crs=epsg:26913&resampling=bilinear",
+      "item": "sd_m_4310215_nw_13_030_20250906",
+      "datetime": "2025-09-06T16:00:00.000000Z",
+      "gsd": 0.3,
+      "bytes": 6604497,
+      "sha256": "e7712de710b8ea63df5e80a8b7479fd39d89bd4047c58133f4c047565aa9b156"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/723072.6,4857779.4,724072.2,4858779.0/1666x1666.png?collection=naip&item=sd_m_4310215_nw_13_060_20220713&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26913&dst_crs=epsg:26913&resampling=bilinear",
+      "item": "sd_m_4310215_nw_13_060_20220713",
+      "datetime": "2022-07-13T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 5379185,
+      "sha256": "784255b9a977fd2fea2f924617e3f64e4b22d926577e1c6d1caedaa0c587875a"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/723072.6,4857779.4,724072.2,4858779.0/1666x1666.tif?collection=3dep-seamless&item=n44w103-13&assets=data&coord_crs=epsg:26913&dst_crs=epsg:26913&resampling=bilinear",
+      "item": "n44w103-13",
+      "bytes": 22214814,
+      "sha256": "ff4a034c2c66c77fde905b8a0ad06813aff03ee287bf79b76c833b4b655a7ee0"
+    }
+  },
+  "dem_range_m": [
+    813.811767578125,
+    948.823974609375
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:30:56Z"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "idaho_conifer",
+  "lon": -115.46875,
+  "lat": 45.03125,
+  "nominal_lonlat": [
+    -115.5,
+    45.0
+  ],
+  "terrain": "forest",
+  "split": "dev",
+  "note": "conifer forest, ID",
+  "epsg": 26911,
+  "top_left_utm": [
+    620120.4,
+    4988062.2
+  ],
+  "bbox_utm": "620120.4,4987062.6,621120.0,4988062.2",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/620120.4,4987062.6,621120.0,4988062.2/1666x1666.png?collection=naip&item=id_m_4511561_sw_11_030_20250918&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "id_m_4511561_sw_11_030_20250918",
+      "datetime": "2025-09-18T16:00:00.000000Z",
+      "gsd": 0.3,
+      "bytes": 7202617,
+      "sha256": "3e77df0ec3ce4c4ec510f6f83200d07fb252187f59459407f876953328194425"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/620120.4,4987062.6,621120.0,4988062.2/1666x1666.png?collection=naip&item=id_m_4511561_sw_11_060_20230814_20231127&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "id_m_4511561_sw_11_060_20230814_20231127",
+      "datetime": "2023-08-14T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 7049589,
+      "sha256": "84ae14e7a74c7df2b988d4429affae2d20b6c49dadd6f89a61b7f6415197f82d"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/620120.4,4987062.6,621120.0,4988062.2/1666x1666.tif?collection=3dep-seamless&item=n46w116-13&assets=data&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "n46w116-13",
+      "bytes": 22214814,
+      "sha256": "0beceb960b813a85d44f4bea6c99441710d2248e17a3b104b45219acc2cd4f32"
+    }
+  },
+  "dem_range_m": [
+    2046.5115966796875,
+    2466.16455078125
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:03Z"
+}

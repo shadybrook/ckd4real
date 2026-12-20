@@ -1,0 +1,53 @@
+{
+  "name": "louisiana_marsh",
+  "lon": -90.46875,
+  "lat": 29.28125,
+  "nominal_lonlat": [
+    -90.5,
+    29.3
+  ],
+  "terrain": "water",
+  "split": "dev",
+  "note": "open water only, LA (negative control)",
+  "epsg": 26915,
+  "top_left_utm": [
+    745415.4,
+    3242304.0
+  ],
+  "bbox_utm": "745415.4,3241304.4,746415.0,3242304.0",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/745415.4,3241304.4,746415.0,3242304.0/1666x1666.png?collection=naip&item=la_m_2909045_sw_15_060_20250904&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "la_m_2909045_sw_15_060_20250904",
+      "datetime": "2025-09-04T16:00:00.000000Z",
+      "gsd": 0.6,
+      "bytes": 6172985,
+      "sha256": "c6d82b68287657f451c27d8b65261bb780f014361acad070f1e4691041c227aa"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/745415.4,3241304.4,746415.0,3242304.0/1666x1666.png?collection=naip&item=la_m_2909045_sw_15_030_20230430_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "la_m_2909045_sw_15_030_20230430_20240209",
+      "datetime": "2023-04-30T16:00:00Z",
+      "gsd": 0.3,
+      "bytes": 6541908,
+      "sha256": "08965d5ce7d96c3fb4ca4f8837440c58355ae990a5968d3bdc0887d56de5c89f"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/745415.4,3241304.4,746415.0,3242304.0/1666x1666.tif?collection=3dep-seamless&item=n30w091-13&assets=data&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "n30w091-13",
+      "bytes": 22214814,
+      "sha256": "3ede85cff1fe8fcc13b1a3c40d3faccfaf360150e241b29ca35f05148e478700"
+    }
+  },
+  "dem_range_m": [
+    0.0,
+    0.0
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:05Z"
+}

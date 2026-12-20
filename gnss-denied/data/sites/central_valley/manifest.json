@@ -1,0 +1,53 @@
+{
+  "name": "central_valley",
+  "lon": -119.96875,
+  "lat": 36.59375,
+  "nominal_lonlat": [
+    -120.0,
+    36.6
+  ],
+  "terrain": "farmland",
+  "split": "dev",
+  "note": "orchards and fields, CA",
+  "epsg": 26911,
+  "top_left_utm": [
+    233919.0,
+    4054411.1999999997
+  ],
+  "bbox_utm": "233919.0,4053411.6,234918.6,4054411.2",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/233919.0,4053411.6,234918.6,4054411.2/1666x1666.png?collection=naip&item=ca_m_3611925_nw_11_060_20240628&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "ca_m_3611925_nw_11_060_20240628",
+      "datetime": "2024-06-28T16:00:00.000000Z",
+      "gsd": 0.6,
+      "bytes": 5914632,
+      "sha256": "d1e6acfb9a5b37d0ffe60085d2ef1f51895068b2ffa5bb38df8d230942e9afee"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/233919.0,4053411.6,234918.6,4054411.2/1666x1666.png?collection=naip&item=ca_m_3611925_nw_11_060_20220620&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "ca_m_3611925_nw_11_060_20220620",
+      "datetime": "2022-06-20T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 6093528,
+      "sha256": "b0a295b20e6d78ce4953f0004f0d695da067543d66c495829ad69b7e1d759bfc"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/233919.0,4053411.6,234918.6,4054411.2/1666x1666.tif?collection=3dep-seamless&item=n37w120-13&assets=data&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "n37w120-13",
+      "bytes": 22214814,
+      "sha256": "6556c65dfa701ea84f1720f9085b0523d7e280a0e6e37068870252e6a7bc16ac"
+    }
+  },
+  "dem_range_m": [
+    64.80982971191406,
+    66.48159790039062
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:00Z"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "nebraska_sandhills",
+  "lon": -100.96875,
+  "lat": 42.03125,
+  "nominal_lonlat": [
+    -101.0,
+    42.0
+  ],
+  "terrain": "grassland",
+  "split": "test",
+  "note": "grass-covered dunes, NE",
+  "epsg": 26914,
+  "top_left_utm": [
+    336529.2,
+    4655620.8
+  ],
+  "bbox_utm": "336529.2,4654621.2,337528.8,4655620.8",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/336529.2,4654621.2,337528.8,4655620.8/1666x1666.png?collection=naip&item=ne_m_4210057_sw_14_030_20250814&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "ne_m_4210057_sw_14_030_20250814",
+      "datetime": "2025-08-14T16:00:00.000000Z",
+      "gsd": 0.3,
+      "bytes": 6097208,
+      "sha256": "829ba6cb281035e43646f9c75b6195e1d3f87698f60a9d9051560ca1b34d2f9f"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/336529.2,4654621.2,337528.8,4655620.8/1666x1666.png?collection=naip&item=ne_m_4210057_sw_14_060_20220827&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "ne_m_4210057_sw_14_060_20220827",
+      "datetime": "2022-08-27T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 4679903,
+      "sha256": "411eeccc39530f9d41548b56e2f191f1e0dfb5b3d267c3c290bc57f11ba384c2"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/336529.2,4654621.2,337528.8,4655620.8/1666x1666.tif?collection=3dep-seamless&item=n43w101-13&assets=data&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "n43w101-13",
+      "bytes": 22214814,
+      "sha256": "8ef27ee6f9d897fd83afbad6cf1f47869c06bb00f8aea23ad0e35efc0081fc71"
+    }
+  },
+  "dem_range_m": [
+    985.2125244140625,
+    1050.7381591796875
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:30:51Z"
+}

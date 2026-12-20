@@ -1,0 +1,53 @@
+{
+  "name": "gila_bend",
+  "lon": -112.71875,
+  "lat": 32.96875,
+  "nominal_lonlat": [
+    -112.75,
+    32.95
+  ],
+  "terrain": "desert",
+  "split": "test",
+  "note": "desert scrub, roads, fields edge, AZ",
+  "epsg": 26912,
+  "top_left_utm": [
+    338875.2,
+    3649633.8
+  ],
+  "bbox_utm": "338875.2,3648634.2,339874.8,3649633.8",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/338875.2,3648634.2,339874.8,3649633.8/1666x1666.png?collection=naip&item=az_m_3211203_NW_12_060_20250712&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "az_m_3211203_NW_12_060_20250712",
+      "datetime": "2025-07-12T16:00:00.000000Z",
+      "gsd": 0.6,
+      "bytes": 4610609,
+      "sha256": "22925a8a796661617748f63db5f3ad43c46dc1831a2f1d2a31f24e01b282f615"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/338875.2,3648634.2,339874.8,3649633.8/1666x1666.png?collection=naip&item=az_m_3211203_nw_12_030_20230624_20240228&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "az_m_3211203_nw_12_030_20230624_20240228",
+      "datetime": "2023-06-24T16:00:00Z",
+      "gsd": 0.3,
+      "bytes": 4311450,
+      "sha256": "4c147074392343d6248cefabe5709e8d0d4b451de0749aebbde20a84ceca48fc"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/338875.2,3648634.2,339874.8,3649633.8/1666x1666.tif?collection=3dep-seamless&item=n33w113-13&assets=data&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "n33w113-13",
+      "bytes": 22214814,
+      "sha256": "845ebc1b6ec70649a3003139e6502c0d62715cdb95c0205b348c385643076a54"
+    }
+  },
+  "dem_range_m": [
+    206.8587646484375,
+    215.05226135253906
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:30:52Z"
+}

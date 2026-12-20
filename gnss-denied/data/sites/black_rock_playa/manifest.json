@@ -1,0 +1,53 @@
+{
+  "name": "black_rock_playa",
+  "lon": -119.09375,
+  "lat": 40.84375,
+  "nominal_lonlat": [
+    -119.1,
+    40.85
+  ],
+  "terrain": "playa",
+  "split": "dev",
+  "note": "near-featureless playa, NV (negative control)",
+  "epsg": 26911,
+  "top_left_utm": [
+    322991.39999999997,
+    4524021.6
+  ],
+  "bbox_utm": "322991.4,4523022.0,323991.0,4524021.6",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/322991.4,4523022.0,323991.0,4524021.6/1666x1666.png?collection=naip&item=nv_m_4011916_nw_11_060_20240622&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "nv_m_4011916_nw_11_060_20240622",
+      "datetime": "2024-06-22T16:00:00.000000Z",
+      "gsd": 0.6,
+      "bytes": 2459610,
+      "sha256": "d51fcdb05bc199a9c3169846c451e2ed5229484c0c19f77021d8c27c42fb7284"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/322991.4,4523022.0,323991.0,4524021.6/1666x1666.png?collection=naip&item=nv_m_4011916_nw_11_060_20220614&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "nv_m_4011916_nw_11_060_20220614",
+      "datetime": "2022-06-14T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 2605478,
+      "sha256": "24741f82012cb02f1a11706a10e5a881f7412bd25fe552fd76122aca64cce82f"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/322991.4,4523022.0,323991.0,4524021.6/1666x1666.tif?collection=3dep-seamless&item=n41w120-13&assets=data&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "n41w120-13",
+      "bytes": 22214814,
+      "sha256": "aa27760e8e05dd9bb2e7fc9bfa0a147396cc052173262efaf5a3ab3d857123ec"
+    }
+  },
+  "dem_range_m": [
+    1190.3597412109375,
+    1190.9722900390625
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:30:54Z"
+}

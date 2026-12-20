@@ -1,0 +1,53 @@
+{
+  "name": "ozarks",
+  "lon": -91.78125,
+  "lat": 37.03125,
+  "nominal_lonlat": [
+    -91.8,
+    37.0
+  ],
+  "terrain": "forest",
+  "split": "dev",
+  "note": "mixed forest and clearings, MO",
+  "epsg": 26915,
+  "top_left_utm": [
+    607897.7999999999,
+    4099533.0
+  ],
+  "bbox_utm": "607897.8,4098533.4,608897.4,4099533.0",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/607897.8,4098533.4,608897.4,4099533.0/1666x1666.png?collection=naip&item=mo_m_3709158_SE_15_30_20240711&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "mo_m_3709158_SE_15_30_20240711",
+      "datetime": "2024-07-11T16:00:00.000000Z",
+      "gsd": 0.3,
+      "bytes": 5177562,
+      "sha256": "6a024e73bb56cc89099af953c599fabc2932a5d76deafaae999386f113ea783a"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/607897.8,4098533.4,608897.4,4099533.0/1666x1666.png?collection=naip&item=mo_m_3709158_se_15_060_20220614&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "mo_m_3709158_se_15_060_20220614",
+      "datetime": "2022-06-14T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 5339096,
+      "sha256": "6e3fddb74db9d869a19a9a958b9e8d2db6a5cabd377c00be5b0a4dc53f1c1bbd"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/607897.8,4098533.4,608897.4,4099533.0/1666x1666.tif?collection=3dep-seamless&item=n38w092-13&assets=data&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "item": "n38w092-13",
+      "bytes": 22214814,
+      "sha256": "a02e863fcc4e2914b06608ab7ab62037077a07d559aac0583f0ad30c5d80c307"
+    }
+  },
+  "dem_range_m": [
+    327.544921875,
+    380.4149169921875
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:02Z"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "kelso_dunes",
+  "lon": -115.7315,
+  "lat": 34.9216,
+  "nominal_lonlat": [
+    -115.7315,
+    34.9216
+  ],
+  "terrain": "dunes",
+  "split": "dev",
+  "note": "Kelso dune field (S0 window)",
+  "epsg": 26911,
+  "top_left_utm": [
+    615000.0,
+    3865000.2
+  ],
+  "bbox_utm": "615000.0,3864000.6,615999.6,3865000.2",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/615000.0,3864000.6,615999.6,3865000.2/1666x1666.png?collection=naip&item=ca_m_3411503_sw_11_060_20240502&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "ca_m_3411503_sw_11_060_20240502",
+      "datetime": "2024-05-02T16:00:00.000000Z",
+      "gsd": 0.6,
+      "bytes": 3819131,
+      "sha256": "151d641966314ed20847462b95df7b22a8069fbbc0441e341c7f05e925e9144d"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/615000.0,3864000.6,615999.6,3865000.2/1666x1666.png?collection=naip&item=ca_m_3411503_sw_11_060_20220429&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "ca_m_3411503_sw_11_060_20220429",
+      "datetime": "2022-04-29T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 2926648,
+      "sha256": "98c34a77747791defeeb9ab430bd4f0ab39f19c42bb09b737b6351106fbe4d2a"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/615000.0,3864000.6,615999.6,3865000.2/1666x1666.tif?collection=3dep-seamless&item=n35w116-13&assets=data&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+      "item": "n35w116-13",
+      "bytes": 22214814,
+      "sha256": "a79ed01515d47eff1a0f9aa36fe18c1315b01b40af3c9663b2fd406114f7d01e"
+    }
+  },
+  "dem_range_m": [
+    737.122802734375,
+    854.3905639648438
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:30:49Z"
+}

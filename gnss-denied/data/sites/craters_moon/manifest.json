@@ -1,0 +1,53 @@
+{
+  "name": "craters_moon",
+  "lon": -113.53125,
+  "lat": 43.40625,
+  "nominal_lonlat": [
+    -113.55,
+    43.42
+  ],
+  "terrain": "desert",
+  "split": "test",
+  "note": "vegetated lava field, ID",
+  "epsg": 26912,
+  "top_left_utm": [
+    294543.0,
+    4809541.8
+  ],
+  "bbox_utm": "294543.0,4808542.2,295542.6,4809541.8",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/294543.0,4808542.2,295542.6,4809541.8/1666x1666.png?collection=naip&item=id_m_4311336_se_12_030_20250923&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "id_m_4311336_se_12_030_20250923",
+      "datetime": "2025-09-23T16:00:00.000000Z",
+      "gsd": 0.3,
+      "bytes": 6864268,
+      "sha256": "1ed06187c1714d0243745978eabcf4cab3e0862298866078120f9c38d6f079d5"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/294543.0,4808542.2,295542.6,4809541.8/1666x1666.png?collection=naip&item=id_m_4311336_se_12_060_20230725_20231031&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "id_m_4311336_se_12_060_20230725_20231031",
+      "datetime": "2023-07-25T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 6475495,
+      "sha256": "f41b7496ba3140b6432845589b8e4816e8deed1006bb7544d587d6ee308b87a1"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/294543.0,4808542.2,295542.6,4809541.8/1666x1666.tif?collection=3dep-seamless&item=n44w114-13&assets=data&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "n44w114-13",
+      "bytes": 22214814,
+      "sha256": "f767a3f9f236702da877ebe4542f533f15eca6f56423081cb7f4c7b4923a078a"
+    }
+  },
+  "dem_range_m": [
+    1742.97607421875,
+    1777.7392578125
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:30:54Z"
+}

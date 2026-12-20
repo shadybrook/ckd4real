@@ -1,0 +1,53 @@
+{
+  "name": "chandler",
+  "lon": -111.90625,
+  "lat": 33.28125,
+  "nominal_lonlat": [
+    -111.9,
+    33.3
+  ],
+  "terrain": "farmland",
+  "split": "dev",
+  "note": "fallow and irrigated fields, AZ",
+  "epsg": 26912,
+  "top_left_utm": [
+    415110.6,
+    3683333.4
+  ],
+  "bbox_utm": "415110.6,3682333.8,416110.2,3683333.4",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/415110.6,3682333.8,416110.2,3683333.4/1666x1666.png?collection=naip&item=az_m_3311141_SE_12_060_20250607&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "az_m_3311141_SE_12_060_20250607",
+      "datetime": "2025-06-07T16:00:00.000000Z",
+      "gsd": 0.6,
+      "bytes": 3402542,
+      "sha256": "f3a4a4e4f40755ca1a28da06b10eeccb32cc0909144bae3e75cff4366e12ded4"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/415110.6,3682333.8,416110.2,3683333.4/1666x1666.png?collection=naip&item=az_m_3311141_se_12_030_20230915_20240119&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "az_m_3311141_se_12_030_20230915_20240119",
+      "datetime": "2023-09-15T16:00:00Z",
+      "gsd": 0.3,
+      "bytes": 4795650,
+      "sha256": "4ff92e998797691962d1ca5edaec801fc4f46052ee95f799745ce85e90bb1fce"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/415110.6,3682333.8,416110.2,3683333.4/1666x1666.tif?collection=3dep-seamless&item=n34w112-13&assets=data&coord_crs=epsg:26912&dst_crs=epsg:26912&resampling=bilinear",
+      "item": "n34w112-13",
+      "bytes": 22214814,
+      "sha256": "b474c1babb5039b9b412b8baed0aefa08786727dbdc35df5ea6dc74440103aa7"
+    }
+  },
+  "dem_range_m": [
+    358.6439208984375,
+    359.87103271484375
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:09Z"
+}

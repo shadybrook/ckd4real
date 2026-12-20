@@ -1,0 +1,184 @@
+{
+  "scorer_sha256": "7b42a1aa037800c2def79c21a9b49112be0f93792cc3fbec5c6918c2415d81d0",
+  "promotion_rule_sha256": "69df63c594ff851738b5e643a51bc98bc01aca5d774bceba5f76519e5a01549a",
+  "alert_m": 15.0,
+  "init_sigma_m": 25.0,
+  "inject_seed": 31415,
+  "sites": {
+    "amboy": {
+      "terrain": "desert",
+      "split": "dev",
+      "world": "298018fd0bb6ea2bd784be5139af8e5d27f85460993657bf4ac24fd6368eed3a",
+      "map": "4f5601992861a273aa6c839379af47d95ed9d0f5c1d5f25048b165492782f34e",
+      "dem": "37fdee52af8acdbaf7b380ef6092c0a217a68b08585917b30efb55fc0dfacfea"
+    },
+    "badlands": {
+      "terrain": "rugged",
+      "split": "dev",
+      "world": "e7712de710b8ea63df5e80a8b7479fd39d89bd4047c58133f4c047565aa9b156",
+      "map": "784255b9a977fd2fea2f924617e3f64e4b22d926577e1c6d1caedaa0c587875a",
+      "dem": "ff4a034c2c66c77fde905b8a0ad06813aff03ee287bf79b76c833b4b655a7ee0"
+    },
+    "black_rock_playa": {
+      "terrain": "playa",
+      "split": "dev",
+      "world": "d51fcdb05bc199a9c3169846c451e2ed5229484c0c19f77021d8c27c42fb7284",
+      "map": "24741f82012cb02f1a11706a10e5a881f7412bd25fe552fd76122aca64cce82f",
+      "dem": "aa27760e8e05dd9bb2e7fc9bfa0a147396cc052173262efaf5a3ab3d857123ec"
+    },
+    "bonneville": {
+      "terrain": "playa",
+      "split": "test",
+      "world": "38ff906313cc3afad5fbdf21fc0bc2591971f6f02cf6ea87e1e78330035a53a9",
+      "map": "daa8e4f8691888f2a94005383401f0c1c4a7252128ff3f25e1a1df8e956f0599",
+      "dem": "85141ac3ff19282318ff1cbb5d6af5c18ddcc8053cad870d4cc268320f13d2b9"
+    },
+    "central_valley": {
+      "terrain": "farmland",
+      "split": "dev",
+      "world": "d1e6acfb9a5b37d0ffe60085d2ef1f51895068b2ffa5bb38df8d230942e9afee",
+      "map": "b0a295b20e6d78ce4953f0004f0d695da067543d66c495829ad69b7e1d759bfc",
+      "dem": "6556c65dfa701ea84f1720f9085b0523d7e280a0e6e37068870252e6a7bc16ac"
+    },
+    "champaign": {
+      "terrain": "farmland",
+      "split": "test",
+      "world": "c7b964b006c962047b4b8dffdf9b279ec2ee88a56f56eb09ea14c58331d275b0",
+      "map": "13a813aa6de37111eba488a4f4e36bdb169cc0c88c59cfe1767308889219dcba",
+      "dem": "c963c89ce7a941caeffe17c2eac25adcf1ce81f8c7b76191516a2ac0cd023679"
+    },
+    "chandler": {
+      "terrain": "farmland",
+      "split": "dev",
+      "world": "f3a4a4e4f40755ca1a28da06b10eeccb32cc0909144bae3e75cff4366e12ded4",
+      "map": "4ff92e998797691962d1ca5edaec801fc4f46052ee95f799745ce85e90bb1fce",
+      "dem": "b474c1babb5039b9b412b8baed0aefa08786727dbdc35df5ea6dc74440103aa7"
+    },
+    "craters_moon": {
+      "terrain": "desert",
+      "split": "test",
+      "world": "1ed06187c1714d0243745978eabcf4cab3e0862298866078120f9c38d6f079d5",
+      "map": "f41b7496ba3140b6432845589b8e4816e8deed1006bb7544d587d6ee308b87a1",
+      "dem": "f767a3f9f236702da877ebe4542f533f15eca6f56423081cb7f4c7b4923a078a"
+    },
+    "garden_city": {
+      "terrain": "built",
+      "split": "dev",
+      "world": "edaf5283222e2b9e5b6e4d0030632535119632d770c0bb65ccb3a4324b7ab357",
+      "map": "e5da626c655af88c1d34b1e5908d34c43e281af9faf14dac858f96d42afae682",
+      "dem": "d2ee1c44642b9a3aaebd2993c3d97779dbf39188a2771ad7a612fa924a7b21e2"
+    },
+    "gila_bend": {
+      "terrain": "desert",
+      "split": "test",
+      "world": "22925a8a796661617748f63db5f3ad43c46dc1831a2f1d2a31f24e01b282f615",
+      "map": "4c147074392343d6248cefabe5709e8d0d4b451de0749aebbde20a84ceca48fc",
+      "dem": "845ebc1b6ec70649a3003139e6502c0d62715cdb95c0205b348c385643076a54"
+    },
+    "idaho_conifer": {
+      "terrain": "forest",
+      "split": "dev",
+      "world": "3e77df0ec3ce4c4ec510f6f83200d07fb252187f59459407f876953328194425",
+      "map": "84ae14e7a74c7df2b988d4429affae2d20b6c49dadd6f89a61b7f6415197f82d",
+      "dem": "0beceb960b813a85d44f4bea6c99441710d2248e17a3b104b45219acc2cd4f32"
+    },
+    "kelso_dunes": {
+      "terrain": "dunes",
+      "split": "dev",
+      "world": "151d641966314ed20847462b95df7b22a8069fbbc0441e341c7f05e925e9144d",
+      "map": "98c34a77747791defeeb9ab430bd4f0ab39f19c42bb09b737b6351106fbe4d2a",
+      "dem": "a79ed01515d47eff1a0f9aa36fe18c1315b01b40af3c9663b2fd406114f7d01e"
+    },
+    "kelso_mixed": {
+      "terrain": "desert",
+      "split": "dev",
+      "world": "6594e1bd9e1e7fffe566c5ca7cc9caacab2ba1f060e4d5cb304a92fbe8f4c49a",
+      "map": "39053199ea903aee2ffdac4a685f58608e736a5ae8fb4cc24e381f730685ebaa",
+      "dem": "382f75e48d2ad3d86dc9eeb71e8dd66a6a138b4b3fe7e004b1605c2cf9900b5a"
+    },
+    "louisiana_marsh": {
+      "terrain": "water",
+      "split": "dev",
+      "world": "c6d82b68287657f451c27d8b65261bb780f014361acad070f1e4691041c227aa",
+      "map": "08965d5ce7d96c3fb4ca4f8837440c58355ae990a5968d3bdc0887d56de5c89f",
+      "dem": "3ede85cff1fe8fcc13b1a3c40d3faccfaf360150e241b29ca35f05148e478700"
+    },
+    "minnesota_lakes": {
+      "terrain": "forest",
+      "split": "test",
+      "world": "7bae64a65af07ad54bf7eb624e193db973c6f828472547ba6244dfec6adadb9a",
+      "map": "7b7f5ec6b839cf7130ba338db88f5a93c94b854c72fd5d2a4c7d493a7ece21e7",
+      "dem": "47b7d6d251c3e2c800f5c2761f41cfc6053403fb3e697f00115fc123c803f58c"
+    },
+    "mississippi_delta": {
+      "terrain": "farmland",
+      "split": "test",
+      "world": "3968efd45cd3fd7afc8bfb412ce97a21cf906abe55b9a2f763c17e76c344f2ab",
+      "map": "16dab7e3ae2ba23489eb0425252e189c24479afff363480b8ce2b4e9ea7ea71a",
+      "dem": "51b2e844bb6b4ab30c03b6ad32b146337ed7c799522b6b977ca19a9b5f6733ab"
+    },
+    "monument_valley": {
+      "terrain": "desert",
+      "split": "test",
+      "world": "2e37c0656a965d93f7bfaf4c889b265a69f9c1857c1dbdcc8c13f80c499bccf7",
+      "map": "55b2e16da471d0d435ce7a68d8266c4b5ad4aa50517e9eba5d27eef281afb51e",
+      "dem": "19f4b5711d132b2ef83aefb672d255e3f9745b2779fa64eae97b394357367fe0"
+    },
+    "nebraska_sandhills": {
+      "terrain": "grassland",
+      "split": "test",
+      "world": "829ba6cb281035e43646f9c75b6195e1d3f87698f60a9d9051560ca1b34d2f9f",
+      "map": "411eeccc39530f9d41548b56e2f191f1e0dfb5b3d267c3c290bc57f11ba384c2",
+      "dem": "8ef27ee6f9d897fd83afbad6cf1f47869c06bb00f8aea23ad0e35efc0081fc71"
+    },
+    "outer_banks": {
+      "terrain": "built",
+      "split": "test",
+      "world": "6f5ee9f187f2f81c52acf6755431f4e36ca6a180b49b5a8d139b1ade46fbb8ae",
+      "map": "85d1a5ff63e51096f808240dfaca58e0b158b179519c8bee1ad86fc6486b958b",
+      "dem": "1dffdf10a3dc7a171839eec5c61b746fb4a48c438878be342954bad4a187bc5e"
+    },
+    "ozarks": {
+      "terrain": "forest",
+      "split": "dev",
+      "world": "6a024e73bb56cc89099af953c599fabc2932a5d76deafaae999386f113ea783a",
+      "map": "6e3fddb74db9d869a19a9a958b9e8d2db6a5cabd377c00be5b0a4dc53f1c1bbd",
+      "dem": "a02e863fcc4e2914b06608ab7ab62037077a07d559aac0583f0ad30c5d80c307"
+    },
+    "rocky_mountain": {
+      "terrain": "rugged",
+      "split": "test",
+      "world": "25dd811a3f3a73e5541977d0055bc5611e111135814300da4b9e1af9ab111096",
+      "map": "a47aaa4d021fc93dda4db51b716aaa9372c2cff11c94bba42ecb06951fa3f4f8",
+      "dem": "abaa097323d188c7846e7a19b158e41af2aa9334412624986e1f5dc6a5acc021"
+    },
+    "west_texas": {
+      "terrain": "grassland",
+      "split": "dev",
+      "world": "7b467e66d8f5cd490f7c972a81250693d349b7c9cb2708db1c3d5fa0956c5cd5",
+      "map": "1b7ba889c8350e7cea92619f149181dc58826ddfd676885654472df9824ee279",
+      "dem": "96105bb7c8af1e2f79c5b07ba831a5737f088c7e3078fc3537e9ddca16c45fe7"
+    },
+    "west_virginia": {
+      "terrain": "forest",
+      "split": "test",
+      "world": "0791278e81a0a3138fcb3979ff582714a98153f415226524cecc399d471ec6ff",
+      "map": "9217a9a0589e265e0692fff6081974daf487fb844c48712aa221f0cd172b249f",
+      "dem": "a57cc6f0fd7cfbe19e3f5a05ea5510a8f5d834846f56cd063e707cac84821e23"
+    },
+    "white_sands": {
+      "terrain": "dunes",
+      "split": "test",
+      "world": "0c33200a93cb6c398667ea5790440f4d6756694737e432a06230959856d2288e",
+      "map": "50813712dae04f9899d055c15093eeb46c3be067fbbd979e269152a53676301e",
+      "dem": "3152f61816a3a3d6b42331d4e1350bd6035c3c4763b88f4c5fb4dcd39311fa71"
+    },
+    "wichita": {
+      "terrain": "built",
+      "split": "test",
+      "world": "8314e4e9e9df7af7395ff1d2cbc2f97650baeed0805db388b97e003f94c39cca",
+      "map": "d027452c8b1111ea23ddf1fd8b00b87161a0721a909a73124927e10632ed6b6e",
+      "dem": "c4388379e1aa413c4c113974b5347abca841dbd6e5f845b0b27cd3e9f0964249"
+    }
+  }
+}

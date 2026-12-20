@@ -1,0 +1,53 @@
+{
+  "name": "outer_banks",
+  "lon": -75.46875,
+  "lat": 35.59375,
+  "nominal_lonlat": [
+    -75.47,
+    35.59
+  ],
+  "terrain": "built",
+  "split": "test",
+  "note": "coastal village, sound shoreline, NC",
+  "epsg": 26918,
+  "top_left_utm": [
+    457037.39999999997,
+    3939492.0
+  ],
+  "bbox_utm": "457037.4,3938492.4,458037.0,3939492.0",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/457037.4,3938492.4,458037.0,3939492.0/1666x1666.png?collection=naip&item=nc_m_3507529_nw_18_030_20250524&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26918&dst_crs=epsg:26918&resampling=bilinear",
+      "item": "nc_m_3507529_nw_18_030_20250524",
+      "datetime": "2025-05-24T16:00:00.000000Z",
+      "gsd": 0.3,
+      "bytes": 4940024,
+      "sha256": "6f5ee9f187f2f81c52acf6755431f4e36ca6a180b49b5a8d139b1ade46fbb8ae"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/457037.4,3938492.4,458037.0,3939492.0/1666x1666.png?collection=naip&item=nc_m_3507529_nw_18_060_20221007&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26918&dst_crs=epsg:26918&resampling=bilinear",
+      "item": "nc_m_3507529_nw_18_060_20221007",
+      "datetime": "2022-10-07T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 5249017,
+      "sha256": "85d1a5ff63e51096f808240dfaca58e0b158b179519c8bee1ad86fc6486b958b"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/457037.4,3938492.4,458037.0,3939492.0/1666x1666.tif?collection=3dep-seamless&item=n36w076-13&assets=data&coord_crs=epsg:26918&dst_crs=epsg:26918&resampling=bilinear",
+      "item": "n36w076-13",
+      "bytes": 22214814,
+      "sha256": "1dffdf10a3dc7a171839eec5c61b746fb4a48c438878be342954bad4a187bc5e"
+    }
+  },
+  "dem_range_m": [
+    -0.7620015144348145,
+    4.595296859741211
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:06Z"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "west_virginia",
+  "lon": -80.28125,
+  "lat": 38.40625,
+  "nominal_lonlat": [
+    -80.3,
+    38.4
+  ],
+  "terrain": "forest",
+  "split": "test",
+  "note": "forest, mine benches; world autumn vs map summer, WV",
+  "epsg": 26917,
+  "top_left_utm": [
+    562255.2,
+    4251635.399999999
+  ],
+  "bbox_utm": "562255.2,4250635.8,563254.8,4251635.4",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/562255.2,4250635.8,563254.8,4251635.4/1666x1666.png?collection=naip&item=wv_m_3808038_se_17_060_20221010&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26917&dst_crs=epsg:26917&resampling=bilinear",
+      "item": "wv_m_3808038_se_17_060_20221010",
+      "datetime": "2022-10-10T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 6960819,
+      "sha256": "0791278e81a0a3138fcb3979ff582714a98153f415226524cecc399d471ec6ff"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/562255.2,4250635.8,563254.8,4251635.4/1666x1666.png?collection=naip&item=wv_m_3808038_se_17_060_20200707&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26917&dst_crs=epsg:26917&resampling=bilinear",
+      "item": "wv_m_3808038_se_17_060_20200707",
+      "datetime": "2020-07-07T00:00:00Z",
+      "gsd": 0.6,
+      "bytes": 6837904,
+      "sha256": "9217a9a0589e265e0692fff6081974daf487fb844c48712aa221f0cd172b249f"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/562255.2,4250635.8,563254.8,4251635.4/1666x1666.tif?collection=3dep-seamless&item=n39w081-13&assets=data&coord_crs=epsg:26917&dst_crs=epsg:26917&resampling=bilinear",
+      "item": "n39w081-13",
+      "bytes": 22214814,
+      "sha256": "a57cc6f0fd7cfbe19e3f5a05ea5510a8f5d834846f56cd063e707cac84821e23"
+    }
+  },
+  "dem_range_m": [
+    796.9512939453125,
+    1116.4415283203125
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:02Z"
+}

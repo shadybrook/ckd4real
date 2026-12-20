@@ -1,0 +1,53 @@
+{
+  "name": "champaign",
+  "lon": -89.40625,
+  "lat": 40.09375,
+  "nominal_lonlat": [
+    -89.4,
+    40.1
+  ],
+  "terrain": "farmland",
+  "split": "test",
+  "note": "fields, solar farm, farmstead, IL",
+  "epsg": 26916,
+  "top_left_utm": [
+    294374.39999999997,
+    4441437.6
+  ],
+  "bbox_utm": "294374.4,4440438.0,295374.0,4441437.6",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/294374.4,4440438.0,295374.0,4441437.6/1666x1666.png?collection=naip&item=il_m_4008961_ne_16_060_20250915&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26916&dst_crs=epsg:26916&resampling=bilinear",
+      "item": "il_m_4008961_ne_16_060_20250915",
+      "datetime": "2025-09-15T16:00:00.000000Z",
+      "gsd": 0.6,
+      "bytes": 6113553,
+      "sha256": "c7b964b006c962047b4b8dffdf9b279ec2ee88a56f56eb09ea14c58331d275b0"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/294374.4,4440438.0,295374.0,4441437.6/1666x1666.png?collection=naip&item=il_m_4008961_ne_16_030_20230723_20231018&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26916&dst_crs=epsg:26916&resampling=bilinear",
+      "item": "il_m_4008961_ne_16_030_20230723_20231018",
+      "datetime": "2023-07-23T16:00:00Z",
+      "gsd": 0.3,
+      "bytes": 4381546,
+      "sha256": "13a813aa6de37111eba488a4f4e36bdb169cc0c88c59cfe1767308889219dcba"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/294374.4,4440438.0,295374.0,4441437.6/1666x1666.tif?collection=3dep-seamless&item=n41w090-13&assets=data&coord_crs=epsg:26916&dst_crs=epsg:26916&resampling=bilinear",
+      "item": "n41w090-13",
+      "bytes": 22214814,
+      "sha256": "c963c89ce7a941caeffe17c2eac25adcf1ce81f8c7b76191516a2ac0cd023679"
+    }
+  },
+  "dem_range_m": [
+    172.9268035888672,
+    185.9934539794922
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:30:59Z"
+}

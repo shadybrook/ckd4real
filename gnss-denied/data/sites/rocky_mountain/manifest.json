@@ -1,0 +1,53 @@
+{
+  "name": "rocky_mountain",
+  "lon": -105.65625,
+  "lat": 40.28125,
+  "nominal_lonlat": [
+    -105.65,
+    40.3
+  ],
+  "terrain": "rugged",
+  "split": "test",
+  "note": "alpine cliffs near treeline, 650 m relief, CO",
+  "epsg": 26913,
+  "top_left_utm": [
+    443713.2,
+    4459680.6
+  ],
+  "bbox_utm": "443713.2,4458681.0,444712.8,4459680.6",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/443713.2,4458681.0,444712.8,4459680.6/1666x1666.png?collection=naip&item=co_m_4010543_se_13_030_20230821_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26913&dst_crs=epsg:26913&resampling=bilinear",
+      "item": "co_m_4010543_se_13_030_20230821_20240104",
+      "datetime": "2023-08-21T16:00:00Z",
+      "gsd": 0.3,
+      "bytes": 5665503,
+      "sha256": "25dd811a3f3a73e5541977d0055bc5611e111135814300da4b9e1af9ab111096"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/443713.2,4458681.0,444712.8,4459680.6/1666x1666.png?collection=naip&item=co_m_4010543_se_13_060_20210811&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26913&dst_crs=epsg:26913&resampling=bilinear",
+      "item": "co_m_4010543_se_13_060_20210811",
+      "datetime": "2021-08-11T16:00:00Z",
+      "gsd": 0.6,
+      "bytes": 6748011,
+      "sha256": "a47aaa4d021fc93dda4db51b716aaa9372c2cff11c94bba42ecb06951fa3f4f8"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/443713.2,4458681.0,444712.8,4459680.6/1666x1666.tif?collection=3dep-seamless&item=n41w106-13&assets=data&coord_crs=epsg:26913&dst_crs=epsg:26913&resampling=bilinear",
+      "item": "n41w106-13",
+      "bytes": 22214814,
+      "sha256": "abaa097323d188c7846e7a19b158e41af2aa9334412624986e1f5dc6a5acc021"
+    }
+  },
+  "dem_range_m": [
+    3204.10595703125,
+    3858.96728515625
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:08Z"
+}

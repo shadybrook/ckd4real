@@ -1,0 +1,53 @@
+{
+  "name": "wichita",
+  "lon": -97.34375,
+  "lat": 37.71875,
+  "nominal_lonlat": [
+    -97.33,
+    37.69
+  ],
+  "terrain": "built",
+  "split": "test",
+  "note": "low-rise city with river, KS",
+  "epsg": 26914,
+  "top_left_utm": [
+    645473.4,
+    4176401.4
+  ],
+  "bbox_utm": "645473.4,4175401.8,646473.0,4176401.4",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "files": {
+    "world": {
+      "file": "world.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/645473.4,4175401.8,646473.0,4176401.4/1666x1666.png?collection=naip&item=ks_m_3709722_nw_14_030_20250504&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "ks_m_3709722_nw_14_030_20250504",
+      "datetime": "2025-05-04T16:00:00.000000Z",
+      "gsd": 0.3,
+      "bytes": 6545761,
+      "sha256": "8314e4e9e9df7af7395ff1d2cbc2f97650baeed0805db388b97e003f94c39cca"
+    },
+    "map": {
+      "file": "map.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/645473.4,4175401.8,646473.0,4176401.4/1666x1666.png?collection=naip&item=ks_m_3709722_nw_14_030_20230626_20231113&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "ks_m_3709722_nw_14_030_20230626_20231113",
+      "datetime": "2023-06-26T16:00:00Z",
+      "gsd": 0.3,
+      "bytes": 6393189,
+      "sha256": "d027452c8b1111ea23ddf1fd8b00b87161a0721a909a73124927e10632ed6b6e"
+    },
+    "dem": {
+      "file": "dem.tif",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/645473.4,4175401.8,646473.0,4176401.4/1666x1666.tif?collection=3dep-seamless&item=n38w098-13&assets=data&coord_crs=epsg:26914&dst_crs=epsg:26914&resampling=bilinear",
+      "item": "n38w098-13",
+      "bytes": 22214814,
+      "sha256": "c4388379e1aa413c4c113974b5347abca841dbd6e5f845b0b27cd3e9f0964249"
+    }
+  },
+  "dem_range_m": [
+    394.7483825683594,
+    400.69268798828125
+  ],
+  "dem_finite": true,
+  "fetched_utc": "2026-12-20T20:31:10Z"
+}
