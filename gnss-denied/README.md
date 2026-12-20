@@ -147,4 +147,64 @@ What it shows, and what it does not:
 - No cast shadows, lens distortion, rolling shutter or motion blur (blur is about 0.08 px at 10 m/s with a 2 ms exposure).
 - Open loop: fixes are scored, not fed back. No IMU or VIO yet (S1).
 - 1 x 1 km world. 3 x 3 km needs tiling to fit 8 GB at 0.25 m texture.
-- One loop, one seed per scenario. Confidence intervals need many seeds (cloud batch later).
+- Batch: 20 loops per scenario (below). Loop shapes stay within the window; no 3 x 3 km yet.
+
+## S0 batch: 20 loops per scenario (`batch_s0.py`, `evaluate_batch.py`, `results/s0_batch/`)
+
+Run in the cloud (Linux x86-64, 4 cores, same `requirements.lock`), 160 loops, about 1 h 50 min.
+
+**Reproducing the Mac results first.** On Linux, v2's accept/reject decision matches the Mac run on every
+frame of all 8 scenarios, and v2 fix errors agree within 0.3 mm. The files are not byte-identical
+(floating-point differences around 1e-5 in rendering between Apple Silicon and x86-64). v1's phase
+correlation amplifies that: one frame each in `gps` and `drift` flips accept/reject, and `drift`'s worst
+v1 fix is 26.7 m here vs 25.5 m on the Mac. `evaluate_v2.py`'s "byte-identical" check therefore only
+holds on the same machine type. Loop 0 of the batch is the original loop and seed, and it is
+byte-identical to `run_s0.py` on the same machine. The re-fetched Kelso tiles match every SHA-256 in
+`manifest.json`, and `verify_kelso.py` and `test_s0.py` pass.
+
+**Loops.** Loop k > 0 draws from seed (11, k): centre, two harmonics per axis, climb, speed 8–12 m/s,
+wind 0–5 m/s from any direction, new phases for the prior drift, new sensor-noise seed. Index k is the
+same loop in every scenario. Max tilt over all loops: 32.5 deg; lowest AGL: 101 m. Compute: 7 CPU-hours. Gates are the
+frozen s0_v2 thresholds (`ncc_best_min 0.2, ncc_margin_min 0.15`), not re-tuned.
+
+| Scenario | v1 accepted | v1 max | v1 >10 m | v2 accepted [95%] | v2 med / p95 / max (m) | v2 >5 m | v2 >10 m |
+|---|---|---|---|---|---|---|---|
+| `gps` | 81.6% | 6.7 | 0 | 78.3% [76.8–79.5] | 1.5 / 3.3 / 6.0 | 0.2% | 0 |
+| `drift` | 80.7% | **26.7** | 1 | 74.5% [72.7–76.2] | 1.6 / 3.3 / 5.8 | 0.2% | 0 |
+| `drift_hard` | 4.1% | **25.6** | 11 (9 loops) | 1.2% [0.6–1.8] | 1.8 / 3.3 / 4.6 | 0 | 0 |
+| `kelso_mixed_2020_gps` | 78.3% | 7.9 | 0 | 88.5% [87.6–89.5] | 1.6 / 3.5 / 7.9 | 0.4% | 0 |
+| `kelso_mixed_2020` | 77.9% | 7.8 | 0 | 88.4% [87.6–89.3] | 1.6 / 3.5 / 7.1 | 0.3% | 0 |
+| `kelso_mixed_2018` | 78.1% | 9.8 | 0 | 88.2% [87.3–89.1] | 3.8 / 6.2 / 9.7 | 20% | 0 |
+| `kelso_dunes_2020` | 0.1% | 8.7 | 0 | 3.3% [2.2–4.6] | 2.1 / 4.4 / 5.7 | 2.3% | 0 |
+| `kelso_dunes_2018` | 0% | – | 0 | 1.1% [0.5–1.9] | 1.6 / 4.0 / 5.6 | 1.4% | 0 |
+
+Intervals: bootstrap over loops. Full table with one-sided bounds: `results/s0_batch/evaluation_batch.md`.
+
+What it shows:
+- **v2 had no fix over 10 m in 160 loops** (27,717 accepted fixes). With zero events the one-sided
+  95% bound is under 0.1% per fix in the procedural and `mixed` runs. v1 had 12 fixes over 10 m (up to
+  26.7 m), all in held-out loops. This is the out-of-sample evidence the single run lacked.
+- **Stage 1 caught every natural wrong candidate.** Every v2 candidate over 10 m (about 11,000, mostly
+  dunes and `drift_hard`) failed stage 1, almost all as `weak_peak`. The odometry gate never saw a
+  natural outlier, so it is still tested only by injection (below).
+- `mixed_2018`'s 20% over 5 m is the map's 3.5 m registration bias plus scatter (max 9.7 m), as before.
+- Dunes stay mostly unsolved: 1–3% of frames give a fix, none over 10 m.
+
+**Injected confident wrong fixes** (decision layer only: a real frame's v2 candidate replaced by truth +
+10–60 m with features that pass stage 1; events at least 12 s apart):
+
+| Injection | Accepted (all scenarios) |
+|---|---|
+| single wrong frame | 4 / 1,705 frames (0.2%) |
+| 3 frames, new random offset each | 53 / 4,758 frames (1.1%) |
+| 3 frames, **same** offset (stuck on the wrong place) | **3,154 / 4,728 frames: every event got 2 of 3 frames through** |
+| same, with `min_support=2` (what-if, not adopted) | 1,580 / 4,728: every event still got 1 frame through |
+
+- The gate rejects isolated wrong fixes, as designed. 3 of the 4 single-frame leaks are in `mixed_2018`,
+  where real fixes carry the 3.5 m bias (not yet examined one by one).
+- **It cannot reject a wrong match that repeats.** Frames stuck on the same wrong place agree with each
+  other once odometry is removed, so from the second frame on they support each other. Raising
+  `min_support` only delays this by a frame. The defence has to come from the estimator: gate each fix
+  on its innovation against the propagated state (S1, with IMU/VIO), or require support from fixes older
+  than a burst can be. Before S1, add a stuck-match test to `test_s0.py`.
+- Cost to real fixes: at most 4.3% lost (dunes, where real fixes are few), 0% in `gps`, `drift`, `mixed`.

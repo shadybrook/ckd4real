@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+# Kelso tiles: re-fetch with data/fetch_kelso.py, check against data/kelso/manifest.json
+data/kelso/*
+!data/kelso/manifest.json

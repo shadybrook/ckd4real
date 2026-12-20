@@ -1,0 +1,16 @@
+{
+  "scenarios": [
+    "gps",
+    "drift",
+    "drift_hard",
+    "kelso_mixed_2020_gps",
+    "kelso_mixed_2020",
+    "kelso_mixed_2018",
+    "kelso_dunes_2020",
+    "kelso_dunes_2018"
+  ],
+  "loops": 20,
+  "rate_hz": 2.0,
+  "base_seed": 11,
+  "max_extent_m": 340.0
+}

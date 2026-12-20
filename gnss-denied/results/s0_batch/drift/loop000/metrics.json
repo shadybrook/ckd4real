@@ -1,0 +1,79 @@
+{
+  "frames": 360,
+  "accepted": 253,
+  "acceptance_rate": 0.7027777777777777,
+  "accepted_error_m": {
+    "median": 1.650720349297008,
+    "p95": 4.009344721548834,
+    "max": 26.657488610464647
+  },
+  "false_fix_rate_over_5m": 0.011857707509881422,
+  "false_fix_rate_over_10m": 0.003952569169960474,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_correlation": 95,
+    "patch_outside_image": 12
+  },
+  "fix_time_s": {
+    "median": 0.03935973650004598,
+    "max": 0.06240497399994638
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 103.50869886809352,
+  "max_render_residual_m": 0.000133514404296875,
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 125.0,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 200.29825326899982
+}
