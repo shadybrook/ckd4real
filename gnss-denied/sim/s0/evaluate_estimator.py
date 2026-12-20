@@ -6,7 +6,7 @@ and map fixes. Every frame is scored, not only fix frames:
   nav error        |estimate - truth| on every frame after the first used fix
   misleading (MI)  error > protection level
   hazardous (HMI)  error > 10 m alert limit while PL < 10 m (the system says "fine" and is not)
-  available        PL < 10 m
+  available        PL < 15 m
 Injected confident wrong fixes are the evaluate_batch.py kinds plus a long stuck match
 (20 frames = 10 s on the same wrong place).
 
@@ -27,7 +27,7 @@ from evaluate_v2 import load
 from gates import apply_gates
 
 HERE = Path(__file__).resolve().parent
-ALERT_M = 10.0
+ALERT_M = 15.0   # S1 alert limit, locked 2026-12-20 (README "S1 requirements")
 INIT_SIGMA = {"gps": 3.0, "drift": 25.0}
 KINDS = {"single": (1, False), "burst_random": (3, True), "burst_sticky": (3, False), "sticky_10s": (20, False)}
 INJ_SEED = 20261221
@@ -134,8 +134,8 @@ def main():
         return "-" if x is None else f"{x:.1f}"
 
     L = [f"Filter: `{json.dumps(fcfg.as_dict())}`", "",
-         "## Natural (every frame after the first used fix; alert limit 10 m)", "",
-         "| Scenario | Acquired | Acquire time med / max (s) | Fixes used (stage-2 gate) | Nav error med / p95 / max (m) | Frames > 10 m | MI (err > PL) | HMI | Available (PL < 10 m) |",
+         "## Natural (every frame after the first used fix; alert limit 15 m)", "",
+         "| Scenario | Acquired | Acquire time med / max (s) | Fixes used (stage-2 gate) | Nav error med / p95 / max (m) | Frames > 15 m | MI (err > PL) | HMI | Available (PL < 15 m) |",
          "|---|---|---|---|---|---|---|---|---|"]
     for n, s in res["scenarios"].items():
         a, ne = s["acquire_time_s"], s["nav_error_m"]

@@ -15,13 +15,26 @@ later ours, plugs into the same interface. For Betaflight that is
 | Stage | What runs | Passes when |
 |---|---|---|
 | **S0** (here) | Down-camera renderer + scripted flight, open loop | Map-match error vs ground truth is measured and plotted |
-| S1 | Closed loop hover/position hold, GPS off | Holds within X m for 5 min |
+| S1 | Closed loop hover/position hold, GPS off | Holds within 15 m for 5 min, integrity met (below) |
 | S2 | 1 km waypoint mission, GPS off | Lands within Y m of target |
 | S3 | 3 x 3 km with injected failures | Never confidently wrong; failsafes fire |
 | S4 | Same physics through Board C's Betaflight SITL | Hover/step responses match |
 | S5 | Hardware in the loop | Later, on the new board |
 
-X, Y and the false-fix limit are locked before S1.
+S1's limits are locked (below). Y (S2's landing radius) is set before S2.
+
+### S1 requirements (locked 2026-12-20)
+
+| Requirement | Value |
+|---|---|
+| Alert limit (AL) | 15 m horizontal |
+| Integrity | P(error > AL while PL < AL) below 1e-4 per output, over all flights and terrain |
+| Hold (X) | true position within 15 m of the commanded point for 5 min, GPS off |
+| Every output carries | position, protection level, healthy = PL < AL |
+
+A claim of meeting the integrity limit needs enough independent flight time that zero hazardous
+outputs gives a one-sided 95% bound below 1e-4. Availability (PL < AL) is reported per terrain class,
+not promised for all terrain.
 
 ## S0 layout (`sim/s0/`)
 
@@ -216,17 +229,17 @@ causal Kalman filter over VIO odometry and map fixes. It also estimates the VIO'
 drift, gates every fix on its innovation (chi-square 99.9%), and reports a protection level
 `PL = 6 sigma + 6 m` (6 m = NAIP's georeferencing spec, the map error no gate can see). Stage-1
 thresholds are unchanged. Filter numbers come from the S0 noise models and the `drift`
-calibration run, set before scoring. Scored on the same 160 batch loops, every frame, alert limit 10 m:
+calibration run, set before scoring. Scored on the same 160 batch loops, every frame, at the locked 15 m alert limit:
 
-| Scenario | Nav error med / p95 / max (m) | Frames > 10 m | MI (err > PL) | HMI | PL < 10 m |
+| Scenario | Nav error med / p95 / max (m) | Frames > 15 m | MI (err > PL) | HMI | PL < 15 m |
 |---|---|---|---|---|---|
-| `gps` | 0.5 / 1.3 / 2.9 | 0 | 0 | 0 | 79% |
-| `drift` | 0.6 / 1.4 / 3.7 | 0 | 0 | 0 | 73% |
-| `kelso_mixed_2020` | 0.7 / 1.4 / 3.1 | 0 | 0 | 0 | 89% |
-| `kelso_mixed_2018` | 3.5 / 5.0 / 6.3 | 0 | 0 | 0 | 88% |
-| `drift_hard` | 5.2 / 40.6 / 63.3 | 699 (8 loops) | 0 | 0 | 0.1% |
-| `kelso_dunes_2020` | 5.6 / 14.8 / 16.7 | 802 (8 loops) | 0 | 0 | 1.2% |
-| `kelso_dunes_2018` | 6.6 / 18.0 / 23.9 | 576 (5 loops) | 0 | 0 | 0.5% |
+| `gps` | 0.5 / 1.3 / 2.9 | 0 | 0 | 0 | 100% |
+| `drift` | 0.6 / 1.4 / 3.7 | 0 | 0 | 0 | 99.8% |
+| `kelso_mixed_2020` | 0.7 / 1.4 / 3.1 | 0 | 0 | 0 | 100% |
+| `kelso_mixed_2018` | 3.5 / 5.0 / 6.3 | 0 | 0 | 0 | 100% |
+| `drift_hard` | 5.2 / 40.6 / 63.3 | 416 (3 loops) | 0 | 0 | 7.6% |
+| `kelso_dunes_2020` | 5.6 / 14.8 / 16.7 | 139 (4 loops) | 0 | 0 | 15% |
+| `kelso_dunes_2018` | 6.6 / 18.0 / 23.9 | 288 (4 loops) | 0 | 0 | 8.4% |
 
 - Fused error is about half the single-fix error (p95 1.4 m vs 3.3 m) where fixes are frequent.
 - **No misleading output in any natural run**: whenever the error was large (dunes, `drift_hard`),
@@ -238,7 +251,7 @@ Injected confident wrong fixes (10–60 m, same method as the batch, plus a 10 s
 |---|---|---|
 | stuck 3 frames, used / (stage-2 gate) | **0 / 2,778** (1,854) | 292 / 1,674 (1,116) |
 | stuck 10 s, used / (stage-2 gate) | **0 / 11,280** (10,717) | 1,946 / 6,820 (6,479) |
-| HMI frames | 0 | 897 |
+| HMI frames (15 m AL) | 0 | 4,431 |
 
 - **Where fixes are frequent, the stuck-match hole is closed:** 0 wrong fixes used, against about 12,600
   through the stage-2 gate.
@@ -252,7 +265,7 @@ Injected confident wrong fixes (10–60 m, same method as the batch, plus a 10 s
 - This injection is adversarial (a confident wrong fix every ~13 s). In the natural runs, stage 1 passed
   none of about 11,000 candidates over 10 m. The natural rate is what bounds real-world HMI, and 160
   loops are too few to bound it at the 1e-4 level.
-- **Availability vs the alert limit:** with a 6 m map term, PL < 10 m needs sigma < 0.67 m, which is why
-  availability is 73–89% even where errors are small. A 10 m alert limit needs maps georeferenced
-  better than NAIP's 6 m spec (measured: 0.4 m for 2020, 3.5 m for 2018), or a larger limit. This
-  goes into locking S1's X, Y and the false-fix limit.
+- **Alert limit:** at 10 m the 6 m map term left only 73–89% availability even where errors were small
+  (PL < 10 m needs sigma < 0.67 m). At the locked 15 m it is 99.8–100% on frequent-fix terrain.
+  The larger limit also widens the window for hazardous output once a wrong match is in: injected
+  HMI on sparse terrain rose from 897 to 4,431 frames. Closing that is step 2's job, not the limit's.

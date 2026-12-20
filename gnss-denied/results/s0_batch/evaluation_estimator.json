@@ -23,7 +23,7 @@
     "window_s": 10.0,
     "min_support": 1
   },
-  "alert_m": 10.0,
+  "alert_m": 15.0,
   "scenarios": {
     "drift": {
       "loops": 20,
@@ -44,7 +44,7 @@
       "loops_over_alert": 0,
       "mi_frames": 0,
       "hmi_frames": 0,
-      "availability": 0.7282642089093702,
+      "availability": 0.9978494623655914,
       "injected": {
         "single": {
           "frames": 198,
@@ -99,11 +99,11 @@
         "max": 63.340223880444334
       },
       "frames_scored": 2904,
-      "frames_over_alert": 699,
-      "loops_over_alert": 8,
+      "frames_over_alert": 416,
+      "loops_over_alert": 3,
       "mi_frames": 0,
       "hmi_frames": 0,
-      "availability": 0.0006887052341597796,
+      "availability": 0.07575757575757576,
       "injected": {
         "single": {
           "frames": 196,
@@ -121,7 +121,7 @@
           "max_err_during_after": 63.340223880444334,
           "real_used_base": 74,
           "real_used_lost": 8,
-          "hmi": 0
+          "hmi": 8
         },
         "burst_sticky": {
           "frames": 558,
@@ -130,7 +130,7 @@
           "max_err_during_after": 90.36177719285753,
           "real_used_base": 74,
           "real_used_lost": 37,
-          "hmi": 0
+          "hmi": 405
         },
         "sticky_10s": {
           "frames": 2260,
@@ -139,7 +139,7 @@
           "max_err_during_after": 66.03990637511494,
           "real_used_base": 51,
           "real_used_lost": 26,
-          "hmi": 290
+          "hmi": 938
         }
       }
     },
@@ -162,7 +162,7 @@
       "loops_over_alert": 0,
       "mi_frames": 0,
       "hmi_frames": 0,
-      "availability": 0.7918261135772233,
+      "availability": 1.0,
       "injected": {
         "single": {
           "frames": 197,
@@ -217,11 +217,11 @@
         "max": 23.904606545423363
       },
       "frames_scored": 2103,
-      "frames_over_alert": 576,
-      "loops_over_alert": 5,
+      "frames_over_alert": 288,
+      "loops_over_alert": 4,
       "mi_frames": 0,
       "hmi_frames": 0,
-      "availability": 0.005230622919638612,
+      "availability": 0.08368996671421779,
       "injected": {
         "single": {
           "frames": 203,
@@ -239,7 +239,7 @@
           "max_err_during_after": 56.31995162125004,
           "real_used_base": 64,
           "real_used_lost": 0,
-          "hmi": 0
+          "hmi": 5
         },
         "burst_sticky": {
           "frames": 558,
@@ -248,7 +248,7 @@
           "max_err_during_after": 104.12381537682617,
           "real_used_base": 69,
           "real_used_lost": 28,
-          "hmi": 0
+          "hmi": 444
         },
         "sticky_10s": {
           "frames": 2280,
@@ -257,7 +257,7 @@
           "max_err_during_after": 104.81803268041168,
           "real_used_base": 58,
           "real_used_lost": 38,
-          "hmi": 297
+          "hmi": 1126
         }
       }
     },
@@ -276,11 +276,11 @@
         "max": 16.74582629782428
       },
       "frames_scored": 3026,
-      "frames_over_alert": 802,
-      "loops_over_alert": 8,
+      "frames_over_alert": 139,
+      "loops_over_alert": 4,
       "mi_frames": 0,
       "hmi_frames": 0,
-      "availability": 0.011566424322538004,
+      "availability": 0.14970257766027759,
       "injected": {
         "single": {
           "frames": 203,
@@ -298,7 +298,7 @@
           "max_err_during_after": 33.42447944696107,
           "real_used_base": 193,
           "real_used_lost": 6,
-          "hmi": 0
+          "hmi": 3
         },
         "burst_sticky": {
           "frames": 558,
@@ -307,7 +307,7 @@
           "max_err_during_after": 104.12381537682617,
           "real_used_base": 199,
           "real_used_lost": 111,
-          "hmi": 0
+          "hmi": 377
         },
         "sticky_10s": {
           "frames": 2280,
@@ -316,7 +316,7 @@
           "max_err_during_after": 104.81803268041168,
           "real_used_base": 142,
           "real_used_lost": 113,
-          "hmi": 310
+          "hmi": 1125
         }
       }
     },
@@ -339,7 +339,7 @@
       "loops_over_alert": 0,
       "mi_frames": 0,
       "hmi_frames": 0,
-      "availability": 0.8838778953827274,
+      "availability": 0.9996932044792146,
       "injected": {
         "single": {
           "frames": 203,
@@ -398,7 +398,7 @@
       "loops_over_alert": 0,
       "mi_frames": 0,
       "hmi_frames": 0,
-      "availability": 0.8870819269714636,
+      "availability": 0.9996931574102486,
       "injected": {
         "single": {
           "frames": 203,
@@ -457,7 +457,7 @@
       "loops_over_alert": 0,
       "mi_frames": 0,
       "hmi_frames": 0,
-      "availability": 0.8920819321308469,
+      "availability": 1.0,
       "injected": {
         "single": {
           "frames": 200,
