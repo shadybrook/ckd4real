@@ -1,0 +1,111 @@
+{
+  "frames": 360,
+  "accepted": 296,
+  "acceptance_rate": 0.8222222222222222,
+  "accepted_error_m": {
+    "median": 1.5793537911755364,
+    "p95": 3.43851086913149,
+    "max": 5.501215358479771
+  },
+  "false_fix_rate_over_5m": 0.010135135135135136,
+  "false_fix_rate_over_10m": 0.0,
+  "prior_error_m": {
+    "median": 2.3290722990834913,
+    "max": 7.451311474654395
+  },
+  "rejected_by_reason": {
+    "low_texture": 15,
+    "low_correlation": 49
+  },
+  "fix_time_s": {
+    "median": 0.04899495849986124,
+    "max": 0.250760208000429
+  },
+  "max_tilt_deg": 30.707024395908505,
+  "min_agl_m": 109.85251878198528,
+  "max_render_residual_m": 0.0001220703125,
+  "desert": {
+    "source": "NAIP + 3DEP, Kelso Dunes CA (data/kelso/manifest.json)",
+    "params": {
+      "window": "mixed",
+      "world_year": "2024",
+      "map_year": "2020",
+      "res_m": 0.6,
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "utm_origin_of_local_0_0": [
+      617000.1000000001,
+      3860992.4999999995
+    ],
+    "world_dem_range_m": [
+      766.6848754882812,
+      795.3788452148438
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.6999736428260803,
+      "std": 0.4075387120246887,
+      "max_abs": 2.06646728515625
+    },
+    "imagery_registration_vs_2024": {
+      "correlation": 0.8877763349133353,
+      "shift_m": [
+        0.2899434872829943,
+        -0.21944286688208195
+      ],
+      "response": 0.8923947770245608
+    },
+    "anticheat_correlation": 0.8877579569816589
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 895.3788452148438,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 146.35310562499944
+}

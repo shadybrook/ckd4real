@@ -1,0 +1,210 @@
+{
+  "source": "Microsoft Planetary Computer data API (bbox crop)",
+  "crs": "EPSG:26911",
+  "res_m": 0.6,
+  "size_px": 1666,
+  "windows": {
+    "mixed": {
+      "bbox_utm": "616999.8,3860992.2,617999.4,3861991.8",
+      "top_left_utm": [
+        616999.8,
+        3861991.8
+      ],
+      "files": {
+        "naip_2024": {
+          "file": "mixed_naip_2024.png",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/616999.8,3860992.2,617999.4,3861991.8/1666x1666.png?collection=naip&item=ca_m_3411503_sw_11_060_20240502&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=nearest",
+          "bytes": 5979644,
+          "sha256": "6594e1bd9e1e7fffe566c5ca7cc9caacab2ba1f060e4d5cb304a92fbe8f4c49a"
+        },
+        "naip_2020": {
+          "file": "mixed_naip_2020.png",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/616999.8,3860992.2,617999.4,3861991.8/1666x1666.png?collection=naip&item=ca_m_3411503_sw_11_060_20200416&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=nearest",
+          "bytes": 5219630,
+          "sha256": "5cfeb751730ace33f34c90cfcf84e6b471c9036f21a88da137184a4e74cd1530",
+          "vs_2024": {
+            "correlation": 0.8877763349133353,
+            "shift_m": [
+              0.2899434872829943,
+              -0.21944286688208195
+            ],
+            "response": 0.8923947770245608
+          }
+        },
+        "naip_2018": {
+          "file": "mixed_naip_2018.png",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/616999.8,3860992.2,617999.4,3861991.8/1666x1666.png?collection=naip&item=ca_m_3411503_sw_11_060_20180831_20190208&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=nearest",
+          "bytes": 4885522,
+          "sha256": "bc08887ed582336b9e7ba7f1290f033725a054d996d20eb40b43acf32b8acb51",
+          "vs_2024": {
+            "correlation": 0.3437333274056467,
+            "shift_m": [
+              3.5480223851092205,
+              -0.13135780815584894
+            ],
+            "response": 0.909321382335184
+          }
+        },
+        "naip_2024_geotiff": {
+          "file": "mixed_naip_2024_check.tif",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/616999.8,3860992.2,617999.4,3861991.8/1666x1666.tif?collection=naip&item=ca_m_3411503_sw_11_060_20240502&assets=image&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=nearest",
+          "bytes": 13888174,
+          "sha256": "dfa66dcf329ab7abc4d82947c4a6fef163d5563ee6102e3479aef50c100518a3",
+          "grid": {
+            "pixel_size": [
+              0.599999999999986,
+              0.5999999999997764
+            ],
+            "top_left": [
+              616999.8,
+              3861991.8
+            ]
+          }
+        },
+        "dem": {
+          "file": "mixed_dem.tif",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/616999.8,3860992.2,617999.4,3861991.8/1666x1666.tif?collection=3dep-seamless&item=n35w116-13&assets=data&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+          "bytes": 22214814,
+          "sha256": "382f75e48d2ad3d86dc9eeb71e8dd66a6a138b4b3fe7e004b1605c2cf9900b5a",
+          "grid": {
+            "pixel_size": [
+              0.599999999999986,
+              0.5999999999997764
+            ],
+            "top_left": [
+              616999.8,
+              3861991.8
+            ]
+          }
+        }
+      }
+    },
+    "dunes": {
+      "bbox_utm": "615000.0,3864000.6,615999.6,3865000.2",
+      "top_left_utm": [
+        615000.0,
+        3865000.2
+      ],
+      "files": {
+        "naip_2024": {
+          "file": "dunes_naip_2024.png",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/615000.0,3864000.6,615999.6,3865000.2/1666x1666.png?collection=naip&item=ca_m_3411503_sw_11_060_20240502&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=nearest",
+          "bytes": 3819131,
+          "sha256": "151d641966314ed20847462b95df7b22a8069fbbc0441e341c7f05e925e9144d"
+        },
+        "naip_2020": {
+          "file": "dunes_naip_2020.png",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/615000.0,3864000.6,615999.6,3865000.2/1666x1666.png?collection=naip&item=ca_m_3411503_sw_11_060_20200416&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=nearest",
+          "bytes": 3668000,
+          "sha256": "b73336748a6d9b6c625a23b3fa1150d3b795920427627ea50309b76ed8ec0644",
+          "vs_2024": {
+            "correlation": 0.648791754886349,
+            "shift_m": [
+              0.41060208761123246,
+              0.02226685057482882
+            ],
+            "response": 0.05169871498527841
+          }
+        },
+        "naip_2018": {
+          "file": "dunes_naip_2018.png",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/615000.0,3864000.6,615999.6,3865000.2/1666x1666.png?collection=naip&item=ca_m_3411503_sw_11_060_20180831_20190208&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=nearest",
+          "bytes": 3581919,
+          "sha256": "e0208f92c3dd800fe637bd4e2524bf109656961db22767a4ca3902865cc785e2",
+          "vs_2024": {
+            "correlation": 0.11222105640433552,
+            "shift_m": [
+              1.9066747782508855,
+              -0.6850660938431702
+            ],
+            "response": 0.02877433804491093
+          }
+        },
+        "naip_2024_geotiff": {
+          "file": "dunes_naip_2024_check.tif",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/615000.0,3864000.6,615999.6,3865000.2/1666x1666.tif?collection=naip&item=ca_m_3411503_sw_11_060_20240502&assets=image&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=nearest",
+          "bytes": 13888174,
+          "sha256": "75d1089ac616fd1db7c7a91dc0bd7f1f9b4f6b87c05e20f6584f0476abe5df81",
+          "grid": {
+            "pixel_size": [
+              0.599999999999986,
+              0.6000000000000559
+            ],
+            "top_left": [
+              615000.0,
+              3865000.2
+            ]
+          }
+        },
+        "dem": {
+          "file": "dunes_dem.tif",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/615000.0,3864000.6,615999.6,3865000.2/1666x1666.tif?collection=3dep-seamless&item=n35w116-13&assets=data&coord_crs=epsg:26911&dst_crs=epsg:26911&resampling=bilinear",
+          "bytes": 22214814,
+          "sha256": "a79ed01515d47eff1a0f9aa36fe18c1315b01b40af3c9663b2fd406114f7d01e",
+          "grid": {
+            "pixel_size": [
+              0.599999999999986,
+              0.6000000000000559
+            ],
+            "top_left": [
+              615000.0,
+              3865000.2
+            ]
+          }
+        }
+      }
+    }
+  },
+  "items": {
+    "ca_m_3411503_sw_11_060_20240502": {
+      "datetime": "2024-05-02T16:00:00.000000Z",
+      "gsd": 0.6,
+      "proj_transform": [
+        0.6,
+        0.0,
+        613956.0,
+        0.0,
+        -0.6,
+        3867102.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "ca_m_3411503_sw_11_060_20200416": {
+      "datetime": "2020-04-16T00:00:00Z",
+      "gsd": 0.6,
+      "proj_transform": [
+        0.6,
+        0.0,
+        613956.0,
+        0.0,
+        -0.6,
+        3867102.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "ca_m_3411503_sw_11_060_20180831_20190208": {
+      "datetime": "2018-08-31T00:00:00Z",
+      "gsd": 0.6,
+      "proj_transform": [
+        0.6,
+        0.0,
+        614004.0,
+        0.0,
+        -0.6,
+        3867054.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "n35w116-13": {
+      "gsd": 10,
+      "datetime": "2018-08-01T00:00:00Z"
+    }
+  },
+  "fetched_utc": "2026-12-16T07:01:27Z"
+}

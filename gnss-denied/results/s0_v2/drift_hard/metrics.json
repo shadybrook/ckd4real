@@ -1,0 +1,116 @@
+{
+  "frames": 360,
+  "accepted": 16,
+  "acceptance_rate": 0.044444444444444446,
+  "accepted_error_m": {
+    "median": 3.0249146460273266,
+    "p95": 6.699503205842978,
+    "max": 7.786432152767474
+  },
+  "false_fix_rate_over_5m": 0.1875,
+  "false_fix_rate_over_10m": 0.0,
+  "prior_error_m": {
+    "median": 21.05508902180192,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_correlation": 332,
+    "patch_outside_image": 12
+  },
+  "fix_time_s": {
+    "median": 0.08548693800003093,
+    "max": 0.31829333399946336
+  },
+  "max_tilt_deg": 30.707024395908505,
+  "min_agl_m": 104.19503729277614,
+  "max_render_residual_m": 0.00011682510375976562,
+  "desert": {
+    "params": {
+      "size_m": 1000.0,
+      "dem_res": 0.5,
+      "tex_res": 0.25,
+      "map_res": 0.5,
+      "seed": 7,
+      "wind_deg": 20.0,
+      "dune_wavelength_m": 85.0,
+      "dune_height_m": 9.0,
+      "base_relief_m": 4.0,
+      "migration_m": 12.0,
+      "world_sun_az_deg": 135.0,
+      "world_sun_el_deg": 50.0,
+      "map_sun_az_deg": 250.0,
+      "map_sun_el_deg": 35.0,
+      "shrub_density_per_m2": 0.0033333333333333335,
+      "map_shrub_keep": 0.5,
+      "world_new_shrub_frac": 0.1,
+      "n_tracks": 6,
+      "map_dem_blur_m": 3.0,
+      "map_dem_noise_m": 0.4,
+      "map_dem_bias_m": 0.7
+    },
+    "counts": {
+      "shrubs_world": 1034,
+      "shrubs_map": 514,
+      "tracks_world": 6
+    },
+    "world_dem_range_m": [
+      -12.055932998657227,
+      17.254413604736328
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.6697474718093872,
+      "std": 1.6295722723007202,
+      "max_abs": 7.717360019683838
+    },
+    "anticheat_correlation": 0.4349170923233032
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 125.0,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 190.51879404200008
+}

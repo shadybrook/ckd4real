@@ -1,0 +1,351 @@
+{
+  "calibration_run": "drift",
+  "gate_config": {
+    "noise_floor_dn": 4.0,
+    "ncc_best_min": 0.2,
+    "ncc_margin_min": 0.15,
+    "agree_max_m": Infinity,
+    "consistency_m": 6.0,
+    "window_s": 10.0,
+    "min_support": 1
+  },
+  "v1_reproducible": {
+    "gps": true,
+    "drift": true,
+    "drift_hard": true,
+    "kelso_mixed_2020_gps": true,
+    "kelso_mixed_2020": true,
+    "kelso_mixed_2018": true,
+    "kelso_dunes_2020": true,
+    "kelso_dunes_2018": true
+  },
+  "table": {
+    "gps": {
+      "held_out": true,
+      "frames": 360,
+      "v1": {
+        "n": 261,
+        "median": 1.5457863727089869,
+        "p95": 3.3496489573061736,
+        "max": 5.27796872433088,
+        "over5": 1,
+        "over10": 0,
+        "rate": 0.725
+      },
+      "v2_stage1_only": {
+        "n": 250,
+        "median": 1.4582457798540522,
+        "p95": 3.1726418990814143,
+        "max": 4.445547443803081,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.6944444444444444,
+        "rejected_by_reason": {
+          "weak_peak": 86,
+          "not_distinct": 7,
+          "patch_outside_image": 17
+        }
+      },
+      "v2": {
+        "n": 248,
+        "median": 1.4673786473201316,
+        "p95": 3.17299700028755,
+        "max": 4.445547443803081,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.6888888888888889,
+        "rejected_by_reason": {
+          "no_odometry_support": 2,
+          "weak_peak": 86,
+          "not_distinct": 7,
+          "patch_outside_image": 17
+        }
+      }
+    },
+    "drift": {
+      "held_out": false,
+      "frames": 360,
+      "v1": {
+        "n": 254,
+        "median": 1.6760931190507886,
+        "p95": 3.999314956836174,
+        "max": 25.454236643986103,
+        "over5": 3,
+        "over10": 1,
+        "rate": 0.7055555555555556
+      },
+      "v2_stage1_only": {
+        "n": 234,
+        "median": 1.4217278732167613,
+        "p95": 3.432559137068164,
+        "max": 4.524877029921673,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.65,
+        "rejected_by_reason": {
+          "weak_peak": 103,
+          "not_distinct": 11,
+          "patch_outside_image": 12
+        }
+      },
+      "v2": {
+        "n": 233,
+        "median": 1.422838595658594,
+        "p95": 3.444443188970217,
+        "max": 4.524877029921673,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.6472222222222223,
+        "rejected_by_reason": {
+          "no_odometry_support": 1,
+          "weak_peak": 103,
+          "not_distinct": 11,
+          "patch_outside_image": 12
+        }
+      }
+    },
+    "drift_hard": {
+      "held_out": true,
+      "frames": 360,
+      "v1": {
+        "n": 16,
+        "median": 3.0249146460273266,
+        "p95": 6.699503205842978,
+        "max": 7.786432152767474,
+        "over5": 3,
+        "over10": 0,
+        "rate": 0.044444444444444446
+      },
+      "v2_stage1_only": {
+        "n": 2,
+        "median": 3.3009914818608106,
+        "p95": 3.8738019662779446,
+        "max": 3.937447575657626,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.005555555555555556,
+        "rejected_by_reason": {
+          "weak_peak": 343,
+          "patch_outside_image": 12,
+          "not_distinct": 3
+        }
+      },
+      "v2": {
+        "n": 1,
+        "median": 2.6645353880639946,
+        "p95": 2.6645353880639946,
+        "max": 2.6645353880639946,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.002777777777777778,
+        "rejected_by_reason": {
+          "weak_peak": 343,
+          "patch_outside_image": 12,
+          "not_distinct": 3,
+          "no_odometry_support": 1
+        }
+      }
+    },
+    "kelso_mixed_2020_gps": {
+      "held_out": true,
+      "frames": 360,
+      "v1": {
+        "n": 296,
+        "median": 1.5793537911755364,
+        "p95": 3.43851086913149,
+        "max": 5.501215358479771,
+        "over5": 3,
+        "over10": 0,
+        "rate": 0.8222222222222222
+      },
+      "v2_stage1_only": {
+        "n": 315,
+        "median": 1.5713647308236454,
+        "p95": 3.4393492065953946,
+        "max": 5.5180948747255245,
+        "over5": 3,
+        "over10": 0,
+        "rate": 0.875,
+        "rejected_by_reason": {
+          "weak_peak": 32,
+          "not_distinct": 13
+        }
+      },
+      "v2": {
+        "n": 314,
+        "median": 1.5749179076771376,
+        "p95": 3.44182265566097,
+        "max": 5.5180948747255245,
+        "over5": 3,
+        "over10": 0,
+        "rate": 0.8722222222222222,
+        "rejected_by_reason": {
+          "no_odometry_support": 1,
+          "weak_peak": 32,
+          "not_distinct": 13
+        }
+      }
+    },
+    "kelso_mixed_2020": {
+      "held_out": true,
+      "frames": 360,
+      "v1": {
+        "n": 289,
+        "median": 1.6149056774019988,
+        "p95": 3.4249588840384275,
+        "max": 5.302071539779146,
+        "over5": 3,
+        "over10": 0,
+        "rate": 0.8027777777777778
+      },
+      "v2_stage1_only": {
+        "n": 315,
+        "median": 1.6175810744590344,
+        "p95": 3.4677443817969396,
+        "max": 5.864832496160155,
+        "over5": 3,
+        "over10": 0,
+        "rate": 0.875,
+        "rejected_by_reason": {
+          "weak_peak": 34,
+          "not_distinct": 11
+        }
+      },
+      "v2": {
+        "n": 314,
+        "median": 1.6315684466243183,
+        "p95": 3.4717422393841444,
+        "max": 5.864832496160155,
+        "over5": 3,
+        "over10": 0,
+        "rate": 0.8722222222222222,
+        "rejected_by_reason": {
+          "no_odometry_support": 1,
+          "weak_peak": 34,
+          "not_distinct": 11
+        }
+      }
+    },
+    "kelso_mixed_2018": {
+      "held_out": true,
+      "frames": 360,
+      "v1": {
+        "n": 289,
+        "median": 3.644146917770115,
+        "p95": 6.076952455810513,
+        "max": 7.577497013934431,
+        "over5": 46,
+        "over10": 0,
+        "rate": 0.8027777777777778
+      },
+      "v2_stage1_only": {
+        "n": 313,
+        "median": 3.6937035984662545,
+        "p95": 6.187021304279234,
+        "max": 7.591901543986589,
+        "over5": 56,
+        "over10": 0,
+        "rate": 0.8694444444444445,
+        "rejected_by_reason": {
+          "weak_peak": 35,
+          "not_distinct": 12
+        }
+      },
+      "v2": {
+        "n": 312,
+        "median": 3.6714029701440625,
+        "p95": 6.187461178003883,
+        "max": 7.591901543986589,
+        "over5": 55,
+        "over10": 0,
+        "rate": 0.8666666666666667,
+        "rejected_by_reason": {
+          "no_odometry_support": 1,
+          "weak_peak": 35,
+          "not_distinct": 12
+        }
+      }
+    },
+    "kelso_dunes_2020": {
+      "held_out": true,
+      "frames": 360,
+      "v1": {
+        "n": 0,
+        "median": null,
+        "p95": null,
+        "max": null,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.0
+      },
+      "v2_stage1_only": {
+        "n": 14,
+        "median": 1.4543891491198524,
+        "p95": 3.88222772512775,
+        "max": 4.168126157775709,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.03888888888888889,
+        "rejected_by_reason": {
+          "weak_peak": 343,
+          "not_distinct": 3
+        }
+      },
+      "v2": {
+        "n": 13,
+        "median": 1.3435383742337736,
+        "p95": 3.7868222916881864,
+        "max": 4.168126157775709,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.03611111111111111,
+        "rejected_by_reason": {
+          "weak_peak": 343,
+          "no_odometry_support": 1,
+          "not_distinct": 3
+        }
+      }
+    },
+    "kelso_dunes_2018": {
+      "held_out": true,
+      "frames": 360,
+      "v1": {
+        "n": 0,
+        "median": null,
+        "p95": null,
+        "max": null,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.0
+      },
+      "v2_stage1_only": {
+        "n": 5,
+        "median": 2.0863976872552437,
+        "p95": 3.4176976822267773,
+        "max": 3.5798995056684477,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.013888888888888888,
+        "rejected_by_reason": {
+          "weak_peak": 349,
+          "not_distinct": 6
+        }
+      },
+      "v2": {
+        "n": 4,
+        "median": 2.42764403785767,
+        "p95": 3.458248138087195,
+        "max": 3.5798995056684477,
+        "over5": 0,
+        "over10": 0,
+        "rate": 0.011111111111111112,
+        "rejected_by_reason": {
+          "weak_peak": 349,
+          "not_distinct": 6,
+          "no_odometry_support": 1
+        }
+      }
+    }
+  },
+  "odometry_model": "scale +1 %, yaw drift 0.5 deg/min, 0.05 m per-frame noise (run_s0.py)"
+}

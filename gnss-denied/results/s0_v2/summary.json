@@ -1,0 +1,205 @@
+{
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "hfov_deg": 70.0
+  },
+  "noise": {
+    "baro_bias_m": 1.5,
+    "baro_sigma_m": 0.3,
+    "roll_pitch_sigma_deg": 0.5,
+    "yaw_sigma_deg": 2.0
+  },
+  "source_sha256": {
+    "frames.py": "0755e62645c6392f522b86b26e46cc4f348606ef2573fef27e8a9d258b62a25c",
+    "gates.py": "c9bd8cb15db5c0870ca2d8c58d124f098f74bd7b34f1287feac5688ffb6fcf40",
+    "match_ported.py": "d0e0266d53b2867c5e55c4d30cff345e906a668d68ad07a12de35f52a6d911b6",
+    "matcher_v2.py": "766b70c72041ad498f61694434a3ca63f945734913332b318cb9a3dbb70e0bb7",
+    "navfix.py": "6908f099630671f3ed54899f92c254589f0a73b37844183142ab37d32d6ad04e",
+    "real.py": "6c0b977b4f6295d22886ec61e10a931f6c5a7f8c3e2e4d80cfe85d3020bffb80",
+    "render.py": "061110233824a142640a20310d85ba3f1e3eebe6c72154d2e0d456481e213e28",
+    "run_s0.py": "c8304d7ac0099464f8ff4afea6580cbc0cf86c8f4983352535a6911f089265c2",
+    "test_s0.py": "a8bed8c2ee1b66ea55b474fbb035c3b7dbbef6039bf8af9b3984ca0263a8f495",
+    "trajectory.py": "598007573f91aa707b0efa6964396c8be4d58376072c3e40b017d02cff7c0a15",
+    "world.py": "67bda8d99b273dc1cbf3598153ed87bd395b56a263e505659a50b1d33da51d85"
+  },
+  "matcher_source": "visual-slam-gnss-denied corridor_benchmark/localize.py @ b792c23, copied unchanged",
+  "scenarios": {
+    "gps": {
+      "frames": 360,
+      "acceptance_rate": 0.725,
+      "accepted_error_m": {
+        "median": 1.5457863727089869,
+        "p95": 3.3496489573061736,
+        "max": 5.27796872433088
+      },
+      "false_fix_rate_over_5m": 0.0038314176245210726,
+      "false_fix_rate_over_10m": 0.0,
+      "prior_error_m": {
+        "median": 2.3290722990834913,
+        "max": 7.451311474654395
+      },
+      "rejected_by_reason": {
+        "low_correlation": 82,
+        "patch_outside_image": 17
+      },
+      "min_agl_m": 103.50869886809352,
+      "max_tilt_deg": 30.707024395908505,
+      "anticheat_correlation": 0.9379924535751343
+    },
+    "drift": {
+      "frames": 360,
+      "acceptance_rate": 0.7055555555555556,
+      "accepted_error_m": {
+        "median": 1.6760931190507886,
+        "p95": 3.999314956836174,
+        "max": 25.454236643986103
+      },
+      "false_fix_rate_over_5m": 0.011811023622047244,
+      "false_fix_rate_over_10m": 0.003937007874015748,
+      "prior_error_m": {
+        "median": 21.05508902180192,
+        "max": 36.3421040134111
+      },
+      "rejected_by_reason": {
+        "low_correlation": 94,
+        "patch_outside_image": 12
+      },
+      "min_agl_m": 103.50869886809352,
+      "max_tilt_deg": 30.707024395908505,
+      "anticheat_correlation": 0.9379924535751343
+    },
+    "drift_hard": {
+      "frames": 360,
+      "acceptance_rate": 0.044444444444444446,
+      "accepted_error_m": {
+        "median": 3.0249146460273266,
+        "p95": 6.699503205842978,
+        "max": 7.786432152767474
+      },
+      "false_fix_rate_over_5m": 0.1875,
+      "false_fix_rate_over_10m": 0.0,
+      "prior_error_m": {
+        "median": 21.05508902180192,
+        "max": 36.3421040134111
+      },
+      "rejected_by_reason": {
+        "low_correlation": 332,
+        "patch_outside_image": 12
+      },
+      "min_agl_m": 104.19503729277614,
+      "max_tilt_deg": 30.707024395908505,
+      "anticheat_correlation": 0.4349170923233032
+    },
+    "kelso_mixed_2020_gps": {
+      "frames": 360,
+      "acceptance_rate": 0.8222222222222222,
+      "accepted_error_m": {
+        "median": 1.5793537911755364,
+        "p95": 3.43851086913149,
+        "max": 5.501215358479771
+      },
+      "false_fix_rate_over_5m": 0.010135135135135136,
+      "false_fix_rate_over_10m": 0.0,
+      "prior_error_m": {
+        "median": 2.3290722990834913,
+        "max": 7.451311474654395
+      },
+      "rejected_by_reason": {
+        "low_texture": 15,
+        "low_correlation": 49
+      },
+      "min_agl_m": 109.85251878198528,
+      "max_tilt_deg": 30.707024395908505,
+      "anticheat_correlation": 0.8877579569816589
+    },
+    "kelso_mixed_2020": {
+      "frames": 360,
+      "acceptance_rate": 0.8027777777777778,
+      "accepted_error_m": {
+        "median": 1.6149056774019988,
+        "p95": 3.4249588840384275,
+        "max": 5.302071539779146
+      },
+      "false_fix_rate_over_5m": 0.010380622837370242,
+      "false_fix_rate_over_10m": 0.0,
+      "prior_error_m": {
+        "median": 21.05508902180192,
+        "max": 36.3421040134111
+      },
+      "rejected_by_reason": {
+        "low_texture": 14,
+        "low_correlation": 57
+      },
+      "min_agl_m": 109.85251878198528,
+      "max_tilt_deg": 30.707024395908505,
+      "anticheat_correlation": 0.8877579569816589
+    },
+    "kelso_mixed_2018": {
+      "frames": 360,
+      "acceptance_rate": 0.8027777777777778,
+      "accepted_error_m": {
+        "median": 3.644146917770115,
+        "p95": 6.076952455810513,
+        "max": 7.577497013934431
+      },
+      "false_fix_rate_over_5m": 0.15916955017301038,
+      "false_fix_rate_over_10m": 0.0,
+      "prior_error_m": {
+        "median": 21.05508902180192,
+        "max": 36.3421040134111
+      },
+      "rejected_by_reason": {
+        "low_texture": 14,
+        "low_correlation": 57
+      },
+      "min_agl_m": 109.85251878198528,
+      "max_tilt_deg": 30.707024395908505,
+      "anticheat_correlation": 0.3437334895133972
+    },
+    "kelso_dunes_2020": {
+      "frames": 360,
+      "acceptance_rate": 0.0,
+      "accepted_error_m": {
+        "median": NaN,
+        "p95": NaN,
+        "max": NaN
+      },
+      "false_fix_rate_over_5m": null,
+      "false_fix_rate_over_10m": null,
+      "prior_error_m": {
+        "median": 21.05508902180192,
+        "max": 36.3421040134111
+      },
+      "rejected_by_reason": {
+        "low_texture": 358,
+        "low_correlation": 2
+      },
+      "min_agl_m": 121.50158016297439,
+      "max_tilt_deg": 30.707024395908505,
+      "anticheat_correlation": 0.6488080024719238
+    },
+    "kelso_dunes_2018": {
+      "frames": 360,
+      "acceptance_rate": 0.0,
+      "accepted_error_m": {
+        "median": NaN,
+        "p95": NaN,
+        "max": NaN
+      },
+      "false_fix_rate_over_5m": null,
+      "false_fix_rate_over_10m": null,
+      "prior_error_m": {
+        "median": 21.05508902180192,
+        "max": 36.3421040134111
+      },
+      "rejected_by_reason": {
+        "low_texture": 358,
+        "low_correlation": 2
+      },
+      "min_agl_m": 121.50158016297439,
+      "max_tilt_deg": 30.707024395908505,
+      "anticheat_correlation": 0.11222417652606964
+    }
+  }
+}
