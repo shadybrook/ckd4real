@@ -12,14 +12,15 @@ from frames import Camera
 from world import Layer
 
 
-_DEM_RANGE = {}
-
-
 def _dem_range(dem: Layer):
-    key = id(dem)
-    if key not in _DEM_RANGE:
-        _DEM_RANGE[key] = (float(dem.data.min()) - 0.5, float(dem.data.max()) + 0.5)
-    return _DEM_RANGE[key]
+    """Height range of a DEM, cached on the Layer itself. (It used to be cached by id(dem); Python
+    reuses ids once an object is freed, so a process that loads one site after another could get
+    the previous site's range. Found by the gauntlet, 2026-12-21.)"""
+    r = getattr(dem, "_zrange", None)
+    if r is None or r[2] is not dem.data:
+        r = (float(dem.data.min()) - 0.5, float(dem.data.max()) + 0.5, dem.data)
+        dem._zrange = r
+    return r[0], r[1]
 
 
 def raycast(dem: Layer, c_w: np.ndarray, d_w: np.ndarray, step_m: float = None, bisections: int = 20):

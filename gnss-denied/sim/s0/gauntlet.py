@@ -57,6 +57,8 @@ def task(args):
         out_dir.mkdir(parents=True, exist_ok=True)
         rows, tf = run_s0.run(name, s, loop, Camera(), rate, out_dir, seed=seed, step_m=run_s0.REAL_RAY_STEP_M)
         met = run_s0.metrics(rows, tf)
+        if met["max_render_residual_m"] > 0.01:      # every pixel must land on the terrain (test_s0 bound)
+            raise RuntimeError(f"render residual {met['max_render_residual_m']:.3f} m > 1 cm: render is wrong")
         met.update(site=site, terrain=s.manifest["terrain"], split=s.manifest["split"], loop_index=k, seed=seed,
                    prior_drift=prior, desert=s.summary(),
                    loop=dict(length_m=loop.length_m, period_s=loop.period_s, params=asdict(loop.p)),
