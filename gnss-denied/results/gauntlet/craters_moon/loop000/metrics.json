@@ -1,0 +1,105 @@
+{
+  "frames": 360,
+  "accepted": 87,
+  "acceptance_rate": 0.24166666666666667,
+  "accepted_error_m": {
+    "median": 2.601264210793565,
+    "p95": 6.009957640431785,
+    "max": 8.868702859324868
+  },
+  "false_fix_rate_over_5m": 0.13793103448275862,
+  "false_fix_rate_over_10m": 0.0,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_correlation": 273
+  },
+  "fix_time_s": {
+    "median": 0.026888318499686648,
+    "max": 0.07310595299986744
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 107.44972335736406,
+  "max_render_residual_m": 0.0008544921875,
+  "site": "craters_moon",
+  "terrain": "desert",
+  "split": "test",
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "craters_moon",
+      "terrain": "desert",
+      "split": "test",
+      "world": "id_m_4311336_se_12_030_20250923",
+      "map": "id_m_4311336_se_12_060_20230725_20231031",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      1742.97607421875,
+      1777.7392578125
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.6998253464698792,
+      "std": 0.5430078506469727,
+      "max_abs": 4.782470703125
+    },
+    "anticheat_correlation": 0.36010515689849854
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 1877.7392578125,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 161.50811487199962
+}

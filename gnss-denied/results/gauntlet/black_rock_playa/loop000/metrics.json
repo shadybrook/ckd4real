@@ -1,0 +1,106 @@
+{
+  "frames": 360,
+  "accepted": 0,
+  "acceptance_rate": 0.0,
+  "accepted_error_m": {
+    "median": NaN,
+    "p95": NaN,
+    "max": NaN
+  },
+  "false_fix_rate_over_5m": null,
+  "false_fix_rate_over_10m": null,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "patch_outside_image": 155,
+    "low_texture": 205
+  },
+  "fix_time_s": {
+    "median": 0.012256101000048147,
+    "max": 0.06323594500008767
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 95.20448751970798,
+  "max_render_residual_m": 0.0001220703125,
+  "site": "black_rock_playa",
+  "terrain": "playa",
+  "split": "dev",
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "black_rock_playa",
+      "terrain": "playa",
+      "split": "dev",
+      "world": "nv_m_4011916_nw_11_060_20240622",
+      "map": "nv_m_4011916_nw_11_060_20220614",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      1190.3597412109375,
+      1190.9722900390625
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.699981689453125,
+      "std": 0.4000343084335327,
+      "max_abs": 1.8671875
+    },
+    "anticheat_correlation": -0.22919274866580963
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 1290.9722900390625,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 68.29297088600015
+}

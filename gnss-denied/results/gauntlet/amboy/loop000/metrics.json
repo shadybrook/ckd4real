@@ -1,0 +1,106 @@
+{
+  "frames": 360,
+  "accepted": 336,
+  "acceptance_rate": 0.9333333333333333,
+  "accepted_error_m": {
+    "median": 1.7428276419905262,
+    "p95": 3.7169784322755333,
+    "max": 6.148001238310742
+  },
+  "false_fix_rate_over_5m": 0.01488095238095238,
+  "false_fix_rate_over_10m": 0.0,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_correlation": 17,
+    "patch_outside_image": 7
+  },
+  "fix_time_s": {
+    "median": 0.018072056999926644,
+    "max": 0.05627780899976642
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 102.36038722568253,
+  "max_render_residual_m": 0.0005950927734375,
+  "site": "amboy",
+  "terrain": "desert",
+  "split": "dev",
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "amboy",
+      "terrain": "desert",
+      "split": "dev",
+      "world": "ca_m_3411526_se_11_060_20240517",
+      "map": "ca_m_3411526_se_11_060_20220428",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      194.2705535888672,
+      227.82872009277344
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.6999867558479309,
+      "std": 0.4438742697238922,
+      "max_abs": 3.757293701171875
+    },
+    "anticheat_correlation": 0.8987427949905396
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 327.82872009277344,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 141.7145255349999
+}

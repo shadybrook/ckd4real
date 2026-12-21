@@ -269,3 +269,58 @@ Injected confident wrong fixes (10–60 m, same method as the batch, plus a 10 s
   (PL < 10 m needs sigma < 0.67 m). At the locked 15 m it is 99.8–100% on frequent-fix terrain.
   The larger limit also widens the window for hazardous output once a wrong match is in: injected
   HMI on sparse terrain rose from 897 to 4,431 frames. Closing that is step 2's job, not the limit's.
+
+## Step 2: the gauntlet (25 sites, locked scorer)
+
+`data/fetch_sites.py` fetches 1 km windows over 25 US sites in 9 terrain classes. Each site has the
+newest NAIP image as the world, a flight 2–3 years older as the onboard map (0.3–0.6 m, resampled to
+0.6 m), and 3DEP elevation. Every site was checked by eye. Five labels were corrected, and dev/test
+were balanced per class, before any result existed (12 dev, 13 test). `gauntlet.py` flies 6 loops per
+site, 150 in all, with the batch's loop seeds at highest terrain + 100 m. `nav_system.py` is the system
+under test and the only thing an improvement may change. `evaluate_gauntlet.py` (scorer) and
+`compare_gauntlet.py` (promotion rule) are locked by SHA-256 in `results/gauntlet/SCORER_LOCK.json`,
+together with every site's image checksums. `test_lock.py` fails if anything drifts. The scorer
+hides truth from the system and scores every output at the 15 m alert limit, natural and with injected
+confident wrong fixes.
+
+**Promotion rule (locked):** on dev, natural HMI stays 0, injected HMI does not increase, and mean
+per-class availability rises by more than 0.5 points. Test is reported, never optimised on.
+
+**Bug found and fixed on the way.** `render.py` cached each DEM's height range by `id()`. Python reuses
+ids after an object is freed, so a process that loads site after site could ray-cast with the previous
+site's range. The first gauntlet run had 57 crashed and 11 silently corrupted loops (render residuals of
+164–1601 m). They were all discarded and the whole gauntlet re-flown. Every earlier result (`s0`, `s0_v2`,
+`s0_batch`: 176 runs) has render residual under 1 cm, so none was affected. `test_render_cache.py` fails
+on the old code, and `gauntlet.py` now rejects any loop with a residual over 1 cm (max this run: 5 mm).
+
+**Baseline `v2+kf` (frozen s0_v2 gates + step 1 filter):** full table in `results/gauntlet/score_v2_kf.md`.
+
+| Split | Outputs | Natural HMI | Natural MI | Injected HMI single / stuck 10 s | Mean class availability |
+|---|---|---|---|---|---|
+| dev (12 sites) | 24,924 | **0** | 0 | 0 / 2,530 | 35.8% |
+| test (13 sites) | 27,001 | **0** | 130 | 3 / 1,875 | 48.8% |
+
+| Availability | Sites |
+|---|---|
+| > 95% | `amboy`, `kelso_mixed`, `west_texas`, `monument_valley`, `nebraska_sandhills` |
+| 50–95% | `idaho_conifer` 87%, `gila_bend` 83%, `west_virginia` 77%, `rocky_mountain` 75%, `craters_moon` 67%, `garden_city` 66%, `outer_banks` 66%, `white_sands` 54% |
+| < 20% | `minnesota_lakes` 18%, `kelso_dunes` 6%, `badlands` 5%, `chandler` 4%, `central_valley` 1%, `ozarks` 1%, `wichita`, `champaign`, `mississippi_delta`, both playas, open water: 0% |
+
+What it shows:
+- **Never confidently wrong on real terrain**: 0 hazardous outputs in 51,925, on all 25 sites. The
+  scorer's "≤1.2e-4" bound treats outputs as independent, and at 2 Hz with filter memory they are not.
+  The honest independent sample is closer to the 150 loops, so **this does not yet demonstrate the 1e-4
+  S1 limit**. It needs far more flight time, which is what the gauntlet is for.
+- **`west_virginia` has 130 misleading outputs** (error above PL, though no hazardous ones): while
+  available, errors are 7 m median and 13 m max. The world is autumn and the map summer, over 320 m of relief, so the PL is too
+  optimistic there. It is the first real integrity warning, and the next filter change must fix it.
+- **The biggest availability loss is geometry, not terrain.** At flat sites 35–48% of frames are
+  `patch_outside_image`: at 100 m above ground and up to 30 deg tilt, the 80 m ground patch does not fit
+  in the camera view. Altitude, patch size or patch placement is a design choice; it needs the gauntlet
+  re-flown, since it changes the matcher's inputs.
+- **Terrain limits, the honest "no":** featureless playas and open water (0%, as intended); farmland whose
+  fields are bigger than the patch (repeating, `not_distinct`) or changed crop and flooding between years
+  (`mississippi_delta`); forest whose canopy changed (`ozarks` 89% `weak_peak`); a city where trees and
+  building lean differ between years (`wichita`); moving dunes.
+- Injected stuck wrong matches still get through wherever fixes are sparse (step 1's known limit), and
+  white sands let 3 single wrong frames through.
