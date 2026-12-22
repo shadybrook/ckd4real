@@ -1,0 +1,237 @@
+{
+  "site": "mississippi_delta",
+  "map_item": "ms_m_3309057_sw_15_060_20230814_20240104",
+  "status": "uncertified (NAIP spec)",
+  "map_bias_bound_m": 6.0,
+  "pairs": [
+    {
+      "item": "ms_m_3309057_sw_15_030_20211129",
+      "date": "2021-11-29",
+      "gsd": 0.3,
+      "file": "archive_2021-11-29.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/689200.2,3656085.0,690199.8,3657084.6/1666x1666.png?collection=naip&item=ms_m_3309057_sw_15_030_20211129&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "sha256": "1fa6f80d2b168280fc5c0844ac621226239d1c25e19e8217a568fad67737cce9",
+      "tiles_counted": 0,
+      "counted": false,
+      "tiles": [
+        {
+          "east_m": 13.080833233186093,
+          "north_m": 33.019397955880585,
+          "response": -0.001143327997218107,
+          "counted": false
+        },
+        {
+          "east_m": -0.6996801513328307,
+          "north_m": -0.12827491160466023,
+          "response": 0.04153543526743665,
+          "counted": false
+        },
+        {
+          "east_m": -29.0722058330702,
+          "north_m": 2.3499236223048454,
+          "response": 0.007982987660112368,
+          "counted": false
+        },
+        {
+          "east_m": -45.40896048022207,
+          "north_m": -14.19452584416935,
+          "response": 0.011523302935769038,
+          "counted": false
+        },
+        {
+          "east_m": 61.01517395480234,
+          "north_m": -57.39355871783202,
+          "response": 0.00016114863839169097,
+          "counted": false
+        },
+        {
+          "east_m": -13.240457636276512,
+          "north_m": 6.506815008208565,
+          "response": 0.017107262941708452,
+          "counted": false
+        },
+        {
+          "east_m": -9.857068262145662,
+          "north_m": 8.242844224403365,
+          "response": 0.045208995929307244,
+          "counted": false
+        },
+        {
+          "east_m": -4.44274934592832,
+          "north_m": -1.394782946081773,
+          "response": 0.026389155572660992,
+          "counted": false
+        },
+        {
+          "east_m": -57.99076259160776,
+          "north_m": 26.149533648730596,
+          "response": 0.0009931402360133837,
+          "counted": false
+        },
+        {
+          "east_m": -29.288358865052498,
+          "north_m": 16.102664402877046,
+          "response": 0.005289333449633196,
+          "counted": false
+        },
+        {
+          "east_m": 16.289878550393944,
+          "north_m": -15.05577678942866,
+          "response": -0.003841842929685721,
+          "counted": false
+        },
+        {
+          "east_m": 18.787702279802943,
+          "north_m": 9.64669840623094,
+          "response": 0.00029337594211510345,
+          "counted": false
+        },
+        {
+          "east_m": -0.42328470047322636,
+          "north_m": -2.376365510837303,
+          "response": 0.009440684024198556,
+          "counted": false
+        },
+        {
+          "east_m": -0.23983279787125297,
+          "north_m": 0.9434193508719658,
+          "response": 0.030031617490679476,
+          "counted": false
+        },
+        {
+          "east_m": 0.1607548761865189,
+          "north_m": 0.46665640445476125,
+          "response": 0.06685792925590023,
+          "counted": false
+        },
+        {
+          "east_m": 22.217233076770857,
+          "north_m": -63.21042592118115,
+          "response": 0.038693952380547965,
+          "counted": false
+        }
+      ]
+    },
+    {
+      "item": "ms_m_3309057_sw_15_060_20200616",
+      "date": "2020-06-16",
+      "gsd": 0.6,
+      "file": "archive_2020-06-16.png",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/689200.2,3656085.0,690199.8,3657084.6/1666x1666.png?collection=naip&item=ms_m_3309057_sw_15_060_20200616&assets=image&asset_bidx=image%7C1%2C2%2C3&coord_crs=epsg:26915&dst_crs=epsg:26915&resampling=bilinear",
+      "sha256": "8c6c3fe84d1a99a6e8e3756f50ade9b4f0b35c5764f52b8160e5d13332ba9fb2",
+      "tiles_counted": 0,
+      "counted": false,
+      "tiles": [
+        {
+          "east_m": -24.458852518575473,
+          "north_m": -4.503216282601664,
+          "response": 0.04335314319539299,
+          "counted": false
+        },
+        {
+          "east_m": -7.752972622794175,
+          "north_m": -0.7617123922350231,
+          "response": -0.01580107543203566,
+          "counted": false
+        },
+        {
+          "east_m": -0.506760297168779,
+          "north_m": 29.334632660409383,
+          "response": -0.014252418026185003,
+          "counted": false
+        },
+        {
+          "east_m": -17.124749501392067,
+          "north_m": -39.97291908773248,
+          "response": 0.02388247189371347,
+          "counted": false
+        },
+        {
+          "east_m": 42.54600999330228,
+          "north_m": 5.922324832211324,
+          "response": 0.011086174878400376,
+          "counted": false
+        },
+        {
+          "east_m": -6.2682486026437285,
+          "north_m": -23.865416906173493,
+          "response": 0.03260878844516268,
+          "counted": false
+        },
+        {
+          "east_m": 41.27352183509542,
+          "north_m": 33.61347190299788,
+          "response": 0.02450519669366635,
+          "counted": false
+        },
+        {
+          "east_m": 3.6575686585139406,
+          "north_m": 21.024195240978347,
+          "response": 0.025983294341789843,
+          "counted": false
+        },
+        {
+          "east_m": 5.102356645103413,
+          "north_m": 7.373735437148889,
+          "response": 0.03233534988879504,
+          "counted": false
+        },
+        {
+          "east_m": -28.063804903980586,
+          "north_m": 39.16707277804369,
+          "response": 0.024822632389958178,
+          "counted": false
+        },
+        {
+          "east_m": 39.33172223511571,
+          "north_m": -5.983568179786585,
+          "response": 0.022012253520583582,
+          "counted": false
+        },
+        {
+          "east_m": 39.7981703451207,
+          "north_m": 20.222244323936312,
+          "response": 0.05318759230511015,
+          "counted": false
+        },
+        {
+          "east_m": 26.827117467646296,
+          "north_m": 13.366324246729897,
+          "response": 0.024832978987726493,
+          "counted": false
+        },
+        {
+          "east_m": 32.18914813857658,
+          "north_m": 23.379144256113165,
+          "response": 0.019074780112758424,
+          "counted": false
+        },
+        {
+          "east_m": 0.2929239431931592,
+          "north_m": 5.33347195336853,
+          "response": 0.05099360099054658,
+          "counted": false
+        },
+        {
+          "east_m": 15.51594388909312,
+          "north_m": 17.636679234224022,
+          "response": 0.024066917526705603,
+          "counted": false
+        }
+      ]
+    }
+  ],
+  "method": {
+    "tile_px": 416,
+    "grid": 4,
+    "min_response": 0.15,
+    "max_shift_m": 15.0,
+    "min_tiles": 6,
+    "floor_m": 2.0,
+    "factor": 1.5,
+    "margin_m": 1.0,
+    "spec_m": 6.0
+  },
+  "world_image_read": false,
+  "made_utc": "2026-12-22T12:25:52Z"
+}

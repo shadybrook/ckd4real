@@ -380,3 +380,48 @@ over baseline PROMOTE (+1.8). Decided on dev alone; test was not used.
 Dev 37.6% / test 50.2% mean class availability, 0 natural HMI, 1 natural MI (test, `west_virginia`). The
 previous system is kept as `nav_system_v2kf.py`. Rescoring the renamed champion reproduces its score
 file exactly.
+
+## Round 2: map certification (`data/certify_maps.py`, `certificate.json` per site)
+
+No gate or filter can see a constant map offset, so the PL's map term was NAIP's blanket 6 m spec, and
+`west_virginia`'s map is 7 m off. Certification bounds each map from **archive imagery only**: up to two
+other NAIP flights of the window, older than the mission (the world image is never read). Each map is
+cut into 16 tiles of 250 m and phase-correlated against each archive year (contrast normalised). A tile
+counts if response ≥ 0.15 and shift < 15 m, a pair counts with ≥ 6 tiles, and the pair offset is the
+median tile shift. Certified: `bound = max(2, 1.5 x largest pair offset + 1)` m. Otherwise: 6 m spec.
+These constants were fixed before any certified result was scored. A known 3.0 / 1.8 m synthetic shift is
+recovered exactly.
+
+| Result | Sites |
+|---|---|
+| **Flagged** (map disagrees with archive by > 5 m) | `west_virginia` 9.2 / 8.3 m → bound 14.8 m; `ozarks` 9.5 / 7.4 m → 15.3 m; `minnesota_lakes` 5.4 m → 9.0 m |
+| Known offset confirmed | `kelso_mixed` vs 2018: 3.3 m (S0 measured 3.5 m) → 6.0 m |
+| Certified tight (2.0–2.9 m) | 16 sites. **Weak:** `kelso_dunes`, `idaho_conifer`, `wichita` rest on a single counted pair |
+| Uncertified (no registrable texture) | both playas, open water, `champaign`, `mississippi_delta` → 6 m |
+
+`west_virginia`'s bad map is found from the archive alone, before flight.
+
+Scorer change (re-locked, `673733516d5c`): a system whose `navigate()` takes `map_info` receives the
+site's certificate, and certificates are in the lock. Both earlier systems rescore **identically** under
+the new scorer.
+
+| System | Dev avail. | Test avail. | Natural HMI / MI | Injected stuck HMI dev / test | Rule |
+|---|---|---|---|---|---|
+| champion `v2+kf+adaptR` | 37.6% | 50.2% | 0 / 1 | 1,785 / 1,308 | — |
+| `mapcert`: PL uses the certificate (tighter or wider) | 39.6% | 47.8% | 0 / 0 | 2,078 / 1,366 | **REJECT** (injected HMI up) |
+| `mapcert-widen`: certificate only widens beyond 6 m | 37.5% | 45.2% | 0 / **0** | **1,619 / 1,185** | **PROMOTE** (safety fix, −0.04) |
+
+- **Tightening is not safe yet.** A smaller PL also makes any wrong fix that slips in on sparse terrain
+  (step 1's open hole) hazardous sooner: `white_sands` let 13 single wrong frames through instead of 2.
+  The availability it offers (`idaho_conifer` 76→92%, `rocky_mountain` 70→79%) is worth taking once that
+  hole is closed.
+- **Widening is the promoted use** (chosen after `mapcert` was rejected; labelled as such). It removes the
+  last misleading output, and `west_virginia` goes to 0% available: a map certified only to ±14.8 m
+  cannot support a 15 m alert limit, so the system refuses to say "healthy" there. Most of the test
+  drop (50.2→45.2%) is that refusal.
+- Next for maps: correct a flagged map instead of only distrusting it, by shifting it to the consensus of
+  the archive years. That turns `west_virginia`'s refusal back into availability without hiding the
+  offset.
+
+**Champion now:** `nav_system.py` = `v2+kf+adaptR+mapcert-widen`: 0 hazardous and 0 misleading outputs in
+51,925, dev 37.5% / test 45.2%. Previous champions kept as `nav_system_v3adaptR.py` and `nav_system_v2kf.py`.

@@ -8,3 +8,4 @@ data/kelso/*
 # Gauntlet sites: re-fetch with data/fetch_sites.py; checksums in each manifest
 data/sites/*/*
 !data/sites/*/manifest.json
+!data/sites/*/certificate.json

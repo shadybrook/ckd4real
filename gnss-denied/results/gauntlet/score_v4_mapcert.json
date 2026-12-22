@@ -1,0 +1,1114 @@
+{
+  "system": {
+    "name": "v2+kf+adaptR+mapcert",
+    "gates": {
+      "noise_floor_dn": 4.0,
+      "ncc_best_min": 0.2,
+      "ncc_margin_min": 0.15,
+      "agree_max_m": Infinity,
+      "consistency_m": 6.0,
+      "window_s": 10.0,
+      "min_support": 1
+    },
+    "filter": {
+      "sigma_fix_m": 1.5,
+      "odo_step_sigma_m": 0.05,
+      "odo_rel_sigma": 0.01,
+      "theta0_sigma_deg": 2.0,
+      "theta_rw_deg_per_sqrt_s": 0.2,
+      "scale0_sigma": 0.03,
+      "scale_rw_per_sqrt_s": 0.001,
+      "chi2_gate": 13.82,
+      "acquire_sigma_m": 5.0,
+      "support_window_s": 10.0,
+      "support_consistency_m": 6.0,
+      "pl_k": 6.0,
+      "map_bias_bound_m": 6.0,
+      "adapt_window": 20,
+      "sigma_fix_max_m": 5.0
+    },
+    "map_term": "certificate"
+  },
+  "scorer_sha256": "673733516d5c44b677db426ed4404252a1c7525830fef571e667bb344228c77c",
+  "alert_m": 15.0,
+  "sites": {
+    "amboy": {
+      "terrain": "desert",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.9966297544535387,
+        "err_available_m": {
+          "median": 0.7267953069592485,
+          "p95": 1.578264643320857,
+          "max": 2.3592724659440547
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9966297544535387,
+          "err_available_m": {
+            "median": 0.7343829977917652,
+            "p95": 1.5857981981277394,
+            "max": 2.2753311420686684
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9951853635050554,
+          "err_available_m": {
+            "median": 0.80848065508944,
+            "p95": 1.8218462819294035,
+            "max": 3.670806542433523
+          }
+        }
+      }
+    },
+    "badlands": {
+      "terrain": "rugged",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.06740491092922485,
+        "err_available_m": {
+          "median": 1.8909490818258687,
+          "p95": 3.527279369693604,
+          "max": 4.8085722570146645
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.06740491092922485,
+          "err_available_m": {
+            "median": 1.8909490818258687,
+            "p95": 3.527279369693604,
+            "max": 4.8085722570146645
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 312,
+          "mi": 802,
+          "availability": 0.24025036109773712,
+          "err_available_m": {
+            "median": 24.341087176297627,
+            "p95": 56.73646648521835,
+            "max": 58.929698402358326
+          }
+        }
+      }
+    },
+    "black_rock_playa": {
+      "terrain": "playa",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.0,
+        "err_available_m": null
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.0,
+          "err_available_m": null
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 399,
+          "mi": 862,
+          "availability": 0.19884448724121329,
+          "err_available_m": {
+            "median": 24.98137248399928,
+            "p95": 56.291000358560446,
+            "max": 57.48488878028412
+          }
+        }
+      }
+    },
+    "bonneville": {
+      "terrain": "playa",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.0,
+        "err_available_m": null
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.0,
+          "err_available_m": null
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 209,
+          "mi": 884,
+          "availability": 0.11940298507462686,
+          "err_available_m": {
+            "median": 29.550382055199798,
+            "p95": 44.87031521082197,
+            "max": 55.41834600580202
+          }
+        }
+      }
+    },
+    "central_valley": {
+      "terrain": "farmland",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.10544053923928744,
+        "err_available_m": {
+          "median": 0.8208643018757857,
+          "p95": 2.2508985274029123,
+          "max": 3.1332996858309343
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.10207029369282619,
+          "err_available_m": {
+            "median": 0.8143060104488044,
+            "p95": 2.2604965882438974,
+            "max": 3.1332996858309343
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 323,
+          "mi": 880,
+          "availability": 0.2195474241694752,
+          "err_available_m": {
+            "median": 24.48512482315028,
+            "p95": 45.36955564538597,
+            "max": 46.853270085188505
+          }
+        }
+      }
+    },
+    "champaign": {
+      "terrain": "farmland",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.0,
+        "err_available_m": null
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.0,
+          "err_available_m": null
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 274,
+          "mi": 822,
+          "availability": 0.14347616754935003,
+          "err_available_m": {
+            "median": 28.472764521563654,
+            "p95": 40.398720352038666,
+            "max": 42.21086146415102
+          }
+        }
+      }
+    },
+    "chandler": {
+      "terrain": "farmland",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.06836783822821377,
+        "err_available_m": {
+          "median": 1.4437432141095423,
+          "p95": 2.433081828549264,
+          "max": 2.6636560474283013
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.06836783822821377,
+          "err_available_m": {
+            "median": 1.4294993168078192,
+            "p95": 2.45744696247979,
+            "max": 2.7201903546526043
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 393,
+          "mi": 1022,
+          "availability": 0.22388059701492538,
+          "err_available_m": {
+            "median": 30.94209020177325,
+            "p95": 58.88933793148469,
+            "max": 60.85470904490068
+          }
+        }
+      }
+    },
+    "craters_moon": {
+      "terrain": "desert",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.778526721232547,
+        "err_available_m": {
+          "median": 1.0298846686538674,
+          "p95": 3.3460291117776317,
+          "max": 4.460446253712064
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 10,
+          "availability": 0.7732306210881078,
+          "err_available_m": {
+            "median": 1.0360581620768525,
+            "p95": 3.5109546424795384,
+            "max": 12.750735018265466
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 25,
+          "mi": 81,
+          "availability": 0.6263842079922965,
+          "err_available_m": {
+            "median": 0.9566249750785943,
+            "p95": 3.5143770474871383,
+            "max": 60.68373894595855
+          }
+        }
+      }
+    },
+    "garden_city": {
+      "terrain": "built",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.882522869523351,
+        "err_available_m": {
+          "median": 0.6479630376493102,
+          "p95": 1.6042035902085419,
+          "max": 2.6945349689618583
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.8820414058738565,
+          "err_available_m": {
+            "median": 0.6484003288898161,
+            "p95": 1.6113228041455117,
+            "max": 2.6945349689618583
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.8517091959557054,
+          "err_available_m": {
+            "median": 0.7483907394119202,
+            "p95": 1.7867024863489056,
+            "max": 3.2177832551563643
+          }
+        }
+      }
+    },
+    "gila_bend": {
+      "terrain": "desert",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.9841116995666828,
+        "err_available_m": {
+          "median": 0.6091052423134817,
+          "p95": 1.3095278156303463,
+          "max": 2.100901859580904
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9841116995666828,
+          "err_available_m": {
+            "median": 0.6084228771463016,
+            "p95": 1.318752538897162,
+            "max": 2.100901859580904
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9783341357727492,
+          "err_available_m": {
+            "median": 0.6521916332237376,
+            "p95": 1.468329317946214,
+            "max": 2.730632737224121
+          }
+        }
+      }
+    },
+    "idaho_conifer": {
+      "terrain": "forest",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.9176697159364468,
+        "err_available_m": {
+          "median": 2.2526399591896267,
+          "p95": 4.71676844131049,
+          "max": 6.3648119443447495
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9181511795859413,
+          "err_available_m": {
+            "median": 2.2648925532030186,
+            "p95": 4.718624397029006,
+            "max": 6.308340991130827
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.7905633124699085,
+          "err_available_m": {
+            "median": 2.0995299646828123,
+            "p95": 5.658372240968527,
+            "max": 8.825478860348122
+          }
+        }
+      }
+    },
+    "kelso_dunes": {
+      "terrain": "dunes",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.07703418391911411,
+        "err_available_m": {
+          "median": 1.5849166837604265,
+          "p95": 3.062346492884984,
+          "max": 3.7770784605176346
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.07414540202214732,
+          "err_available_m": {
+            "median": 1.5381567935584621,
+            "p95": 3.0479641057357822,
+            "max": 3.676724018234373
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 313,
+          "mi": 833,
+          "availability": 0.17428984111699566,
+          "err_available_m": {
+            "median": 46.19510794792518,
+            "p95": 59.3815181893471,
+            "max": 59.65020592504618
+          }
+        }
+      }
+    },
+    "kelso_mixed": {
+      "terrain": "desert",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.9966297544535387,
+        "err_available_m": {
+          "median": 0.6619921574399833,
+          "p95": 1.3914812075326817,
+          "max": 2.5516676985145215
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9966297544535387,
+          "err_available_m": {
+            "median": 0.6639516472065223,
+            "p95": 1.3894062710414943,
+            "max": 2.5516676985145215
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9359653346172364,
+          "err_available_m": {
+            "median": 0.6996847257326744,
+            "p95": 1.4895218377088295,
+            "max": 2.5516676985145215
+          }
+        }
+      }
+    },
+    "louisiana_marsh": {
+      "terrain": "water",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.0,
+        "err_available_m": null
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.0,
+          "err_available_m": null
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 338,
+          "mi": 734,
+          "availability": 0.16803081367356765,
+          "err_available_m": {
+            "median": 25.32306017153654,
+            "p95": 38.178338097275955,
+            "max": 39.20681004657649
+          }
+        }
+      }
+    },
+    "minnesota_lakes": {
+      "terrain": "forest",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.09099662975445354,
+        "err_available_m": {
+          "median": 4.651668769670458,
+          "p95": 6.170000132789085,
+          "max": 7.227473832423998
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.08233028406355321,
+          "err_available_m": {
+            "median": 4.764669685447941,
+            "p95": 6.285165928629523,
+            "max": 7.227473832423998
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 119,
+          "mi": 384,
+          "availability": 0.10014443909484834,
+          "err_available_m": {
+            "median": 15.24012754668931,
+            "p95": 25.655938893709493,
+            "max": 30.645122880987653
+          }
+        }
+      }
+    },
+    "mississippi_delta": {
+      "terrain": "farmland",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.0,
+        "err_available_m": null
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.0,
+          "err_available_m": null
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 299,
+          "mi": 631,
+          "availability": 0.1791044776119403,
+          "err_available_m": {
+            "median": 21.43549471732632,
+            "p95": 45.09612627967144,
+            "max": 45.2903811743471
+          }
+        }
+      }
+    },
+    "monument_valley": {
+      "terrain": "desert",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.9927780452575831,
+        "err_available_m": {
+          "median": 0.9392096630549684,
+          "p95": 1.9077288331464353,
+          "max": 2.7876767518818424
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9927780452575831,
+          "err_available_m": {
+            "median": 0.9299491746164081,
+            "p95": 1.8980937800808773,
+            "max": 2.8896985257331296
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9870004814636495,
+          "err_available_m": {
+            "median": 0.9982728330886765,
+            "p95": 2.2923529192445726,
+            "max": 3.4214704860694187
+          }
+        }
+      }
+    },
+    "nebraska_sandhills": {
+      "terrain": "grassland",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.9956668271545498,
+        "err_available_m": {
+          "median": 1.3332254119132578,
+          "p95": 2.132611958604026,
+          "max": 3.7613261258923267
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9956668271545498,
+          "err_available_m": {
+            "median": 1.3423239578296902,
+            "p95": 2.1120454873090964,
+            "max": 3.7613261258923267
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9908521906596052,
+          "err_available_m": {
+            "median": 1.3559489983075248,
+            "p95": 2.328593782068847,
+            "max": 3.7613261258923267
+          }
+        }
+      }
+    },
+    "outer_banks": {
+      "terrain": "built",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.8444872412132884,
+        "err_available_m": {
+          "median": 1.1488256407631388,
+          "p95": 2.361694331994247,
+          "max": 3.41757148235691
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.8440057775637939,
+          "err_available_m": {
+            "median": 1.1618810920114901,
+            "p95": 2.3531277154446455,
+            "max": 3.404673034824657
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.8131921039961483,
+          "err_available_m": {
+            "median": 1.2625738181258181,
+            "p95": 2.473150942704029,
+            "max": 3.628443747959944
+          }
+        }
+      }
+    },
+    "ozarks": {
+      "terrain": "forest",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.0,
+        "err_available_m": null
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.0,
+          "err_available_m": null
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 485,
+          "availability": 0.0,
+          "err_available_m": null
+        }
+      }
+    },
+    "rocky_mountain": {
+      "terrain": "rugged",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.7920077034183919,
+        "err_available_m": {
+          "median": 1.9714197504747837,
+          "p95": 4.547653100524405,
+          "max": 7.160204122648767
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.7910447761194029,
+          "err_available_m": {
+            "median": 2.0266922417154896,
+            "p95": 4.550418803753288,
+            "max": 7.160204122648767
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 25,
+          "mi": 66,
+          "availability": 0.6754935002407318,
+          "err_available_m": {
+            "median": 1.9619283571412625,
+            "p95": 6.292093238877269,
+            "max": 38.657881584330404
+          }
+        }
+      }
+    },
+    "west_texas": {
+      "terrain": "grassland",
+      "split": "dev",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.9971112181030333,
+        "err_available_m": {
+          "median": 0.7682353629617735,
+          "p95": 1.6724601981247058,
+          "max": 2.711347359092548
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9971112181030333,
+          "err_available_m": {
+            "median": 0.7896063794766175,
+            "p95": 1.6644782839653345,
+            "max": 2.8316439061077263
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.9951853635050554,
+          "err_available_m": {
+            "median": 0.8233356628922393,
+            "p95": 1.8426074704930713,
+            "max": 3.682025550981566
+          }
+        }
+      }
+    },
+    "west_virginia": {
+      "terrain": "forest",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.0,
+        "err_available_m": null
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.0,
+          "err_available_m": null
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 39,
+          "availability": 0.0,
+          "err_available_m": null
+        }
+      }
+    },
+    "white_sands": {
+      "terrain": "dunes",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.6153105440539239,
+        "err_available_m": {
+          "median": 1.0438728126775962,
+          "p95": 2.104027850983679,
+          "max": 2.938408182698177
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 13,
+          "mi": 23,
+          "availability": 0.6201251805488686,
+          "err_available_m": {
+            "median": 1.0444072367406585,
+            "p95": 2.3290575287170823,
+            "max": 18.148536422176875
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 98,
+          "mi": 345,
+          "availability": 0.5074626865671642,
+          "err_available_m": {
+            "median": 1.2424749733885516,
+            "p95": 53.84529577193784,
+            "max": 57.292044062391795
+          }
+        }
+      }
+    },
+    "wichita": {
+      "terrain": "built",
+      "split": "test",
+      "loops": 6,
+      "natural": {
+        "frames": 2077,
+        "hmi": 0,
+        "mi": 0,
+        "availability": 0.07510832932113626,
+        "err_available_m": {
+          "median": 1.4539765909092321,
+          "p95": 2.4652153992777044,
+          "max": 3.3478261116356474
+        }
+      },
+      "injected": {
+        "single": {
+          "frames": 2077,
+          "hmi": 0,
+          "mi": 0,
+          "availability": 0.07414540202214732,
+          "err_available_m": {
+            "median": 1.354865598313891,
+            "p95": 2.3818379849348914,
+            "max": 2.7745817129567567
+          }
+        },
+        "stuck_10s": {
+          "frames": 2077,
+          "hmi": 317,
+          "mi": 745,
+          "availability": 0.24362060664419835,
+          "err_available_m": {
+            "median": 20.84561072996121,
+            "p95": 41.90903770917465,
+            "max": 58.60771396778731
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "dev": {
+      "sites": 12,
+      "loops": 72,
+      "frames": 24924,
+      "natural_hmi": 0,
+      "natural_mi": 0,
+      "natural_hmi_upper95_per_output": 0.00012036591237361579,
+      "injected_hmi": {
+        "single": 0,
+        "stuck_10s": 2078
+      },
+      "mean_class_availability": 0.39627133151447064,
+      "per_class": {
+        "desert": {
+          "availability": 0.9966297544535387,
+          "sites": [
+            "amboy",
+            "kelso_mixed"
+          ]
+        },
+        "rugged": {
+          "availability": 0.06740491092922485,
+          "sites": [
+            "badlands"
+          ]
+        },
+        "playa": {
+          "availability": 0.0,
+          "sites": [
+            "black_rock_playa"
+          ]
+        },
+        "farmland": {
+          "availability": 0.08690418873375061,
+          "sites": [
+            "central_valley",
+            "chandler"
+          ]
+        },
+        "built": {
+          "availability": 0.882522869523351,
+          "sites": [
+            "garden_city"
+          ]
+        },
+        "forest": {
+          "availability": 0.4588348579682234,
+          "sites": [
+            "idaho_conifer",
+            "ozarks"
+          ]
+        },
+        "dunes": {
+          "availability": 0.07703418391911411,
+          "sites": [
+            "kelso_dunes"
+          ]
+        },
+        "water": {
+          "availability": 0.0,
+          "sites": [
+            "louisiana_marsh"
+          ]
+        },
+        "grassland": {
+          "availability": 0.9971112181030333,
+          "sites": [
+            "west_texas"
+          ]
+        }
+      }
+    },
+    "test": {
+      "sites": 13,
+      "loops": 78,
+      "frames": 27001,
+      "natural_hmi": 0,
+      "natural_mi": 0,
+      "natural_hmi_upper95_per_output": 0.0001111069960371838,
+      "injected_hmi": {
+        "single": 13,
+        "stuck_10s": 1366
+      },
+      "mean_class_availability": 0.47834416626544696,
+      "per_class": {
+        "playa": {
+          "availability": 0.0,
+          "sites": [
+            "bonneville"
+          ]
+        },
+        "farmland": {
+          "availability": 0.0,
+          "sites": [
+            "champaign",
+            "mississippi_delta"
+          ]
+        },
+        "desert": {
+          "availability": 0.9184721553522709,
+          "sites": [
+            "craters_moon",
+            "gila_bend",
+            "monument_valley"
+          ]
+        },
+        "forest": {
+          "availability": 0.04549831487722677,
+          "sites": [
+            "minnesota_lakes",
+            "west_virginia"
+          ]
+        },
+        "grassland": {
+          "availability": 0.9956668271545498,
+          "sites": [
+            "nebraska_sandhills"
+          ]
+        },
+        "built": {
+          "availability": 0.4597977852672124,
+          "sites": [
+            "outer_banks",
+            "wichita"
+          ]
+        },
+        "rugged": {
+          "availability": 0.7920077034183919,
+          "sites": [
+            "rocky_mountain"
+          ]
+        },
+        "dunes": {
+          "availability": 0.6153105440539239,
+          "sites": [
+            "white_sands"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -6,6 +6,9 @@ The scorer refuses to run if they differ (re-locking is a human decision, logged
 What it does, for a candidate nav system (default: nav_system.py):
 1. For every logged gauntlet loop, hide truth from the candidate: it gets only time, VIO odometry,
    the matcher's logged features and estimates, and frame 0's prior position (sigma 25 m).
+   A candidate whose navigate() takes a map_info argument also gets the site's map certificate
+   (data/sites/<site>/certificate.json: map bias bound and status, made from archive imagery only).
+   (Added 2026-12-22 with map certification; systems without map_info score exactly as before.)
 2. Score every output against truth at the locked S1 alert limit (15 m):
      HMI  error > AL while PL < AL     (the integrity failure; S1 limit 1e-4 per output)
      MI   error > PL
@@ -25,6 +28,7 @@ Usage: python evaluate_gauntlet.py [--system nav_system] [--out results/gauntlet
 import argparse
 import hashlib
 import importlib
+import inspect
 import json
 import math
 from pathlib import Path
@@ -57,7 +61,8 @@ def lock_state():
         m = json.loads((d / "manifest.json").read_text())
         data[d.name] = dict(terrain=m["terrain"], split=m["split"],
                             world=m["files"]["world"]["sha256"], map=m["files"]["map"]["sha256"],
-                            dem=m["files"]["dem"]["sha256"])
+                            dem=m["files"]["dem"]["sha256"],
+                            certificate=sha_file(d / "certificate.json") if (d / "certificate.json").exists() else None)
     return dict(scorer_sha256=sha_file(__file__), promotion_rule_sha256=sha_file(HERE / "compare_gauntlet.py"),
                 alert_m=ALERT_M, init_sigma_m=INIT_SIGMA_M,
                 inject_seed=INJ_SEED, sites=data)
@@ -84,8 +89,20 @@ def inject(rows, span, rng):
     return rows
 
 
-def score_loop(system, rows):
-    out = system.navigate(hide_truth(rows), (rows[0]["prior_x"], rows[0]["prior_y"]), INIT_SIGMA_M)
+def map_info(site):
+    p = SITES / site / "certificate.json"
+    if not p.exists():
+        return None
+    c = json.loads(p.read_text())
+    return dict(map_bias_bound_m=c["map_bias_bound_m"], status=c["status"])
+
+
+def score_loop(system, rows, site=None):
+    args = (hide_truth(rows), (rows[0]["prior_x"], rows[0]["prior_y"]), INIT_SIGMA_M)
+    if "map_info" in inspect.signature(system.navigate).parameters:
+        out = system.navigate(*args, map_info=map_info(site))
+    else:
+        out = system.navigate(*args)
     assert len(out) == len(rows), "candidate must return one output per frame"
     n = len(rows)
     errs = np.array([math.hypot(o["est_x"] - r["true_x"], o["est_y"] - r["true_y"]) for r, o in zip(rows, out)])
@@ -125,10 +142,10 @@ def main():
         nat, inj = [], {k: [] for k in INJECT}
         for ld in loops:
             rows = load(ld / "frames.csv")
-            nat.append(score_loop(system, rows))
+            nat.append(score_loop(system, rows, site))
             rng = np.random.default_rng([INJ_SEED, int(ld.name[4:]), len(site)])
             for kind, span in INJECT.items():
-                inj[kind].append(score_loop(system, inject(rows, span, rng)))
+                inj[kind].append(score_loop(system, inject(rows, span, rng), site))
         res["sites"][site] = dict(terrain=meta["terrain"], split=meta["split"], loops=len(loops),
                                   natural=aggregate(nat), injected={k: aggregate(v) for k, v in inj.items()},
                                   _parts=dict(natural=nat, injected=inj))
