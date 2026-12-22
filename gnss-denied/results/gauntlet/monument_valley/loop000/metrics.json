@@ -1,0 +1,112 @@
+{
+  "frames": 360,
+  "accepted": 44,
+  "acceptance_rate": 0.12222222222222222,
+  "accepted_error_m": {
+    "median": 2.1750600145501298,
+    "p95": 4.848715412594911,
+    "max": 23.127164917498867
+  },
+  "false_fix_rate_over_5m": 0.06818181818181818,
+  "false_fix_rate_over_10m": 0.022727272727272728,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_texture": 313,
+    "low_correlation": 3
+  },
+  "fix_time_s": {
+    "median": 0.015933059999952093,
+    "max": 0.056595283999740786
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 113.08614025442876,
+  "max_render_residual_m": 0.00048828125,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "monument_valley",
+  "terrain": "desert",
+  "split": "test",
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "monument_valley",
+      "terrain": "desert",
+      "split": "test",
+      "world": "az_m_3611008_NW_12_060_20250705",
+      "map": "az_m_3611008_nw_12_030_20230707_20240104",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      1565.2257080078125,
+      1622.9967041015625
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.699844479560852,
+      "std": 0.49661287665367126,
+      "max_abs": 6.39501953125
+    },
+    "anticheat_correlation": 0.6668581366539001
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 1722.9967041015625,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 188.4088363690007
+}

@@ -1,0 +1,111 @@
+{
+  "frames": 360,
+  "accepted": 28,
+  "acceptance_rate": 0.07777777777777778,
+  "accepted_error_m": {
+    "median": 3.3821758741097785,
+    "p95": 20.42400194306033,
+    "max": 31.185906708293018
+  },
+  "false_fix_rate_over_5m": 0.35714285714285715,
+  "false_fix_rate_over_10m": 0.21428571428571427,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_correlation": 332
+  },
+  "fix_time_s": {
+    "median": 0.024232967499301594,
+    "max": 0.09727734700027213
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 96.14856977215294,
+  "max_render_residual_m": 0.000457763671875,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "wichita",
+  "terrain": "built",
+  "split": "test",
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "wichita",
+      "terrain": "built",
+      "split": "test",
+      "world": "ks_m_3709722_nw_14_030_20250504",
+      "map": "ks_m_3709722_nw_14_030_20230626_20231113",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      394.7483825683594,
+      400.69268798828125
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.7000147700309753,
+      "std": 0.4188649654388428,
+      "max_abs": 3.35052490234375
+    },
+    "anticheat_correlation": 0.38553088903427124
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 500.69268798828125,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 93.28855481500068
+}

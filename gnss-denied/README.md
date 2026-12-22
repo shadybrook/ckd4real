@@ -324,3 +324,42 @@ What it shows:
   building lean differ between years (`wichita`); moving dunes.
 - Injected stuck wrong matches still get through wherever fixes are sparse (step 1's known limit), and
   white sands let 3 single wrong frames through.
+
+## Round 1 of the improvement loop: patch fallback + adaptive fix noise
+
+Two changes, both found by the gauntlet baseline:
+1. **Patch fallback** (`navfix.py`, matcher input; gauntlet re-flown with `--patch-sizes 80 70 60 50`).
+   The north-up 80 m patch does not fit the 640 x 480 frame near 45 deg headings (70–73% of those frames
+   were lost, 0% at cardinal headings). Smaller sizes are tried only when 80 m does not fit, so frames
+   that fitted are unchanged: the default path is byte-identical, checked on a batch loop and on every
+   80 m frame of a gauntlet loop. First flights archived in `results/gauntlet_flights/f1_patch80/`.
+2. **Adaptive fix noise** (`estimator.py` `adapt_window`, candidate `nav_system_v3.py`). The filter
+   estimates its fix noise from its last 20 used innovations (covariance matching, floor 1.5 m, cap
+   5 m), so the PL widens where fixes scatter more than 1.5 m. With adaptation off it is identical to
+   step 1 (checked on 20 archived loops). **Disclosure:** this was designed after seeing
+   `west_virginia`'s misleading outputs, and `west_virginia` is a test site, so it is no longer clean
+   held-out evidence for this change.
+
+Locked scorer `7b42a1aa0378`, same 25 sites and loop seeds:
+
+| System | Dev availability | Test availability | Natural HMI | Natural MI (test) | Injected stuck HMI dev / test |
+|---|---|---|---|---|---|
+| baseline `v2+kf`, 80 m patch | 35.8% | 48.8% | 0 | 130 | 2,530 / 1,875 |
+| `v2+kf` + patch fallback | **38.3%** | **51.2%** | 0 | 130 | 2,495 / 1,860 |
+| `v2+kf+adaptR` + patch fallback | 37.6% | 50.2% | 0 | **1** | **1,785 / 1,308** |
+
+Locked promotion rule (`compare_gauntlet.py`, dev only):
+- patch fallback over baseline: **PROMOTE** (+2.4 points, integrity held).
+- adaptR + patch fallback over baseline: PROMOTE (+1.8 points).
+- adaptR over patch fallback alone: **REJECT** (-0.7 points). The rule counts availability and
+  hazardous output only, so a change that removes misleading output and cuts injected hazardous output
+  by 28–30% loses for costing 0.7 points of availability. That is a gap in the rule; changing a locked
+  rule is the owner's decision.
+
+What changed where:
+- Patch fallback helps sites with texture at all headings: `garden_city` 66→83%, `gila_bend` 83→98%,
+  `outer_banks` 66→77%, `central_valley` 1→7%, `wichita` 0→5%. On most farmland the recovered frames
+  then fail distinctiveness (fields larger than the patch), so the gain there is small.
+  `wichita` (test) injected stuck HMI rose 276→328: more frames reach the filter, including injected ones.
+- adaptR: `west_virginia` MI 130→1 at 77→71% availability. `idaho_conifer` 88→76% and `rocky_mountain`
+  75→70% lose the most: forest and steep terrain scatter fixes by about 3 m, so the honest PL is wider.

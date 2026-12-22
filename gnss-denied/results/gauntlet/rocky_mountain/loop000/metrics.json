@@ -1,0 +1,112 @@
+{
+  "frames": 360,
+  "accepted": 17,
+  "acceptance_rate": 0.04722222222222222,
+  "accepted_error_m": {
+    "median": 5.859542165486176,
+    "p95": 47.124322628053875,
+    "max": 54.61183876039367
+  },
+  "false_fix_rate_over_5m": 0.5294117647058824,
+  "false_fix_rate_over_10m": 0.11764705882352941,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_correlation": 132,
+    "low_texture": 211
+  },
+  "fix_time_s": {
+    "median": 0.01922401349992242,
+    "max": 0.0742337750000388
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 132.32754752168148,
+  "max_render_residual_m": 0.005126953125,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "rocky_mountain",
+  "terrain": "rugged",
+  "split": "test",
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "rocky_mountain",
+      "terrain": "rugged",
+      "split": "test",
+      "world": "co_m_4010543_se_13_030_20230821_20240104",
+      "map": "co_m_4010543_se_13_060_20210811",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      3204.10595703125,
+      3858.96728515625
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.7007600665092468,
+      "std": 2.267674446105957,
+      "max_abs": 39.2294921875
+    },
+    "anticheat_correlation": 0.3069891631603241
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 3958.96728515625,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 1650.7891637839998
+}
