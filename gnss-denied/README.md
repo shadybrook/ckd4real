@@ -459,3 +459,53 @@ locked scorer against `mapcert-widen`:
 
 **Champion now:** `nav_system.py` = `v2+kf+adaptR+mapcert-widen+refuse`. Previous: `nav_system_v5widen.py`.
 Rejected candidates kept: `nav_system_c160.py`, `nav_system_th011.py`, `nav_system_v4.py`.
+
+## Round 4: a second matcher (`matcher_struct.py`, `frontend.py`)
+
+**Matcher.** `matcher_v2` compares brightness; `matcher_struct` compares edge *directions* in 8 channels and
+ignores brightness sign and strength, so a field that turned from dark to bright still matches. It uses the
+same patch and pose, so it is a different test of the same evidence, not a second sensor. Measured on dev,
+when v2 is more than 10 m off, both land on the same wrong place in 0.4–1.4% of frames on farmland and
+badlands, 7% in `ozarks` and **16% on `kelso_dunes`**, because the dunes moved south since the map year and
+both matchers find the moved dune.
+
+**Fusion.** v2's own fixes are kept. A weak v2 match also counts if both matchers agree within 3 m, their
+summed margins exceed 0.10, and the ground held still in **both** archive years (certificate tiles). The
+threshold comes from dev sites (worst wrong agreement 0.082; held out one site at a time, badlands leaked
+4 of 88 and ozarks 1 of 62 at the unpadded threshold). Fixes added at the frozen rule: see
+`calibrate_fusion.py dev|test`; the only wrong ones (> 10 m) are 11 at `west_virginia`, whose map is flagged as
+~8 m off, so the system is never "healthy" there.
+
+**Why the exam stays honest.** Fusion happens before the filter, so an injected wrong match replaces the
+fused fix: both matchers failing together. Shown separately, the second matcher would "catch" every
+injection only because the scorer does not touch it. The locked scorer is unchanged.
+
+**Filter changes in the same candidate.** Returning to healthy needs an agreeing earlier fix ≥ 80 m away
+(no shared ground), and the VIO heading walk is 0.11 deg/sqrt(s). Both were rejected alone in round 3; the
+second matcher pays for them. 80 m is shorter than the exam's ~100 m stuck match, so it does not pass by
+outlasting it. Fixed from dev sites and committed (`82f478a`) before the second matcher ran on a test site.
+
+| System | Dev avail. | Test avail. | Natural HMI / MI | Injected single, dev / test | Injected stuck, dev / test |
+|---|---|---|---|---|---|
+| former champion (`refuse`) | 37.5% | 45.2% | 0 / 0 | 0 / 2 | 882 / 403 |
+| **`fused…confirm80`** | **38.3%** | 45.2% | 0 / 0 | 0 / **0** | **435 / 192** |
+
+Locked rule: **PROMOTE** (improvement, +0.76 points). Stress outside the exam (dev, stuck 10 / 20 / 30 / 60 s):
+817 / 1,927 / 1,917 / 3,073 → 351 / 1,120 / 1,445 / 2,682 hazardous frames. **The hole is smaller, not closed**, and
+long stuck matches are still the weak point.
+
+Costs: the best sites go from 99.7% to 95.5% available (about 8 s more to start up). `kelso_dunes` 5.7→1.0%.
+`wichita`, `minnesota_lakes` and `idaho_conifer` gain nothing from agreement, because one of their two archive
+years never registered.
+
+**Attitude, not matching, limits accuracy.** Compared with where a perfect matcher would land, v2's accepted
+fixes are off by a median 0.2–0.6 m on most dev sites, against ~1.6 m from the true position. The rest is the
+simulated 0.5 deg attitude error, which grows with height (4–5 m per axis at 500 m). The filter does not
+know this yet: its fix noise should scale with height above ground.
+
+**Faster, identical renderer.** `render.py` skips march steps that cannot meet ground. All 150 loops
+re-rendered **byte-identical** to the scored flights, in 73 min instead of ~3 h. `gauntlet.py --patch-dir` saves
+the matcher's inputs, so a new matcher runs over the whole gauntlet in minutes (`run_struct.py`).
+
+**Champion now:** `nav_system.py`, on flights fused by `frontend.py`. Flights before fusion are in
+`results/gauntlet_flights/f2_patchfb/`; the previous system is `nav_system_v6refuse.py`.
