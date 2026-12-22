@@ -650,3 +650,51 @@ stuck-match hazards at that spec do not change (about 690 per dev run at 0.3 / 1
 
 **Champion now:** `nav_system.py` = `fused+relevel+attitude+mapcert+refuse+confirm80` (same filter as round 5). Exam
 flights are relevelled; the previous ones are in `results/gauntlet_flights/f4_attitude/`.
+
+## Round 7: a tougher exam, and the stuck-match hole again
+
+**Exam (owner's decision, re-locked `2f63b4b476ae`):** wrong matches stuck for 30 s and 60 s join the single-frame and
+10 s ones, 610 new events over 150 loops. They come last in the random sequence, so natural, single and 10 s results are
+identical to before (checked on three systems). The promotion rule is unchanged and covers every kind. Injected
+sums below are not comparable with earlier rounds.
+
+**What it showed.** Long stuck matches also fool the system on good terrain, contrary to what earlier rounds
+said. On dev they get in two ways: *rejected first, let in later* (the filter grows uncertain while it refuses the match,
+until its gate is wide enough for the same match), or *never contradicted* (the system was already lost; in
+36 of 49 such events on sparse sites the wrong match was the first evidence it ever saw).
+
+1. **Conflict memory** (`estimator.Conflict`). A match that agrees with rejected ones and with no accepted one stays rejected
+   however wide the gate; while the latest evidence is such a suspect, the PL reaches at least to its position;
+   it takes over only with 3x the independent ground, so a wrong filter can recover.
+2. **Doubt** (`estimator.Skeptic`, strength 0.5). When not healthy, a run of agreeing matches must cover 2 independent patches plus
+   0.5 per barren patch (80 m flown without a match) in the last 120 s.
+
+| System, same exam | Dev avail. | Test avail. | Natural HMI / MI | Injected HMI dev: 1 / 10 s / 30 s / 60 s | Test sum | Rule |
+|---|---|---|---|---|---|---|
+| round 6 champion | 32.0% | 39.9% | 0 / 0 | 0 / 296 / 1,132 / 2,103 | 2,730 | – |
+| + conflict memory | 32.0% | 39.9% | 0 / 0 | 0 / 132 / 701 / 1,764 | 1,824 | **PROMOTE** (safety fix, ±0) |
+| + doubt | 31.0% | 38.0% | 0 / 0 | 0 / 21 / 410 / 1,127 | 1,120 | **PROMOTE** (safety fix, −0.995) |
+
+Both were fixed from dev sites and committed before their test scoring (`5e629c4`, `a2a0c3b`). Under five other attitude-error types
+on dev each step holds (conflict −22 to −28%, doubt a further −38 to −42%).
+
+Read with care:
+- **Doubt passed by 0.005 points** (limit −1.0). Under other attitude errors its dev cost is 0.9–1.2, and on test it is 1.8,
+  mostly `white_sands` 56→44%. Safety fixes may each cost 1 point, so repeated ones add up.
+- Not every site gains: `monument_valley` 0→47, `gila_bend` 50→112 when doubt is added (184 before both).
+- **Still open:** a wrong match that is the first evidence ever, and one that starts early and outweighs the good evidence 3 to 1
+  (both pinned as known limits in `test_estimator.py`).
+
+Tried and dropped: more confirmation everywhere (costs 2.6 points per step and makes good sites *worse*, `garden_city` 0→198, because a hesitant
+filter is lost more often); predicting from archive imagery how often ground will match (`matchability.py`: promises 93% at
+`chandler`, flight gives 7%, because the fields changed).
+
+**Better hardware pays now** (dev, one seed, all injected kinds summed):
+
+| Attitude, tilt / heading | Round 6 champion | New champion |
+|---|---|---|
+| 0.5 / 2.0 deg | 32.0%, 3,531 | 31.0%, 1,558 |
+| 0.3 / 1.0 deg | 38.1%, 5,207 | **36.3%, 2,609** |
+
+**Champion now:** `nav_system.py` = `fused+relevel+attitude+conflict+skeptic+mapcert+refuse+confirm80`. Without doubt:
+`nav_system_v10conflict.py`.

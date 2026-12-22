@@ -139,7 +139,7 @@ def main():
     check(not any(x["used"] for x in o), "an uncertified map gives no fixes, however confident the match")
     o = nr.navigate(flight(), init, 25.0, map_info=dict(map_bias_bound_m=2.0, status="certified"))
     check(sum(x["used"] for x in o) > 300, "a certified map is used as before")
-    conf = replace(nr.FILTER, conflict=True, map_bias_bound_m=2.0)
+    conf = replace(nr.FILTER, conflict=True, skeptic=0.0, map_bias_bound_m=2.0)
     plain = replace(conf, conflict=False)
     start = lambda g: (g[0]["true_x"] + 5.0, g[0]["true_y"])
     e = lambda g, o: np.array([err(g, o, i) for i in range(len(g))])
