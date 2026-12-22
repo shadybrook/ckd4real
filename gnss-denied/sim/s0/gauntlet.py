@@ -32,7 +32,7 @@ ORIGINAL_PRIOR = run_s0.prior_offset
 
 
 def task(args):
-    site, k, out_root, rate = args
+    site, k, out_root, rate, patch_sizes = args
     out_dir = Path(out_root) / site / f"loop{k:03d}"
     if (out_dir / "metrics.json").exists():
         return site, k, "skipped", 0.0
@@ -55,11 +55,13 @@ def task(args):
             run_s0.prior_offset = make_prior(phases)
             seed, prior = BASE_SEED + 7919 * k, dict(phases=phases)
         out_dir.mkdir(parents=True, exist_ok=True)
-        rows, tf = run_s0.run(name, s, loop, Camera(), rate, out_dir, seed=seed, step_m=run_s0.REAL_RAY_STEP_M)
+        fk = dict(patch_sizes_m=tuple(patch_sizes)) if patch_sizes else None
+        rows, tf = run_s0.run(name, s, loop, Camera(), rate, out_dir, seed=seed, step_m=run_s0.REAL_RAY_STEP_M,
+                              fix_kwargs=fk)
         met = run_s0.metrics(rows, tf)
         if met["max_render_residual_m"] > 0.01:      # every pixel must land on the terrain (test_s0 bound)
             raise RuntimeError(f"render residual {met['max_render_residual_m']:.3f} m > 1 cm: render is wrong")
-        met.update(site=site, terrain=s.manifest["terrain"], split=s.manifest["split"], loop_index=k, seed=seed,
+        met.update(patch_sizes_m=patch_sizes or [80.0], site=site, terrain=s.manifest["terrain"], split=s.manifest["split"], loop_index=k, seed=seed,
                    prior_drift=prior, desert=s.summary(),
                    loop=dict(length_m=loop.length_m, period_s=loop.period_s, params=asdict(loop.p)),
                    wall_time_s=time.perf_counter() - t0)
@@ -78,12 +80,14 @@ def main():
     ap.add_argument("--loops", type=int, default=6)
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--rate", type=float, default=2.0)
+    ap.add_argument("--patch-sizes", type=float, nargs="+", default=None,
+                    help="patch sizes (m) to try, largest first; default 80 only")
     ap.add_argument("--out", default=str(run_s0.HERE.parent.parent / "results" / "gauntlet"))
     args = ap.parse_args()
     sites = args.sites or site_names()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    tasks = [(s, k, str(out), args.rate) for s in sites for k in range(args.loops)]
+    tasks = [(s, k, str(out), args.rate, args.patch_sizes) for s in sites for k in range(args.loops)]
     t0, done = time.perf_counter(), 0
     with Pool(args.workers) as pool:
         for site, k, status, wall in pool.imap_unordered(task, tasks, chunksize=1):

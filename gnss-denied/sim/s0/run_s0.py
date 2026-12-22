@@ -74,7 +74,9 @@ def prior_offset(kind: str, t: float, rng) -> np.ndarray:
     return off + rng.normal(0.0, 1.0, 2)
 
 
-def run(name, desert, loop, cam, rate_hz, out_dir: Path, seed=11, step_m=None):
+def run(name, desert, loop, cam, rate_hz, out_dir: Path, seed=11, step_m=None, fix_kwargs=None):
+    """fix_kwargs: extra navfix.map_fix_both arguments (e.g. patch_sizes_m). When given, the patch
+    size used is logged as v2_patch_m; when not, output is byte-identical to earlier runs."""
     cfg = SCENARIOS[name]
     rng = np.random.default_rng(seed)
     odo_rng = np.random.default_rng(seed + 1000)   # separate stream: v1 results stay reproducible
@@ -89,7 +91,7 @@ def run(name, desert, loop, cam, rate_hz, out_dir: Path, seed=11, step_m=None):
         c_est = np.array([p[0] + off[0], p[1] + off[1], p[2] + BARO_BIAS_M + rng.normal(0, BARO_SIGMA_M)])
         r_est = perturb_attitude(r, ROLL_PITCH_SIGMA_DEG, YAW_SIGMA_DEG, rng)
         t0 = time.perf_counter()
-        fix, v2 = map_fix_both(img, cam, c_est, r_est, desert.map_tex, desert.map_dem)
+        fix, v2 = map_fix_both(img, cam, c_est, r_est, desert.map_tex, desert.map_dem, **(fix_kwargs or {}))
         t_frames.append(time.perf_counter() - t0)
         if odo is None:
             odo = p[:2].copy()
@@ -113,6 +115,8 @@ def run(name, desert, loop, cam, rate_hz, out_dir: Path, seed=11, step_m=None):
                          v2_est_y=None if v2_err is None else v2["est_xy"][1], v2_err_m=v2_err,
                          **{f"v2_{k}": v2.get(k) for k in ("raw_std", "ncc_best", "ncc_second", "ncc_margin",
                                                            "agree_m", "phase_response")}))
+        if fix_kwargs:
+            rows[-1]["v2_patch_m"] = v2.get("patch_m")
         if not sample_saved and fix["accepted"] and i > 10:
             np.save(out_dir / "sample_frame.npy", img)
             sample_saved = True

@@ -41,21 +41,32 @@ def ortho_patch(img: np.ndarray, cam: Camera, c_w, r_wb, dem: Layer, rc: int, cc
     return patch, valid
 
 
-def _prepare(img, cam, c_est, r_est, map_tex: Layer, map_dem: Layer, patch_m, search_radius_m):
-    """Orthorectify with the estimated pose and cut the map search window. Returns dict or a reason."""
+def _prepare(img, cam, c_est, r_est, map_tex: Layer, map_dem: Layer, patch_m, search_radius_m, patch_sizes_m=None):
+    """Orthorectify with the estimated pose and cut the map search window. Returns dict or a reason.
+
+    patch_sizes_m: patch sizes to try in order, largest first (default: just patch_m). The patch is a
+    north-up square; with the nose near 45 deg off a cardinal direction an 80 m square needs 113 m of
+    image footprint and the 640 x 480 frame covers about 105 m at 100 m AGL, so the first size that
+    lies fully inside the image is used. Frames where the first size fits are unchanged.
+    """
     res = map_tex.res
-    n = 2 * int(round(patch_m / res / 2.0))
     g = center_ground_point(cam, c_est, r_est, map_dem)
     rc, cc = int(round(g[1] / res)), int(round(g[0] / res))
-    s = n + 2 * int(math.ceil(search_radius_m / res))
-    r0, c0 = rc - s // 2, cc - s // 2
-    if r0 < 0 or c0 < 0 or r0 + s > map_tex.data.shape[0] or c0 + s > map_tex.data.shape[1]:
-        return "search_window_off_map"
-    patch, valid = ortho_patch(img, cam, c_est, r_est, map_dem, rc, cc, n, res)
-    if valid.mean() < 0.999:
-        return "patch_outside_image"
-    search = map_tex.data[r0:r0 + s, c0:c0 + s] * np.float32(255.0)
-    return dict(patch=patch, search=search, n=n, rc=rc, cc=cc, r0=r0, c0=c0, res=res)
+    reason = None
+    for size in (patch_sizes_m or (patch_m,)):
+        n = 2 * int(round(size / res / 2.0))
+        s = n + 2 * int(math.ceil(search_radius_m / res))
+        r0, c0 = rc - s // 2, cc - s // 2
+        if r0 < 0 or c0 < 0 or r0 + s > map_tex.data.shape[0] or c0 + s > map_tex.data.shape[1]:
+            reason = reason or "search_window_off_map"
+            continue
+        patch, valid = ortho_patch(img, cam, c_est, r_est, map_dem, rc, cc, n, res)
+        if valid.mean() < 0.999:
+            reason = "patch_outside_image"
+            continue
+        search = map_tex.data[r0:r0 + s, c0:c0 + s] * np.float32(255.0)
+        return dict(patch=patch, search=search, n=n, rc=rc, cc=cc, r0=r0, c0=c0, res=res, patch_m=float(size))
+    return reason
 
 
 def _to_world(prep, c_est, center_x, center_y):
@@ -87,6 +98,7 @@ def _v2(prep, c_est):
         return dict(reason=prep, est_xy=None)
     f = match_v2(prep["patch"], prep["search"], prep["res"])
     f["reason"] = None
+    f["patch_m"] = prep["patch_m"]
     f["est_xy"] = _to_world(prep, c_est, f["center_x"], f["center_y"])
     return f
 
@@ -99,7 +111,7 @@ def map_fix(img: np.ndarray, cam: Camera, c_est, r_est, map_tex: Layer, map_dem:
 
 
 def map_fix_both(img, cam, c_est, r_est, map_tex, map_dem, patch_m=80.0, search_radius_m=60.0,
-                 min_correlation=0.35):
+                 min_correlation=0.35, patch_sizes_m=None):
     """v1 decision and v2 raw features from the SAME orthorectified patch and search window."""
-    prep = _prepare(img, cam, c_est, r_est, map_tex, map_dem, patch_m, search_radius_m)
+    prep = _prepare(img, cam, c_est, r_est, map_tex, map_dem, patch_m, search_radius_m, patch_sizes_m)
     return _v1(prep, c_est, min_correlation), _v2(prep, c_est)
