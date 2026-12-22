@@ -1,0 +1,117 @@
+{
+  "frames": 360,
+  "accepted": 50,
+  "acceptance_rate": 0.1388888888888889,
+  "accepted_error_m": {
+    "median": 1.6464407211171177,
+    "p95": 34.23880244191136,
+    "max": 88.86421924111177
+  },
+  "false_fix_rate_over_5m": 0.12,
+  "false_fix_rate_over_10m": 0.1,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_correlation": 179,
+    "low_texture": 131
+  },
+  "fix_time_s": {
+    "median": 0.0194544765001865,
+    "max": 0.057217977000163955
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 97.6955060404772,
+  "max_render_residual_m": 0.0001068115234375,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "champaign",
+  "terrain": "farmland",
+  "split": "test",
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "champaign",
+      "terrain": "farmland",
+      "split": "test",
+      "world": "il_m_4008961_ne_16_060_20250915",
+      "map": "il_m_4008961_ne_16_030_20230723_20231018",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      172.9268035888672,
+      185.9934539794922
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.6999965906143188,
+      "std": 0.40529003739356995,
+      "max_abs": 2.12939453125
+    },
+    "anticheat_correlation": 0.32387569546699524
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 285.9934539794922,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 89.5558685179999,
+  "frontend": {
+    "agree_m": 3.0,
+    "margin_sum": 0.1,
+    "fixes_added": 0
+  }
+}

@@ -23,8 +23,11 @@ def check(cond, msg):
 
 def flight(seconds=190.0, seed=3, fix_every=1, fix_sigma=1.2):
     """Circle at 10 m/s, VIO with run_s0's error model, a good map fix on every fix_every-th frame."""
+    from attitude import FIELDS, sensitivity
+    from frames import attitude_from_thrust
     rng = np.random.default_rng(seed)
     w = SPEED / RADIUS
+    level = dict(zip(FIELDS, sensitivity(attitude_from_thrust([0, 0, 9.81], 0.0), 100.0).ravel().tolist()))
     frames, odo, prev = [], None, None
     for i in range(int(seconds * RATE)):
         t = i / RATE
@@ -37,7 +40,7 @@ def flight(seconds=190.0, seed=3, fix_every=1, fix_sigma=1.2):
             d = (p - prev) * 1.01
             odo = odo + np.array([c * d[0] - s * d[1], s * d[0] + c * d[1]]) + rng.normal(0, 0.05, 2)
         prev = p
-        f = dict(t=t, true_x=p[0], true_y=p[1], odo_x=float(odo[0]), odo_y=float(odo[1]), v2_reason="no_fix",
+        f = dict(level, t=t, true_x=p[0], true_y=p[1], odo_x=float(odo[0]), odo_y=float(odo[1]), v2_reason="no_fix",
                  v2_est_x=None, v2_est_y=None, v2_raw_std=0.0, v2_ncc_best=0.0, v2_ncc_second=0.0,
                  v2_ncc_margin=0.0, v2_agree_m=0.0)
         if i % fix_every == 0:

@@ -14,7 +14,7 @@ later ours, plugs into the same interface. For Betaflight that is
 > simulator redrew **every frame**. Real attitude errors persist, and the filter was averaging this one away.
 > With a persistent error of the same size, the round-4 champion gives **152 hazardous and 320 misleading
 > outputs** (natural flight, 25 sites), and its 95% error at good sites is 1.5-3.5 times larger. Read "0
-> hazardous" below as "under white attitude noise". See round 5.
+> hazardous" in rounds 1-4 as "under white attitude noise". Round 5 corrects the exam and replaces that champion.
 
 ## Stages
 
@@ -516,7 +516,7 @@ the matcher's inputs, so a new matcher runs over the whole gauntlet in minutes (
 **Champion now:** `nav_system.py`, on flights fused by `frontend.py`. Flights before fusion are in
 `results/gauntlet_flights/f2_patchfb/`; the previous system is `nav_system_v6refuse.py`.
 
-## Round 5: attitude error (`attitude.py`, `rederive_flights.py`, candidate `nav_system_r5.py`)
+## Round 5: attitude error (`attitude.py`, `rederive_flights.py`, now `nav_system.py`)
 
 **Error budget (dev).** Median fix error is 1.2–2.2 m at ~100–160 m above ground and 4.5 m at 320 m
 (`idaho_conifer`). Matching itself contributes 0.2–1.1 m; nearly all the rest is geometry: attitude,
@@ -550,9 +550,25 @@ below 4.1 of the filter's own sigma for the designed error and 5.6 for the other
   hazardous one), `rocky_mountain` 72→40%, `kelso_mixed` 96→74% (its map bound is 6 m).
 - `central_valley` and `wichita` have slightly more injected stuck hazards (104→163, 138→145).
 
-**Status: NOT promoted.** The locked rule rejects it (−6.1 points of dev availability; a safety fix may cost 1),
-and the locked scorer neither flies persistent attitude error nor lets a system read the `fix_d*` fields.
-`proposed_exam.py` runs the locked scorer's code with exactly those two changes; results are in
-`results/proposed_exam/`. Adopting that exam, and what to do when the reigning champion itself fails natural
-HMI = 0, are the owner's decisions. Until then `nav_system.py` stays the round-4 champion and **should not be
-flown on**.
+**First verdict: rejected** by the locked rule of the time (−6.1 points of dev availability; a safety fix may
+cost 1), whose exam did not fly persistent attitude error at all. So it went to the owner.
+
+### Exam corrected, rule amended, candidate promoted (2026-12-22, owner's decision)
+
+1. **Exam:** `results/gauntlet/` now holds the flights with the persistent attitude error (seed 0). The same
+   flights with white error are in `results/gauntlet_flights/f3_fused/`.
+2. **Scorer** (re-locked, `8fede849d898`): systems may also read the `fix_d*` fields. The round-3 and round-4
+   champions still score exactly their locked results on their old flights.
+3. **Rule** (re-locked), new path 4c: a champion with natural HMI > 0 on dev loses its title to any candidate
+   with no natural HMI, no more natural MI and no more injected HMI, whatever the availability cost. All six
+   verdicts from rounds 2–4 are unchanged under it.
+
+Verdict: **PROMOTE** (unsafe champion replaced: dev natural HMI 152 → 0, natural MI 296 → 0, injected HMI
+688 → 298, availability −6.1). The reverse comparison is rejected on four counts.
+
+**Champion now:** `nav_system.py` = `fused+attitude+mapcert+refuse+confirm80`: 0 natural HMI and MI in 51,925
+outputs, dev 32.0% / test 39.9%. The previous one, `nav_system_v7fused.py`, should not be flown.
+**Scores on this exam are not comparable with earlier rounds**, which used the easier flights.
+
+New flights for the exam: `gauntlet.py --patch-dir` → `run_struct.py` → `frontend.py` →
+`rederive_flights.py --split all`. Skipping the last step would bring the white error back.

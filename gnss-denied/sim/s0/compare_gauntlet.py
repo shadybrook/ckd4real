@@ -2,13 +2,17 @@
 
 Amended 2026-12-22 by the owner (v1 rewarded availability only, so it rejected a fix that removed
 misleading output and cut injected hazardous output by ~30%). A candidate is promoted only if ALL of
-1-3 hold on dev, and then either 4a or 4b:
+1-3 hold on dev, and then 4a, 4b or 4c:
   1. natural HMI == 0                                   (never confidently wrong on real terrain)
   2. natural MI <= baseline                             (the protection level is no less honest)
   3. injected HMI (single and stuck 10 s) <= baseline   (no worse under attack)
   4a. improvement: mean per-class availability > baseline + 0.5 points, or
   4b. safety fix:  natural MI or total injected HMI strictly lower than baseline,
-                   and availability no more than 1.0 point below baseline
+                   and availability no more than 1.0 point below baseline, or
+  4c. unsafe champion: the baseline itself has natural HMI > 0 on dev. It loses its title to any
+                   candidate that meets 1-3, whatever the availability cost.
+4c added 2026-12-22 by the owner: flights with a realistic attitude error showed the reigning champion
+giving hazardous output, and the rule still protected it because the safe system was less available.
 Test-split numbers are printed for the record and play no part in the decision.
 Both score files must come from the same locked scorer.
 
@@ -39,6 +43,10 @@ def decide(base, cand):
     safer = c["natural_mi"] < b["natural_mi"] or inj_c < inj_b
     if why:
         return False, why
+    if b["natural_hmi"] > 0:
+        return True, [f"unsafe champion replaced: dev natural HMI {b['natural_hmi']} -> 0, natural MI "
+                      f"{b['natural_mi']} -> {c['natural_mi']}, injected HMI {inj_b} -> {inj_c}, "
+                      f"availability {100 * gain:+.2f} points"]
     if gain > MIN_GAIN:
         return True, [f"improvement: dev availability {100 * gain:+.2f} points, integrity held"]
     if safer and gain >= -MAX_SAFETY_COST:

@@ -36,7 +36,7 @@ def tilted_flight(path, h, bias, fix_sigma=0.6, seed=3):
 def filter_checks():
     """300 m up with a constant 0.7 deg roll and -0.5 deg pitch error."""
     from dataclasses import replace
-    import nav_system_r5 as r5
+    import nav_system as r5
     from estimator import run_filter
     from trajectory import Loop, LoopParams
     bias, h = np.radians([0.7, -0.5, 0.0]), 300.0

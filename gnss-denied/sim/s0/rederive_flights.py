@@ -5,7 +5,6 @@ Usage: python rederive_flights.py --out DIR [--split dev] [--as-logged] [--seed 
 import argparse
 import csv
 import json
-import shutil
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -17,16 +16,21 @@ from evaluate_v2 import load
 from run_struct import PATCHES
 
 
+SRC = eg.ROOT / "results" / "gauntlet_flights" / "f3_fused"      # fused flights with the logged (white) error
+
+
 def job(a):
     site, loop, out, persistent, seed, error = a
-    src = eg.GAUNTLET / site / loop
+    src = SRC / site / loop
     z = {k: v for k, v in np.load(PATCHES / site / f"{loop}.npz").items() if k != "data"}
     rows = attitude.rederive(site, src, load(src / "frames.csv"), z, persistent, seed, **error)
     d = Path(out) / site / loop
     d.mkdir(parents=True, exist_ok=True)
     with open(d / "frames.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-    shutil.copy(src / "metrics.json", d / "metrics.json")
+    m = json.loads((src / "metrics.json").read_text())
+    m["attitude_error"] = dict(kind="persistent", seed=seed, **error) if persistent else dict(kind="white, as logged")
+    (d / "metrics.json").write_text(json.dumps(m, indent=2))
 
 
 def main():
@@ -39,7 +43,7 @@ def main():
     lock = json.loads(eg.LOCK.read_text())["sites"]
     jobs = [(s, p.name, a.out, not a.as_logged, a.seed,
              dict(const_share=a.const_share, tau_s=a.tau, scale=a.scale)) for s, m in lock.items() if a.split in (m["split"], "all")
-            for p in sorted((eg.GAUNTLET / s).glob("loop*"))]
+            for p in sorted((SRC / s).glob("loop*"))]
     with Pool(4) as pool:
         pool.map(job, jobs, chunksize=3)
     print(f"{len(jobs)} loops -> {a.out}")

@@ -119,5 +119,12 @@
     "agree_m": 3.0,
     "margin_sum": 0.1,
     "fixes_added": 23
+  },
+  "attitude_error": {
+    "kind": "persistent",
+    "seed": 0,
+    "const_share": 0.5,
+    "tau_s": 60.0,
+    "scale": 1.0
   }
 }

@@ -1,4 +1,4 @@
-"""CHAMPION (promoted 2026-12-22) "fused+adaptR+mapcert+refuse+confirm80" (round 4), for flights fused by frontend.py. On top of the champion:
+"""Former champion (2026-12-22), DO NOT FLY: hazardous output under a persistent attitude error (README round 5). "fused+adaptR+mapcert+refuse+confirm80" (round 4), for flights fused by frontend.py. On top of the champion:
   - fixes come from two matchers (brightness, edge direction); weak matches count when both agree on
     ground that held still in both archive years;
   - returning from "not healthy" needs an agreeing earlier fix at least 80 m away, i.e. on a patch

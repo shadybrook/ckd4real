@@ -1,0 +1,116 @@
+{
+  "frames": 360,
+  "accepted": 64,
+  "acceptance_rate": 0.17777777777777778,
+  "accepted_error_m": {
+    "median": 7.772221562236769,
+    "p95": 13.34134558673014,
+    "max": 14.975288352645721
+  },
+  "false_fix_rate_over_5m": 0.859375,
+  "false_fix_rate_over_10m": 0.234375,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_correlation": 296
+  },
+  "fix_time_s": {
+    "median": 0.027687611499459308,
+    "max": 0.07461084600072354
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 225.53455045745682,
+  "max_render_residual_m": 0.0013427734375,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "west_virginia",
+  "terrain": "forest",
+  "split": "test",
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "west_virginia",
+      "terrain": "forest",
+      "split": "test",
+      "world": "wv_m_3808038_se_17_060_20221010",
+      "map": "wv_m_3808038_se_17_060_20200707",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      796.9512939453125,
+      1116.4415283203125
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.6995744109153748,
+      "std": 1.029900074005127,
+      "max_abs": 7.2518310546875
+    },
+    "anticheat_correlation": 0.2591058313846588
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 1216.4415283203125,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 1232.7568684310008,
+  "frontend": {
+    "agree_m": 3.0,
+    "margin_sum": 0.1,
+    "fixes_added": 24
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "frames": 267,
+  "accepted": 184,
+  "acceptance_rate": 0.6891385767790262,
+  "accepted_error_m": {
+    "median": 2.1597719746208925,
+    "p95": 5.408985892037758,
+    "max": 60.09141703993628
+  },
+  "false_fix_rate_over_5m": 0.05434782608695652,
+  "false_fix_rate_over_10m": 0.021739130434782608,
+  "prior_error_m": {
+    "median": 21.44392384131597,
+    "max": 40.160535436959606
+  },
+  "rejected_by_reason": {
+    "low_correlation": 62,
+    "low_texture": 21
+  },
+  "fix_time_s": {
+    "median": 0.02415763700082607,
+    "max": 0.0931305309986783
+  },
+  "max_tilt_deg": 25.688560441267455,
+  "min_agl_m": 99.68416529793944,
+  "max_render_residual_m": 0.0003662109375,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "nebraska_sandhills",
+  "terrain": "grassland",
+  "split": "test",
+  "loop_index": 4,
+  "seed": 31687,
+  "prior_drift": {
+    "phases": [
+      5.927617387434424,
+      1.9773829971835164,
+      3.551509010789105,
+      2.2444301184539412
+    ]
+  },
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "nebraska_sandhills",
+      "terrain": "grassland",
+      "split": "test",
+      "world": "ne_m_4210057_sw_14_030_20250814",
+      "map": "ne_m_4210057_sw_14_060_20220827",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      985.2125244140625,
+      1050.7381591796875
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.7001738548278809,
+      "std": 0.5596926212310791,
+      "max_abs": 4.180908203125
+    },
+    "anticheat_correlation": 0.5061438083648682
+  },
+  "loop": {
+    "length_m": 1501.7620333172613,
+    "period_s": 133.3242997989867,
+    "params": {
+      "center": [
+        446.9285282973583,
+        510.60990217780454
+      ],
+      "altitude_m": 1150.7381591796875,
+      "terms_x": [
+        [
+          230.3621679753801,
+          1,
+          4.540251291314805
+        ],
+        [
+          30.162737618175104,
+          2,
+          5.901363936217065
+        ]
+      ],
+      "terms_y": [
+        [
+          238.5912185516064,
+          1,
+          6.28641054423975
+        ],
+        [
+          39.53552744634325,
+          2,
+          2.1331029344441603
+        ]
+      ],
+      "terms_z": [
+        [
+          4.0820750636732965,
+          2,
+          1.236489487866461
+        ]
+      ],
+      "mean_speed_mps": 11.263978401397726,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        0.11147815653621362,
+        0.26924411889382593
+      ]
+    }
+  },
+  "wall_time_s": 132.7172112749995,
+  "frontend": {
+    "agree_m": 3.0,
+    "margin_sum": 0.1,
+    "fixes_added": 52
+  }
+}

@@ -9,6 +9,9 @@ What it does, for a candidate nav system (default: nav_system.py):
    A candidate whose navigate() takes a map_info argument also gets the site's map certificate
    (data/sites/<site>/certificate.json: map bias bound and status, made from archive imagery only).
    (Added 2026-12-22 with map certification; systems without map_info score exactly as before.)
+   It also gets, per frame, how far a roll, pitch, heading or height error would move this fix
+   (fix_d*, attitude.py): computed onboard from the estimated attitude and height, no truth.
+   (Added 2026-12-22 by the owner, with flights whose attitude error persists; see README round 5.)
 2. Score every output against truth at the locked S1 alert limit (15 m):
      HMI  error > AL while PL < AL     (the integrity failure; S1 limit 1e-4 per output)
      MI   error > PL
@@ -48,6 +51,7 @@ INJ_SEED = 31415
 VISIBLE = {"t", "odo_x", "odo_y", "est_x", "est_y", "accepted", "reason", "correlation", "v2_reason",
            "v2_est_x", "v2_est_y", "v2_raw_std", "v2_ncc_best", "v2_ncc_second", "v2_ncc_margin",
            "v2_agree_m", "v2_phase_response"}
+VISIBLE |= {f"fix_d{a}_d{b}" for a in "xy" for b in ("roll", "pitch", "yaw", "height")}   # attitude.py, onboard
 INJECT = {"single": 1, "stuck_10s": 20}
 
 

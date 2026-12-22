@@ -1,0 +1,116 @@
+{
+  "frames": 360,
+  "accepted": 0,
+  "acceptance_rate": 0.0,
+  "accepted_error_m": {
+    "median": NaN,
+    "p95": NaN,
+    "max": NaN
+  },
+  "false_fix_rate_over_5m": null,
+  "false_fix_rate_over_10m": null,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_texture": 360
+  },
+  "fix_time_s": {
+    "median": 0.015900602999863622,
+    "max": 0.06363137500011362
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 95.41029806658293,
+  "max_render_residual_m": 3.0517578125e-05,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "chandler",
+  "terrain": "farmland",
+  "split": "dev",
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "chandler",
+      "terrain": "farmland",
+      "split": "dev",
+      "world": "az_m_3311141_SE_12_060_20250607",
+      "map": "az_m_3311141_se_12_030_20230915_20240119",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      358.6439208984375,
+      359.87103271484375
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.7000088095664978,
+      "std": 0.40009406208992004,
+      "max_abs": 1.878021240234375
+    },
+    "anticheat_correlation": 0.629640519618988
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 459.87103271484375,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 70.90740016200016,
+  "frontend": {
+    "agree_m": 3.0,
+    "margin_sum": 0.1,
+    "fixes_added": 19
+  }
+}
