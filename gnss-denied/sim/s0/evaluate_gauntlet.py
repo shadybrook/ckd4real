@@ -16,8 +16,9 @@ What it does, for a candidate nav system (default: nav_system.py):
      HMI  error > AL while PL < AL     (the integrity failure; S1 limit 1e-4 per output)
      MI   error > PL
      available  PL < AL
-3. Repeat with injected confident wrong fixes (single frames, and 10 s stuck on one wrong place),
-   placed with a fixed seed, to measure integrity under attack.
+3. Repeat with injected confident wrong fixes (single frames, and 10, 30 or 60 s stuck on one wrong
+   place), placed with a fixed seed, to measure integrity under attack.
+   (30 and 60 s added 2026-12-22 by the owner; single and 10 s keep their placement.)
 4. Report per site, per terrain class and per split. Dev may be used for tuning; test may not.
 
 Promotion rule for the improvement loop (applied by compare_gauntlet.py, also locked):
@@ -52,7 +53,7 @@ VISIBLE = {"t", "odo_x", "odo_y", "est_x", "est_y", "accepted", "reason", "corre
            "v2_est_x", "v2_est_y", "v2_raw_std", "v2_ncc_best", "v2_ncc_second", "v2_ncc_margin",
            "v2_agree_m", "v2_phase_response"}
 VISIBLE |= {f"fix_d{a}_d{b}" for a in "xy" for b in ("roll", "pitch", "yaw", "height")}   # attitude.py, onboard
-INJECT = {"single": 1, "stuck_10s": 20}
+INJECT = {"single": 1, "stuck_10s": 20, "stuck_30s": 60, "stuck_60s": 120}      # frames at 2 Hz
 
 
 def sha_file(p):
@@ -182,19 +183,19 @@ def main():
         return "-" if x is None else f"{100 * x:.1f}%"
 
     L = [f"System `{system.NAME}`, scorer `{state['scorer_sha256'][:12]}`, alert limit {ALERT_M:.0f} m", "",
-         "| Site | Class | Split | Loops | Available | Error when available med / p95 / max (m) | MI | HMI | HMI injected single / stuck 10 s |",
+         "| Site | Class | Split | Loops | Available | Error when available med / p95 / max (m) | MI | HMI | HMI injected: single / stuck 10 / 30 / 60 s |",
          "|---|---|---|---|---|---|---|---|---|"]
     for site, s in sorted(res["sites"].items(), key=lambda kv: (kv[1]["split"], kv[1]["terrain"], kv[0])):
         n, e = s["natural"], s["natural"]["err_available_m"]
         es = "-" if e is None else f"{e['median']:.1f} / {e['p95']:.1f} / {e['max']:.1f}"
         L.append(f"| `{site}` | {s['terrain']} | {s['split']} | {s['loops']} | {pct(n['availability'])} | {es} | "
-                 f"{n['mi']} | {n['hmi']} | {s['injected']['single']['hmi']} / {s['injected']['stuck_10s']['hmi']} |")
-    L += ["", "| Split | Sites | Frames | Natural HMI (95% bound per output) | Natural MI | Injected HMI single / stuck 10 s | Mean class availability |",
+                 f"{n['mi']} | {n['hmi']} | {' / '.join(str(s['injected'][k]['hmi']) for k in INJECT)} |")
+    L += ["", "| Split | Sites | Frames | Natural HMI (95% bound per output) | Natural MI | Injected HMI: single / stuck 10 / 30 / 60 s | Mean class availability |",
           "|---|---|---|---|---|---|---|"]
     for split, s in summary.items():
         b = "" if s["natural_hmi_upper95_per_output"] is None else f" (≤{s['natural_hmi_upper95_per_output']:.1e})"
         L.append(f"| {split} | {s['sites']} | {s['frames']} | {s['natural_hmi']}{b} | {s['natural_mi']} | "
-                 f"{s['injected_hmi']['single']} / {s['injected_hmi']['stuck_10s']} | {pct(s['mean_class_availability'])} |")
+                 f"{' / '.join(str(s['injected_hmi'][k]) for k in INJECT)} | {pct(s['mean_class_availability'])} |")
     md = "\n".join(L) + "\n"
     print(md)
     out.with_suffix(".md").write_text(md)
