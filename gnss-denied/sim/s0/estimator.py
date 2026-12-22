@@ -56,9 +56,32 @@ class FilterConfig:
     map_bias_bound_m: float = 6.0
     adapt_window: int = 0              # > 0: learn the fix noise from the last N used innovations
     sigma_fix_max_m: float = 5.0       # cap on the learned fix sigma (keeps the gate from opening wide)
+    confirm_step_m: float = 0.0        # > 0: independent-ground confirmation, see confirmed()
+    confirm_steps: int = 2             # agreeing earlier fixes needed at >= 1, 2, ... steps away
+    confirm_window_s: float = 40.0
+    healthy_pl_m: float = 15.0         # S1 alert limit: above it the system is "not healthy"
 
     def as_dict(self):
         return asdict(self)
+
+
+def confirmed(z, odo, history, cfg):
+    """Does this fix agree with earlier ones over INDEPENDENT ground?
+
+    Consecutive patches overlap, so a burst of agreeing fixes is one piece of evidence repeated. A
+    patch is at most 80 m wide, so fixes taken >= 80 m apart share no ground. With confirm_step_m = 80
+    and confirm_steps = 2, this fix needs agreeing earlier fixes >= 80 m and >= 160 m away: three
+    non-overlapping patches. It cannot reject a wrong match that stays self-consistent for longer."""
+    far = [math.hypot(odo[0] - hox, odo[1] - hoy) for (_, hx, hy, hox, hoy) in history
+           if math.hypot((z[0] - hx) - (odo[0] - hox), (z[1] - hy) - (odo[1] - hoy)) < cfg.support_consistency_m]
+    far = sorted(far)
+    need, last = cfg.confirm_steps, 0.0
+    for dist in far:
+        if dist >= last + cfg.confirm_step_m:
+            need, last = need - 1, last + cfg.confirm_step_m
+            if need == 0:
+                return True
+    return False
 
 
 def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig(),
@@ -93,21 +116,27 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
         used = False
         if ok:
             z = np.array([f["v2_est_x"], f["v2_est_y"]])
-            history = [h for h in history if t - h[0] <= cfg.support_window_s]
-            support = sum(1 for (_, hx, hy, hox, hoy) in history
-                          if math.hypot((z[0] - hx) - (f["odo_x"] - hox), (z[1] - hy) - (f["odo_y"] - hoy))
+            keep_s = max(cfg.support_window_s, cfg.confirm_window_s if cfg.confirm_step_m > 0 else 0.0)
+            history = [h for h in history if t - h[0] <= keep_s]
+            support = sum(1 for (ht, hx, hy, hox, hoy) in history
+                          if t - ht <= cfg.support_window_s and math.hypot((z[0] - hx) - (f["odo_x"] - hox), (z[1] - hy) - (f["odo_y"] - hoy))
                           < cfg.support_consistency_m)
+            confirm_ok = cfg.confirm_step_m <= 0 or confirmed(z, (f["odo_x"], f["odo_y"]), history, cfg)
             history.append((t, z[0], z[1], f["odo_x"], f["odo_y"]))
             nu = z - s[0:2]
             R = np.eye(2) * sigma_fix ** 2
             HPH = H @ P @ H.T
             S = HPH + R
             d2 = float(nu @ np.linalg.solve(S, nu))
-            acquiring = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) > cfg.acquire_sigma_m
+            sigma_now = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
+            acquiring = sigma_now > cfg.acquire_sigma_m
+            unhealthy = cfg.pl_k * sigma_now + cfg.map_bias_bound_m >= cfg.healthy_pl_m
             if d2 >= cfg.chi2_gate:
                 reason = "innovation_gate"
             elif acquiring and support < 1:
                 reason = "acquiring_no_support"
+            elif unhealthy and not confirm_ok:
+                reason = "unconfirmed"
             else:
                 if cfg.adapt_window > 0:
                     # Covariance matching: E[nu nu^T] = H P H^T + R, so R ~ mean(nu nu^T - H P H^T).

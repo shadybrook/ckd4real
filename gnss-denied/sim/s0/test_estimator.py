@@ -114,6 +114,28 @@ def main():
     fr2 = wrong(flight(fix_every=1), 200, 30, (40.0, 40.0))
     b = run(fr2)
     check(all(a[i] == b[i] for i in range(200)), "causal: changing frames after k changes nothing before k")
+    from dataclasses import replace
+    c160 = replace(FilterConfig(), confirm_step_m=80.0, confirm_steps=2)
+
+    def sparse(burst):
+        """No good fixes at all, 25 m initial sigma, then a wrong match stuck for `burst` frames."""
+        g = flight(fix_every=10 ** 6)
+        g[0].update(v2_reason="no_fix")
+        return wrong(g, 60, burst, (30.0, 0.0))
+
+    init = (fr[0]["true_x"] + 5.0, fr[0]["true_y"])
+    g = sparse(20)
+    check(any(o["used"] for o in run_filter(g, init, 25.0, FilterConfig(), GATES)),
+          "(uncertain filter, no confirmation: a 10 s stuck match gets in, the known hole)")
+    check(not any(o["used"] for o in run_filter(g, init, 25.0, c160, GATES)),
+          "with 160 m confirmation the same 10 s stuck match is refused")
+    check(any(o["used"] for o in run_filter(sparse(60), init, 25.0, c160, GATES)),
+          "KNOWN LIMIT: a 30 s stuck match still outlasts 160 m confirmation")
+    import nav_system as nr
+    o = nr.navigate(g, init, 25.0, map_info=dict(map_bias_bound_m=6.0, status="uncertified (NAIP spec)"))
+    check(not any(x["used"] for x in o), "an uncertified map gives no fixes, however confident the match")
+    o = nr.navigate(flight(), init, 25.0, map_info=dict(map_bias_bound_m=2.0, status="certified"))
+    check(sum(x["used"] for x in o) > 300, "a certified map is used as before")
     print("ALL ESTIMATOR CHECKS PASSED")
 
 

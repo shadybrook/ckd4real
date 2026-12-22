@@ -425,3 +425,37 @@ the new scorer.
 
 **Champion now:** `nav_system.py` = `v2+kf+adaptR+mapcert-widen`: 0 hazardous and 0 misleading outputs in
 51,925, dev 37.5% / test 45.2%. Previous champions kept as `nav_system_v3adaptR.py` and `nav_system_v2kf.py`.
+
+## Round 3: the stuck-wrong-match hole (halved, not closed)
+
+Diagnosis on dev: 98.9% of stuck wrong matches enter while the system is already "not healthy" (median
+PL 111 m), when the gate is wide. It then believes them after about a second. Tried, all scored by the
+locked scorer against `mapcert-widen`:
+
+| Candidate | Dev avail. | Test avail. | Injected stuck HMI dev / test | Rule |
+|---|---|---|---|---|
+| champion `mapcert-widen` | 37.5% | 45.2% | 1,619 / 1,185 | — |
+| `confirm160`: return to healthy needs agreeing fixes on 3 non-overlapping patches (160 m) | 32.3% | 38.4% | **0** / 21 | **REJECT** (−5.2 points) |
+| `theta0.11`: VIO heading noise set from the simulated drift | 38.5% | 47.4% | 1,903 / 1,370 | **REJECT** (injected HMI up) |
+| `refuse`: no fixes from an **uncertified** map | 37.5% | 45.2% | **882 / 403** | **PROMOTE** (safety fix, ±0.0) |
+
+- **`refuse`** uses the certificate status from round 2, with no new constant. A map that cannot be
+  registered against other years of itself (both playas, open water, `champaign`,
+  `mississippi_delta`) gives no usable evidence, so its matches are ignored however long they last.
+  None of those sites had any availability to lose. Disclosure: the idea came from per-site results, and
+  the per-site test results had been printed in earlier rounds, so test is not blind for it.
+- **`confirm160` is not a cure.** The exam's stuck match lasts 10 s (~100 m), so a 160 m rule beats it
+  by construction. `stress_stuck.py` (dev only) uses durations the exam lacks: hazardous frames for
+  10 / 20 / 30 / 60 s go from 1,529 / 2,880 / 2,873 / 4,568 to 54 / 889 / 2,027 / 4,288. At good sites its
+  cost is about 9 points, consistent with a one-time 16 s delay at startup on 3-minute loops. Code kept,
+  off by default (`confirm_step_m`).
+- **A laser altimeter alone would not close it** (`altimeter_feasibility.py`, dev, optimistic because the
+  world and onboard DEM share one source): within 16 s it refutes 70–83% of wrong matches at the dunes,
+  badlands, Idaho and Ozarks, 6–52% on gentler ground, 0–3% on playa, water and farmland.
+- **Still open:** certified maps where fixes are rare. All remaining dev hazards are at `chandler` 254,
+  `central_valley` 224, `badlands` 218 and `kelso_dunes` 186. The exam also has a gap: it should
+  contain stuck matches longer than 10 s. Adding them is a scorer change, so an owner's decision.
+- All of this is injected. Natural flights: 0 hazardous, 0 misleading in 51,925 outputs.
+
+**Champion now:** `nav_system.py` = `v2+kf+adaptR+mapcert-widen+refuse`. Previous: `nav_system_v5widen.py`.
+Rejected candidates kept: `nav_system_c160.py`, `nav_system_th011.py`, `nav_system_v4.py`.
