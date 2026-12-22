@@ -66,6 +66,9 @@ class FilterConfig:
     yaw_sigma_deg: float = 2.0         # persistent heading error (S0 attitude spec)
     height_sigma_m: float = 2.0        # persistent height error: baro bias + onboard DEM bias
     attitude_tau_s: float = 60.0       # how long an attitude error persists (first-order Gauss-Markov)
+    conflict: bool = False             # remember rejected matches, see Conflict
+    conflict_step_m: float = 80.0      # fixes this far apart count as independent ground
+    conflict_ratio: float = 3.0        # rejected evidence must outweigh accepted by this to take over
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
     yaw_white_deg: float = 2.0
 
@@ -90,6 +93,57 @@ def confirmed(z, odo, history, cfg):
             if need == 0:
                 return True
     return False
+
+
+class Conflict:
+    """Accepted and rejected matches as two rival stories about where the vehicle is.
+
+    Without this, a wrong match that persists is rejected only until the filter's uncertainty has grown
+    enough to let the SAME match in. Rules, none of which depends on how long a wrong match lasts:
+      - a match that agrees (odometry removed) with rejected ones, and with no accepted one, is a suspect and
+        stays rejected, however wide the gate has become;
+      - while the latest evidence is a suspect, the protection level reaches at least to the suspect's
+        position: the system may be right, but it may not claim to be. The next accepted fix ends this;
+      - the suspect takes over only with conflict_ratio times the independent ground of the accepted story
+        (at most 10 patches counted), so a filter that really is wrong can still recover."""
+
+    def __init__(self, cfg):
+        self.cfg, self.trusted, self.suspects, self.n_t, self.n_s, self.reach = cfg, [], [], 0, 0, 0.0
+        self.last_t = self.last_s = None
+
+    def agrees(self, m, group):
+        t, zx, zy, ox, oy = m
+        return any(t - h[0] <= self.cfg.confirm_window_s
+                   and math.hypot((zx - h[1]) - (ox - h[3]), (zy - h[2]) - (oy - h[4])) < self.cfg.support_consistency_m
+                   for h in group)
+
+    def suspicious(self, m):
+        return self.agrees(m, self.suspects) and not self.agrees(m, self.trusted)
+
+    def _far(self, m, last):
+        return last is None or math.hypot(m[3] - last[3], m[4] - last[4]) >= self.cfg.conflict_step_m
+
+    def accept(self, m):
+        self.trusted = [h for h in self.trusted if m[0] - h[0] <= self.cfg.confirm_window_s] + [m]
+        self.reach = 0.0
+        if self._far(m, self.last_t):
+            self.n_t, self.last_t = min(self.n_t + 1, 10), m
+
+    def reject(self, m, distance):
+        """Returns True when the suspect story has earned a takeover."""
+        if self.agrees(m, self.trusted):
+            return False                                  # an outlier of the accepted story, not a rival
+        if not self.agrees(m, self.suspects):
+            self.n_s, self.last_s = 0, None               # a new rival starts from nothing
+        self.suspects = [h for h in self.suspects if m[0] - h[0] <= self.cfg.confirm_window_s] + [m]
+        self.reach = distance
+        if self._far(m, self.last_s):
+            self.n_s, self.last_s = self.n_s + 1, m
+        return self.n_s >= self.cfg.conflict_ratio * max(self.n_t, 1)
+
+    def take_over(self):
+        self.trusted, self.suspects = self.suspects, []
+        self.n_t, self.last_t, self.n_s, self.last_s, self.reach = min(self.n_s, 10), self.last_s, 0, None, 0.0
 
 
 def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig(),
@@ -117,6 +171,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
     history = []        # stage-1 candidates: (t, fx, fy, ox, oy)
     innov = []          # used fixes: (nu nu^T, H P H^T) before the update, for covariance matching
     sigma_fix = cfg.sigma_fix_m
+    rival = Conflict(cfg) if cfg.conflict else None
     out, prev = [], None
     for f in frames:
         t = f["t"]
@@ -163,8 +218,14 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
             sigma_now = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
             acquiring = sigma_now > cfg.acquire_sigma_m
             unhealthy = cfg.pl_k * sigma_now + cfg.map_bias_bound_m >= cfg.healthy_pl_m
-            if d2 >= cfg.chi2_gate:
-                reason = "innovation_gate"
+            match = (t, z[0], z[1], f["odo_x"], f["odo_y"])
+            if d2 >= cfg.chi2_gate or (rival and rival.suspicious(match)):
+                reason = "innovation_gate" if d2 >= cfg.chi2_gate else "suspect"
+                if rival and rival.reject(match, float(np.hypot(*nu))):
+                    rival.take_over()                     # start again from the rival story, unhealthy until confirmed
+                    s[0:2] = s[0:2] + nu
+                    P[0:2, :] = 0.0; P[:, 0:2] = 0.0
+                    P[0, 0] = P[1, 1] = cfg.acquire_sigma_m ** 2
             elif acquiring and support < 1:
                 reason = "acquiring_no_support"
             elif unhealthy and not confirm_ok:
@@ -183,8 +244,12 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 P = (np.eye(dim) - K @ H) @ P
                 P = 0.5 * (P + P.T)
                 used, reason = True, None
+                if rival:
+                    rival.accept(match)
         sigma = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
         pl = cfg.pl_k * sigma + cfg.map_bias_bound_m
+        if rival and rival.reach > 0:
+            pl = max(pl, rival.reach + cfg.pl_k * sigma_fix + cfg.map_bias_bound_m)
         out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(),
                         used=used, reason=reason, theta_deg=math.degrees(s[2]), scale=float(s[3]),
                         sigma_fix=sigma_fix))

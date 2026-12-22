@@ -139,6 +139,33 @@ def main():
     check(not any(x["used"] for x in o), "an uncertified map gives no fixes, however confident the match")
     o = nr.navigate(flight(), init, 25.0, map_info=dict(map_bias_bound_m=2.0, status="certified"))
     check(sum(x["used"] for x in o) > 300, "a certified map is used as before")
+    conf = replace(nr.FILTER, conflict=True, map_bias_bound_m=2.0)
+    plain = replace(conf, conflict=False)
+    start = lambda g: (g[0]["true_x"] + 5.0, g[0]["true_y"])
+    e = lambda g, o: np.array([err(g, o, i) for i in range(len(g))])
+    pl = lambda o: np.array([x["pl"] for x in o])
+    hazards = lambda g, o: int(((e(g, o) > 15) & (pl(o) < 15)).sum())
+    g = wrong(flight(seconds=260, fix_sigma=0.8), 160, 120, (0.0, 16.0))
+    a, b = run_filter(g, start(g), 25.0, plain, GATES), run_filter(g, start(g), 25.0, conf, GATES)
+    check(a[160]["reason"] == "innovation_gate" and any(x["used"] for x in a[161:280]) and hazards(g, a) > 0,
+          f"(60 s stuck match on good terrain, no conflict memory: rejected, then let in, {hazards(g, a)} hazardous outputs)")
+    check(not any(b[j]["used"] for j in range(160, 280)) and hazards(g, b) == 0, "with conflict memory it is never let in")
+    check((pl(b)[160:280] >= 15).all(), "and the system is not healthy while the conflict lasts")
+    check((pl(b)[300:] < 15).all() and e(g, b)[300:].max() < 3, "10 s after it ends the system is healthy and right again")
+    g = wrong(flight(seconds=260, fix_sigma=0.8), 50, 180, (0.0, 25.0))
+    check(hazards(g, run_filter(g, start(g), 25.0, conf, GATES)) > 0,
+          "KNOWN LIMIT: starting 25 s in and lasting 90 s, it outweighs the good evidence 3 to 1 and takes over")
+    g = flight(seconds=400, fix_sigma=0.8)
+    for f in g[:60]:
+        f["v2_est_x"] += 40.0                             # wrong from the very start: the filter believes it
+    o = run_filter(g, start(g), 25.0, conf, GATES)
+    hz = (e(g, o) > 15) & (pl(o) < 15)
+    check(hz[:60].any(), "KNOWN LIMIT: a wrong match that is the first evidence ever is believed")
+    check(not hz[61:].any() and e(g, o)[-60:].max() < 3 and (pl(o)[-60:] < 15).all(),
+          "the first contradiction ends the false health at once, and enough new ground lets the filter recover")
+    g = wrong(flight(fix_sigma=0.8), 200, 1, (25.0, 0.0))
+    o = run_filter(g, start(g), 25.0, conf, GATES)
+    check(pl(o)[200] >= 25 and pl(o)[201] < 15, "one outlier costs one unhealthy output, not more")
     print("ALL ESTIMATOR CHECKS PASSED")
 
 
