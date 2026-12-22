@@ -51,14 +51,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("configs", nargs="+"); ap.add_argument("--split", default="dev")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0]); ap.add_argument("--sites-table", action="store_true")
-    ap.add_argument("--relevel", action="store_true", help="what-if: terrain height at the matched point, see attitude.rederive")
+    ap.add_argument("--relevel", action="store_true", help="fixes with terrain height at the matched patch (relevel.py)")
     a = ap.parse_args()
     lock = json.loads(eg.LOCK.read_text())["sites"]
     configs = [tuple(float(x) for x in c.split("/")) for c in a.configs]
     jobs = [(s, p.name, a.seeds, configs, a.relevel) for s, m in lock.items() if m["split"] == a.split for p in sorted((SRC / s).glob("loop*"))]
     with Pool(4) as pool:
         R = pool.map(job, jobs, chunksize=2)
-    print(f"{a.split}, seeds {a.seeds}{', what-if: relevelled fixes' if a.relevel else ''}\n| Tilt told / real | Heading told / real | Avail. | Natural HMI / MI | Error med / p95 / max (m) | Injected single / stuck, per seed |\n|---|---|---|---|---|---|")
+    print(f"{a.split}, seeds {a.seeds}{', relevelled fixes' if a.relevel else ''}\n| Tilt told / real | Heading told / real | Avail. | Natural HMI / MI | Error med / p95 / max (m) | Injected single / stuck, per seed |\n|---|---|---|---|---|---|")
     per = {}
     for i, (tt, rt, ty, ry) in enumerate(configs):
         idx = range(i * len(a.seeds), (i + 1) * len(a.seeds)); cls, hmi, mi, inj, errs = {}, 0, 0, dict(single=0, stuck_10s=0), []

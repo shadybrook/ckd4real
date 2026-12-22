@@ -20,6 +20,7 @@ import numpy as np
 
 import evaluate_gauntlet as eg
 from frames import Camera, rot_x, rot_y, rot_z
+from relevel import relevel
 from run_s0 import ROLL_PITCH_SIGMA_DEG, YAW_SIGMA_DEG
 from sites import GauntletSite
 from trajectory import Loop, LoopParams
@@ -71,11 +72,10 @@ def persistent_errors(times, rng, const_share=0.5, tau_s=TAU_S, scale=1.0, tilt_
     return np.array(out)
 
 
-def rederive(site, loop_dir, rows, z, persistent, seed=0, relevel=False, **error):
+def rederive(site, loop_dir, rows, z, persistent, seed=0, relevel_fixes=False, **error):
     """Rows with the fix re-derived (persistent=True) or as logged, plus the onboard sensitivity fields.
 
-    relevel (what-if, not used by the exam): the matcher fixes a point on the MAP; take the terrain height
-    there instead of near the drifting prior: p = ground point - axis direction x height above it."""
+    relevel_fixes: look terrain height up where the patch matched, not around the prior (relevel.py)."""
     s, k = GauntletSite(site), int(loop_dir.name[4:])
     loop = Loop(LoopParams(**json.loads((loop_dir / "metrics.json").read_text())["loop"]["params"]))
     rng = np.random.default_rng([2718, k, len(site), seed])
@@ -93,12 +93,10 @@ def rederive(site, loop_dir, rows, z, persistent, seed=0, relevel=False, **error
                 f["v2_est_x"] += float(g_est[0] - g_new[0]); f["v2_est_y"] += float(g_est[1] - g_new[1])
                 f["v2_err_m"] = math.hypot(f["v2_est_x"] - f["true_x"], f["v2_est_y"] - f["true_y"])
             r_est, g_est = r_new, g_new
-        if relevel and f["v2_est_x"] is not None:
-            g = g_est + np.array([f["v2_est_x"], f["v2_est_y"]]) - c_est[:2]          # matched point on the map
-            d, height = boresight(r_est), c_est[2] - float(s.map_dem.sample(g[:1], g[1:])[0])
-            p = g + d[:2] * height / d[2]
-            f["v2_est_x"], f["v2_est_y"] = float(p[0]), float(p[1])
-            f["v2_err_m"] = math.hypot(p[0] - f["true_x"], p[1] - f["true_y"])
+        if relevel_fixes and f["v2_est_x"] is not None:
+            f["v2_est_x"], f["v2_est_y"], height = relevel((f["v2_est_x"], f["v2_est_y"]), c_est, g_est,
+                                                           z["n"][i] * s.res / 2, s.map_dem)
+            f["v2_err_m"] = math.hypot(f["v2_est_x"] - f["true_x"], f["v2_est_y"] - f["true_y"])
         f.update(zip(FIELDS, sensitivity(r_est, height).ravel().tolist()))
         out.append(f)
     return out
