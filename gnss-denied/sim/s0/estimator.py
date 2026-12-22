@@ -54,6 +54,8 @@ class FilterConfig:
     support_consistency_m: float = 6.0
     pl_k: float = 6.0
     map_bias_bound_m: float = 6.0
+    adapt_window: int = 0              # > 0: learn the fix noise from the last N used innovations
+    sigma_fix_max_m: float = 5.0       # cap on the learned fix sigma (keeps the gate from opening wide)
 
     def as_dict(self):
         return asdict(self)
@@ -70,6 +72,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
     R = np.eye(2) * cfg.sigma_fix_m ** 2
     q_th, q_k = math.radians(cfg.theta_rw_deg_per_sqrt_s) ** 2, cfg.scale_rw_per_sqrt_s ** 2
     history = []        # stage-1 candidates: (t, fx, fy, ox, oy)
+    innov = []          # used fixes: (nu nu^T, H P H^T) before the update, for covariance matching
+    sigma_fix = cfg.sigma_fix_m
     out, prev = [], None
     for f in frames:
         t = f["t"]
@@ -95,7 +99,9 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                           < cfg.support_consistency_m)
             history.append((t, z[0], z[1], f["odo_x"], f["odo_y"]))
             nu = z - s[0:2]
-            S = H @ P @ H.T + R
+            R = np.eye(2) * sigma_fix ** 2
+            HPH = H @ P @ H.T
+            S = HPH + R
             d2 = float(nu @ np.linalg.solve(S, nu))
             acquiring = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) > cfg.acquire_sigma_m
             if d2 >= cfg.chi2_gate:
@@ -103,6 +109,14 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
             elif acquiring and support < 1:
                 reason = "acquiring_no_support"
             else:
+                if cfg.adapt_window > 0:
+                    # Covariance matching: E[nu nu^T] = H P H^T + R, so R ~ mean(nu nu^T - H P H^T).
+                    innov.append((np.outer(nu, nu), HPH))
+                    innov = innov[-cfg.adapt_window:]
+                    if len(innov) >= 5:
+                        r_hat = np.mean([a_ - b_ for a_, b_ in innov], axis=0)
+                        var = max(float(np.trace(r_hat)) / 2.0, cfg.sigma_fix_m ** 2)
+                        sigma_fix = min(math.sqrt(var), cfg.sigma_fix_max_m)
                 K = P @ H.T @ np.linalg.inv(S)
                 s = s + K @ nu
                 P = (np.eye(4) - K @ H) @ P
@@ -111,5 +125,6 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
         sigma = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
         pl = cfg.pl_k * sigma + cfg.map_bias_bound_m
         out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl,
-                        used=used, reason=reason, theta_deg=math.degrees(s[2]), scale=float(s[3])))
+                        used=used, reason=reason, theta_deg=math.degrees(s[2]), scale=float(s[3]),
+                        sigma_fix=sigma_fix))
     return out
