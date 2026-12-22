@@ -1,7 +1,9 @@
-"""Candidate "fused+relevel+attitude+mapcert+refuse+confirm80" (round 6), for flights with relevelled fixes.
-
-The filter is the round-5 champion, unchanged. What changed is the fix it is given: relevel.py looks the
-terrain height up where the patch matched instead of around the drifting prior. Chosen on dev sites only.
+"""Former champion (2026-12-22) "fused+attitude+mapcert+refuse+confirm80" (round 5). On top of nav_system_v7fused:
+  - the filter estimates persistent roll, pitch, heading and height error from how fixes shift as the
+    vehicle turns, and carries what it cannot yet see in the protection level (estimator.py, attitude);
+  - with that uncertainty modelled, the map term is the certificate's measured bound (2-15 m) instead
+    of never below 6 m (rejected in round 2 only because of the stuck-match hole).
+Needs the onboard sensitivity fields of attitude.py in each frame. Chosen on dev sites only.
 """
 
 import math
@@ -10,7 +12,7 @@ from dataclasses import replace
 from estimator import FilterConfig, run_filter
 from gates import GateConfig
 
-NAME = "fused+relevel+attitude+mapcert+refuse+confirm80"
+NAME = "fused+attitude+mapcert+refuse+confirm80"
 GATES = GateConfig(ncc_best_min=0.2, ncc_margin_min=0.15, agree_max_m=math.inf)
 FILTER = FilterConfig(adapt_window=20, sigma_fix_max_m=5.0, theta_rw_deg_per_sqrt_s=0.11,
                       confirm_step_m=80.0, confirm_steps=1,
@@ -29,4 +31,4 @@ def navigate(frames, init_xy, init_sigma_m, map_info=None):
 
 def describe():
     return dict(name=NAME, gates=GATES.as_dict(), filter=FILTER.as_dict(), map_term="certificate, as measured",
-                uncertified_map="no fixes used", frontend="frontend.py: matcher_v2 + matcher_struct; relevel.py: terrain height at the matched patch")
+                uncertified_map="no fixes used", frontend="frontend.py: matcher_v2 + matcher_struct")

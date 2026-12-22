@@ -1,0 +1,123 @@
+{
+  "frames": 360,
+  "accepted": 118,
+  "acceptance_rate": 0.3277777777777778,
+  "accepted_error_m": {
+    "median": 4.841465999478192,
+    "p95": 9.070228066104876,
+    "max": 12.513331072840028
+  },
+  "false_fix_rate_over_5m": 0.4745762711864407,
+  "false_fix_rate_over_10m": 0.00847457627118644,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_correlation": 242
+  },
+  "fix_time_s": {
+    "median": 0.025020741999924212,
+    "max": 0.07122852399970725
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 189.16527885693904,
+  "max_render_residual_m": 0.001708984375,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "idaho_conifer",
+  "terrain": "forest",
+  "split": "dev",
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "idaho_conifer",
+      "terrain": "forest",
+      "split": "dev",
+      "world": "id_m_4511561_sw_11_030_20250918",
+      "map": "id_m_4511561_sw_11_060_20230814_20231127",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      2046.5115966796875,
+      2466.16455078125
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.700310468673706,
+      "std": 1.2706630229949951,
+      "max_abs": 7.63720703125
+    },
+    "anticheat_correlation": 0.5869057774543762
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 2566.16455078125,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 1509.9223455850006,
+  "frontend": {
+    "agree_m": 3.0,
+    "margin_sum": 0.1,
+    "fixes_added": 0
+  },
+  "attitude_error": {
+    "kind": "persistent",
+    "seed": 0,
+    "const_share": 0.5,
+    "tau_s": 60.0,
+    "scale": 1.0
+  }
+}

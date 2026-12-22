@@ -571,7 +571,8 @@ outputs, dev 32.0% / test 39.9%. The previous one, `nav_system_v7fused.py`, shou
 **Scores on this exam are not comparable with earlier rounds**, which used the easier flights.
 
 New flights for the exam: `gauntlet.py --patch-dir` → `run_struct.py` → `frontend.py` →
-`rederive_flights.py --split all`. Skipping the last step would bring the white error back.
+`rederive_flights.py --split all --relevel` (`--relevel` since round 6). Skipping the last step would bring
+the white error back.
 
 ## Attitude spec for the hardware (`tilt_spec.py`)
 
@@ -618,3 +619,34 @@ Limits:
 to 11 m (`idaho_conifer`), because the image is flattened with terrain heights around the drifting prior
 (21 m off). At the true position that falls to 2 m. Taking the height at the matched map point instead
 (`tilt_spec.py --relevel`, a what-if) cuts dev 95% error from 3.7 to 2.6 m at 0.2 / 1.0; the spec does not change.
+
+## Round 6: terrain height at the matched patch (`relevel.py`)
+
+The image is flattened with DEM heights around the drifting prior, 20–35 m off. On a slope those heights are
+wrong and push the fix sideways. The match itself shows where the patch really lies, so `relevel.py` looks the
+heights up there and moves the fix accordingly, averaged over the patch. Onboard quantities only; no
+change on flat ground. On an analytic 40% slope with a prior 31 m off, the error goes from 3.5 to 0.03 m
+(`test_relevel.py`). It corrects the fix, not the image: a patch too distorted to match is still lost.
+
+Accepted fixes on dev with attitude error removed (median / 95% / max, m): `idaho_conifer` 1.87 / 4.24 / 11.6 →
+1.00 / 2.33 / 3.9; flat sites unchanged; `badlands` does not improve, so its error has another cause.
+
+**In the exam it is nearly neutral**, because at 0.5 deg tilt error dominates: dev availability 32.0%, injected stuck
+HMI dev 298 → 296, test 151 → 131, natural HMI and MI stay 0. The locked rule says **PROMOTE** as a safety fix,
+but formally on those 2 outputs, which is noise. The real case for it:
+
+- `rocky_mountain` (test, scored once after commit `c37c33f`): 95% error 4.5 → 3.5 m, worst 6.4 → 4.3 m.
+- With the hardware of the attitude spec (dev, three seeds, same flights with and without):
+
+| Tilt / heading told → real (deg) | Natural HMI / MI | 95% error (m) | Worst (m) |
+|---|---|---|---|
+| 0.3 / 1.0 → same | 0 / 0 → 0 / 0 | 3.35 → 2.62 | 10.1 → 7.6 |
+| 0.2 / 1.0 → same | 0 / 0 → 0 / 0 | 3.78 → 2.47 | 12.7 → 8.2 |
+| 0.3 / 1.0 → 0.6 / 2.0 | **1 / 18 → 0 / 0** | 4.85 → 4.49 | 15.5 → 10.3 |
+| 0.2 / 1.0 → 0.5 / 1.0 | **0 / 17 → 0 / 0** | 4.83 → 4.03 | 14.8 → 9.5 |
+
+The attitude spec stands (declare 0.3 / 1.0, build to 0.2) with more margin than stated there. Availability and the
+stuck-match hazards at that spec do not change (about 690 per dev run at 0.3 / 1.0).
+
+**Champion now:** `nav_system.py` = `fused+relevel+attitude+mapcert+refuse+confirm80` (same filter as round 5). Exam
+flights are relevelled; the previous ones are in `results/gauntlet_flights/f4_attitude/`.

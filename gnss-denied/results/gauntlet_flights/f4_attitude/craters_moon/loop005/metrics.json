@@ -1,0 +1,130 @@
+{
+  "frames": 293,
+  "accepted": 110,
+  "acceptance_rate": 0.37542662116040953,
+  "accepted_error_m": {
+    "median": 2.702749768602218,
+    "p95": 6.896054801873586,
+    "max": 10.087066563886792
+  },
+  "false_fix_rate_over_5m": 0.13636363636363635,
+  "false_fix_rate_over_10m": 0.00909090909090909,
+  "prior_error_m": {
+    "median": 22.09363476364288,
+    "max": 33.3171354622542
+  },
+  "rejected_by_reason": {
+    "low_correlation": 183
+  },
+  "fix_time_s": {
+    "median": 0.025533844000165118,
+    "max": 0.07295506799982832
+  },
+  "max_tilt_deg": 23.99802782261493,
+  "min_agl_m": 111.10832587089908,
+  "max_render_residual_m": 0.0008544921875,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "craters_moon",
+  "terrain": "desert",
+  "split": "test",
+  "loop_index": 5,
+  "seed": 39606,
+  "prior_drift": {
+    "phases": [
+      6.230613414656002,
+      6.226503821576706,
+      6.190392003396759,
+      0.5334606369075671
+    ]
+  },
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "craters_moon",
+      "terrain": "desert",
+      "split": "test",
+      "world": "id_m_4311336_se_12_030_20250923",
+      "map": "id_m_4311336_se_12_060_20230725_20231031",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      1742.97607421875,
+      1777.7392578125
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.6998253464698792,
+      "std": 0.5430078506469727,
+      "max_abs": 4.782470703125
+    },
+    "anticheat_correlation": 0.36010515689849854
+  },
+  "loop": {
+    "length_m": 1457.475066379633,
+    "period_s": 146.21690927375096,
+    "params": {
+      "center": [
+        515.9119382043411,
+        507.9867345671279
+      ],
+      "altitude_m": 1877.7392578125,
+      "terms_x": [
+        [
+          225.26627858229048,
+          1,
+          6.107516768563092
+        ],
+        [
+          22.109703667484787,
+          2,
+          0.6928037169592072
+        ]
+      ],
+      "terms_y": [
+        [
+          227.13677188906829,
+          1,
+          7.750790686581254
+        ],
+        [
+          28.315956721091162,
+          3,
+          2.483945814494338
+        ]
+      ],
+      "terms_z": [
+        [
+          4.274234490740076,
+          2,
+          5.001831107935375
+        ]
+      ],
+      "mean_speed_mps": 9.96789682957196,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        -1.279603510152305,
+        -0.27292804322295044
+      ]
+    }
+  },
+  "wall_time_s": 124.16862556199976,
+  "frontend": {
+    "agree_m": 3.0,
+    "margin_sum": 0.1,
+    "fixes_added": 66
+  },
+  "attitude_error": {
+    "kind": "persistent",
+    "seed": 0,
+    "const_share": 0.5,
+    "tau_s": 60.0,
+    "scale": 1.0
+  }
+}

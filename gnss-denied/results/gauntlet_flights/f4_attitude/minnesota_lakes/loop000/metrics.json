@@ -1,0 +1,123 @@
+{
+  "frames": 360,
+  "accepted": 36,
+  "acceptance_rate": 0.1,
+  "accepted_error_m": {
+    "median": 4.391546176206287,
+    "p95": 7.8568780159543135,
+    "max": 9.988556653869328
+  },
+  "false_fix_rate_over_5m": 0.3611111111111111,
+  "false_fix_rate_over_10m": 0.0,
+  "prior_error_m": {
+    "median": 21.055089021801923,
+    "max": 36.3421040134111
+  },
+  "rejected_by_reason": {
+    "low_correlation": 324
+  },
+  "fix_time_s": {
+    "median": 0.02241597050033306,
+    "max": 0.07574949999980163
+  },
+  "max_tilt_deg": 30.707024395908494,
+  "min_agl_m": 105.7241319335435,
+  "max_render_residual_m": 0.000732421875,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "minnesota_lakes",
+  "terrain": "forest",
+  "split": "test",
+  "loop_index": 0,
+  "seed": 11,
+  "prior_drift": "original",
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "minnesota_lakes",
+      "terrain": "forest",
+      "split": "test",
+      "world": "mn_m_4709213_sw_15_060_20250926",
+      "map": "mn_m_4709213_sw_15_030_20230830_20240201",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      419.42315673828125,
+      446.9184265136719
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.7001501321792603,
+      "std": 0.46500542759895325,
+      "max_abs": 4.1575927734375
+    },
+    "anticheat_correlation": 0.23970189690589905
+  },
+  "loop": {
+    "length_m": 1798.4113490376158,
+    "period_s": 179.84113490376157,
+    "params": {
+      "center": [
+        500.0,
+        500.0
+      ],
+      "altitude_m": 546.9184265136719,
+      "terms_x": [
+        [
+          280.0,
+          1,
+          0.0
+        ],
+        [
+          50.0,
+          2,
+          0.7
+        ]
+      ],
+      "terms_y": [
+        [
+          250.0,
+          1,
+          1.5707963267948966
+        ],
+        [
+          60.0,
+          3,
+          0.0
+        ]
+      ],
+      "terms_z": [
+        [
+          5.0,
+          2,
+          0.3
+        ]
+      ],
+      "mean_speed_mps": 10.0,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        2.0,
+        -2.0
+      ]
+    }
+  },
+  "wall_time_s": 127.34894943600011,
+  "frontend": {
+    "agree_m": 3.0,
+    "margin_sum": 0.1,
+    "fixes_added": 0
+  },
+  "attitude_error": {
+    "kind": "persistent",
+    "seed": 0,
+    "const_share": 0.5,
+    "tau_s": 60.0,
+    "scale": 1.0
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "frames": 396,
+  "accepted": 72,
+  "acceptance_rate": 0.18181818181818182,
+  "accepted_error_m": {
+    "median": 3.4907601254239298,
+    "p95": 7.62423119582968,
+    "max": 10.542712908169502
+  },
+  "false_fix_rate_over_5m": 0.2222222222222222,
+  "false_fix_rate_over_10m": 0.013888888888888888,
+  "prior_error_m": {
+    "median": 22.08680014382523,
+    "max": 35.519603512843624
+  },
+  "rejected_by_reason": {
+    "low_texture": 199,
+    "low_correlation": 81,
+    "search_window_off_map": 44
+  },
+  "fix_time_s": {
+    "median": 0.018754405499862514,
+    "max": 0.09665288899998359
+  },
+  "max_tilt_deg": 24.39375999265749,
+  "min_agl_m": 116.24713912420384,
+  "max_render_residual_m": 0.004638671875,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "rocky_mountain",
+  "terrain": "rugged",
+  "split": "test",
+  "loop_index": 3,
+  "seed": 23768,
+  "prior_drift": {
+    "phases": [
+      0.8186758845392982,
+      2.4656454431197536,
+      4.945047895931538,
+      1.0185288673595385
+    ]
+  },
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "rocky_mountain",
+      "terrain": "rugged",
+      "split": "test",
+      "world": "co_m_4010543_se_13_030_20230821_20240104",
+      "map": "co_m_4010543_se_13_060_20210811",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      3204.10595703125,
+      3858.96728515625
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.7007600665092468,
+      "std": 2.267674446105957,
+      "max_abs": 39.2294921875
+    },
+    "anticheat_correlation": 0.3069891631603241
+  },
+  "loop": {
+    "length_m": 1676.4250180202364,
+    "period_s": 197.67509983522956,
+    "params": {
+      "center": [
+        500.0,
+        480.6141872026592
+      ],
+      "altitude_m": 3958.96728515625,
+      "terms_x": [
+        [
+          287.5175934919249,
+          1,
+          0.6082809968354007
+        ],
+        [
+          53.9595704082022,
+          3,
+          4.770480832192821
+        ]
+      ],
+      "terms_y": [
+        [
+          200.10306045715464,
+          1,
+          2.240887627214823
+        ],
+        [
+          39.07335035215269,
+          2,
+          0.3731315629948255
+        ]
+      ],
+      "terms_z": [
+        [
+          2.068443481450572,
+          2,
+          0.4996374724495742
+        ]
+      ],
+      "mean_speed_mps": 8.48070910002123,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        -3.519765747617398,
+        0.02448149688831663
+      ]
+    }
+  },
+  "wall_time_s": 1971.631768907,
+  "frontend": {
+    "agree_m": 3.0,
+    "margin_sum": 0.1,
+    "fixes_added": 52
+  },
+  "attitude_error": {
+    "kind": "persistent",
+    "seed": 0,
+    "const_share": 0.5,
+    "tau_s": 60.0,
+    "scale": 1.0
+  }
+}

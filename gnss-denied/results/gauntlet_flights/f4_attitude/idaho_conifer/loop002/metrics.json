@@ -1,0 +1,130 @@
+{
+  "frames": 392,
+  "accepted": 158,
+  "acceptance_rate": 0.4030612244897959,
+  "accepted_error_m": {
+    "median": 3.2432523894978127,
+    "p95": 8.734343269793193,
+    "max": 14.370633343143512
+  },
+  "false_fix_rate_over_5m": 0.2721518987341772,
+  "false_fix_rate_over_10m": 0.02531645569620253,
+  "prior_error_m": {
+    "median": 19.666588673214456,
+    "max": 38.89452411130494
+  },
+  "rejected_by_reason": {
+    "low_correlation": 234
+  },
+  "fix_time_s": {
+    "median": 0.024224728999797662,
+    "max": 0.07026191599925369
+  },
+  "max_tilt_deg": 20.30085620150665,
+  "min_agl_m": 196.1933655633743,
+  "max_render_residual_m": 0.001708984375,
+  "patch_sizes_m": [
+    80.0,
+    70.0,
+    60.0,
+    50.0
+  ],
+  "site": "idaho_conifer",
+  "terrain": "forest",
+  "split": "dev",
+  "loop_index": 2,
+  "seed": 15849,
+  "prior_drift": {
+    "phases": [
+      4.06803502965469,
+      1.2870456898787985,
+      0.728813666327687,
+      1.839031566229223
+    ]
+  },
+  "desert": {
+    "source": "NAIP + 3DEP (data/sites)",
+    "params": {
+      "site": "idaho_conifer",
+      "terrain": "forest",
+      "split": "dev",
+      "world": "id_m_4511561_sw_11_030_20250918",
+      "map": "id_m_4511561_sw_11_060_20230814_20231127",
+      "dem_blur_m": 3.0,
+      "dem_noise_m": 0.4,
+      "dem_bias_m": 0.7,
+      "seed": 5
+    },
+    "world_dem_range_m": [
+      2046.5115966796875,
+      2466.16455078125
+    ],
+    "onboard_dem_error_m": {
+      "mean": 0.700310468673706,
+      "std": 1.2706630229949951,
+      "max_abs": 7.63720703125
+    },
+    "anticheat_correlation": 0.5869057774543762
+  },
+  "loop": {
+    "length_m": 1740.8657995138383,
+    "period_s": 195.62640894643968,
+    "params": {
+      "center": [
+        485.8609460915496,
+        488.8227068859389
+      ],
+      "altitude_m": 2566.16455078125,
+      "terms_x": [
+        [
+          282.81298593602236,
+          1,
+          5.275118512604062
+        ],
+        [
+          35.84624336742536,
+          3,
+          0.3810687612791796
+        ]
+      ],
+      "terms_y": [
+        [
+          241.500334946878,
+          1,
+          6.731635345708351
+        ],
+        [
+          31.255571156367292,
+          3,
+          2.4753993976303383
+        ]
+      ],
+      "terms_z": [
+        [
+          3.0507273333338225,
+          2,
+          5.172218869270652
+        ]
+      ],
+      "mean_speed_mps": 8.898930409699785,
+      "drag_per_s": 0.3,
+      "wind_mps": [
+        1.3446017108950303,
+        1.0742398869591792
+      ]
+    }
+  },
+  "wall_time_s": 1453.4301329849995,
+  "frontend": {
+    "agree_m": 3.0,
+    "margin_sum": 0.1,
+    "fixes_added": 0
+  },
+  "attitude_error": {
+    "kind": "persistent",
+    "seed": 0,
+    "const_share": 0.5,
+    "tau_s": 60.0,
+    "scale": 1.0
+  }
+}
