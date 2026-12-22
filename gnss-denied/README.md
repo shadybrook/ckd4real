@@ -3,12 +3,10 @@
 A separate project from Board C. Nothing here reads or writes Board C files.
 
 The end goal is our own flight software that locates, navigates and finishes a
-mission with no GNSS and no operator. Betaflight (and ArduPilot as a
-reference) are interim flight stacks. The nav stack's output (position,
-uncertainty, health) stays independent of the flight stack, so either one, and
-later ours, plugs into the same interface. For Betaflight that is
-`MSP2_SENSOR_GPS`, whose `hAcc` field feeds `position_estimator.c`
-(checked in the pinned checkout `e1187fd`).
+mission with no GNSS and no operator. **PX4 is the interim flight stack** (owner's decision, 2026-12-22; it was
+Betaflight). The nav stack's output (position, uncertainty, health) stays independent of the flight stack, so
+ours can replace it later; PX4's licence (BSD 3-clause) allows closed software on top. Interface: PX4's auxiliary
+global position input, meant for visual navigation, see `px4/README.md`. Board C is not affected.
 
 > **Correction, 2026-12-22.** Every result in rounds up to 4 was measured with an attitude error that the
 > simulator redrew **every frame**. Real attitude errors persist, and the filter was averaging this one away.
@@ -21,11 +19,11 @@ later ours, plugs into the same interface. For Betaflight that is
 | Stage | What runs | Passes when |
 |---|---|---|
 | **S0** (here) | Down-camera renderer + scripted flight, open loop | Map-match error vs ground truth is measured and plotted |
-| S1 | Closed loop hover/position hold, GPS off | Holds within 15 m for 5 min, integrity met (below) |
+| S1 | Closed loop hover/position hold, GPS off, in PX4's own simulator with our renderer | Holds within 15 m for 5 min, integrity met (below) |
 | S2 | 1 km waypoint mission, GPS off | Lands within Y m of target |
 | S3 | 3 x 3 km with injected failures | Never confidently wrong; failsafes fire |
-| S4 | Same physics through Board C's Betaflight SITL | Hover/step responses match |
-| S5 | Hardware in the loop | Later, on the new board |
+| S4 | PX4 on a real Pixhawk-class controller, simulated flight (hardware in the loop) | Latency measured; losing the nav computer triggers a safe failsafe |
+| S5 | Outdoor flights: first in shadow (GNSS flies, ours only logs, RTK as truth), then GNSS off | No protection-level violation in shadow before any GNSS-off flight |
 
 S1's limits are locked (below). Y (S2's landing radius) is set before S2.
 
