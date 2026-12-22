@@ -698,3 +698,25 @@ filter is lost more often); predicting from archive imagery how often ground wil
 
 **Champion now:** `nav_system.py` = `fused+relevel+attitude+conflict+skeptic+mapcert+refuse+confirm80`. Without doubt:
 `nav_system_v10conflict.py`.
+
+## Study: a known takeoff position (`takeoff_study.py`, dev only, nothing adopted)
+
+The exam starts every flight at the drifting prior, told to be good to 25 m. What if the drone knows where it took off?
+Same champion and scoring functions; the first row reproduces the locked dev score exactly. "Injected" is all kinds summed.
+
+| Start position (told and real) | Assumed VIO scale / heading | Dev avail. | Natural HMI / MI | Injected |
+|---|---|---|---|---|
+| exam, 25 m | 3% / 2 deg (champion) | 31.0% | 0 / 0 | 1,558 |
+| 3 m | 3% / 2 deg | 31.6% | 0 / 0 | 1,685 |
+| 1 m | 3% / 2 deg | 35.9% | 0 / 0 | 1,643 |
+| 1 m | 1% / 0.5 deg | 40.9% | 0 / 0 | 1,567 |
+
+- **It does not close the stuck-match hole**, contrary to expectation. Without fixes the champion stays healthy for only ~53 m
+  after a perfect start (1 m, no fixes at all), because it allows VIO 3% scale and 2 deg heading error. The exam's first wrong match
+  comes after 20 s (~200 m) or later, when the start is already forgotten.
+- **It buys availability only with a ~1 m start**, and more with VIO known to 1% / 0.5 deg.
+- **A wrong takeoff position is dangerous** (two seeds): told 1 m but really 10 m gives 158 HMI and 442 MI; told 3 m but really
+  10 m gives 0 / 55. Overstating VIO quality too: told 1% / 0.5 deg with a real 3% / 2 deg gives 11 / 508.
+- **Another kindness of the simulator:** its VIO starts perfectly aligned with north and has exactly 1% scale error. With real errors as
+  large as the champion assumes (3% / 2 deg, 1 sigma) it stays safe (0 / 0) but availability falls from 31.0% to 27.0%. Quoted
+  availabilities are that much too high for such a VIO.
