@@ -572,3 +572,49 @@ outputs, dev 32.0% / test 39.9%. The previous one, `nav_system_v7fused.py`, shou
 
 New flights for the exam: `gauntlet.py --patch-dir` → `run_struct.py` → `frontend.py` →
 `rederive_flights.py --split all`. Skipping the last step would bring the white error back.
+
+## Attitude spec for the hardware (`tilt_spec.py`)
+
+Question: how accurate must the camera's attitude be? The champion's software is unchanged; only the error
+size told to its filter changes, and the flights carry a persistent error of the stated real size (half
+constant, half wandering over 60 s). "Tilt" is roll and pitch, 1 sigma each, of the **camera axis**: mounting,
+IMU and attitude filter together. At 0.5 / 2.0 deg it reproduces the champion's locked dev score exactly.
+
+| Tilt / heading, 1 sigma (deg) | Dev avail. | Test avail. | Natural HMI / MI, dev | Injected stuck per run, dev / test |
+|---|---|---|---|---|
+| 1.0 / 2.0 (one seed) | 22.2% | – | 0 / 0 | 20 / – |
+| **0.5 / 2.0 (assumed today)** | 32.3% | 39.9% | 0 / 0 | 243 / 151 |
+| **0.3 / 1.0** | 38.2% | 44.6% | 0 / 0 | 695 / 254 |
+| 0.2 / 1.0 | 39.2% | 45.7% | 0 / 0 | 762 / 264 |
+| 0.1 / 0.5 (one seed) | 40.2% | – | 0 / 1 | 884 / – |
+
+Dev rows are three seeds unless noted; test was run once, seed 0, after the choice. Natural HMI and MI on test: 0.
+
+**Spec: declare 0.3 deg tilt and 1.0 deg heading to the filter; build and calibrate to 0.2 deg.** Beyond that
+the return is about 1 point. Told 0.3 / 1.0, three dev seeds:
+
+| Real error (deg) | Natural HMI / MI |
+|---|---|
+| 0.2 / 1.0 | 0 / 0 |
+| 0.5 / 1.0 and 0.5 / 1.5 | 0 / 0 |
+| 0.6 / 2.0 | **1 / 18** |
+
+Declaring 0.2 instead leaves less room: 0 / 17 with a real 0.5 / 1.0. (Told 0.2, a real 1.0 deg gives 47 / 128, one
+seed.) What 0.3 deg means in hardware: 5.2 mg of accelerometer error if the IMU alone set the tilt, or 0.16 mm of
+height difference across a 30 mm camera mount. 0.2 deg for the mount and 0.2 deg for the IMU and filter
+combine to 0.28 deg. The accelerometer offset of the ICM-42688-P was not confirmed from TDK's own
+datasheet; check it, and expect to calibrate.
+
+Limits:
+- **Better attitude makes the stuck-match hole matter more**: a tighter protection level also believes a wrong
+  match sooner. Injected stuck HMI roughly triples on dev, so the promotion rule would reject this
+  configuration against today's champion until that hole is closed.
+- Farmland, dunes, badlands and `wichita` hardly gain; they lack fixes, not attitude. The gain is at height
+  (`idaho_conifer` 6→62%, `rocky_mountain` 40→60%) and where the map bound is loose (`kelso_mixed` 74→95%).
+- Persistence is an assumption about real hardware; measure it in flight logs.
+- Champion and exam still assume 0.5 / 2.0. Change them only once hardware is measured.
+
+**Next error in line is software.** With perfect attitude and a perfect matcher, fixes on steep ground are still off by up
+to 11 m (`idaho_conifer`), because the image is flattened with terrain heights around the drifting prior
+(21 m off). At the true position that falls to 2 m. Taking the height at the matched map point instead
+(`tilt_spec.py --relevel`, a what-if) cuts dev 95% error from 3.7 to 2.6 m at 0.2 / 1.0; the spec does not change.

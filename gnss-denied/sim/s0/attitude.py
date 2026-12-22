@@ -55,11 +55,13 @@ def sensitivity(r_est, height):
     return np.stack(cols, 1)
 
 
-def persistent_errors(times, rng, const_share=0.5, tau_s=TAU_S, scale=1.0):
+def persistent_errors(times, rng, const_share=0.5, tau_s=TAU_S, scale=1.0, tilt_deg=None, yaw_deg=None):
     """(N, 3) roll, pitch, yaw error in rad: constant part + first-order Gauss-Markov part.
 
-    const_share: share of the variance that is constant over the loop. scale: 1 = the S0 error size."""
-    s = scale * np.radians([ROLL_PITCH_SIGMA_DEG, ROLL_PITCH_SIGMA_DEG, YAW_SIGMA_DEG])
+    const_share: share of the variance that is constant over the loop. scale: 1 = the S0 error size.
+    tilt_deg, yaw_deg: roll/pitch and heading sigma instead of the S0 ones (same random draws, resized)."""
+    tilt, yaw = tilt_deg or ROLL_PITCH_SIGMA_DEG, yaw_deg or YAW_SIGMA_DEG
+    s = scale * np.radians([tilt, tilt, yaw])
     sc, sw = s * math.sqrt(const_share), s * math.sqrt(1 - const_share)
     const, w, out = rng.normal(0, 1, 3) * sc, rng.normal(0, 1, 3) * sw, []
     a = math.exp(-(times[1] - times[0]) / tau_s)
@@ -69,8 +71,11 @@ def persistent_errors(times, rng, const_share=0.5, tau_s=TAU_S, scale=1.0):
     return np.array(out)
 
 
-def rederive(site, loop_dir, rows, z, persistent, seed=0, **error):
-    """Rows with the fix re-derived (persistent=True) or as logged, plus the onboard sensitivity fields."""
+def rederive(site, loop_dir, rows, z, persistent, seed=0, relevel=False, **error):
+    """Rows with the fix re-derived (persistent=True) or as logged, plus the onboard sensitivity fields.
+
+    relevel (what-if, not used by the exam): the matcher fixes a point on the MAP; take the terrain height
+    there instead of near the drifting prior: p = ground point - axis direction x height above it."""
     s, k = GauntletSite(site), int(loop_dir.name[4:])
     loop = Loop(LoopParams(**json.loads((loop_dir / "metrics.json").read_text())["loop"]["params"]))
     rng = np.random.default_rng([2718, k, len(site), seed])
@@ -87,7 +92,13 @@ def rederive(site, loop_dir, rows, z, persistent, seed=0, **error):
             if f["v2_est_x"] is not None:
                 f["v2_est_x"] += float(g_est[0] - g_new[0]); f["v2_est_y"] += float(g_est[1] - g_new[1])
                 f["v2_err_m"] = math.hypot(f["v2_est_x"] - f["true_x"], f["v2_est_y"] - f["true_y"])
-            r_est = r_new
+            r_est, g_est = r_new, g_new
+        if relevel and f["v2_est_x"] is not None:
+            g = g_est + np.array([f["v2_est_x"], f["v2_est_y"]]) - c_est[:2]          # matched point on the map
+            d, height = boresight(r_est), c_est[2] - float(s.map_dem.sample(g[:1], g[1:])[0])
+            p = g + d[:2] * height / d[2]
+            f["v2_est_x"], f["v2_est_y"] = float(p[0]), float(p[1])
+            f["v2_err_m"] = math.hypot(p[0] - f["true_x"], p[1] - f["true_y"])
         f.update(zip(FIELDS, sensitivity(r_est, height).ravel().tolist()))
         out.append(f)
     return out
