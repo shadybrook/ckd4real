@@ -1,11 +1,12 @@
-"""The navigation system under test: the ONE place the improvement loop may change.
+"""CHAMPION navigation system (promoted 2026-12-22): the ONE place the improvement loop may change.
 
 evaluate_gauntlet.py (locked) calls navigate() on logged per-frame matcher features and scores
 what comes back. A candidate may change anything here (gates, filter, new cues computed from the
 logged features), but it must stay causal: output k may depend only on frames 0..k.
 Changes to the matcher itself need the gauntlet re-flown (gauntlet.py), since its features are logged.
 
-Baseline "v2+kf": frozen s0_v2 stage-1 gates + estimator.py (step 1).
+Candidate "v2+kf+adaptR": as v2+kf, but the filter learns the fix noise from its last 20 used
+innovations (covariance matching, floor 1.5 m, cap 5 m).
 """
 
 import math
@@ -13,9 +14,9 @@ import math
 from estimator import FilterConfig, run_filter
 from gates import GateConfig
 
-NAME = "v2+kf"
+NAME = "v2+kf+adaptR"
 GATES = GateConfig(ncc_best_min=0.2, ncc_margin_min=0.15, agree_max_m=math.inf)
-FILTER = FilterConfig()
+FILTER = FilterConfig(adapt_window=20, sigma_fix_max_m=5.0)
 
 
 def navigate(frames, init_xy, init_sigma_m):

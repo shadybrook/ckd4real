@@ -5,8 +5,7 @@ what comes back. A candidate may change anything here (gates, filter, new cues c
 logged features), but it must stay causal: output k may depend only on frames 0..k.
 Changes to the matcher itself need the gauntlet re-flown (gauntlet.py), since its features are logged.
 
-Candidate "v2+kf+adaptR": as v2+kf, but the filter learns the fix noise from its last 20 used
-innovations (covariance matching, floor 1.5 m, cap 5 m).
+Baseline "v2+kf": frozen s0_v2 stage-1 gates + estimator.py (step 1).
 """
 
 import math
@@ -14,9 +13,9 @@ import math
 from estimator import FilterConfig, run_filter
 from gates import GateConfig
 
-NAME = "v2+kf+adaptR"
+NAME = "v2+kf"
 GATES = GateConfig(ncc_best_min=0.2, ncc_margin_min=0.15, agree_max_m=math.inf)
-FILTER = FilterConfig(adapt_window=20, sigma_fix_max_m=5.0)
+FILTER = FilterConfig()
 
 
 def navigate(frames, init_xy, init_sigma_m):

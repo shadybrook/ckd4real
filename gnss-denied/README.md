@@ -363,3 +363,20 @@ What changed where:
   `wichita` (test) injected stuck HMI rose 276→328: more frames reach the filter, including injected ones.
 - adaptR: `west_virginia` MI 130→1 at 77→71% availability. `idaho_conifer` 88→76% and `rocky_mountain`
   75→70% lose the most: forest and steep terrain scatter fixes by about 3 m, so the honest PL is wider.
+
+### Rule amended and champion promoted (2026-12-22, owner's decision)
+
+The owner amended the locked promotion rule (`compare_gauntlet.py`) and re-locked it (`SCORER_LOCK.json`:
+scorer unchanged at `7b42a1aa0378`, rule hash updated). The old rule rewarded only availability, so it
+rejected a change that removed misleading output and cut injected hazardous output by ~30%. Added:
+natural MI must not increase on dev, and a **safety fix** path: lower natural MI or lower injected HMI,
+at a cost of no more than 1.0 point of dev availability.
+
+Re-applied to the same score files: patch fallback over baseline PROMOTE (improvement, +2.4); adaptR over
+patch fallback **PROMOTE (safety fix: dev injected HMI 2,495 → 1,785, availability −0.68)**; both together
+over baseline PROMOTE (+1.8). Decided on dev alone; test was not used.
+
+**Current champion:** `nav_system.py` = `v2+kf+adaptR`, on gauntlet flights with the patch fallback.
+Dev 37.6% / test 50.2% mean class availability, 0 natural HMI, 1 natural MI (test, `west_virginia`). The
+previous system is kept as `nav_system_v2kf.py`. Rescoring the renamed champion reproduces its score
+file exactly.
