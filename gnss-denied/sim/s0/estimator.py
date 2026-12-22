@@ -37,6 +37,7 @@ import numpy as np
 from gates import GateConfig, stage1
 
 J = np.array([[0.0, -1.0], [1.0, 0.0]])
+FIX_FIELDS = [f"fix_d{a}_d{b}" for a in "xy" for b in ("roll", "pitch", "yaw", "height")]   # attitude.FIELDS
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,13 @@ class FilterConfig:
     confirm_steps: int = 2             # agreeing earlier fixes needed at >= 1, 2, ... steps away
     confirm_window_s: float = 40.0
     healthy_pl_m: float = 15.0         # S1 alert limit: above it the system is "not healthy"
+    attitude: bool = False             # estimate persistent attitude and height error, see run_filter
+    tilt_sigma_deg: float = 0.5        # persistent roll/pitch error (S0 attitude spec)
+    yaw_sigma_deg: float = 2.0         # persistent heading error (S0 attitude spec)
+    height_sigma_m: float = 2.0        # persistent height error: baro bias + onboard DEM bias
+    attitude_tau_s: float = 60.0       # how long an attitude error persists (first-order Gauss-Markov)
+    tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
+    yaw_white_deg: float = 2.0
 
     def as_dict(self):
         return asdict(self)
@@ -87,11 +95,23 @@ def confirmed(z, odo, history, cfg):
 def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig(),
                gate_cfg: GateConfig = GateConfig()):
     """frames: time-ordered dicts (evaluate_v2.load rows). Uses only odo_x/y, t, stage-1 features
-    and v2_est_x/y; never truth. Returns one dict per frame: est_x, est_y, pl, sigma, used, reason."""
+    and v2_est_x/y; never truth. Returns one dict per frame: est_x, est_y, pl, sigma, used, reason.
+
+    cfg.attitude adds four states: persistent roll, pitch, heading and height error. A fix then measures
+    p + S b, where S (2 x 4, attitude.sensitivity) is how far each error moves a fix at the current
+    attitude and height, computed onboard. When the vehicle turns, S turns with it, so a tilt error and
+    a position error stop looking alike and b becomes observable. Until then the unknown b stays in the
+    position covariance, so the protection level grows with height as it should."""
     s = np.array([init_xy[0], init_xy[1], 0.0, 0.0])
     P = np.diag([init_sigma_m ** 2, init_sigma_m ** 2, math.radians(cfg.theta0_sigma_deg) ** 2,
                  cfg.scale0_sigma ** 2])
-    H = np.zeros((2, 4)); H[0, 0] = H[1, 1] = 1.0
+    if cfg.attitude:
+        b_var = np.array([math.radians(cfg.tilt_sigma_deg), math.radians(cfg.tilt_sigma_deg),
+                          math.radians(cfg.yaw_sigma_deg), cfg.height_sigma_m]) ** 2
+        white = np.diag([math.radians(cfg.tilt_white_deg) ** 2] * 2 + [math.radians(cfg.yaw_white_deg) ** 2, 0.0])
+        s, P = np.concatenate([s, np.zeros(4)]), np.diag(np.concatenate([np.diag(P), b_var]))
+    dim = len(s)
+    H = np.zeros((2, dim)); H[0, 0] = H[1, 1] = 1.0
     R = np.eye(2) * cfg.sigma_fix_m ** 2
     q_th, q_k = math.radians(cfg.theta_rw_deg_per_sqrt_s) ** 2, cfg.scale_rw_per_sqrt_s ** 2
     history = []        # stage-1 candidates: (t, fx, fy, ox, oy)
@@ -103,13 +123,18 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
         if prev is not None:
             d = np.array([f["odo_x"] - prev["odo_x"], f["odo_y"] - prev["odo_y"]])
             dt = t - prev["t"]
-            F = np.eye(4)
+            F = np.eye(dim)
             F[0:2, 2] = -(J @ d)
             F[0:2, 3] = -d
             s = s.copy()
             s[0:2] = s[0:2] + d - (J @ d) * s[2] - d * s[3]
             sig = cfg.odo_step_sigma_m + cfg.odo_rel_sigma * float(np.hypot(*d))
             Q = np.diag([sig ** 2, sig ** 2, q_th * dt, q_k * dt])
+            if cfg.attitude:
+                a = math.exp(-dt / cfg.attitude_tau_s)
+                F[4:, 4:] *= a
+                s[4:] = a * s[4:]
+                Q = np.diag(np.concatenate([np.diag(Q), (1 - a * a) * b_var]))
             P = F @ P @ F.T + Q
         prev = f
         ok, reason = stage1(f, gate_cfg)
@@ -125,6 +150,13 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
             history.append((t, z[0], z[1], f["odo_x"], f["odo_y"]))
             nu = z - s[0:2]
             R = np.eye(2) * sigma_fix ** 2
+            geo = 0.0
+            if cfg.attitude:
+                sens = np.array([float(f[c]) for c in FIX_FIELDS]).reshape(2, 4)
+                H[:, 4:] = sens
+                nu = z - H @ s
+                geo = sens @ white @ sens.T
+                R = R + geo
             HPH = H @ P @ H.T
             S = HPH + R
             d2 = float(nu @ np.linalg.solve(S, nu))
@@ -140,7 +172,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
             else:
                 if cfg.adapt_window > 0:
                     # Covariance matching: E[nu nu^T] = H P H^T + R, so R ~ mean(nu nu^T - H P H^T).
-                    innov.append((np.outer(nu, nu), HPH))
+                    innov.append((np.outer(nu, nu), HPH + geo))
                     innov = innov[-cfg.adapt_window:]
                     if len(innov) >= 5:
                         r_hat = np.mean([a_ - b_ for a_, b_ in innov], axis=0)
@@ -148,12 +180,12 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                         sigma_fix = min(math.sqrt(var), cfg.sigma_fix_max_m)
                 K = P @ H.T @ np.linalg.inv(S)
                 s = s + K @ nu
-                P = (np.eye(4) - K @ H) @ P
+                P = (np.eye(dim) - K @ H) @ P
                 P = 0.5 * (P + P.T)
                 used, reason = True, None
         sigma = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
         pl = cfg.pl_k * sigma + cfg.map_bias_bound_m
-        out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl,
+        out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(),
                         used=used, reason=reason, theta_deg=math.degrees(s[2]), scale=float(s[3]),
                         sigma_fix=sigma_fix))
     return out
