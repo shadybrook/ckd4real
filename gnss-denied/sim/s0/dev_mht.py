@@ -52,28 +52,36 @@ def make_system(kind, over):
     return SimpleNamespace(navigate=navigate)
 
 
-def wrong_runs(rows, seconds, lo, hi, rng, drift=0.0, noise=0.0, gap=12.0, start=20.0):
-    """Confident wrong matches at truth + offset. drift: m/s in a random direction. noise: m per axis, white."""
+def wrong_runs(rows, seconds, lo, hi, rng, drift=0.0, noise=0.0, gap=12.0, start=20.0, margin=0.3, every=1):
+    """Confident wrong matches at truth + offset. drift: m/s in a random direction. noise: m per axis, white.
+    margin: over the runner-up (below 0.15 the frozen gates ignore it). every: only each n-th frame is wrong."""
     rows = [dict(r) for r in rows]
     dt = rows[1]["t"] - rows[0]["t"]
     n = max(int(round(seconds / dt)), 1)
     t = rng.uniform(start, start + gap)
     while t + n * dt < rows[-1]["t"]:
         i0, ang, mag, da = int(round(t / dt)), rng.uniform(0, 2 * math.pi), rng.uniform(lo, hi), rng.uniform(0, 2 * math.pi)
-        for j in range(i0, min(i0 + n, len(rows))):
+        for j in range(i0, min(i0 + n, len(rows)), every):
             r, u = rows[j], drift * (j - i0) * dt
             e = rng.normal(0, noise, 2) if noise else (0.0, 0.0)
             r.update(v2_reason="", v2_est_x=r["true_x"] + mag * math.cos(ang) + u * math.cos(da) + e[0],
                      v2_est_y=r["true_y"] + mag * math.sin(ang) + u * math.sin(da) + e[1],
                      v2_raw_std=max(r["v2_raw_std"] or 0.0, 20.0), v2_ncc_best=0.5, v2_ncc_second=0.2,
-                     v2_ncc_margin=0.3, v2_agree_m=0.0)
+                     v2_ncc_margin=margin, v2_agree_m=0.0)
         t += n * dt + gap + rng.uniform(0, 4.0)
     return rows
 
 
 EXTRA = {"5s 8-150": dict(seconds=5, lo=8, hi=150), "45s 8-150": dict(seconds=45, lo=8, hi=150),
          "90s 8-150": dict(seconds=90, lo=8, hi=150), "30s drift .5": dict(seconds=30, lo=10, hi=60, drift=0.5),
-         "60s noise 1.5": dict(seconds=60, lo=10, hi=60, noise=1.5)}
+         "60s noise 1.5": dict(seconds=60, lo=10, hi=60, noise=1.5),
+         "60s every 2nd": dict(seconds=60, lo=10, hi=60, noise=1.0, every=2)}
+# Weak wrong runs: the champion's gates never pass them, so only a filter that listens to weak matches is exposed.
+WEAK = {"weak .04 10s": dict(seconds=10, lo=10, hi=60, noise=1.0, margin=0.04),
+        "weak .04 60s": dict(seconds=60, lo=10, hi=60, noise=1.0, margin=0.04),
+        "weak .10 10s": dict(seconds=10, lo=10, hi=60, noise=1.0, margin=0.10),
+        "weak .10 60s": dict(seconds=60, lo=10, hi=60, noise=1.0, margin=0.10)}
+EXTRA.update(WEAK)
 
 
 def bad_vio(rows, heading_deg=2.0, scale=0.03):
