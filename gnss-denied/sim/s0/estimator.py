@@ -69,6 +69,8 @@ class FilterConfig:
     conflict: bool = False             # remember rejected matches, see Conflict
     conflict_step_m: float = 80.0      # fixes this far apart count as independent ground
     conflict_ratio: float = 3.0        # rejected evidence must outweigh accepted by this to take over
+    skeptic: float = 0.0               # extra independent patches needed per barren patch flown, see Skeptic
+    skeptic_window_s: float = 120.0
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
     yaw_white_deg: float = 2.0
 
@@ -93,6 +95,39 @@ def confirmed(z, odo, history, cfg):
             if need == 0:
                 return True
     return False
+
+
+class Skeptic:
+    """How much proof a match needs, given how the ground has treated the matcher lately.
+
+    Where most patches match, a match is probably right. After a stretch where nothing matched, a sudden
+    confident match is less credible. So when the system is not healthy, the current run of mutually
+    agreeing matches must cover 2 + skeptic x (barren patches in the last skeptic_window_s) independent
+    patches, each >= confirm_step_m apart. A barren patch is confirm_step_m of travel without one match."""
+
+    def __init__(self, cfg):
+        self.cfg, self.run, self.n, self.last, self.barren, self.mark, self.hit = cfg, [], 0, None, [], None, False
+
+    def fly(self, t, ox, oy):
+        if self.mark is None:
+            self.mark = (ox, oy)
+        if math.hypot(ox - self.mark[0], oy - self.mark[1]) >= self.cfg.confirm_step_m:
+            if not self.hit:
+                self.barren.append(t)
+            self.mark, self.hit = (ox, oy), False
+
+    def match(self, m):
+        t, zx, zy, ox, oy = m
+        self.hit = True
+        self.run = [h for h in self.run if t - h[0] <= self.cfg.confirm_window_s]
+        if not any(math.hypot((zx - h[1]) - (ox - h[3]), (zy - h[2]) - (oy - h[4])) < self.cfg.support_consistency_m
+                   for h in self.run):
+            self.run, self.n, self.last = [], 0, None                 # disagrees with the run: start a new one
+        self.run.append(m)
+        if self.last is None or math.hypot(ox - self.last[0], oy - self.last[1]) >= self.cfg.confirm_step_m:
+            self.n, self.last = self.n + 1, (ox, oy)
+        self.barren = [b for b in self.barren if t - b <= self.cfg.skeptic_window_s]
+        return self.n >= 2 + self.cfg.skeptic * len(self.barren)
 
 
 class Conflict:
@@ -172,6 +207,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
     innov = []          # used fixes: (nu nu^T, H P H^T) before the update, for covariance matching
     sigma_fix = cfg.sigma_fix_m
     rival = Conflict(cfg) if cfg.conflict else None
+    doubt = Skeptic(cfg) if cfg.skeptic > 0 else None
     out, prev = [], None
     for f in frames:
         t = f["t"]
@@ -194,6 +230,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
         prev = f
         ok, reason = stage1(f, gate_cfg)
         used = False
+        if doubt:
+            doubt.fly(t, f["odo_x"], f["odo_y"])
         if ok:
             z = np.array([f["v2_est_x"], f["v2_est_y"]])
             keep_s = max(cfg.support_window_s, cfg.confirm_window_s if cfg.confirm_step_m > 0 else 0.0)
@@ -203,6 +241,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                           < cfg.support_consistency_m)
             confirm_ok = cfg.confirm_step_m <= 0 or confirmed(z, (f["odo_x"], f["odo_y"]), history, cfg)
             history.append((t, z[0], z[1], f["odo_x"], f["odo_y"]))
+            if doubt:
+                confirm_ok = doubt.match(history[-1]) and confirm_ok
             nu = z - s[0:2]
             R = np.eye(2) * sigma_fix ** 2
             geo = 0.0

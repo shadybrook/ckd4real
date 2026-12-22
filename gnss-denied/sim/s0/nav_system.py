@@ -1,7 +1,6 @@
-"""CHAMPION (promoted 2026-12-22) "fused+relevel+attitude+mapcert+refuse+confirm80" (round 6), for flights with relevelled fixes.
-
-The filter is the round-5 champion, unchanged. What changed is the fix it is given: relevel.py looks the
-terrain height up where the patch matched instead of around the drifting prior. Chosen on dev sites only.
+"""CHAMPION (promoted 2026-12-22) "fused+relevel+attitude+conflict+mapcert+refuse+confirm80" (round 7). The round-6 champion, plus
+conflict memory (estimator.Conflict): a rejected match stays suspect however long it persists, and the
+system never claims to be healthy while its latest evidence contradicts it. Chosen on dev sites only.
 """
 
 import math
@@ -10,11 +9,12 @@ from dataclasses import replace
 from estimator import FilterConfig, run_filter
 from gates import GateConfig
 
-NAME = "fused+relevel+attitude+mapcert+refuse+confirm80"
+NAME = "fused+relevel+attitude+conflict+mapcert+refuse+confirm80"
 GATES = GateConfig(ncc_best_min=0.2, ncc_margin_min=0.15, agree_max_m=math.inf)
 FILTER = FilterConfig(adapt_window=20, sigma_fix_max_m=5.0, theta_rw_deg_per_sqrt_s=0.11,
                       confirm_step_m=80.0, confirm_steps=1,
-                      attitude=True, attitude_tau_s=180.0, sigma_fix_m=1.0)
+                      attitude=True, attitude_tau_s=180.0, sigma_fix_m=1.0,
+                      conflict=True)
 
 
 def navigate(frames, init_xy, init_sigma_m, map_info=None):

@@ -166,6 +166,22 @@ def main():
     g = wrong(flight(fix_sigma=0.8), 200, 1, (25.0, 0.0))
     o = run_filter(g, start(g), 25.0, conf, GATES)
     check(pl(o)[200] >= 25 and pl(o)[201] < 15, "one outlier costs one unhealthy output, not more")
+    doubt = replace(conf, skeptic=0.5)
+
+    def barren(seconds, burst, offset):
+        """Nothing matches for a while, then a confident match (wrong by `offset`) for `burst` frames."""
+        g = flight(seconds=300, fix_every=10 ** 6)
+        g[0].update(v2_reason="no_fix")
+        return wrong(g, int(seconds * RATE), burst, (offset, 0.0))
+    first = lambda g, c: next((i for i, o in enumerate(run_filter(g, start(g), 25.0, c, GATES)) if o["used"]), None)
+    g = barren(60, 60, 30.0)
+    check(first(g, conf) is not None and first(g, doubt) is None,
+          "after 600 m where nothing matched, a 30 s wrong match is no longer believed (without doubt it is)")
+    g = barren(60, 200, 0.0)
+    check(first(g, conf) < first(g, doubt) < 60 * RATE + 200,
+          f"a right match there is still accepted, later: after {first(g, doubt) / RATE - 60:.0f} s instead of {first(g, conf) / RATE - 60:.0f} s")
+    g = flight(fix_sigma=0.8)
+    check(first(g, conf) == first(g, doubt), "where everything matches, doubt changes nothing")
     print("ALL ESTIMATOR CHECKS PASSED")
 
 
