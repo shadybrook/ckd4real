@@ -10,6 +10,12 @@ later ours, plugs into the same interface. For Betaflight that is
 `MSP2_SENSOR_GPS`, whose `hAcc` field feeds `position_estimator.c`
 (checked in the pinned checkout `e1187fd`).
 
+> **Correction, 2026-12-22.** Every result in rounds up to 4 was measured with an attitude error that the
+> simulator redrew **every frame**. Real attitude errors persist, and the filter was averaging this one away.
+> With a persistent error of the same size, the round-4 champion gives **152 hazardous and 320 misleading
+> outputs** (natural flight, 25 sites), and its 95% error at good sites is 1.5-3.5 times larger. Read "0
+> hazardous" below as "under white attitude noise". See round 5.
+
 ## Stages
 
 | Stage | What runs | Passes when |
@@ -509,3 +515,44 @@ the matcher's inputs, so a new matcher runs over the whole gauntlet in minutes (
 
 **Champion now:** `nav_system.py`, on flights fused by `frontend.py`. Flights before fusion are in
 `results/gauntlet_flights/f2_patchfb/`; the previous system is `nav_system_v6refuse.py`.
+
+## Round 5: attitude error (`attitude.py`, `rederive_flights.py`, candidate `nav_system_r5.py`)
+
+**Error budget (dev).** Median fix error is 1.2–2.2 m at ~100–160 m above ground and 4.5 m at 320 m
+(`idaho_conifer`). Matching itself contributes 0.2–1.1 m; nearly all the rest is geometry: attitude,
+barometer and DEM error.
+
+**A flaw in the simulator.** `run_s0.py` draws a fresh 0.5 deg roll/pitch and 2 deg heading error every frame
+(frame-to-frame correlation ~0 at most sites). Mounting angles and attitude filters drift slowly instead.
+`attitude.py` replaces it by an error of the same size, half constant and half wandering over 60 s. No
+re-rendering is needed, because the effect on a fix is pure geometry; the as-logged re-derivation reproduces
+the locked score exactly. It assumes match quality itself does not change.
+
+**Fix.** The filter gets four more states: persistent roll, pitch, heading and height error. How far each moves
+a fix is computed onboard from attitude and height (`fix_d*` fields, no truth). Turns separate tilt from
+position; what is not yet separated stays in the protection level, which therefore grows with height. On a
+perfect circle a roll error is indistinguishable from VIO scale error, and the PL says so (`test_attitude.py`).
+With this modelled, the map term is the certificate's measured bound instead of at least 6 m.
+
+Chosen on dev under six error types (as logged, two persistent seeds, constant only, 6x faster, 2x larger): 0
+natural HMI and MI in all six, against 27–270 HMI for the champion under the five persistent ones. Error stays
+below 4.1 of the filter's own sigma for the designed error and 5.6 for the others; the PL uses 6. Committed
+(`6adfd2c`) before any test site was scored.
+
+| Same 25 sites, persistent attitude error | Dev avail. | Test avail. | Natural HMI, dev / test | Natural MI, dev / test | Injected single | Injected stuck, dev / test |
+|---|---|---|---|---|---|---|
+| champion (round 4) | 38.1% | 45.3% | **152** / 0 | **296** / 24 | 153 / 0 | 535 / 240 |
+| candidate `fused+attitude…` | 32.0% | 39.9% | **0 / 0** | **0 / 0** | 0 / 0 | 298 / 151 |
+
+- 95% error falls at every site where both are regularly available, e.g. `amboy` 5.0→3.0 m, `gila_bend`
+  3.6→3.1 m, `rocky_mountain` 8.5→4.5 m.
+- Cost: high above ground the uncertainty is too large to claim 15 m. `idaho_conifer` 79→6% (it was the
+  hazardous one), `rocky_mountain` 72→40%, `kelso_mixed` 96→74% (its map bound is 6 m).
+- `central_valley` and `wichita` have slightly more injected stuck hazards (104→163, 138→145).
+
+**Status: NOT promoted.** The locked rule rejects it (−6.1 points of dev availability; a safety fix may cost 1),
+and the locked scorer neither flies persistent attitude error nor lets a system read the `fix_d*` fields.
+`proposed_exam.py` runs the locked scorer's code with exactly those two changes; results are in
+`results/proposed_exam/`. Adopting that exam, and what to do when the reigning champion itself fails natural
+HMI = 0, are the owner's decisions. Until then `nav_system.py` stays the round-4 champion and **should not be
+flown on**.
