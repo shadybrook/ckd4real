@@ -1,0 +1,92 @@
+"""Fly named sets of closed-loop flights, 4 at a time, into results/closed_loop/<set>/. Finished flights are skipped.
+
+Seeds 1-5 are the exam; seeds from 900 are for development and never reported as results. Dev sites only (asserted).
+Usage: python campaign.py --set exam [--workers 4] [--minutes 9]     (stops starting new flights after --minutes; call again to go on)
+"""
+import argparse
+import json
+import math
+import multiprocessing as mp
+import tempfile
+import time
+from pathlib import Path
+
+import numpy as np
+
+import flight
+import evaluate_gauntlet as eg
+
+OUT = eg.ROOT / "results" / "closed_loop"
+GOOD, POOR = ["amboy", "west_texas", "garden_city", "kelso_mixed"], ["central_valley"]
+
+
+def attack(site, seed, phase, seconds):
+    a = np.random.default_rng([77, seed, len(site), int(seconds), len(phase)]).uniform(0, 2 * math.pi)
+    return dict(phase=phase, after_s=30.0, seconds=float(seconds), angle=float(a), offset=30.0)
+
+
+def tasks(name):
+    """(file name, arguments of flight.Flight)"""
+    T = []
+    if name == "pilot":
+        for s, seed, start, nav in (("amboy", 901, "approach", "full"), ("kelso_mixed", 902, "vertical", "full"),
+                                    ("central_valley", 903, "approach", "full"), ("west_texas", 904, "approach", "vio_only")):
+            T.append((f"{s}_{start}_{nav}_{seed}", dict(site=s, seed=seed, start=start, nav=nav)))
+    if name == "tune1":                                                         # which PX4 weights? development seeds only
+        for tag, kw in (("s015", {}), ("s05", dict(vio_sigma=0.5)), ("s10", dict(vio_sigma=1.0)), ("s05g5", dict(vio_sigma=0.5, params=dict(EKF2_AGP0_GATE=5.0)))):
+            T.append((f"amboy_901_{tag}", dict(site="amboy", seed=901, hold_s=20.0, ulog=f"{tempfile.gettempdir()}/{tag}.ulg", **kw)))
+    if name == "shadow":
+        T = [(f"{s}_{k}", dict(site=s, seed=k, nav="shadow", hold_s=60.0)) for k in (1, 2) for s in GOOD + POOR]
+    if name == "exam":                                                          # GNSS lost after a 250 m approach with our chain running
+        T = [(f"{s}_{k}", dict(site=s, seed=k)) for k in range(1, 6) for s in GOOD + POOR]
+    if name == "vertical":                                                      # GNSS lost right after a vertical climb
+        T = [(f"{s}_{k}", dict(site=s, seed=k, start="vertical")) for k in range(1, 6) for s in GOOD + POOR]
+    if name == "control":                                                       # the same flights with our fixes withheld throughout
+        T = [(f"{s}_{k}", dict(site=s, seed=k, nav="vio_only")) for k in range(1, 6) for s in GOOD + POOR]
+    if name in ("bias", "bias_control"):                                        # VIO with a constant 0.05 m/s velocity error on top
+        nav = "full" if name == "bias" else "vio_only"
+        T = [(f"{s}_{k}", dict(site=s, seed=k, nav=nav, vio_bias=0.05)) for k in range(1, 4) for s in GOOD + POOR]
+    if name == "attack":
+        for k in range(1, 4):
+            for s in GOOD[:3] + POOR:
+                for ph in ("hold", "survey"):
+                    for sec in (10, 30, 60):
+                        hold, a = (30.0 + sec + 60.0, attack(s, k, ph, sec)) if ph == "hold" else (20.0, attack(s, k, ph, sec))
+                        T.append((f"{s}_{k}_{ph}_{sec}", dict(site=s, seed=k, attack=a, hold_s=hold, survey=ph == "survey")))
+    split = json.loads(eg.LOCK.read_text())["sites"]
+    assert T and all(split[a["site"]]["split"] == "dev" for _, a in T), "dev sites only"
+    return T
+
+
+def work(name, a, slot, slots, speed):
+    try:
+        r = flight.Flight(**a, instance=slot, speed=speed).fly()
+        flight.summarise(*r); flight.save(OUT / name, *r)
+    finally:
+        slots.put(slot)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set", required=True); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--minutes", type=float, default=1e9)
+    ap.add_argument("--speed", type=float, default=4.0)
+    a = ap.parse_args()
+    slots, t0, live = mp.Queue(), time.time(), []
+    for i in range(a.workers):
+        slots.put(i)
+    for name, kw in tasks(a.set):
+        path = OUT / a.set / f"{name}.json"
+        if path.exists():
+            continue
+        slot = slots.get()
+        if time.time() - t0 > 60 * a.minutes:
+            break
+        time.sleep(1.0)
+        p = mp.Process(target=work, args=(f"{a.set}/{name}", kw, slot, slots, a.speed)); p.start(); live.append(p)
+    for p in live:
+        p.join()
+    print(f"{a.set}: {len(list((OUT / a.set).glob('*.json')))} of {len(tasks(a.set))} flights done, {(time.time() - t0) / 60:.1f} min")
+
+
+if __name__ == "__main__":
+    main()
