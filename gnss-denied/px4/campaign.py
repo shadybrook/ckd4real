@@ -33,21 +33,21 @@ def tasks(name):
                                     ("central_valley", 903, "approach", "full"), ("west_texas", 904, "approach", "vio_only")):
             T.append((f"{s}_{start}_{nav}_{seed}", dict(site=s, seed=seed, start=start, nav=nav)))
     if name == "tune1":                                                         # which PX4 weights? development seeds only
-        for tag, kw in (("s015", {}), ("s05", dict(vio_sigma=0.5)), ("s10", dict(vio_sigma=1.0)), ("s05g5", dict(vio_sigma=0.5, params=dict(EKF2_AGP0_GATE=5.0)))):
+        for tag, kw in (("s015", dict(vio_sigma=0.15)), ("s05", dict(vio_sigma=0.5)), ("s10", dict(vio_sigma=1.0)), ("s05g5", dict(vio_sigma=0.5, params=dict(EKF2_AGP0_GATE=5.0)))):
             T.append((f"amboy_901_{tag}", dict(site="amboy", seed=901, hold_s=20.0, ulog=f"{tempfile.gettempdir()}/{tag}.ulg", **kw)))
     if name == "shadow":
         T = [(f"{s}_{k}", dict(site=s, seed=k, nav="shadow", hold_s=60.0)) for k in (1, 2) for s in GOOD + POOR]
     if name == "exam":                                                          # GNSS lost after a 250 m approach with our chain running
         T = [(f"{s}_{k}", dict(site=s, seed=k)) for k in range(1, 6) for s in GOOD + POOR]
     if name == "vertical":                                                      # GNSS lost right after a vertical climb
-        T = [(f"{s}_{k}", dict(site=s, seed=k, start="vertical")) for k in range(1, 6) for s in GOOD + POOR]
+        T = [(f"{s}_{k}", dict(site=s, seed=k, start="vertical")) for k in range(1, 4) for s in GOOD + POOR]
     if name == "control":                                                       # the same flights with our fixes withheld throughout
-        T = [(f"{s}_{k}", dict(site=s, seed=k, nav="vio_only")) for k in range(1, 6) for s in GOOD + POOR]
+        T = [(f"{s}_{k}", dict(site=s, seed=k, nav="vio_only")) for k in range(1, 4) for s in GOOD + POOR]
     if name in ("bias", "bias_control"):                                        # VIO with a constant 0.05 m/s velocity error on top
         nav = "full" if name == "bias" else "vio_only"
-        T = [(f"{s}_{k}", dict(site=s, seed=k, nav=nav, vio_bias=0.05)) for k in range(1, 4) for s in GOOD + POOR]
+        T = [(f"{s}_{k}", dict(site=s, seed=k, nav=nav, vio_bias=0.05)) for k in range(1, 3) for s in GOOD + POOR]
     if name == "attack":
-        for k in range(1, 4):
+        for k in range(1, 3):
             for s in GOOD[:3] + POOR:
                 for ph in ("hold", "survey"):
                     for sec in (10, 30, 60):

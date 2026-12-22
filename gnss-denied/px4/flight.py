@@ -28,7 +28,7 @@ from sites import GauntletSite
 ALERT_M, INIT_SIGMA_M, INIT_REAL_SIGMA_M = 15.0, 3.0, 2.0
 LATENCY_S, FRAME_S = 0.3, 0.5
 HOLD_S, SPEED, ACC, CLIMB = 300.0, 4.0, 1.0, 5.0
-VIO_SIGMA_MPS = 0.15
+VIO_SIGMA_MPS = 1.0        # told to PX4, which takes it as white: a persistent 0.1 m/s error weighs like 1-2 m/s of white noise at 25 Hz (README)
 PARAMS = dict(EKF2_AGP0_ID=1, EKF2_AGP0_CTRL=1, EKF2_AGP0_MODE=1, EKF2_AGP0_NOISE=1.0, EKF2_AGP0_DELAY=1000 * LATENCY_S, EKF2_DELAY_MAX=500,
               EKF2_EV_CTRL=4, EKF2_EV_DELAY=0, COM_RC_IN_MODE=4, NAV_RCL_ACT=0, NAV_DLL_ACT=0, COM_DISARM_PRFLT=-1, SDLOG_MODE=-1,
               MPC_Z_VEL_MAX_UP=6.0, SIH_KDV=0.3)
