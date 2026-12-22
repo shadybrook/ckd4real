@@ -9,3 +9,5 @@ data/kelso/*
 data/sites/*/*
 !data/sites/*/manifest.json
 !data/sites/*/certificate.json
+# Captured matcher inputs (gauntlet.py --patch-dir), about 1 GB, reproducible
+data/patches/

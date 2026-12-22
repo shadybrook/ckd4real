@@ -111,7 +111,9 @@ def map_fix(img: np.ndarray, cam: Camera, c_est, r_est, map_tex: Layer, map_dem:
 
 
 def map_fix_both(img, cam, c_est, r_est, map_tex, map_dem, patch_m=80.0, search_radius_m=60.0,
-                 min_correlation=0.35, patch_sizes_m=None):
+                 min_correlation=0.35, patch_sizes_m=None, capture=None):
     """v1 decision and v2 raw features from the SAME orthorectified patch and search window."""
     prep = _prepare(img, cam, c_est, r_est, map_tex, map_dem, patch_m, search_radius_m, patch_sizes_m)
+    if capture is not None:       # log the matcher's inputs so other matchers can be scored without re-rendering
+        capture(prep, c_est, r_est)
     return _v1(prep, c_est, min_correlation), _v2(prep, c_est)

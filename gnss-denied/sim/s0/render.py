@@ -5,6 +5,8 @@ not model (S0 limits, see README): cast shadows, occlusion by a second terrain
 hit, lens distortion, rolling shutter and motion blur.
 """
 
+import math
+
 import numpy as np
 import cv2
 
@@ -21,6 +23,19 @@ def _dem_range(dem: Layer):
         r = (float(dem.data.min()) - 0.5, float(dem.data.max()) + 0.5, dem.data)
         dem._zrange = r
     return r[0], r[1]
+
+
+BLOCK = 16      # march steps per skip test
+
+
+def _dilated_max(dem: Layer, radius_m: float):
+    """Highest DEM value within radius_m (square) of each pixel, cached on the Layer."""
+    r = int(math.ceil(radius_m / dem.res)) + 3
+    c = getattr(dem, "_high", None)
+    if c is None or c[0] != r or c[1] is not dem.data:
+        c = (r, dem.data, cv2.dilate(dem.data, np.ones((2 * r + 1, 2 * r + 1), np.uint8)))
+        dem._high = c
+    return c[2]
 
 
 def raycast(dem: Layer, c_w: np.ndarray, d_w: np.ndarray, step_m: float = None, bisections: int = 20):
@@ -49,19 +64,57 @@ def raycast(dem: Layer, c_w: np.ndarray, d_w: np.ndarray, step_m: float = None, 
         y = (c_w[1] + t * d_w[..., 1]).astype(np.float32)
         return c_w[2] + t * dz - dem.sample(x, y)
 
+    # Every ray is at the same height at step k: z_k = zmax - k/n (zmax - zmin). So no ray can be below
+    # ground while z_k is above the highest terrain in the box the rays cross; those steps are skipped,
+    # and rays that already hit are dropped. The sampled points and the result are unchanged
+    # (test_render_fast.py compares with the plain march, bit for bit).
+    i0, i1 = [], []
+    for c, dd in ((c_w[1], d_w[..., 1]), (c_w[0], d_w[..., 0])):
+        ends = [float(g(c + tt * dd)) for tt in (t0, t1) for g in (np.min, np.max)]
+        size = dem.data.shape[len(i0)]
+        i0.append(int(np.clip(math.floor(min(ends) / dem.res) - 2, 0, size - 1)))
+        i1.append(int(np.clip(math.ceil(max(ends) / dem.res) + 3, i0[-1] + 1, size)))
+    top = float(dem.data[i0[0]:i1[0], i0[1]:i1[1]].max()) + 0.1
+    k0 = max(1, int(math.floor((zmax - top) / (zmax - zmin) * n)) - 1)
+
     lo = t0.copy()
     hi = t1.copy()
-    found = np.zeros(dz.shape, bool)
-    prev_t = t0.copy()
-    for k in range(1, n + 1):
-        t = t0 + k * dt
-        below = (f(t) <= 0) & ~found
-        lo[below] = prev_t[below]
-        hi[below] = t[below]
-        found |= below
-        prev_t = t
-        if found.all():
+    shape, w = dz.shape, dz.shape[-1]
+    ft0, fdt, fdz = t0.ravel(), dt.ravel(), dz.ravel()
+    fdx, fdy = d_w[..., 0].ravel(), d_w[..., 1].ravel()
+    flo, fhi = lo.ravel(), hi.ravel()
+    act = np.arange(ft0.size)
+    high = _dilated_max(dem, BLOCK * step)
+    for k_a in range(k0, n + 1, BLOCK):
+        k_b = min(k_a + BLOCK - 1, n)
+        # Rays move at most BLOCK * step horizontally in a block, so the dilated maximum at its start bounds
+        # the ground they can meet; rays still above it at the block's last step cannot hit in the block.
+        t = ft0[act] + k_a * fdt[act]
+        ci = np.clip(((c_w[0] + t * fdx[act]) / dem.res + 0.5).astype(np.int64), 0, high.shape[1] - 1)
+        ri = np.clip(((c_w[1] + t * fdy[act]) / dem.res + 0.5).astype(np.int64), 0, high.shape[0] - 1)
+        z_end = zmax - k_b / n * (zmax - zmin)
+        near = high[ri, ci] + 0.1 >= z_end
+        sub, hit = act[near], np.zeros(len(act), bool)
+        where = np.flatnonzero(near)
+        for k in range(k_a, k_b + 1):
+            if not len(sub):
+                break
+            t = ft0[sub] + k * fdt[sub]
+            x = (c_w[0] + t * fdx[sub]).astype(np.float32)
+            y = (c_w[1] + t * fdy[sub]).astype(np.float32)
+            pad = -len(sub) % w                          # cv2.remap needs rows shorter than 32768
+            h = dem.sample(np.pad(x, (0, pad)).reshape(-1, w), np.pad(y, (0, pad)).reshape(-1, w)).ravel()[:len(sub)]
+            below = c_w[2] + t * fdz[sub] - h <= 0
+            if below.any():
+                m = sub[below]
+                flo[m] = ft0[m] + (k - 1) * fdt[m]
+                fhi[m] = t[below]
+                hit[where[below]] = True
+                sub, where = sub[~below], where[~below]
+        act = act[~hit]
+        if not len(act):
             break
+    lo, hi = flo.reshape(shape), fhi.reshape(shape)
     for _ in range(bisections):
         mid = 0.5 * (lo + hi)
         below = f(mid) <= 0

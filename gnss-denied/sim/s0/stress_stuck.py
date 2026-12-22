@@ -3,13 +3,14 @@
   - confident wrong matches stuck for 10-60 s (the scorer has 10 s only)
   - VIO heading drift 2x and 4x the simulated 0.5 deg/min
 Hazardous = error > 15 m while PL < 15 m. Diagnostic; plays no part in promotion.
-Usage: python stress_stuck.py [--workers 4]
+Usage: python stress_stuck.py [--workers 4] [--flights DIR]
 """
 import argparse
 import json
 import math
 from dataclasses import replace
 from multiprocessing import Pool
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -21,7 +22,7 @@ from evaluate_v2 import load
 
 SPANS = {"10 s": 20, "20 s": 40, "30 s": 60, "60 s": 120}
 # (certificate use, theta random walk deg/sqrt(s), confirm step m, confirm steps)
-SETTINGS = [(c, th, 80.0 * (n > 0), n) for c in ("widen", "full") for th in (0.2, 0.11) for n in (0, 1, 2)]
+SETTINGS = [("widen", th, 80.0 * (n > 0), n) for th in (0.2, 0.11) for n in (0, 1, 2)]
 
 
 def worse_vio(rows, factor):
@@ -36,10 +37,13 @@ def worse_vio(rows, factor):
     return out
 
 
+FLIGHTS = eg.GAUNTLET
+
+
 def dev_data():
     lock = json.loads(eg.LOCK.read_text())["sites"]
     return [(s, m["terrain"], int(d.name[4:]), load(d / "frames.csv")) for s, m in lock.items() if m["split"] == "dev"
-            for d in sorted((eg.GAUNTLET / s).glob("loop*"))]
+            for d in sorted((FLIGHTS / s).glob("loop*"))]
 
 
 def run_setting(setting):
@@ -47,6 +51,8 @@ def run_setting(setting):
 
     def navigate(frames, init, sig, map_info=None):
         b = map_info["map_bias_bound_m"]
+        if map_info["status"] != "certified":                     # champion since round 3
+            frames = [dict(f, v2_reason="map_uncertified") for f in frames]
         cfg = replace(base.FILTER, theta_rw_deg_per_sqrt_s=th, confirm_step_m=step, confirm_steps=steps or 2,
                       map_bias_bound_m=b if cert == "full" else max(6.0, b))
         return run_filter(frames, init, sig, cfg, base.GATES)
@@ -70,7 +76,10 @@ def run_setting(setting):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--flights", default=str(eg.GAUNTLET))
     args = ap.parse_args()
+    global FLIGHTS
+    FLIGHTS = Path(args.flights)
     print("| Certificate | theta RW | Confirm | Dev avail. | HMI/MI, VIO as logged | VIO 2x | VIO 4x | HMI stuck "
           + " / ".join(SPANS) + " |\n|---|---|---|---|---|---|---|---|")
     with Pool(args.workers) as pool:
