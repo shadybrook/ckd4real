@@ -1057,6 +1057,17 @@ All 44 flights flown with round 12, judged by `px4/drift_report.py`, written bef
 **Decided 2026-12-23.** Round 12 is the champion by the locked rule (`nav_system.py`; before: `nav_system_v15anchors.py`; its exam score: `score_r12_coast.json`). The ground lock is on by default (owner: "Turn the ground lock on if S1 passes"). Older sets are pinned to "off" so that they can be flown again as they were.
 Known limits: the lock's offline mark 1 stays missed (steep ground at `idaho_conifer`, worst 1.18 m, 98.6 % under 1 m); simulated ground never moves (wind in crops, traffic, water are not tested); at `central_valley` 14.1 m is close to the limit, because heading and scale errors remain while moving without matches; the confirming loop is still off by default.
 
+## Anchors: six ways to stop the false alarms, none adopted (2026-12-23, marks and all results in `results/anchors/PASS_MARKS.md`)
+
+**Cause.** There are two, not one as written above. After a hover it is VIO's constant velocity error. On long surveys it is the slow wander of VIO's heading and scale (without the wander no alarm in 6 surveys, with it 19; the velocity error does nothing there), and a limit at the 95 % point of chi-square.
+
+**Tried** (off by default, `estimator.py`: `anchor_exact`, `anchor_wander`, `anchor_doubt`): the exact effect of these errors as the allowance, a limit set from the false alarm rate, and a middle step in which the filter doubts (level up, position kept) instead of going back.
+All of the last four remove the false alarms, and the share of healthy output in the survey at 140 random sites doubles for the three replayed there (26 to 54 %). The price: at the same sites the hazardous outputs under creeping wrong matches also double (1,194 to 2,503 in the best case), and in the exam they rise by 2 to 135 % (2,996 to between 3,043 and 7,047). The locked rule says no. **Round 12 stays.**
+
+**Why there is no free way.** At 10 m/s a match that creeps at 0.3 m/s looks like a heading error of 1.7 deg or a scale error of 3 %, two sigma of S1's VIO. Only a better VIO, or knowing its real errors better, makes the two easier to tell apart. That needs recorded flights.
+
+**What helps: the ground lock,** which removes the velocity error itself. 40 flights with round 12 and the lock (9.1 h, 5 dev sites): no false alarm; without the lock 12 in 4.3 h. Being flown now at 24 random sites that all had a false alarm without the lock (marks D1 to D3).
+
 ## Replay of real recorded flights: the adapter (2026-12-23, `sim/s0/ext/`, marks in `sim/s0/ext/MARKS.md`)
 
 No real data yet. The adapter gives the unchanged champion recorded pictures with the camera's own intrinsics, any mounting, and lengths scaled with the height. Round trip: `amboy` loop 0, written to disk, read back and replayed, gives the exam flight again to 0.0 mm (360 frames, 0 hazardous, 0 misleading both ways). Marks B1 to B11 met;

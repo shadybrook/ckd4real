@@ -27,7 +27,7 @@ C2 to C5 choose the form. C6 decides the promotion, as always; the exam has no V
 
 **Known beforehand.** Allowing for more must let slower attacks pass: a creep that looks exactly like a VIO error of up to 0.05 m/s can never be told from one. C5 measures that price. With the ground lock (on by default since today) the error is mostly gone, M is small, and both forms are stricter than today's term.
 
-(Times corrected at 20:26: entries first carried estimated times, up to two hours late; these are the commits'.)
+(Times corrected at 20:24: entries first carried estimated times, up to two hours late; these are the commits'.)
 
 ## Entry 2, 2026-12-23, 19:59 UTC: the cause above was wrong for the surveys; variants 3 and 4
 
