@@ -1,0 +1,1 @@
+Four flights of lock_s1 with a hole of 37 s in their frames, all at the same moment (14:59 UTC, 2026-12-23), while analyses ran on the same machine. Invalid by the rule set before (longest frame gap over 2.5 s), whatever their outcome: three were stopped at 100 m, one was flown. Flown again with the same seeds in lock_s1.

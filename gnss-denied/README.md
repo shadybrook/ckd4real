@@ -992,7 +992,34 @@ by how they distort the picture. Offline, 5 min hovers on the 12 dev sites with 
 | 2, simulated attitude errors | 95 % under 2 m, none over 5 m | met: all under 1.1 m |
 | 3, unrelated images and bare ground | none over 5 m wrong | met: none accepted in 2,028 pairs; no lock at all on `black_rock_playa`, `chandler`, `kelso_dunes` |
 
-Marks 4 to 6 (closed loop) are being flown. Development flights so far, VIO error 0.2 m/s: amboy without the lock 28 % healthy in the hover and 34.7 m of error; with it 100 % and 3.1 m. With the VIO error also taken off the past, hover and survey are
-100 % healthy at amboy and west_texas, worst error 2.9 m. Three flights are no proof. Our simulated ground never moves, so real hover video is still needed.
+Closed loop in PX4 (sets `lock_bias20`, `lock_bias20_off`, `lock_creep`, `lock_s1`; only flights without a frame gap over 2.5 s count):
 
-**Open, found by the swarm on random terrain (interim, 39 valid flights):** the champion gives 11 hazardous and 892 misleading outputs of 69,561 in ordinary PX4 flights with S1's VIO error of 0.05 m/s, and is healthy only 26 % of the survey after the hover. Details in `../research/LOG.md`.
+| Mark | Limit | Result |
+|---|---|---|
+| 4, VIO error 0.2 m/s | 0 hazardous, 0 misleading, never over 15 m from the commanded point; hover healthy as often as without, over 90 % where there are matches | **missed**: 0 hazardous, but 1,007 misleading, and 2 of 10 flights stopped 100 m away, both at `central_valley`. The other 8: 0 misleading, at most 5.6 m away, hover and survey 100 % healthy. Without the lock all 10 were stopped at 100 m, hover healthy 15 to 39 % |
+| 5, creep in the hover | 0 hazardous, alarm at most 5 s later | met: 0 hazardous, 0 misleading, alarm 0.5 to 3 s earlier than without |
+| 6, VIO error 0.05 m/s | not worse than without | **not judged yet**: 16 of 20 flights valid; the other 4 had a hole of 37 s in their frames (`lock_s1_invalid`) and are being flown again |
+| 7, lock off | as before | met: the online filter is bit-identical (20,770 frames); 7 logged flights replay to 0.06 mm (the log is float32) |
+
+**Why `central_valley` failed.** Not one map match was used in the whole flight (farmland, matches not distinct), so the filter was never healthy. The lock worked: in the hover our estimate stood still. But PX4 never hears of it: it steers on VIO's
+raw velocity and gets a position from us only while we are healthy. So it drifted with VIO's 0.2 m/s, 66 m in the confirming loop and 34 m more in the hover. Next step: give PX4 the corrected velocity, and measure VIO's error in a hover *before* the confirming loop.
+
+## Two weaknesses of the champion that the exam cannot see (2026-12-23)
+
+The exam has no hover. 122 flights at 122 random sites (`results/closed_loop/random_sites`, swarm wave 2, VIO error 0.05 m/s as in S1; the last 41 sites are still being flown) and the 20 S1 flights again with the present champion (`s1_confirm`) show:
+
+**1. The anchors (round 11) raise false alarms after a hover, and that costs S1.** Same sites, seeds and VIO error: the former champion passed 19 of 20 S1 flights (`s1_moving`), this one leaves 15 m in 10 of 20 (`s1_confirm`; its control set is not flown yet). No match was attacked, and the
+matches before each alarm were right (median 0.7 to 2.1 m). In the hover the filter explains VIO's velocity error as scale or heading; that is wrong as soon as the vehicle moves, and the anchors take the contradiction for an attack. Replayed on identical inputs:
+
+| Healthy in the survey | This champion | Without anchors (`nav_system_v14hover`) |
+|---|---|---|
+| 20 S1 flights | 53 % | 99 % |
+| 122 random sites | 26 % | 53 % |
+| Hazardous outputs, random sites | 53 at 4 sites | 53 at the same 4 sites |
+
+The anchors remain what stops creeping wrong matches (630 hazardous outputs to 0 in PX4, above). They stay until there is something better, but S1 is **not** met with them.
+
+**2. Without matches the protection level grows too slowly.** 51 of the 53 hazardous outputs come more than 60 s after the last match used: the error then grows by the VIO's 0.05 m/s, the protection level by about 0.01 m/s, so after some 4 minutes the filter is wrong by over 15 m and still
+"healthy". The other 2 (`r169`) come from matches that agree with each other and are all 14.6 m wrong.
+
+Per site, because outputs of one flight are not independent: hazardous at 4 of 122 sites (3.3 %, 95 % interval 1.3 to 8.1 %), misleading at 18 (15 %). Never healthy in the hover: 40 sites (33 %). No flight was lost, but 92 went more than 15 m from the commanded point at some time.
