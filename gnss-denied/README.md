@@ -719,24 +719,24 @@ Same champion and scoring functions; the first row reproduces the locked dev sco
   large as the champion assumes (3% / 2 deg, 1 sigma) it stays safe (0 / 0) but availability falls from 31.0% to 27.0%. Quoted
   availabilities are that much too high for such a VIO.
 
-## Wave 1: random US sites (`swarm.py`, `swarm_report.py`; 184 of 200 sites so far)
+## Wave 1: random US sites (`swarm.py`, `swarm_report.py`; complete)
 
-Sites drawn at random over the lower 48 states, not picked (`data/random_sites.json`); 100 more are sealed and unfetched. Round-7 champion, 179
-sites flown (5 skipped, relief over 300 m), 716 flights, 32.4 h.
+Sites drawn at random over the lower 48 states, not picked (`data/random_sites.json`); 100 more are sealed and unfetched. Round-7 champion, 195
+sites flown (5 skipped, relief over 300 m), 780 flights, 35.3 h.
 
 | Measure | Result |
 |---|---|
-| Hazardous outputs (natural flight) | 0; 95% bound: under 1.7% of sites, under 0.42% of flights if flights were independent |
-| Misleading outputs | 33, all at `r102` (error at most 9.5 m) |
+| Hazardous outputs (natural flight) | 0; 95% bound: under 1.5% of sites, under 0.38% of flights if flights were independent |
+| Misleading outputs | 121 at 2 sites: `r102` 33 (error at most 9.5 m), `r133` 88 (at most **13.2 m**, a near miss of the 15 m limit) |
 | Availability per site | mean 37%, median 21%; 34% of sites at 0%, 9% above 90% (not class-averaged, so not comparable with the exam) |
-| Accepted fixes more than 10 m off | 1,016 of 111,217 (0.9%), at 26 sites |
-| Flights fooled by an injected match stuck 10 / 30 / 60 s | 7 / 120 / 167 of 716 |
+| Accepted fixes more than 10 m off | 1,208 of 122,306 (1.0%), at 28 sites |
+| Flights fooled by an injected match stuck 10 / 30 / 60 s | 7 / 129 / 184 of 780 |
 
-**Where the wrong fixes come from** (`swarm_maps.py`, `which_image_is_off.py`). 802 of them match a shift of the whole site. Of the other 204, 84 have
+**Where the wrong fixes come from** (`swarm_maps.py`, `which_image_is_off.py`). (First 184 sites.) 802 of them match a shift of the whole site. Of the other 204, 84 have
 another flight within 30 m, and 74 of those repeat with the same offset: local distortion of an image, not random mismatches. Nearly all offsets run
 east-west.
 
-**The certified bound is exceeded by the typical fix error at 17 of 141 certified sites (12%).** But the simulator's "real world" is itself a NAIP
+**The certified bound is exceeded by the typical fix error at 22 of 156 certified sites (14%); the 17 of the first 141 were studied.** But the simulator's "real world" is itself a NAIP
 photo. With all images compared, the world is the odd one out at 8 of the 17, no image clearly at 7, too few images at 2, the map at none.
 Read with care: a map that disagrees with its archive gets a larger bound, so such sites drop out of this list by
 construction. So the 12% measures disagreement between photos; it does not show that the certificate is wrong, nor that it is right. **NAIP cannot serve as
@@ -752,19 +752,34 @@ the wooded, flat `r072`, but some shifted sites are open ground.
 certified bound locally catches 21% of the fixes beyond it with 250 m tiles and 13% with 120 m tiles; about 3 in 10 refusals are right. Dropped.
 
 USGS 3DEP lidar (2 m intensity and height above ground) is surveyed, not photographed. It covers 98 of the 200 random sites. Each photo year is registered to it by edge
-direction. At open sites all years agree with it within ~1 m; intensity and height agree with each other within 0.4 m (median; 90%: 1.6 m). 44 certified sites give a
+direction. At open sites all years agree with it within ~1 m; intensity and height agree with each other within 0.5 m (median; 90%: 1.7 m). 49 certified sites give a
 verdict on the map (at least 10 of 25 tiles agreeing); dense woodland mostly gives none.
 
 | Against lidar | Median | 90% | Max |
 |---|---|---|---|
-| Onboard map | 0.8 m | 2.5 m | 4.7 m |
-| Newest photo, the simulator's "real world" | 1.0 m | 2.8 m | 4.9 m |
+| Onboard map | 0.8 m | 2.7 m | 4.7 m |
+| Newest photo, the simulator's "real world" | 1.0 m | 2.6 m | 4.9 m |
 
-- **The certified bound is really exceeded at 3 of 44 sites (7%)**: `r185` 4.7 m against 3.1, `r102` 3.1 against 2.4, `r184` 2.2 against 2.1.
-- **Why the certificate misses them:** photo years share errors. 10 maps are more than 2 m off, and at 4 of them an archive year has the same error within 1 m, so it "confirms" the map.
-- **`r102`, the only site with misleading output:** map 3.1 m off one way, world photo 3.0 m the other. Half of that error is the simulator's.
+- **The certified bound is really exceeded at 4 of 49 sites (8%)**: `r185` 4.7 m against 3.1, `r154` 3.4 against 2.0, `r102` 3.1 against 2.4, `r184` 2.2 against 2.1.
+- **Why the certificate misses them:** photo years share errors. 13 maps are more than 2 m off, and at 6 of them an archive year has the same error within 1 m, so it "confirms" the map.
+- **`r133`** has no lidar: map and world photo disagree by 6.6 m and nobody can say which is off.
+- **`r102`:** map 3.1 m off one way, world photo 3.0 m the other. Half of that error is the simulator's.
 - **Consequences.** (1) The simulator's truth is as uncertain as its maps, so position errors of 1-3 m cannot be judged with it. (2) Lidar is available before flight, so it can check and **correct** a
   map where it exists. Neither is adopted: maps and truth are part of the locked exam.
+
+### What a larger minimum map bound would do (`swarm_replay.py`, not adopted)
+
+The champion replayed on all 780 random flights; the first row reproduces the campaign's misleading and injected counts exactly.
+
+| Map bound | Availability | Hazardous / misleading | Injected 1 / 10 / 30 / 60 s |
+|---|---|---|---|
+| as certified (champion) | 37.5% | 0 / 121 | 0 / 64 / 3,902 / 9,913 |
+| **at least 4 m** | 33.3% | 0 / **0** | 0 / 26 / 3,104 / 8,360 |
+| at least 6 m (NAIP spec) | 24.8% | 0 / 0 | 0 / 5 / 1,783 / 5,212 |
+| twice the certified | 28.5% | 0 / 0 | 0 / 11 / 2,013 / 5,709 |
+
+4 m also covers the real map error at 48 of the 49 sites with lidar (`r185`: 4.7 m). On the exam's dev sites it costs 1.56 points (31.04 to 29.48%) and lowers injected
+hazards from 1,558 to 1,125, natural 0 / 0. **The locked rule rejects it** (a safety fix may cost 1.0 point), so adopting it is the owner's decision.
 
 ## Candidate, not promoted: matching on strips (`seq_*.py`, `test_seq.py`)
 
