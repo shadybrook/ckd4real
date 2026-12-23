@@ -983,7 +983,7 @@ The alarm comes 7 to 55 s after the creep starts. Weak point: after a creep in t
 A constant VIO velocity error of 0.2 m/s halves the availability on moving flights and ruins a long hover. Letting the filter estimate it failed the marks in all 15 variants: it then also absorbs creeping wrong matches
 (`results/velocity_state/README.md`). The champion does handle VIO **scale** errors, which real systems have: at 2, 4 and 6 % of distance 0 hazardous and 0 misleading outputs on 220 flights, 7 to 9 points less available at 6 %.
 
-**In work: ground lock** (`px4/ground_lock.py`, off by default, marks in `results/ground_lock/PASS_MARKS.md`). In a hover the camera is matched against our own stored image, so no map match can mislead it. Tilt errors are told from movement
+**Ground lock** (`px4/ground_lock.py`, **on by default since 2026-12-23, owner's decision after S1**, `--no-lock` turns it off; marks in `results/ground_lock/PASS_MARKS.md`). In a hover the camera is matched against our own stored image, so no map match can mislead it. Tilt errors are told from movement
 by how they distort the picture. Offline, 5 min hovers on the 12 dev sites with a VIO error of 0.2 m/s (60 m of drift), four variants tried on the way:
 
 | Mark | Limit | Result |
@@ -1017,7 +1017,7 @@ matches before each alarm were right (median 0.7 to 2.1 m). In the hover the fil
 | 163 random sites | 25 % | 53 % |
 | Hazardous outputs, random sites | 469 at 7 sites | 469 at the same 7 sites |
 
-The anchors remain what stops creeping wrong matches (630 hazardous outputs to 0 in PX4, above). They stay until there is something better, but S1 is **not** met with them alone. With the ground lock all 20 flights stay within 4.8 m (mark 6 above); **S1's moving flight, judged with its control flights** (`s1_mark.py`; `s1_confirm_control`: the same 20 without our fixes all leave 15 m, 29 to 48 m): this champion alone 10 of 20, **fail**; with the ground lock 20 of 20, pass. The lock is still off by default, because of mark 4.
+The anchors remain what stops creeping wrong matches (630 hazardous outputs to 0 in PX4, above). They stay until there is something better, but S1 is **not** met with them alone. With the ground lock all 20 flights stay within 4.8 m (mark 6 above); **S1's moving flight, judged with its control flights** (`s1_mark.py`; `s1_confirm_control`: the same 20 without our fixes all leave 15 m, 29 to 48 m): this champion alone 10 of 20, **fail**; with the ground lock 20 of 20, pass. With the PX4 fix and round 12 (`drift_s1`) again 20 of 20, see "Both fixes"; the lock is on by default since then.
 
 **Not only after a hover** (found 2026-12-23, 17:00 UTC, with `sim/s0/ext/height_ceiling.py`): a survey of 8 legs of 3 km at 100 m with a perfect match in EVERY frame and VIO's 0.05 m/s gives 7 false alarms in 3 flights of 46 min; after each the filter coasts, up to 44 m off (never hazardous).
 Available 91 %, without the anchors 99.7 % and at most 5.1 m off. The filter takes the velocity error for heading or scale on one leg, and it is wrong on the way back.
@@ -1042,6 +1042,20 @@ Two forms were tried: the exact effect of a constant velocity error on the estim
 
 So the simple form is the candidate. Exam test split, scored once, for the record: availability 34.86 -> 34.62 %, 0 hazardous natural. Its price is honest: misleading outputs (error over the level, not yet over 15 m) fall at the 163 sites from 3,221 at 25 sites to 814 at 8, not to 0. After a hover with matches the
 filter has taken part of the VIO error for heading or scale, and only the exact form shows that (4 left, at 1 site). The ground lock removes most of the cause (emulated on the first 122 sites: 2,064 -> 140). B2 and B3 are replays of logged flights: a filter that is healthy less often would have sent PX4 fewer positions.
+
+**Fix A, PX4 steers on the ground lock** (`flight.follow`): in the hover the velocity sent to PX4 is corrected so that its sum follows the lock; while moving, the error measured so far is taken off; if the filter is not healthy when the hover is due, that error is measured in a hover before the confirming loop.
+All 44 flights flown with round 12, judged by `px4/drift_report.py`, written before the flights:
+
+| Mark | Limit | Result |
+|---|---|---|
+| A1, lock off | bit-identical | met: 18,000 velocity messages (`results/vio_drift/check_a1.py`) |
+| A2, VIO error 0.2 m/s, the 10 flights of mark 4 | 0 / 0, within 15 m, hover healthy over 90 % where there are matches | met: 0 / 0, at most 14.1 m (`central_valley`, was stopped at 100 m), the 4 other sites at most 4.5 m, hover 100 % |
+| A3, seeds not used while building | as A2 | met: 0 / 0, at most 9.3 m, hover 100 % |
+| A4, creep in the hover | 0 hazardous, alarm at most 5 s later | met: 0 / 0, alarm 0.5 to 4 s earlier |
+| A5 and B6, S1 at 0.05 m/s | 20 of 20 within 15 m, 0 / 0, healthy at most 1 point less | met: **20 of 20, at most 4.6 m**, 0 / 0, hover 100 %, survey 99.1 % as before |
+
+**Decided 2026-12-23.** Round 12 is the champion by the locked rule (`nav_system.py`; before: `nav_system_v15anchors.py`; its exam score: `score_r12_coast.json`). The ground lock is on by default (owner: "Turn the ground lock on if S1 passes"). Older sets are pinned to "off" so that they can be flown again as they were.
+Known limits: the lock's offline mark 1 stays missed (steep ground at `idaho_conifer`, worst 1.18 m, 98.6 % under 1 m); simulated ground never moves (wind in crops, traffic, water are not tested); at `central_valley` 14.1 m is close to the limit, because heading and scale errors remain while moving without matches; the confirming loop is still off by default.
 
 ## Replay of real recorded flights: the adapter (2026-12-23, `sim/s0/ext/`, marks in `sim/s0/ext/MARKS.md`)
 

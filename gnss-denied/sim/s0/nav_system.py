@@ -1,30 +1,25 @@
-"""CHAMPION (promoted 2026-12-23 by the locked rule, 4b) = nav_system_v14hover plus Anchors (estimator.py), against wrong matches that creep away.
-Exam with creeps, injected hazards: dev 8,008 -> 3,057, test (scored once) 7,726 -> 2,080, availability unchanged on both. Not yet proven in the closed loop.
-Copies of the filter that stopped listening to fixes 10-60 s ago fly on by
-odometry alone; if the main filter has moved away from one by more than their covariances and a 0.05 m/s VIO velocity error (S1's own spec) allow, the
-fixes since then are disowned. After an alarm the disowned story needs 15 independent patches (1.2 km) to come back.
-Chosen on dev and on the 780 random development flights, no test site: the fewest injected hazards for at most 1 point of availability. 14 filter variants were
-tried (gates 13.8 / 9.21 / 9 / 6, with and without the VIO term, copies every 5 or 10 s and up to 60 or 120 s old, 3 / 5 / 8 / 20 patches, the distance to the
-copies in the protection level: too expensive). Gate 6 is chi-square 95 % for 2 degrees of freedom. 780 random flights: injected hazards 78,514 -> 18,127, availability 32.8 -> 32.0 %.
-KNOWN LIMITS: (1) a creep that starts before the filter trusts anything looks like the 2 deg heading error the VIO is allowed to have, until the vehicle has
-turned; most of what is left is this. (2) A VIO worse than the 0.05 m/s spec raises the alarm too: "not healthy" from about 0.07-0.1 m/s on. The filter
-alone would go on and be misleading from 0.12 m/s, hazardous at 0.2 m/s, with correct fixes. (3) At 0.3 m/s the alarm comes after about 52 s, just before 15 m.
+"""Round 12, champion since 2026-12-23 by the locked rule = round 11 (nav_system_v15anchors.py) plus one term in the protection level: 0.05 m/s (S1's VIO spec, not tuned)
+times the time since the last used match. Why: without matches a constant VIO error adds up, 0.05 m/s; the champion's level grew by 0.01 m/s. In 122 flights in PX4 at random sites
+51 of 53 hazardous outputs came more than 60 s after the last used match. The estimate, the matches used and the alarms are bit-identical; the level is never lower.
+Two forms were tried (results/vio_drift/PASS_MARKS.md): the exact effect of such an error on the estimate (pl_vio_mps) removes all of it, but costs 1.9 points of availability on the 780 random
+flights, over the limit of 1.0 set before. This is the simple form (pl_vio_age_mps).
+KNOWN LIMITS: those of round 11 (anchors), and: after a hover with matches, heading and scale have taken in part of the VIO error; the level does not show that. The ground lock removes the cause.
 """
-
 import math
 from dataclasses import replace
 
 from estimator import FilterConfig, run_filter
 from gates import GateConfig
 
-NAME = "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80"
+NAME = "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+coast+mapcert4+refuse+confirm80"
 MAP_BOUND_MIN_M = 4.0      # owner's decision 2026-12-23; the certificate alone promised too little at 4 of 49 sites with lidar
 GATES = GateConfig(ncc_best_min=0.2, ncc_margin_min=0.15, agree_max_m=math.inf)
 FILTER = FilterConfig(adapt_window=20, sigma_fix_max_m=5.0, theta_rw_deg_per_sqrt_s=0.11,
                       confirm_step_m=80.0, confirm_steps=1,
                       attitude=True, attitude_tau_s=180.0, sigma_fix_m=1.0,
                       conflict=True, skeptic=0.5, remember=True, unproven_ratio=8.0,
-                      anchor_gate=6.0, anchor_vio_mps=0.05, anchor_patches=5)         # see above
+                      anchor_gate=6.0, anchor_vio_mps=0.05, anchor_patches=5,         # round 11, against creeping wrong matches
+                      pl_vio_age_mps=0.05)                                         # see above
 
 
 def map_bound(map_info):

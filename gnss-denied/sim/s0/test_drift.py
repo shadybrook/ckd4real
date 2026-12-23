@@ -13,7 +13,7 @@ from estimator import run_filter
 from test_estimator import check, flight, wrong
 
 V, G = 0.05, nav_system.GATES
-CFG = replace(nav_system.FILTER, map_bias_bound_m=4.0)
+CFG = replace(nav_system.FILTER, map_bias_bound_m=4.0, pl_vio_age_mps=0.0)                      # round 11, without the term
 
 
 def go(frames, cfg, init_sigma=3.0):

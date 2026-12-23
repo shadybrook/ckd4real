@@ -98,6 +98,7 @@ def tasks(name):
         T = tasks("lock_s1")
     if name == "vertical_r9":                                                   # does the stricter rule delay a normal start?
         T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=60.0)) for s in GOOD + POOR]
+    T = [(n, dict({"lock": False}, **a)) for n, a in T]                         # sets that do not name the lock were flown without it (default on since 2026-12-23): new sets must name it
     split = json.loads(eg.LOCK.read_text())["sites"]
     assert T and all(split[a["site"]]["split"] == "dev" for _, a in T), "dev sites only"
     return T

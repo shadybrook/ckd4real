@@ -77,7 +77,7 @@ def confirm_lap(home, heading, lap):
 
 
 class Flight(Sih):
-    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=False, lock=False):
+    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=False, lock=True):
         self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm, lock=lock, navigator=NAME)
         self.vio_sigma, self.ulog, self.confirm = vio_sigma, ulog, confirm
         self.site, self.f, self.nav, self.start, self.attack, self.hold_s, self.survey = GauntletSite(site), geo.SiteFrame(site), nav, start, attack, hold_s, survey
@@ -422,9 +422,9 @@ def main():
     ap.add_argument("--nav", default="full"); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--hold", type=float, default=HOLD_S)
     ap.add_argument("--no-survey", action="store_true"); ap.add_argument("--speed", type=float, default=4.0); ap.add_argument("--out")
     ap.add_argument("--vio-bias", type=float, default=0.0); ap.add_argument("--confirm", action="store_true", help="no hover before the position is confirmed")
-    ap.add_argument("--lock", action="store_true", help="ground lock in the hover (ground_lock.py)")
+    ap.add_argument("--no-lock", action="store_true", help="without the ground lock in the hover (ground_lock.py), which is on by default since 2026-12-23 (owner)")
     a = ap.parse_args()
-    r = Flight(a.site, a.seed, a.start, a.nav, None, a.vio_bias, not a.no_survey, a.hold, a.instance, a.speed, confirm=a.confirm, lock=a.lock).fly()
+    r = Flight(a.site, a.seed, a.start, a.nav, None, a.vio_bias, not a.no_survey, a.hold, a.instance, a.speed, confirm=a.confirm, lock=not a.no_lock).fly()
     out = summarise(*r)
     print(json.dumps(out, indent=1))
     if a.out:

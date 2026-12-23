@@ -19,7 +19,7 @@ from estimator import run_filter
 
 ROOT = Path(__file__).resolve().parents[1] / "results" / "closed_loop"
 V = 0.05                                                                        # S1's spec, not tuned
-FORMS = {"champion": {}, "exact": dict(pl_vio_mps=V), "simple": dict(pl_vio_age_mps=V)}
+FORMS = {"champion": dict(pl_vio_age_mps=0.0), "exact": dict(pl_vio_mps=V, pl_vio_age_mps=0.0), "simple": dict(pl_vio_age_mps=V)}      # "champion": of round 11, when this was judged
 
 
 def navigate(m, rows, z, cfg):

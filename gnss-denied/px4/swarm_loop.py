@@ -50,7 +50,7 @@ def order():
 def one(name, seed, v, kw, slot, slots):
     try:
         cv2.setNumThreads(1)
-        r = flight.Flight(site=name, seed=seed, vio_bias=v, confirm=True, instance=slot, **kw).fly()
+        r = flight.Flight(site=name, seed=seed, vio_bias=v, confirm=True, instance=slot, **{"lock": False, **kw}).fly()       # random_sites was flown without the lock
         flight.summarise(*r); flight.save(OUT / f"{name}_vio{round(100 * v):02d}", *r)
     finally:
         slots.put(slot)
