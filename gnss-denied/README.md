@@ -1008,7 +1008,7 @@ raw velocity and gets a position from us only while we are healthy. So it drifte
 
 The exam has no hover. 163 flights at 163 random sites (`results/closed_loop/random_sites`, swarm wave 2, VIO error 0.05 m/s as in S1) and the 20 S1 flights again with the present champion (`s1_confirm`) show:
 
-**1. The anchors (round 11) raise false alarms after a hover, and that costs S1.** Same sites, seeds and VIO error: the former champion passed 19 of 20 S1 flights (`s1_moving`), this one leaves 15 m in 10 of 20 (`s1_confirm`; its control set is not flown yet). No match was attacked, and the
+**1. The anchors (round 11) raise false alarms after a hover, and that costs S1.** Same sites, seeds and VIO error: the former champion passed 19 of 20 S1 flights (`s1_moving`), this one leaves 15 m in 10 of 20 (`s1_confirm`). No match was attacked, and the
 matches before each alarm were right (median 0.7 to 2.1 m). In the hover the filter explains VIO's velocity error as scale or heading; that is wrong as soon as the vehicle moves, and the anchors take the contradiction for an attack. Replayed on identical inputs:
 
 | Healthy in the survey | This champion | Without anchors (`nav_system_v14hover`) |
@@ -1017,7 +1017,7 @@ matches before each alarm were right (median 0.7 to 2.1 m). In the hover the fil
 | 163 random sites | 25 % | 53 % |
 | Hazardous outputs, random sites | 469 at 7 sites | 469 at the same 7 sites |
 
-The anchors remain what stops creeping wrong matches (630 hazardous outputs to 0 in PX4, above). They stay until there is something better, but S1 is **not** met with them alone. With the ground lock all 20 flights stay within 4.8 m (mark 6 above); S1 itself is judged when the control flights (`s1_confirm_control`) are flown.
+The anchors remain what stops creeping wrong matches (630 hazardous outputs to 0 in PX4, above). They stay until there is something better, but S1 is **not** met with them alone. With the ground lock all 20 flights stay within 4.8 m (mark 6 above); **S1's moving flight, judged with its control flights** (`s1_mark.py`; `s1_confirm_control`: the same 20 without our fixes all leave 15 m, 29 to 48 m): this champion alone 10 of 20, **fail**; with the ground lock 20 of 20, pass. The lock is still off by default, because of mark 4.
 
 **Not only after a hover** (found 2026-12-23, 17:00 UTC, with `sim/s0/ext/height_ceiling.py`): a survey of 8 legs of 3 km at 100 m with a perfect match in EVERY frame and VIO's 0.05 m/s gives 7 false alarms in 3 flights of 46 min; after each the filter coasts, up to 44 m off (never hazardous).
 Available 91 %, without the anchors 99.7 % and at most 5.1 m off. The filter takes the velocity error for heading or scale on one leg, and it is wrong on the way back.
