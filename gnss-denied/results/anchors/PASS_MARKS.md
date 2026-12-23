@@ -85,3 +85,19 @@ Part of the price is that the output is healthy more often (54.6 instead of 40.6
 | D3 | Hazardous outputs | 0 |
 
 If D1 to D3 hold, the false alarms after a hover are solved by the lock and the anchors stay as strict as they are. What remains then is the wander on long, fast legs: replayed without a velocity error, round 12 raises 1 alarm in 10 h at 4 m/s, but 14 in 4 h at 10 m/s (available 99.0 and 90.4 %).
+
+### Result of D1 to D3 (22:15 UTC): all met
+
+24 of 24 flights valid, 5.3 h (`px4/lock_sites_report.py`; `r182` was cut off by the time limit of the first run and flown in a second one).
+
+| Mark | Result |
+|---|---|
+| D1, false alarms | met: 1 flight of 24 |
+| D2, healthy in the survey | met: 93.3 %, without anchors 95.1 % |
+| D3, hazardous outputs | met: 0 (misleading 0) |
+
+The same 24 sites, seeds and wind, without and with the lock: healthy in the survey 22.5 -> 93.3 %, misleading outputs 170 -> 0, most metres from the commanded point (median) 21.7 -> 4.8, worst 32.7 -> 8.8, flights over 15 m 18 -> 0.
+These sites were chosen because they had an alarm, so the gain at an average site is smaller, and where the map gives no matches the lock does not help the survey.
+The one alarm (`r120`, 225 s into the survey) is neither VIO nor lock: the matches there were 5.5 m off for more than a minute and then jumped to 1.9 m. The anchors took the jump for an attack; the level rose from 11 to 20 m.
+
+**So the false alarms after a hover are solved by the lock, and the anchors stay as strict as they are.** Open: fast long legs (14 alarms in 4 h at 10 m/s, replayed).

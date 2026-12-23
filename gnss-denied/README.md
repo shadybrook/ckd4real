@@ -1066,7 +1066,8 @@ All of the last four remove the false alarms, and the share of healthy output in
 
 **Why there is no free way.** At 10 m/s a match that creeps at 0.3 m/s looks like a heading error of 1.7 deg or a scale error of 3 %, two sigma of S1's VIO. Only a better VIO, or knowing its real errors better, makes the two easier to tell apart. That needs recorded flights.
 
-**What helps: the ground lock,** which removes the velocity error itself. 40 flights with round 12 and the lock (9.1 h, 5 dev sites): no false alarm; without the lock 12 in 4.3 h. Being flown now at 24 random sites that all had a false alarm without the lock (marks D1 to D3).
+**What helps: the ground lock,** which removes the velocity error itself. 40 flights with round 12 and the lock (9.1 h, 5 dev sites): no false alarm; without the lock 12 in 4.3 h. Then 24 random sites that ALL had a false alarm without the lock, flown again with the same seeds and wind (`random_sites_lock`, marks D1 to D3, all met): a false alarm in 1 of 24, healthy in the survey 22.5 -> 93.3 %, 0 hazardous, 0 misleading (170 without), at most 8.8 m from the commanded point (32.7 m without; 18 of 24 were over 15 m).
+Chosen because they had an alarm, so an average site gains less. **Still open:** long legs at 10 m/s, about 3.5 false alarms per hour in replay (0.1 at 4 m/s).
 
 ## Replay of real recorded flights: the adapter (2026-12-23, `sim/s0/ext/`, marks in `sim/s0/ext/MARKS.md`)
 

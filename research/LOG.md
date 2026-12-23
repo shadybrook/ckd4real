@@ -41,7 +41,7 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 1ac. Attack flights with the champion of round 11: `attack_confirm_v15` and `attack_lost_v15`, 20 flights, 0 hazardous, 0 misleading, 0 of 2,400 wrong matches used.
 1ad. In sub-agents (owner's order, 2026-12-23): replay adapter for real footage (DONE and merged, `sim/s0/ext/`, round trip 0.0 mm; needs data: hosts blocked, licence of UAV-VisLoc open; flight 03 at 466 m can only test the matcher) and matching at 50 to 400 m above ground (branch `method-height`). Both start with their pass marks. Heights: DONE and merged, footprint patch NOT adopted (gains only at 50 m, more hazardous at 250 m under a 60 s stuck match). Next: add only 30 to 50 m patches; H4 height faults. From 150 m up the attitude error decides, not the matcher.
 1ae. DONE, NOT ADOPTED (20:22 UTC): six variants of the anchors against false alarms, all miss a mark (`results/anchors/PASS_MARKS.md`, README "Anchors: six ways"). Cause on surveys: wander of VIO's heading and scale, not its velocity error. Round 12 stays.
-1af. FLYING: 24 random sites with the ground lock, all with a false alarm without it. `px4/swarm_loop.py --shard 0 --of 1 --lock --only results/anchors/sites_d.txt --workers 3` (start again to go on), judge `px4/lock_sites_report.py`, marks D1 to D3.
+1af. DONE (22:15 UTC): 24 random sites with the ground lock, all with a false alarm without it: D1 to D3 met, 1 alarm in 24 flights, survey healthy 22.5 -> 93.3 %, 0 hazardous. README "Anchors: six ways".
 1ag. After that: real VIO errors (heading and scale wander over 60 s) from recorded flights; they decide how strict the anchors may be on fast legs.
 1b. FAILED in 15 variants (`results/velocity_state/README.md`), replaced by the ground lock. VIO velocity state in the filter. Without it the filter is misleading with correct fixes from 0.12 m/s VIO error, hazardous at 0.2 m/s; the anchors only make that safe. Confirms: healthy and honest at 0.2 m/s, dev availability down by <= 1 point.
 1c. What is left of the creeps starts before anything is trusted. Idea: align VIO heading and scale with GNSS before it is lost (prior 0.5 deg / 1 % instead of 2 deg / 3 %). Needs the owner: the exam's start would change.
@@ -55,7 +55,7 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 7. (Built, afabf76, off by default; pilot of 4 development flights fine, see results/closed_loop/pilot_confirm: healthy hover in 4 of 4 after 74-111 s of loop, one with a 60 s wrong match, 0 of 120 wrong fixes used. Next: attack_confirm, s1_confirm, s1_confirm_control, vertical_confirm.) S1: confirm before hovering (small loop until healthy). Confirms: garden_city seed 4 and the vertical start pass, attack_lost stays 0 of 10 captured. Then all 20 S1 flights again with the current champion.
 
 ## Where to resume
-2026-12-23, 20:30 UTC: item 1af. Champion: round 12 (`nav_system.py`), ground lock on by default, confirming loop off by default (owner asked). Branch of this work: `gnss-denied`.
+2026-12-23, 22:15 UTC: item 1ag (needs recorded flights, network access: owner). Champion: round 12 (`nav_system.py`), ground lock on by default, confirming loop off by default (owner asked). Branch of this work: `gnss-denied`.
 
 ## Decisions by the owner, 2026-12-23
 - Slow creeps are part of the locked exam (`fb386b272852`): 18 m in 60 s, 36 m in 120 s, 30 m in 30 s. Champion: 7,030 creep hazards on dev, 7,248 on test. Baseline file score_creepexam_champion.json.
