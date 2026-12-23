@@ -1019,6 +1019,9 @@ matches before each alarm were right (median 0.7 to 2.1 m). In the hover the fil
 
 The anchors remain what stops creeping wrong matches (630 hazardous outputs to 0 in PX4, above). They stay until there is something better, but S1 is **not** met with them alone. With the ground lock all 20 flights stay within 4.8 m (mark 6 above); S1 itself is judged when the control flights (`s1_confirm_control`) are flown.
 
+**Not only after a hover** (found 2026-12-23, 17:00 UTC, with `sim/s0/ext/height_ceiling.py`): a survey of 8 legs of 3 km at 100 m with a perfect match in EVERY frame and VIO's 0.05 m/s gives 7 false alarms in 3 flights of 46 min; after each the filter coasts, up to 44 m off (never hazardous).
+Available 91 %, without the anchors 99.7 % and at most 5.1 m off. The filter takes the velocity error for heading or scale on one leg, and it is wrong on the way back.
+
 **2. Without matches the protection level grows too slowly.** 51 of the 53 hazardous outputs at the first 122 sites come more than 60 s after the last match used: the error then grows by the VIO's 0.05 m/s, the protection level by about 0.01 m/s, so after some 4 minutes
 the filter is wrong by over 15 m and still "healthy". The other 2 (`r169`) come from matches that agree with each other and are all 14.6 m wrong. All 163 sites are flown now: hazardous at 7 (4.3 %, 95 % interval 2.1 to 8.6 %), misleading at 25 (15 %), never healthy in the hover at 52 (32 %). No flight was lost,
 but 122 went more than 15 m from the commanded point at some time.
@@ -1040,3 +1043,10 @@ Two forms were tried: the exact effect of a constant velocity error on the estim
 So the simple form is the candidate. Exam test split, scored once, for the record: availability 34.86 -> 34.62 %, 0 hazardous natural. Its price is honest: misleading outputs (error over the level, not yet over 15 m) fall at the 163 sites from 3,221 at 25 sites to 814 at 8, not to 0. After a hover with matches the
 filter has taken part of the VIO error for heading or scale, and only the exact form shows that (4 left, at 1 site). The ground lock removes most of the cause (emulated on the first 122 sites: 2,064 -> 140). B2 and B3 are replays of logged flights: a filter that is healthy less often would have sent PX4 fewer positions.
 
+## Replay of real recorded flights: the adapter (2026-12-23, `sim/s0/ext/`, marks in `sim/s0/ext/MARKS.md`)
+
+No real data yet. The adapter gives the unchanged champion recorded pictures with the camera's own intrinsics, any mounting, and lengths scaled with the height. Round trip: `amboy` loop 0, written to disk, read back and replayed, gives the exam flight again to 0.0 mm (360 frames, 0 hazardous, 0 misleading both ways). Marks B1 to B11 met;
+B8 (lens) proved too weak, it is also met without undistortion, so a test with dots was added (0.023 px, 9.4 px without). The loaders for UAV-VisLoc and Leaving the City are written from public documentation only and refuse to run until their open fields are confirmed.
+
+**What height alone does** (`results/ext/height_ceiling.md`): with S1's attitude error (0.5 deg) a perfect match in every frame gives 91 % availability at 100 m, 32 % at 200 m, 4 % at 300 m and none at 466 m, because the tilt error moves a match by 4.1 m there and the protection level is 6 sigma. So UAV-VisLoc's flight 03 (466 m) can test the matcher,
+not whether outputs are safe: zero hazardous outputs would count as "not shown". Under 15 m at that height needs the tilt known to about 0.2 deg. The filter's 6 m within which two matches agree does not scale with height either; scaling it is a replay setting, off by default.
