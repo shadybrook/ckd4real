@@ -830,7 +830,22 @@ matches count as evidence, and while not healthy a match that contradicts recent
 
 Locked rule: **PROMOTE** (safety fix). Natural HMI and MI 0 in the exam; holds under five other attitude-error types on dev. Six variants were tried. Requiring 5 or 8 times
 the ground protects the hover better (`stress_lost.py`: none captured by 30 s), but raises the exam's 60 s hazards by 10 outputs, so the rule would reject it.
+
+**It does not close the hole that prompted it.** The same 10 closed-loop flights with the round-8 filter: again 10 of 10 captured, 403 hazardous outputs (401 before). The wrong match is rejected for
+42 s, then takes over with 3 independent patches; a remembered hover counts as 1 patch, and an empty memory already counted as 1. The gain above is real, but in other situations.
+**The hole is open.**
+
 **Known limit** (pinned in `test_estimator.py`): one hover spot is outvoted once the wrong match covers three separate patches, 160 m. Slip, disclosed: the new unit test
 failed when the candidate was committed and scored; the test was wrong (it flew 200 m), the candidate did not change.
 
 **Champion now:** `nav_system.py` = `fused+relevel+attitude+conflict+memory+skeptic+mapcert+refuse+confirm80`. Previous: `nav_system_v11skeptic.py`.
+
+### Next candidate (`nav_system_r9.py`, not promoted)
+
+As long as no story was ever accepted, a rival needs 8 instead of 3 times the independent ground; once a trusted story is contradicted, 3 times as before, so that recovery stays fast. 780 random flights: injected
+8,357 → 6,865, no kind worse, availability 37.0 → 36.9%. Exam, dev: 1,254 → 1,298, because 60 s hazards rise from 922 to 1,041 (`chandler`), so the locked rule would reject it. Not scored on test sites.
+Closed-loop proof pending.
+
+### The 4 m minimum map bound with the round-8 champion (not adopted)
+
+Random sites: availability 37.0 → 32.9%, misleading 46 → 0, injected 8,357 → 6,840. Exam, dev: 30.97 → 29.48%, injected 1,254 → 931. The locked rule rejects it (cost 1.49 points, limit 1.0).

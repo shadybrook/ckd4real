@@ -84,7 +84,7 @@ class OnlineFilter:
             match = (t, z[0], z[1], f["odo_x"], f["odo_y"])
             if d2 >= cfg.chi2_gate or rival.suspicious(match) or (cfg.remember and unhealthy and rival.contradicts(match)):
                 reason = "innovation_gate" if d2 >= cfg.chi2_gate else "suspect"
-                if rival.reject(match, float(np.hypot(*nu)), unhealthy):
+                if rival.reject(match, float(np.hypot(*nu))):
                     rival.take_over()
                     s[0:2] = s[0:2] + nu
                     P[0:2, :] = 0.0; P[:, 0:2] = 0.0

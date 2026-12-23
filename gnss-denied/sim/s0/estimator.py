@@ -70,7 +70,8 @@ class FilterConfig:
     conflict_step_m: float = 80.0      # fixes this far apart count as independent ground
     conflict_ratio: float = 3.0        # rejected evidence must outweigh accepted by this to take over
     remember: bool = False             # unconfirmed matches count as evidence too, see Conflict.remember
-    lost_ratio: float = 0.0            # > 0: conflict_ratio while not healthy. Waiting is safe then; a confident filter must recover fast
+    unproven_ratio: float = 0.0        # > 0: conflict_ratio as long as NO story was ever accepted. Nothing is trusted yet, so waiting is
+                                       # safe; once a story was trusted and is contradicted, conflict_ratio applies, to recover fast
     skeptic: float = 0.0               # extra independent patches needed per barren patch flown, see Skeptic
     skeptic_window_s: float = 120.0
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
@@ -147,6 +148,7 @@ class Conflict:
     def __init__(self, cfg):
         self.cfg, self.trusted, self.suspects, self.n_t, self.n_s, self.reach = cfg, [], [], 0, 0, 0.0
         self.last_t = self.last_s = None
+        self.proven = False                               # has any story been accepted?
 
     def agrees(self, m, group):
         t, zx, zy, ox, oy = m
@@ -162,7 +164,7 @@ class Conflict:
 
     def accept(self, m):
         self.trusted = [h for h in self.trusted if m[0] - h[0] <= self.cfg.confirm_window_s] + [m]
-        self.reach = 0.0
+        self.reach, self.proven = 0.0, True
         if self._far(m, self.last_t):
             self.n_t, self.last_t = min(self.n_t + 1, 10), m
 
@@ -177,7 +179,7 @@ class Conflict:
         """Recent evidence exists and this match agrees with none of it."""
         return any(m[0] - h[0] <= self.cfg.confirm_window_s for h in self.trusted) and not self.agrees(m, self.trusted)
 
-    def reject(self, m, distance, lost=False):
+    def reject(self, m, distance):
         """Returns True when the suspect story has earned a takeover."""
         if self.agrees(m, self.trusted):
             return False                                  # an outlier of the accepted story, not a rival
@@ -187,7 +189,7 @@ class Conflict:
         self.reach = distance
         if self._far(m, self.last_s):
             self.n_s, self.last_s = self.n_s + 1, m
-        ratio = self.cfg.lost_ratio if lost and self.cfg.lost_ratio > 0 else self.cfg.conflict_ratio
+        ratio = self.cfg.unproven_ratio if self.cfg.unproven_ratio > 0 and not self.proven else self.cfg.conflict_ratio
         return self.n_s >= ratio * max(self.n_t, 1)
 
     def take_over(self):
@@ -275,7 +277,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
             match = (t, z[0], z[1], f["odo_x"], f["odo_y"])
             if d2 >= cfg.chi2_gate or (rival and (rival.suspicious(match) or (cfg.remember and unhealthy and rival.contradicts(match)))):
                 reason = "innovation_gate" if d2 >= cfg.chi2_gate else "suspect"
-                if rival and rival.reject(match, float(np.hypot(*nu)), unhealthy):
+                if rival and rival.reject(match, float(np.hypot(*nu))):
                     rival.take_over()                     # start again from the rival story, unhealthy until confirmed
                     s[0:2] = s[0:2] + nu
                     P[0:2, :] = 0.0; P[:, 0:2] = 0.0
