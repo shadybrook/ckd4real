@@ -105,7 +105,8 @@ Owner choice (21 Dec 2026): **fc8, RF template + re-route.** `gen/bc46.py` floor
 fan-out in the corridor; adds a GND fence where it fits (not in or near any non-GND pad: a via on a pad takes the
 pad's net in KiCad, found the hard way); and refuses to save if a template track is in a new DRC violation. Then the
 RF_50 netclass and the rf_50_gap zone rule. Template lengths: VTX_PAOUT 4.5, ATT_IN 2.2, ATT_OUT 2.6, PA_IN 2.3,
-PA_OUT 2.5, VTX_ANT 1.9 mm. Still for the owner: Y2 (OSD crystal) stays 1.5 mm from the PA output side.
+PA_OUT 2.5, VTX_ANT 1.9 mm. Y2 (OSD crystal) stays 1.5 mm from the PA output side: accepted by the owner for the first
+boards, 23 Dec 2026 (`study/RELEASE_r1.md`).
 
 ### rf_feed length = longest path (owner, 22 Dec 2026)
 

@@ -4,7 +4,7 @@
 `gens/esc3/fin`. The old pair stays on disk, unchanged, and must not be ordered: thin battery copper, current sensor about 71 % high, no solder
 land under U7 (`study/BEST_BOARD.md`).
 
-**Not signed off for ordering.** Nothing has been uploaded, quoted or ordered. The owner does that after the list below.
+**Not signed off for ordering.** Nothing has been sent to a fab, quoted or ordered. The owner does that after the list below.
 
 ## Files, all in `release/`
 
@@ -50,6 +50,23 @@ Heat is a model, not a measurement: hottest FET 98.2 C (2-D check 100.5 C) at 10
 - **23 Dec 2026: HSE_IN approved as it is** (the same crystal's other trace: 8.1 mm in all, 2 vias), on the same board file and drawing. Chip to crystal is
   2.6 mm on the top layer, no via; the rest is the branch to its load capacitor C29, on In3. Length report WARN: noted, not changed. The same rule holds:
   if it moves, it needs a new approval.
+- **23 Dec 2026: Y2 (OSD crystal) stays where it is, for the first boards only, not later revisions.** Measured on board file `e3c4086c06c37011...`: 1.5 mm from the output chip U15 to Y2's nearest
+  pad; 1.44 mm from the output trace PA_OUT to its nearest live pad (0.50 mm to its ground pad). No gate covers this spacing. Test on the first board:
+  `study/BRINGUP.md`, section 5.
+- **23 Dec 2026: C39's empty pad stays where it is, for the first boards only**, on the same board file. It is on the OSD crystal's line OSD_XO, on a 0.2 mm
+  stub, 0.60 mm from the transmitter's output copper (FL1 pad 1, PA_OUT): the closest live crystal copper. C39 is not fitted. No gate covers this
+  spacing. For a later revision: without the pad the gap is 0.96 mm (its own stub), without pad and stub 1.07 mm, so removing C39 helps only a little. Same first-board test as Y2; if the display glitches only at high power, C39 is the first suspect.
+- **23 Dec 2026: ESC rating held by AM32's temperature limit plus a Betaflight motor output cap, with a total-current warning; no hardware change, for the first
+  boards.** Rating per motor:
+  10 A continuous, 15 A for 4 s on 3-4S; 8.5 / 11 A on 2S. AM32's own current limit cannot work here: one shunt for all four motors, PA2 reads 0 A.
+  - **The cap is the only per-motor guard.** Set it from the bench test (`study/BRINGUP.md`, section 4), and test again after any change of motor, propeller
+    or battery.
+  - **The temperature limit guards the board against slow overheating, not one motor's FETs.** TH1-TH4 are on the top face beside their MCUs, 11.4-20.4 mm
+    from their own FETs on the bottom face; TH1 is nearer to E3's FETs (16.7 mm) than to its own (20.0 mm).
+  - **The total-current warning has to live on the radio.** Betaflight 4.5.2 and master (source read 23 Dec 2026) have no alarm on the board's total current: they show
+    it on the display and send it to the radio. It only warns, and cannot tell which motor is overloaded. Setup: `study/BRINGUP.md`, section 4.
+  - **Not covered:** a sudden jam or overload of one motor, and the temperature limit can miss a short burst. Current sensing per motor is an idea for the next
+    revision (a new ESC layout), not an approved change.
 - **23 Dec 2026: 10 mm M3 standoffs** (`study/STACK_FIT_V2.md`).
 - 23 Dec 2026: fc10 + esc5 is the release pair. None of these is approval to order.
 
@@ -63,8 +80,6 @@ Heat is a model, not a measurement: hottest FET 98.2 C (2-D check 100.5 C) at 10
    repeat the data") would double parts that are already doubled. The quantity is in panels: 1 panel = 2 boards. No price has been read for the panel.
 4. **Stock:** last read 11 Dec 2026. Re-check on order day, U7 (TPS7A20285) first: 170 left then.
 5. **Heavy bottom parts:** 7 on the FC, 30 on the ESC hang upside down in the second reflow. List in `release/panels/*-dfa.txt`.
-6. **ESC current rating:** 10 A continuous, 15 A for 4 s on 3-4S (2S: 8.5 / 11 A). Decide how it is enforced.
-7. **Y2** (OSD crystal) stays 1.5 mm from the video transmitter's output stage: accept or change.
 
 ## Order notes (each board)
 

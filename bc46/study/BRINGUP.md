@@ -227,6 +227,8 @@ that is already powered.
     pulls it low otherwise (gen/bc46.py).
   - **P31 has no copper today** (section 0), so until it is routed, use SWD.
   - After Betaflight runs, the Configurator reboots the board into DFU itself for updates.
+- **First of all: the main crystal Y1 (8 MHz) must start**, on several power-ups, cold and warm. Its traces are longer than the length check likes (HSE_OUT
+  7.8 mm, HSE_IN 8.1 mm; approved by the owner on 23 Dec 2026), and only a built board can prove them.
 - **First boot checks in the Configurator:**
   - it detects the gyro (BMI270), baro (BMP581), flash (W25Q128) and OSD (AT7456E on SPI2);
   - the VBAT reading matches the bench meter (`vbat_scale` 110: 10 k / 1 k);
@@ -319,14 +321,24 @@ Steps:
 6. Watch the supply. If it hits CC, stop, power down, and find out which channel is responsible.
 7. Repeat at 12.0 V (4S empty, split_link) once 7.4 V is clean.
 
-**Firmware rule from STAGE3 vs the hardware: a conflict for the owner.**
-- STAGE3.md says to "set AM32's current limit and temperature limit to enforce the rating": 10 A continuous and
-  15 A for 4 s on 3–4S; 8.5 A and 11 A on 2S.
-- But STAGE1.md's pin table says each AT32F421's current input PA2 has "no per-ESC shunt; 10 kΩ to ground, reads
-  0 A". So **AM32's per-ESC current limit has nothing to measure**, and only the NTC temperature limit can act on
-  each ESC.
-- Decide how the rating is enforced before flight: by temperature only, or by something on the FC side using the
-  board's total INA186 current.
+**How the ESC rating is held (owner, 23 Dec 2026, first boards): AM32's temperature limit plus a Betaflight motor output cap, with a
+total-current warning.**
+- Rating per motor: 10 A continuous and 15 A for 4 s on 3–4S; 8.5 A and 11 A on 2S.
+- STAGE3.md's rule to use AM32's current limit cannot work: each AT32F421's current input PA2 has "no per-ESC shunt; 10 kΩ to
+  ground, reads 0 A" (STAGE1.md). The board has one shunt for all four motors.
+- **Betaflight motor output cap (`motor_output_limit`): the only per-motor guard.** Start low. With the flight motors, propellers and battery on a
+  secured test stand, raise it until full throttle draws the rated current and no more. Test again after any change of motor, propeller or battery.
+- **AM32 temperature limit: guards the board against slow overheating, not one motor's FETs.** The sensors TH1–TH4 sit beside their MCUs on the top
+  face, 11.4–20.4 mm from their own FETs on the bottom face. TH1 is nearer to E3's FETs (16.7 mm) than to E1's (20.0 mm).
+  Take the limit from the test below: just above what each ESC reports at the end of the 10 A run, and only if the thermocouple stayed in range.
+- **Total-current warning: set it on the radio, not in Betaflight.** Betaflight 4.5.2 and master have no alarm on total current. `osd_esc_current_alarm` is per
+  ESC and would read 0 A here; `osd_cap_alarm` counts mAh used. Betaflight does send the INA186 total to the radio (CRSF battery frame).
+  - Check first that the radio shows the current and that it matches the supply's ammeter.
+  - Then set a radio alarm on that value: above 40 A (4 x 10 A) for more than 4 s, and above 60 A (4 x 15 A) at once. On 2S: 34 A and 44 A.
+  - Put the current draw on the video display too. It is a number only, with no alarm.
+  - It only warns. Three idle motors can hide one overloaded motor, so it does not replace the output cap.
+- **Not covered: a sudden jam or overload of one motor.** Nothing on this board sees it in time, and the temperature limit can miss a short burst. Current
+  sensing per motor is an idea for the next revision, not an approved change.
 
 **Before flight** (STAGE3.md bench rule): put a thermocouple on the hottest half-bridge, and run 10 A on all four
 motors for 60 s, then 15 A for 4 s. The thermal margin is about 1.5 °C on the model. Only this test settles it.
@@ -349,6 +361,8 @@ motors for 60 s, then 15 A for 4 s. The thermal margin is about 1.5 °C on the m
   - Then fix the label in gen/bc46.py. That's the generator session's job, not this guide's.
 - **Test:** camera on, VTX on (section 2, step F3), with Betaflight's OSD showing characters on the video.
   - No OSD, a rolling OSD, or an OSD that only appears seconds after power-up: suspect the oscillator.
+  - **Repeat it with the VTX at its highest level** (antenna or 50 Ω load on J2) and compare with the lowest. Y2 sits 1.5 mm from the output chip U15, and
+    C39's empty pad 0.60 mm from the output copper. Characters that jitter, tear or vanish only at high power point to pickup, not a slow start.
   - A scope probe on XI / XO adds its own capacitance, so use your lowest-capacitance probe and treat the reading
     as a hint.
   - Fit the caps only on that evidence. 0201 by hand is a microscope job.
