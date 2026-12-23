@@ -74,6 +74,7 @@ class FilterConfig:
                                        # safe; once a story was trusted and is contradicted, conflict_ratio applies, to recover fast
     skeptic: float = 0.0               # extra independent patches needed per barren patch flown, see Skeptic
     skeptic_window_s: float = 120.0
+    lag_bound_s: float = 0.0           # > 0: camera-to-IMU timing error up to this; each fix gets (rate x lag x height)^2 + (speed x lag)^2 more variance
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
     yaw_white_deg: float = 2.0
 
@@ -224,12 +225,13 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
     sigma_fix = cfg.sigma_fix_m
     rival = Conflict(cfg) if cfg.conflict else None
     doubt = Skeptic(cfg) if cfg.skeptic > 0 else None
-    out, prev = [], None
+    out, prev, speed = [], None, 0.0
     for f in frames:
         t = f["t"]
         if prev is not None:
             d = np.array([f["odo_x"] - prev["odo_x"], f["odo_y"] - prev["odo_y"]])
             dt = t - prev["t"]
+            speed = float(np.hypot(*d)) / dt
             F = np.eye(dim)
             F[0:2, 2] = -(J @ d)
             F[0:2, 3] = -d
@@ -268,6 +270,9 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 nu = z - H @ s
                 geo = sens @ white @ sens.T
                 R = R + geo
+                if cfg.lag_bound_s > 0:                       # height from the sensitivities; body rate only where the frame has it (not in the exam)
+                    h_, v_ = float(np.hypot(sens[0, 0], sens[1, 0])), speed
+                    R = R + np.eye(2) * ((float(f.get("imu_rate", 0.0)) * cfg.lag_bound_s * h_) ** 2 + (v_ * cfg.lag_bound_s) ** 2)
             HPH = H @ P @ H.T
             S = HPH + R
             d2 = float(nu @ np.linalg.solve(S, nu))

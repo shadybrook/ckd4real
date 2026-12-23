@@ -22,7 +22,7 @@ class OnlineFilter:
     def __init__(self, init_xy, init_sigma_m, map_info):
         self.cfg = cfg = replace(FILTER, map_bias_bound_m=MAP_BOUND(map_info))       # as nav_system.navigate
         self.certified = map_info["status"] == "certified"
-        assert cfg.attitude and cfg.conflict and cfg.skeptic > 0
+        assert cfg.attitude and cfg.conflict and cfg.skeptic > 0 and cfg.lag_bound_s == 0
         s = np.array([init_xy[0], init_xy[1], 0.0, 0.0])
         P = np.diag([init_sigma_m ** 2, init_sigma_m ** 2, math.radians(cfg.theta0_sigma_deg) ** 2, cfg.scale0_sigma ** 2])
         self.b_var = np.array([math.radians(cfg.tilt_sigma_deg), math.radians(cfg.tilt_sigma_deg), math.radians(cfg.yaw_sigma_deg), cfg.height_sigma_m]) ** 2
