@@ -23,7 +23,7 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 6. Lidar map correction, 6 m where there is no lidar.
 8. Strips with the current champion on the creep exam, after item 1; then the locked rule.
 9. Certificate: refuse or widen in woods, where aerial photos are off by up to 13 m. Confirms: every site with a shift above the bound is caught, at a small loss of good sites.
-7. S1: confirm before hovering (small loop until healthy). Confirms: garden_city seed 4 and the vertical start pass, attack_lost stays 0 of 10 captured. Then all 20 S1 flights again with the current champion.
+7. (Built, afabf76, off by default; pilot of 4 development flights fine, see results/closed_loop/pilot_confirm: healthy hover in 4 of 4 after 74-111 s of loop, one with a 60 s wrong match, 0 of 120 wrong fixes used. Next: attack_confirm, s1_confirm, s1_confirm_control, vertical_confirm.) S1: confirm before hovering (small loop until healthy). Confirms: garden_city seed 4 and the vertical start pass, attack_lost stays 0 of 10 captured. Then all 20 S1 flights again with the current champion.
 
 ## Where to resume
 Strips swarm: shards 1 and 4 had 9 sites to go at 08:06 UTC on 2026-12-23; merge all branches, run strips_report.py, write the README section. Then re-fly attack_lost (10 flights) with the current champion. S1 moving flights are collected (FAIL, 19 of 20). Then queue item 1, after the usage reset at 09:50 UTC (paused at 65% on 2026-12-23 06:46 UTC).
