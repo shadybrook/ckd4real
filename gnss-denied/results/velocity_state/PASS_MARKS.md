@@ -16,5 +16,12 @@ Judged on dev sites and on the random development flights only. "VIO error v" = 
 | 6 | 780 random flights and `stress_ramp.py`, sum of injected hazards | not above the champion |
 | 7 | Everything switched off | champion bit-identical; online filter bit-identical to the offline one |
 
+Added 11:26 UTC, after the research report and after the plain velocity state had failed marks 4 to 6, before any result of the two-filter handover was seen:
+
+| # | Mark | Limit |
+|---|---|---|
+| 8 | Natural flights with a VIO scale error of 2, 4 and 6 % (the logs hold 1 %), dev and random | 0 hazardous, 0 misleading; not less available than the champion on the same flights |
+| 9 | Creeps of 0.1 and 0.2 m/s for 120 s on dev flights, with and without a 0.1 m/s VIO error | hazardous outputs not above the champion |
+
 Then: candidate committed, test sites scored once, locked rule. The exam's VIO has no velocity error, so the rule cannot see the benefit; if it rejects for that reason alone, the
 owner decides. Closed loop last: S1's flights with 0.2 m/s instead of 0.05 m/s, against the champion on the same flights.
