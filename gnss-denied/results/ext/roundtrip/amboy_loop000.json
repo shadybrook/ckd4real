@@ -1,0 +1,84 @@
+{
+  "flight": "amboy_loop000",
+  "frames": 360,
+  "label": "simulated images, simulated odometry",
+  "B1": {
+    "truth_mm": 0.0,
+    "prior_mm": 0.0,
+    "odometry_mm": 0.0,
+    "time_s": 0.0
+  },
+  "B2": {
+    "match_mm": 0.0,
+    "fix_mm": 0.0,
+    "features": 0.0,
+    "sensitivity": 0.0,
+    "other_source": 0,
+    "other_reason": 0,
+    "fixes": {
+      "agree": 12,
+      "v2": 348
+    }
+  },
+  "B3": {
+    "position_mm": 0.0,
+    "protection_level_mm": 0.0,
+    "other_used": 0,
+    "used": 347,
+    "replay": {
+      "frames": 360,
+      "hmi": 0,
+      "mi": 0,
+      "available": 330
+    },
+    "simulator": {
+      "frames": 360,
+      "hmi": 0,
+      "mi": 0,
+      "available": 330
+    }
+  },
+  "B4": {
+    "fix_mm": 0.0,
+    "position_mm": 0.0,
+    "protection_level_mm": 0.0,
+    "exam": {
+      "frames": 360,
+      "hmi": 0,
+      "mi": 0,
+      "available": 318
+    }
+  },
+  "met": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "B4": true
+  },
+  "B5": {
+    "prediction_logged against prior_logged": {
+      "fix_median_m": 0.06334943475545891,
+      "fix_worst_m": 0.4093674985007272,
+      "output_median_m": 0.11106328478576788,
+      "output_worst_m": 0.21007191824733815,
+      "protection_level_worst_m": 0.0031382977939617973,
+      "other_used": 0
+    },
+    "prediction_persistent against prior_persistent": {
+      "fix_median_m": 0.05939794566327778,
+      "fix_worst_m": 0.4136705740845063,
+      "output_median_m": 0.10857769931781977,
+      "output_worst_m": 0.21404338195146957,
+      "protection_level_worst_m": 0.0004953160552538804,
+      "other_used": 0
+    },
+    "prior_persistent against exam, attitude moved afterwards": {
+      "fix_median_m": 0.01783104171604688,
+      "fix_worst_m": 0.14292491340303567,
+      "output_median_m": 0.007117052800918317,
+      "output_worst_m": 0.030326306261627748,
+      "protection_level_worst_m": 9.396098148428678e-05,
+      "other_used": 0
+    }
+  }
+}
