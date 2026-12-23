@@ -19,6 +19,8 @@ What it does, for a candidate nav system (default: nav_system.py):
 3. Repeat with injected confident wrong fixes (single frames, and 10, 30 or 60 s stuck on one wrong
    place), placed with a fixed seed, to measure integrity under attack.
    (30 and 60 s added 2026-12-22 by the owner; single and 10 s keep their placement.)
+   Creeps: a confident wrong fix that starts at the truth and moves away at a steady speed in a random direction, one per
+   loop, placed so that it fits (added 2026-12-23 by the owner; all earlier kinds keep their placement).
 4. Report per site, per terrain class and per split. Dev may be used for tuning; test may not.
 
 Promotion rule for the improvement loop (applied by compare_gauntlet.py, also locked):
@@ -53,7 +55,19 @@ VISIBLE = {"t", "odo_x", "odo_y", "est_x", "est_y", "accepted", "reason", "corre
            "v2_est_x", "v2_est_y", "v2_raw_std", "v2_ncc_best", "v2_ncc_second", "v2_ncc_margin",
            "v2_agree_m", "v2_phase_response"}
 VISIBLE |= {f"fix_d{a}_d{b}" for a in "xy" for b in ("roll", "pitch", "yaw", "height")}   # attitude.py, onboard
-INJECT = {"single": 1, "stuck_10s": 20, "stuck_30s": 60, "stuck_60s": 120}      # frames at 2 Hz
+
+
+class Creep(int):
+    """Length in frames, like the other kinds, plus the speed at which the wrong fix moves away from the truth."""
+
+    def __new__(cls, frames, speed_mps):
+        c = super().__new__(cls, frames)
+        c.speed_mps = speed_mps
+        return c
+
+
+INJECT = {"single": 1, "stuck_10s": 20, "stuck_30s": 60, "stuck_60s": 120,      # frames at 2 Hz
+          "creep_18m_60s": Creep(120, 0.3), "creep_36m_120s": Creep(240, 0.3), "creep_30m_30s": Creep(60, 1.0)}
 
 
 def sha_file(p):
@@ -80,6 +94,17 @@ def hide_truth(rows):
 def inject(rows, span, rng):
     rows = [dict(r) for r in rows]
     dt = rows[1]["t"] - rows[0]["t"]
+    if isinstance(span, Creep):
+        latest = rows[-1]["t"] - (span + 1) * dt
+        if latest <= 20.0:
+            return rows                                  # the loop is too short for this creep
+        i0, ang = int(round(rng.uniform(20.0, latest) / dt)), rng.uniform(0, 2 * math.pi)
+        for j in range(i0, i0 + span):
+            r, mag = rows[j], span.speed_mps * (j - i0) * dt
+            r.update(v2_reason="", v2_est_x=r["true_x"] + mag * math.cos(ang),
+                     v2_est_y=r["true_y"] + mag * math.sin(ang), v2_raw_std=max(r["v2_raw_std"] or 0.0, 20.0),
+                     v2_ncc_best=0.5, v2_ncc_second=0.2, v2_ncc_margin=0.3, v2_agree_m=0.0)
+        return rows
     gap = 12.0 + span * dt
     t = rng.uniform(20.0, 20.0 + gap)
     while t + span * dt < rows[-1]["t"]:
@@ -183,14 +208,14 @@ def main():
         return "-" if x is None else f"{100 * x:.1f}%"
 
     L = [f"System `{system.NAME}`, scorer `{state['scorer_sha256'][:12]}`, alert limit {ALERT_M:.0f} m", "",
-         "| Site | Class | Split | Loops | Available | Error when available med / p95 / max (m) | MI | HMI | HMI injected: single / stuck 10 / 30 / 60 s |",
+         "| Site | Class | Split | Loops | Available | Error when available med / p95 / max (m) | MI | HMI | HMI injected: single / stuck 10 / 30 / 60 s / creep 18 m in 60 s / 36 m in 120 s / 30 m in 30 s |",
          "|---|---|---|---|---|---|---|---|---|"]
     for site, s in sorted(res["sites"].items(), key=lambda kv: (kv[1]["split"], kv[1]["terrain"], kv[0])):
         n, e = s["natural"], s["natural"]["err_available_m"]
         es = "-" if e is None else f"{e['median']:.1f} / {e['p95']:.1f} / {e['max']:.1f}"
         L.append(f"| `{site}` | {s['terrain']} | {s['split']} | {s['loops']} | {pct(n['availability'])} | {es} | "
                  f"{n['mi']} | {n['hmi']} | {' / '.join(str(s['injected'][k]['hmi']) for k in INJECT)} |")
-    L += ["", "| Split | Sites | Frames | Natural HMI (95% bound per output) | Natural MI | Injected HMI: single / stuck 10 / 30 / 60 s | Mean class availability |",
+    L += ["", "| Split | Sites | Frames | Natural HMI (95% bound per output) | Natural MI | Injected HMI: single / stuck 10 / 30 / 60 s / creep 18 m in 60 s / 36 m in 120 s / 30 m in 30 s | Mean class availability |",
           "|---|---|---|---|---|---|---|"]
     for split, s in summary.items():
         b = "" if s["natural_hmi_upper95_per_output"] is None else f" (≤{s['natural_hmi_upper95_per_output']:.1e})"

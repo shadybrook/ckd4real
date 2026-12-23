@@ -22,6 +22,7 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 Strips swarm (swarm/wave2-0..6, shard 7 local) and S1 moving flights (s1/moving-with, s1/moving-control): collect about 08:06 UTC. Then re-fly attack_lost (10 flights) and, if the S1 mark passes, the S1 moving flights with the current champion; both sets in the air use older filters. Then queue item 1, after the usage reset at 09:50 UTC (paused at 65% on 2026-12-23 06:46 UTC).
 
 ## Decisions by the owner, 2026-12-23
+- Slow creeps are part of the locked exam (`fb386b272852`): 18 m in 60 s, 36 m in 120 s, 30 m in 30 s. Champion: 7,030 creep hazards on dev, 7,248 on test. Baseline file score_creepexam_champion.json.
 - 4 m minimum map error bound: yes. Harder S1 mark (moving flight, worse odometry, counts only where the same flight fails without our fixes): yes.
 - Repo stays public; research published here with name and links left in.
 - Hover fix (unproven_ratio 8): yes, against the locked rule. It is the champion now, `nav_system.py`. No open decisions.

@@ -881,3 +881,18 @@ Random sites: availability 37.0 → 32.9%, misleading 46 → 0, injected 8,357 �
 
    **Champion now:** `nav_system.py` = `fused+relevel+attitude+conflict+memory+unproven8+skeptic+mapcert4+refuse+confirm80`.
    **Biggest open hole:** a wrong fix that creeps away slowly is followed while healthy (51 of 60 dev flights at 0.3 m/s for 2 min); see `../research/LOG.md`.
+
+## Exam: slow creeps added (owner's decision 2026-12-23, re-locked `fb386b272852`)
+
+Until now every injected wrong fix **jumped** and stayed put, so the exam could not see that the filter follows one that creeps away slowly (independent code review, finding 1; confirmed on dev logs). Three kinds
+are new: confident wrong fixes that start at the truth and move away in a random direction, one per loop, placed so that they fit. Chosen before any fix for them existed. They come last in the
+random sequence: natural results and all earlier kinds are identical to before, checked on three systems. The promotion rule is unchanged and covers every kind, so **injected sums are not comparable with
+earlier rounds**.
+
+| Hazardous outputs | 18 m in 60 s (150 loops) | 36 m in 120 s (125 loops; the rest are too short) | 30 m in 30 s (150 loops) |
+|---|---|---|---|
+| Champion, dev | 992 | 5,214 | 824 |
+| Champion, test | 922 | 5,202 | 1,124 |
+| Round 8, dev / test | 1,198 / 1,051 | 5,507 / 5,476 | 913 / 1,331 |
+
+Baseline for the next candidate: `results/gauntlet/score_creepexam_champion.json`, injected sum dev 8,008 / test 7,726. It happens at 18 of 25 sites, the good ones included.
