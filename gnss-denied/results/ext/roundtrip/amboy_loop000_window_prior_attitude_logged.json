@@ -1,0 +1,110 @@
+{
+  "label": "simulated images, simulated odometry",
+  "flight": "amboy_loop000",
+  "dataset": "simulator, exam flight",
+  "images": "simulated",
+  "truth": {
+    "accuracy_m": 0.0,
+    "source": "simulator"
+  },
+  "odometry": {
+    "model": "exam",
+    "scale": 0.01
+  },
+  "attitude_error": "white, 0.5 / 2 deg (run_s0.py)",
+  "map": "amboy",
+  "map_info": {
+    "map_bias_bound_m": 2.1547589662133673,
+    "status": "certified"
+  },
+  "scale_k": 1.0,
+  "patch_m": 80.0,
+  "scorer_sha256": "fb386b27285247bd9437102e621d5856685c8379663af8bec1951e5468323794",
+  "frames": 360,
+  "km": 1.7930284221370318,
+  "hazardous": 0,
+  "misleading": 0,
+  "available": 330,
+  "availability": 0.9166666666666666,
+  "output_error_available": {
+    "median": 1.1190035000691496,
+    "p95": 2.50346228753079,
+    "max": 3.0319357386729804
+  },
+  "output_error_all": {
+    "n": 360,
+    "median": 1.1779853508137657,
+    "p90": 2.3877221160502264,
+    "p95": 2.7922312044225683,
+    "worst": 29.039471359276924,
+    "mean": 2.2163240763617593,
+    "rmse": 5.611070835882726,
+    "within_5m": 0.9638888888888889,
+    "within_10m": 0.9638888888888889,
+    "within_20m": 0.9638888888888889,
+    "within_25m": 0.9638888888888889
+  },
+  "output_error_coasting": {
+    "n": 13,
+    "median": 28.746703735753332,
+    "p90": 29.013469291055728,
+    "p95": 29.036779243778106,
+    "worst": 29.039471359276924,
+    "mean": 28.64544716382151,
+    "rmse": 28.646827171055428,
+    "within_5m": 0.0,
+    "within_10m": 0.0,
+    "within_20m": 0.0,
+    "within_25m": 0.0
+  },
+  "accepted": 360,
+  "used": 347,
+  "fix_error": {
+    "n": 360,
+    "median": 1.7060125052407265,
+    "p90": 3.3894247525449237,
+    "p95": 3.958957405989931,
+    "worst": 6.813720475347652,
+    "mean": 1.933357166996879,
+    "rmse": 2.2511642196335666,
+    "within_5m": 0.9722222222222222,
+    "within_10m": 1.0,
+    "within_20m": 1.0,
+    "within_25m": 1.0
+  },
+  "match_error": {
+    "n": 360,
+    "median": 0.34299417535780824,
+    "p90": 0.7249792781907103,
+    "p95": 0.7903967182887283,
+    "worst": 1.660741749864339,
+    "mean": 0.41539047689204506,
+    "rmse": 0.5089313047207811,
+    "within_5m": 1.0,
+    "within_10m": 1.0,
+    "within_20m": 1.0,
+    "within_25m": 1.0
+  },
+  "wrong": 0,
+  "wrong_place": 0,
+  "wrong_rate": 0.0,
+  "wrong_place_rate": 0.0,
+  "map_shift": [
+    0.07129272313395063,
+    0.1745817117841284
+  ],
+  "patches": {
+    "flown": 21,
+    "accepted": 21,
+    "wrong": 0,
+    "wrong_place": 0,
+    "wrong_upper95": 0.13294591102652342,
+    "wrong_place_upper95": 0.13294591102652342
+  },
+  "verdict": {
+    "A1": "met",
+    "A2": "met",
+    "A3": "not shown",
+    "A4": "not proved wrong"
+  }
+}
