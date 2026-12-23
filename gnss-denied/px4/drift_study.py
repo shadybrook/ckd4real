@@ -1,7 +1,9 @@
 """Marks B1 to B3 and B6 of results/vio_drift/PASS_MARKS.md: logged closed-loop flights again through the champion and through candidates that only change the protection level.
 
 The path was flown on the champion's outputs; a candidate that is healthy less often would have sent PX4 fewer positions. So this shows honesty and availability on given inputs, not the flight itself.
-Usage: python drift_study.py SET [SET ...] [--only NAMES.txt] [--workers 1]      SET: folder below results/closed_loop, flights without the ground lock"""
+Flights with the ground lock are navigated again as in flight.renavigate: outputs before it from the odometry of that moment, later ones from the odometry with VIO's error taken off.
+The champion's protection level must then equal the logged one (printed), or the comparison means nothing.
+Usage: python drift_study.py SET [SET ...] [--only NAMES.txt] [--workers 1]      SET: folder below results/closed_loop"""
 import argparse
 import sys
 from dataclasses import replace
@@ -11,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 import replay
+import flight
 import nav_system
 from estimator import run_filter
 
@@ -19,19 +22,34 @@ V = 0.05                                                                        
 FORMS = {"champion": {}, "exact": dict(pl_vio_mps=V), "simple": dict(pl_vio_age_mps=V)}
 
 
+def navigate(m, rows, z, cfg):
+    if not m.get("lock"):
+        return run_filter([dict(r) for r in rows], m["init_xy"], m["init_sigma_m"], cfg, nav_system.GATES)
+    t, odo, vio = z["t"].astype(float), np.stack([z["odo_x"], z["odo_y"]], 1).astype(float), np.stack([z["vio_x"], z["vio_y"]], 1).astype(float)
+    hover, out, at = np.isin(z["phase"], (flight.PHASES.index("wait"), flight.PHASES.index("hold"))), [], 0
+    for q in m.get("renavigated", []) + [None]:
+        end = len(t) if q is None else int(np.searchsorted(t, q["t"] - 1e-3))                  # this frame already runs on the new filter
+        o = run_filter([dict(r, odo_x=a, odo_y=b, odo_locked=bool(k)) for r, (a, b), k in zip(rows[:end], odo, z["locked"])], m["init_xy"], m["init_sigma_m"], cfg, nav_system.GATES)
+        out += o[at:]; at = end
+        if q is not None:
+            d = np.where(hover[1:, None], np.diff(odo, axis=0), np.diff(vio, axis=0) - np.outer(np.diff(t), q["vio_error"]))[:end - 1]
+            odo[1:end] = odo[0] + np.cumsum(d, axis=0)
+    return out
+
+
 def job(p):
     m, rows, z = replay.rows(p)
     if np.diff(z["t"].astype(float)).max() > 2.5 or str(m["outcome"]).startswith("error"):
         return p, None
-    assert not m.get("lock"), f"{p}: flown with the ground lock, its odometry was rewritten in flight"
     if m["map_info"]["status"] != "certified":
         rows = [dict(r, v2_reason="map_uncertified") for r in rows]
     T, out, ref = np.stack([z["true_x"], z["true_y"]], 1).astype(float), {}, None
     t, wrong = z["t"].astype(float), np.hypot(z["fix_x"] - z["true_x"], z["fix_y"] - z["true_y"])
     for name, form in FORMS.items():
-        o = run_filter([dict(r) for r in rows], m["init_xy"], m["init_sigma_m"], replay.config(m, **form), nav_system.GATES)
+        o = navigate(m, rows, z, replay.config(m, **form))
         e = np.array([np.hypot(q["est_x"] - a, q["est_y"] - b) for q, (a, b) in zip(o, T)]); pl = np.array([q["pl"] for q in o]); h = pl < 15
-        ref = ref or o
+        if ref is None:
+            ref = o; dp = np.abs(pl - z["pl"]); out["log"] = dict(same=100 * (h == (z["pl"] < 15)).mean(), p99=float(np.percentile(dp, 99)), pos=float(np.percentile(np.hypot([q["est_x"] for q in o] - z["est_x"], [q["est_y"] for q in o] - z["est_y"]), 99)))
         assert all(a[k] == b[k] for a, b in zip(ref, o) for k in a if k != "pl") and all(b["pl"] >= a["pl"] for a, b in zip(ref, o)), f"{p}: mark B1 broken"
         bad = h & (e > 15); used = np.array([q["used"] for q in o])
         near = [float(np.median(wrong[max(0, i - 60):i + 1][used[max(0, i - 60):i + 1]])) for i in np.flatnonzero(bad) if used[max(0, i - 60):i + 1].any()]
@@ -48,6 +66,7 @@ def main():
     with Pool(a.workers) as pool:
         R = pool.map(job, P, chunksize=1)
     print(f"{len(P)} flights, not valid: {[Path(p).stem for p, o in R if o is None]}"); R = [(p, o) for p, o in R if o]
+    print(f"champion against the log: healthy or not the same in {min(o['log']['same'] for _, o in R):.1f} % of the frames or more; 99 % of the protection levels within {max(o['log']['p99'] for _, o in R):.3f} m, positions {max(o['log']['pos'] for _, o in R):.3f} m (worst flight)")
     print("B1: position, used matches and reasons bit-identical, protection level never lower, in all of them\n")
     print("| Form | Healthy, hover / survey / all % | Hazardous (flights) | Misleading (flights) |\n|---|---|---|---|")
     for n in FORMS:
