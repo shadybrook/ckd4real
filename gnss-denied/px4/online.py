@@ -1,0 +1,116 @@
+"""The champion filter, one frame at a time. Same arithmetic, same order as estimator.run_filter, which wants a whole flight.
+
+step() is run_filter's loop body, statement by statement; Conflict, Skeptic, confirmed and stage1 are the originals. test_online.py
+proves the output is bit-identical on logged flights, natural and with stuck wrong matches. If estimator.py changes, that test fails.
+predict_xy() is new: where the filter expects to be, used as the matcher's search centre. It changes nothing in the filter.
+"""
+import math
+from dataclasses import replace
+
+import numpy as np
+
+from estimator import FIX_FIELDS, J, Conflict, Skeptic, confirmed
+from gates import stage1
+from nav_system import FILTER, GATES
+
+
+class OnlineFilter:
+    def __init__(self, init_xy, init_sigma_m, map_info):
+        self.cfg = cfg = replace(FILTER, map_bias_bound_m=float(map_info["map_bias_bound_m"]))       # as nav_system.navigate
+        self.certified = map_info["status"] == "certified"
+        assert cfg.attitude and cfg.conflict and cfg.skeptic > 0
+        s = np.array([init_xy[0], init_xy[1], 0.0, 0.0])
+        P = np.diag([init_sigma_m ** 2, init_sigma_m ** 2, math.radians(cfg.theta0_sigma_deg) ** 2, cfg.scale0_sigma ** 2])
+        self.b_var = np.array([math.radians(cfg.tilt_sigma_deg), math.radians(cfg.tilt_sigma_deg), math.radians(cfg.yaw_sigma_deg), cfg.height_sigma_m]) ** 2
+        self.white = np.diag([math.radians(cfg.tilt_white_deg) ** 2] * 2 + [math.radians(cfg.yaw_white_deg) ** 2, 0.0])
+        self.s, self.P = np.concatenate([s, np.zeros(4)]), np.diag(np.concatenate([np.diag(P), self.b_var]))
+        self.H = np.zeros((2, 8)); self.H[0, 0] = self.H[1, 1] = 1.0
+        self.q_th, self.q_k = math.radians(cfg.theta_rw_deg_per_sqrt_s) ** 2, cfg.scale_rw_per_sqrt_s ** 2
+        self.history, self.innov, self.sigma_fix = [], [], cfg.sigma_fix_m
+        self.rival, self.doubt, self.prev = Conflict(cfg), Skeptic(cfg), None
+
+    def predict_xy(self, odo_x, odo_y):
+        if self.prev is None:
+            return self.s[0:2].copy()
+        d = np.array([odo_x - self.prev["odo_x"], odo_y - self.prev["odo_y"]])
+        return self.s[0:2] + d - (J @ d) * self.s[2] - d * self.s[3]
+
+    def step(self, f):
+        cfg, s, P, H, rival, doubt = self.cfg, self.s, self.P, self.H, self.rival, self.doubt
+        if not self.certified:
+            f = dict(f, v2_reason="map_uncertified")
+        t, prev, dim = f["t"], self.prev, 8
+        if prev is not None:
+            d = np.array([f["odo_x"] - prev["odo_x"], f["odo_y"] - prev["odo_y"]])
+            dt = t - prev["t"]
+            F = np.eye(dim)
+            F[0:2, 2] = -(J @ d)
+            F[0:2, 3] = -d
+            s = s.copy()
+            s[0:2] = s[0:2] + d - (J @ d) * s[2] - d * s[3]
+            sig = cfg.odo_step_sigma_m + cfg.odo_rel_sigma * float(np.hypot(*d))
+            Q = np.diag([sig ** 2, sig ** 2, self.q_th * dt, self.q_k * dt])
+            a = math.exp(-dt / cfg.attitude_tau_s)
+            F[4:, 4:] *= a
+            s[4:] = a * s[4:]
+            Q = np.diag(np.concatenate([np.diag(Q), (1 - a * a) * self.b_var]))
+            P = F @ P @ F.T + Q
+        self.prev = f
+        ok, reason = stage1(f, GATES)
+        used = False
+        doubt.fly(t, f["odo_x"], f["odo_y"])
+        if ok:
+            z = np.array([f["v2_est_x"], f["v2_est_y"]])
+            keep_s = max(cfg.support_window_s, cfg.confirm_window_s if cfg.confirm_step_m > 0 else 0.0)
+            self.history = [h for h in self.history if t - h[0] <= keep_s]
+            support = sum(1 for (ht, hx, hy, hox, hoy) in self.history
+                          if t - ht <= cfg.support_window_s and math.hypot((z[0] - hx) - (f["odo_x"] - hox), (z[1] - hy) - (f["odo_y"] - hoy))
+                          < cfg.support_consistency_m)
+            confirm_ok = cfg.confirm_step_m <= 0 or confirmed(z, (f["odo_x"], f["odo_y"]), self.history, cfg)
+            self.history.append((t, z[0], z[1], f["odo_x"], f["odo_y"]))
+            confirm_ok = doubt.match(self.history[-1]) and confirm_ok
+            R = np.eye(2) * self.sigma_fix ** 2
+            sens = np.array([float(f[c]) for c in FIX_FIELDS]).reshape(2, 4)
+            H[:, 4:] = sens
+            nu = z - H @ s
+            geo = sens @ self.white @ sens.T
+            R = R + geo
+            HPH = H @ P @ H.T
+            S = HPH + R
+            d2 = float(nu @ np.linalg.solve(S, nu))
+            sigma_now = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
+            acquiring = sigma_now > cfg.acquire_sigma_m
+            unhealthy = cfg.pl_k * sigma_now + cfg.map_bias_bound_m >= cfg.healthy_pl_m
+            match = (t, z[0], z[1], f["odo_x"], f["odo_y"])
+            if d2 >= cfg.chi2_gate or rival.suspicious(match):
+                reason = "innovation_gate" if d2 >= cfg.chi2_gate else "suspect"
+                if rival.reject(match, float(np.hypot(*nu))):
+                    rival.take_over()
+                    s[0:2] = s[0:2] + nu
+                    P[0:2, :] = 0.0; P[:, 0:2] = 0.0
+                    P[0, 0] = P[1, 1] = cfg.acquire_sigma_m ** 2
+            elif acquiring and support < 1:
+                reason = "acquiring_no_support"
+            elif unhealthy and not confirm_ok:
+                reason = "unconfirmed"
+            else:
+                if cfg.adapt_window > 0:
+                    self.innov.append((np.outer(nu, nu), HPH + geo))
+                    self.innov = self.innov[-cfg.adapt_window:]
+                    if len(self.innov) >= 5:
+                        r_hat = np.mean([a_ - b_ for a_, b_ in self.innov], axis=0)
+                        var = max(float(np.trace(r_hat)) / 2.0, cfg.sigma_fix_m ** 2)
+                        self.sigma_fix = min(math.sqrt(var), cfg.sigma_fix_max_m)
+                K = P @ H.T @ np.linalg.inv(S)
+                s = s + K @ nu
+                P = (np.eye(dim) - K @ H) @ P
+                P = 0.5 * (P + P.T)
+                used, reason = True, None
+                rival.accept(match)
+        self.s, self.P = s, P
+        sigma = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
+        pl = cfg.pl_k * sigma + cfg.map_bias_bound_m
+        if rival.reach > 0:
+            pl = max(pl, rival.reach + cfg.pl_k * self.sigma_fix + cfg.map_bias_bound_m)
+        return dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(), used=used, reason=reason,
+                    theta_deg=math.degrees(s[2]), scale=float(s[3]), sigma_fix=self.sigma_fix)

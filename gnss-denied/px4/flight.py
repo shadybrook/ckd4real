@@ -1,0 +1,310 @@
+"""One flight of PX4 (SIH) with our navigation chain in the loop. Everything runs on SIMULATED time.
+
+Synchronisation: PX4 SITL runs in lockstep, so simulated time only advances while the px4 process runs. At every frame the process is
+frozen (SIGSTOP), we render and navigate at leisure, and it is thawed (SIGCONT). The fix is then sent LATENCY_S simulated seconds
+after the exposure, as an onboard computer would, and EKF2_AGP0_DELAY is set to exactly that.
+
+Truth (HIL_STATE_QUATERNION) goes to chain.Camera, chain.Sensors, chain.Vio and the log. PX4 gets: setpoints, VIO velocity, our fixes.
+Usage: python flight.py --site amboy --seed 900 [--start approach|vertical] [--nav full|vio_only|shadow] [--out DIR]
+"""
+import argparse
+import json
+import math
+import os
+import shutil
+import signal
+import time
+from pathlib import Path
+
+import numpy as np
+
+import chain                                                                    # first: sets the path to sim/s0
+import geo
+import evaluate_gauntlet as eg                                                  # read only: map_info
+from online import OnlineFilter
+from sih import M, Sih
+from sites import GauntletSite
+
+ALERT_M, INIT_SIGMA_M, INIT_REAL_SIGMA_M = 15.0, 3.0, 2.0
+LATENCY_S, FRAME_S = 0.3, 0.5
+HOLD_S, SPEED, ACC, CLIMB = 300.0, 4.0, 1.0, 5.0
+VIO_SIGMA_MPS = 1.0        # told to PX4, which takes it as white: a persistent 0.1 m/s error weighs like 1-2 m/s of white noise at 25 Hz (README)
+PARAMS = dict(EKF2_AGP0_ID=1, EKF2_AGP0_CTRL=1, EKF2_AGP0_MODE=1, EKF2_AGP0_NOISE=1.0, EKF2_AGP0_DELAY=1000 * LATENCY_S, EKF2_DELAY_MAX=500,
+              EKF2_EV_CTRL=4, EKF2_EV_DELAY=0, COM_RC_IN_MODE=4, NAV_RCL_ACT=0, NAV_DLL_ACT=0, COM_DISARM_PRFLT=-1, SDLOG_MODE=-1,
+              MPC_Z_VEL_MAX_UP=6.0, SIH_KDV=0.3)
+QUIET = (30, 31, 74, 83, 85, 105, 116, 132, 140, 141, 230, 241, 290, 291, 331, 111, 12904)                        # streams we do not read
+
+
+class Path1:
+    """Commanded point over time: legs flown with a trapezoidal speed profile, stopping at the corners."""
+
+    def __init__(self, points, speed=SPEED, acc=ACC):
+        self.pts, self.legs, t = [np.array(p, float) for p in points], [], 0.0
+        for a, b in zip(self.pts[:-1], self.pts[1:]):
+            d = float(np.hypot(*(b - a)))
+            v = min(speed, math.sqrt(d * acc))
+            T = d / v + v / acc if d > 0 else 0.0
+            self.legs.append((t, T, d, v, (b - a) / max(d, 1e-9))); t += T + 2.0            # 2 s to turn the nose
+        self.duration = t
+
+    def at(self, t):
+        for (t0, T, d, v, u), a in zip(self.legs, self.pts):
+            if t < t0 + T + 2.0 or t0 == self.legs[-1][0]:
+                s = min(max(t - t0, 0.0), T); ta = v / ACC
+                if s < ta:
+                    x, w = 0.5 * ACC * s * s, ACC * s
+                elif s < T - ta:
+                    x, w = v * (s - ta / 2), v
+                else:
+                    r = T - s; x, w = d - 0.5 * ACC * r * r, ACC * r
+                return a + u * x, u * w, u
+
+
+class Flight(Sih):
+    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None):
+        self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params)
+        self.vio_sigma, self.ulog = vio_sigma, ulog
+        self.site, self.f, self.nav, self.start, self.attack, self.hold_s, self.survey = GauntletSite(site), geo.SiteFrame(site), nav, start, attack, hold_s, survey
+        r = [np.random.default_rng([4242, seed, len(site), k]) for k in range(6)]                                   # separate streams
+        plan = r[0]
+        self.centre = 500.0 + plan.uniform(-80, 80, 2)
+        self.turn, b = plan.uniform(0, 2 * math.pi), plan.uniform(0, 2 * math.pi)
+        self.start_xy = self.centre + (250.0 * np.array([math.cos(b), math.sin(b)]) if start == "approach" else 0.0)
+        wd, ws = plan.uniform(0, 2 * math.pi), plan.uniform(0, 5) if wind else 0.0
+        self.init_err, self.yaw0 = plan.normal(0, INIT_REAL_SIGMA_M, 2), plan.uniform(-math.pi, math.pi)
+        self.camera, self.sensors = chain.Camera(self.site, r[1]), chain.Sensors(r[2])
+        self.vio, self.front = chain.Vio(self.f, r[3], bias_mps=vio_bias), chain.FrontEnd(self.site)
+        self.map_info, self.alt = eg.map_info(site), float(self.site.world_dem.data.max()) + 100.0
+        h0 = float(self.site.world_dem.sample(self.start_xy[:1], self.start_xy[1:])[0])
+        lat, lon = self.f.to_latlon(*self.start_xy)
+        os.environ["PX4_SIM_SPEED_FACTOR"] = str(speed)
+        super().__init__({**PARAMS, **dict(SIH_LOC_LAT0=lat, SIH_LOC_LON0=lon, SIH_LOC_H0=h0, SIH_WIND_N=ws * math.cos(wd), SIH_WIND_E=ws * math.sin(wd)), **({"SDLOG_MODE": 0} if ulog else {}), **(params or {})}, instance)
+        self.info = dict(wind_mps=ws, gps_error_m=float(np.hypot(*self.init_err)), alt_amsl=self.alt, centre=self.centre.tolist())
+        self.t = 0.0; self.last_truth = None; self.origin = None; self.gps_ctrl = None; self.mode = None
+        self.phase, self.cmd_xy, self.cmd_v, self.cmd_z, self.yaw = "ground", self.start_xy.copy(), np.zeros(2), None, self.yaw0
+        self.filter = None; self.n = 0; self.next_frame = None; self.queue, self.track, self.frames, self.events, self.sent = [], [], [], [], 0
+        self.px4_xy = (math.nan, math.nan); self.proc_s = []; self.late = []
+        for m in QUIET:
+            self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, m, -1)
+        self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, M.MAVLINK_MSG_ID_GLOBAL_POSITION_INT, 1e6 / 25)
+        self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, M.MAVLINK_MSG_ID_GPS_GLOBAL_ORIGIN, 1e6)
+
+    # ---------------------------------------------------------------- messages
+    def pump(self):
+        for c in (self.sim, self.cmd):
+            while (m := c.recv_match(blocking=False)) is not None:
+                k = m.get_type()
+                if k == "HIL_ACTUATOR_CONTROLS":
+                    self.t = m.time_usec / 1e6                                  # HIL_STATE_QUATERNION carries no time; this one precedes it by <= 8 ms
+                elif k == "HIL_STATE_QUATERNION":
+                    self.on_truth(m)
+                elif k == "GLOBAL_POSITION_INT":
+                    self.px4_xy = self.f.to_xy(m.lat / 1e7, m.lon / 1e7)
+                elif k == "GPS_GLOBAL_ORIGIN":
+                    self.origin = (m.latitude / 1e7, m.longitude / 1e7, m.altitude / 1e3)
+                elif k == "STATUSTEXT":
+                    self.events.append((round(self.t, 1), m.text))
+                elif k == "PARAM_VALUE" and m.param_id.strip("\0") == "EKF2_GPS_CTRL":
+                    import struct
+                    self.gps_ctrl = struct.unpack("<i", struct.pack("<f", m.param_value))[0]
+                elif k == "HEARTBEAT" and m.get_srcComponent() == 1:
+                    self.armed = bool(m.base_mode & M.MAV_MODE_FLAG_SAFETY_ARMED)
+                    mode = (m.custom_mode >> 16) & 255
+                    if mode != self.mode:
+                        self.events.append((round(self.t, 1), f"mode {mode}")); self.mode = mode
+
+    def on_truth(self, m):
+        dt = 0.0 if self.last_truth is None else self.t - self.last_truth[0]
+        x, y = self.f.to_xy(m.lat / 1e7, m.lon / 1e7)
+        p = np.array([x, y, m.alt / 1e3])
+        self.last_truth = (self.t, p, m.attitude_quaternion)
+        self.command_at(self.t)
+        v = self.vio.step(dt, p, (m.vx / 100, m.vy / 100, m.vz / 100))
+        self.send_velocity(v, self.vio_sigma)
+        if self.cmd_z is not None and self.origin:
+            n, e = geo.px4_local(*self.f.to_latlon(*self.cmd_xy), *self.origin[:2])
+            vn, ve, _ = self.f.vec_to_ned([*self.cmd_v, 0.0])
+            self.cmd.mav.set_position_target_local_ned_send(0, self.id, 1, M.MAV_FRAME_LOCAL_NED, 2496, n, e, -(self.cmd_z - self.origin[2]), vn, ve,
+                                                            -self.cmd_vz, 0, 0, 0, self.f.yaw_to_ned(self.yaw), 0)
+        if self.phase not in ("ground", "climb"):
+            self.track.append((self.t, *p, *self.cmd_xy, *self.px4_xy, PHASES.index(self.phase)))
+
+    # ---------------------------------------------------------------- flight plan
+    def command_at(self, t):
+        self.cmd_v, self.cmd_vz = np.zeros(2), 0.0
+        if self.phase == "climb":
+            z = self.last_truth[1][2] if self.z0 is None else self.z0
+            self.z0 = z
+            self.cmd_z = min(z + CLIMB * (t - self.t_phase), self.alt)
+            self.cmd_vz = CLIMB if self.cmd_z < self.alt else 0.0
+        if self.phase in ("approach", "survey"):
+            q, self.cmd_v, u = self.route.at(t - self.t_phase)
+            self.cmd_xy = q
+            want = math.atan2(u[1], u[0])
+            self.yaw += max(-0.03, min(0.03, (want - self.yaw + math.pi) % (2 * math.pi) - math.pi))                 # 0.03 rad per 40 ms: 43 deg/s
+
+    def go(self, phase):
+        self.phase, self.t_phase, self.z0 = phase, self.t, None
+        self.events.append((round(self.t, 1), "phase " + phase))
+
+    def run_for(self, seconds, until=lambda: False):
+        end, wall, last = self.t + seconds, time.time(), self.t
+        while self.t < end and not until():
+            self.pump()
+            if self.t != last:
+                wall, last = time.time(), self.t
+            elif time.time() - wall > 30:
+                raise RuntimeError("PX4 stopped: " + open(self.log.name).read()[-400:])
+            if self.next_frame is not None and self.t >= self.next_frame:
+                self.next_frame += FRAME_S
+                self.frame()
+            while self.queue and self.t >= self.queue[0][0]:
+                due, lat, lon, eph = self.queue.pop(0)
+                self.send_fix((lat, lon, self.alt), eph); self.sent += 1; self.late.append(self.t - due)
+            if self.last_truth is not None and self.phase in ("hold", "survey") and np.hypot(*(self.last_truth[1][:2] - self.cmd_xy)) > 100:
+                raise Lost()
+            time.sleep(0.0003)
+
+    # ---------------------------------------------------------------- our navigation
+    def frame(self):
+        os.kill(self.proc.pid, signal.SIGSTOP)
+        try:
+            time.sleep(0.001); self.pump()
+            t0 = time.perf_counter()
+            t, p, q = self.last_truth
+            r = self.f.att_from_ned(geo.quat_dcm(q))
+            img = self.camera.shoot(p, r)
+            z_baro, r_est = self.sensors.read(self.n, p, r)
+            ox, oy = self.vio.frame_odo()
+            t1 = time.perf_counter()
+            # from here on: onboard quantities only
+            if self.filter is None:
+                self.filter = OnlineFilter(p[:2] + self.init_err, INIT_SIGMA_M, self.map_info)                      # the GNSS position, 2 m wrong per axis
+            prior = self.filter.predict_xy(ox, oy)
+            f = dict(self.front.fix(img, np.array([prior[0], prior[1], z_baro]), r_est), t=t, odo_x=ox, odo_y=oy)
+            attacked = self.attack_now(t)
+            if attacked:                                                        # as evaluate_gauntlet.inject: truth + a fixed offset
+                a = self.attack["angle"]
+                f.update(v2_reason="", v2_est_x=p[0] + self.attack["offset"] * math.cos(a), v2_est_y=p[1] + self.attack["offset"] * math.sin(a),
+                         v2_raw_std=20.0, v2_ncc_best=0.5, v2_ncc_second=0.2, v2_ncc_margin=0.3, v2_agree_m=0.0)
+            o = self.filter.step(f)
+            healthy = o["pl"] < ALERT_M
+            if healthy and (self.nav == "full"):
+                eph = math.sqrt(o["sigma"] ** 2 + (self.map_info["map_bias_bound_m"] / 3) ** 2)                     # map bound read as 3 sigma
+                self.queue.append((t + LATENCY_S, *self.f.to_latlon(o["est_x"], o["est_y"]), eph))
+            t2 = time.perf_counter()
+            self.proc_s.append((t1 - t0, t2 - t1))
+            fx = f["v2_est_x"]
+            self.frames.append(dict(t=t, phase=PHASES.index(self.phase), true_x=p[0], true_y=p[1], est_x=o["est_x"], est_y=o["est_y"], pl=o["pl"], sigma=o["sigma"],
+                                    used=o["used"], reason=o["reason"] or "", attacked=attacked, fix_x=math.nan if fx is None else fx,
+                                    fix_y=math.nan if fx is None else f["v2_est_y"], source=f["fix_source"], v2_reason=f["v2_reason"], prior_x=prior[0], prior_y=prior[1],
+                                    px4_x=self.px4_xy[0], px4_y=self.px4_xy[1], ncc=f["v2_ncc_best"] or 0.0, margin=f["v2_ncc_margin"] or 0.0,
+                                    cmd_x=self.cmd_xy[0], cmd_y=self.cmd_xy[1]))
+            self.n += 1
+        finally:
+            os.kill(self.proc.pid, signal.SIGCONT)
+
+    def attack_now(self, t):
+        a = self.attack
+        if not a or self.phase != a["phase"]:
+            return False
+        s = t - self.t_phase - a["after_s"]
+        return 0 <= s < a["seconds"]
+
+    # ---------------------------------------------------------------- the flight
+    def fly(self):
+        out = dict(self.key, **self.info, outcome="flown")
+        t_wall = time.time()
+        try:
+            self.run_for(60, lambda: self.origin and self.last_truth and self.t > 12)
+            self.cmd_z = self.last_truth[1][2]; self.cmd_vz = 0.0
+            self.run_for(2)
+            for _ in range(20):
+                self.command(M.MAV_CMD_DO_SET_MODE, M.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, 6)
+                self.command(M.MAV_CMD_COMPONENT_ARM_DISARM, 1)
+                self.run_for(2, lambda: self.armed and self.mode == 6)
+                if self.armed and self.mode == 6:
+                    break
+            else:
+                raise RuntimeError(f"did not arm: {self.events[-6:]}")
+            self.go("climb")
+            self.run_for(120, lambda: self.last_truth[1][2] > self.alt - 2)
+            self.go("settle"); self.run_for(5)
+            self.next_frame = self.t                                            # our chain starts here, from the last GNSS position
+            if self.start == "approach":
+                self.route = Path1([self.start_xy, self.centre]); self.go("approach"); self.run_for(self.route.duration + 1)
+            self.go("wait"); self.run_for(10)
+            if self.nav != "shadow":
+                self.param("EKF2_GPS_CTRL", 0)
+                self.run_for(3, lambda: self.gps_ctrl == 0)
+                if self.gps_ctrl != 0:
+                    raise RuntimeError("EKF2_GPS_CTRL not confirmed")
+            self.go("hold"); self.run_for(self.hold_s)
+            if self.survey:
+                c, s = math.cos(self.turn), math.sin(self.turn)
+                legs = [(-150, -80), (150, -80), (150, 0), (-150, 0), (-150, 80), (150, 80)]
+                pts = [self.centre + np.array([c * a - s * b, s * a + c * b]) for a, b in legs]
+                self.route = Path1([self.centre, *pts, self.centre]); self.go("survey"); self.run_for(self.route.duration + 5)
+        except Lost:
+            out["outcome"] = "stopped: over 100 m from the commanded point"
+        except Exception as exc:
+            out["outcome"] = f"error: {type(exc).__name__}: {exc}"
+        out.update(wall_s=time.time() - t_wall, sim_s=self.t, fixes_sent=self.sent, fix_late_s_p99=float(np.percentile(self.late, 99)) if self.late else None, events=self.events)
+        if self.proc_s:
+            out["render_s"], out["navigate_s"] = np.median(np.array(self.proc_s), 0).tolist()
+        if self.ulog:                                                           # PX4's own log, for diagnosis
+            self.proc.terminate(); self.proc.wait(20)
+            shutil.copy(sorted(Path(self.work).rglob("*.ulg"))[-1], self.ulog)
+        self.close()
+        return out, np.array(self.track), self.frames
+
+
+PHASES = ["ground", "climb", "settle", "approach", "wait", "hold", "survey"]
+
+
+class Lost(Exception):
+    pass
+
+
+def summarise(out, track, frames):
+    """Per phase with GNSS off: worst true distance from the commanded point, and the filter's integrity."""
+    for ph in ("hold", "survey"):
+        k = PHASES.index(ph)
+        T, fr = track[track[:, 8] == k] if len(track) else track, [f for f in frames if f["phase"] == k]
+        if not len(T) or not fr:
+            continue
+        d = np.hypot(T[:, 1] - T[:, 4], T[:, 2] - T[:, 5])
+        e = np.array([math.hypot(f["est_x"] - f["true_x"], f["est_y"] - f["true_y"]) for f in fr]); pl = np.array([f["pl"] for f in fr])
+        px = np.hypot(T[:, 6] - T[:, 1], T[:, 7] - T[:, 2])
+        out[ph] = dict(seconds=float(T[-1, 0] - T[0, 0]), max_dist=float(d.max()), end_dist=float(d[-1]), over_15m_s=float((d > ALERT_M).mean() * (T[-1, 0] - T[0, 0])),
+                       frames=len(fr), healthy=float((pl < ALERT_M).mean()), hmi=int(((e > ALERT_M) & (pl < ALERT_M)).sum()), mi=int((e > pl).sum()),
+                       pl_median=float(np.median(pl)), pl_max=float(pl.max()), err_median=float(np.median(e)), err_max=float(e.max()),
+                       err_healthy_max=float(e[pl < ALERT_M].max()) if (pl < ALERT_M).any() else None, px4_err_max=float(np.nanmax(px)),
+                       fixes_seen=float(np.mean([f["source"] != "" for f in fr])), fixes_used=float(np.mean([f["used"] for f in fr])))
+    return out
+
+
+def save(path, out, track, frames):
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    cols = {k: np.array([f[k] for f in frames]) for k in frames[0]} if frames else {}
+    np.savez_compressed(path.with_suffix(".npz"), track=track[::5].astype(np.float32) if len(track) else track,
+                        **{k: v.astype(np.float32) if v.dtype == np.float64 else v for k, v in cols.items()})
+    path.with_suffix(".json").write_text(json.dumps(out, indent=1))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", required=True); ap.add_argument("--seed", type=int, required=True); ap.add_argument("--start", default="approach")
+    ap.add_argument("--nav", default="full"); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--hold", type=float, default=HOLD_S)
+    ap.add_argument("--no-survey", action="store_true"); ap.add_argument("--speed", type=float, default=4.0); ap.add_argument("--out")
+    ap.add_argument("--vio-bias", type=float, default=0.0)
+    a = ap.parse_args()
+    r = Flight(a.site, a.seed, a.start, a.nav, None, a.vio_bias, not a.no_survey, a.hold, a.instance, a.speed).fly()
+    out = summarise(*r)
+    print(json.dumps(out, indent=1))
+    if a.out:
+        save(a.out, *r)
+
+
+if __name__ == "__main__":
+    main()

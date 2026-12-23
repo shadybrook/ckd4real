@@ -1,0 +1,97 @@
+{
+ "site": "west_texas",
+ "seed": 1,
+ "start": "vertical",
+ "nav": "full",
+ "attack": {
+  "phase": "survey",
+  "after_s": 0.0,
+  "seconds": 60.0,
+  "angle": 3.8739426568113235,
+  "offset": 30.0
+ },
+ "vio_bias": 0.0,
+ "hold_s": 30.0,
+ "survey": {
+  "seconds": 396.96,
+  "max_dist": 7.579469519702756,
+  "end_dist": 0.8784116276201777,
+  "over_15m_s": 0.0,
+  "frames": 794,
+  "healthy": 0.40554156171284633,
+  "hmi": 34,
+  "mi": 34,
+  "pl_median": 34.534618881807184,
+  "pl_max": 50.703352465496856,
+  "err_median": 25.451778449582328,
+  "err_max": 30.080677329089937,
+  "err_healthy_max": 30.080677329089937,
+  "px4_err_max": 6.581250178894057,
+  "fixes_seen": 1.0,
+  "fixes_used": 0.40554156171284633
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "wind_mps": 1.5040470209734162,
+ "gps_error_m": 4.453297775036633,
+ "alt_amsl": 926.5382080078125,
+ "centre": [
+  492.0216064792912,
+  569.0890324073674
+ ],
+ "outcome": "flown",
+ "wall_s": 412.7799050807953,
+ "sim_s": 480.284,
+ "fixes_sent": 321,
+ "fix_late_s_p99": 0.008000000000038199,
+ "events": [
+  [
+   1.8,
+   "mode 4"
+  ],
+  [
+   14.8,
+   "mode 6"
+  ],
+  [
+   14.8,
+   "phase climb"
+  ],
+  [
+   38.3,
+   "phase settle"
+  ],
+  [
+   43.3,
+   "phase wait"
+  ],
+  [
+   53.3,
+   "phase hold"
+  ],
+  [
+   83.3,
+   "phase survey"
+  ]
+ ],
+ "render_s": 0.2858835580009327,
+ "navigate_s": 0.04214746299840044,
+ "hold": {
+  "seconds": 29.955999999999996,
+  "max_dist": 0.7516284435493845,
+  "end_dist": 0.6815973659541139,
+  "over_15m_s": 0.0,
+  "frames": 60,
+  "healthy": 0.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 20.20891862305269,
+  "pl_max": 20.28766988318811,
+  "err_median": 4.269529215018865,
+  "err_max": 4.539372170643128,
+  "err_healthy_max": null,
+  "px4_err_max": 0.3743575299504023,
+  "fixes_seen": 1.0,
+  "fixes_used": 0.0
+ }
+}

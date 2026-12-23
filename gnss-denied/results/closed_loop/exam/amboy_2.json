@@ -1,0 +1,95 @@
+{
+ "site": "amboy",
+ "seed": 2,
+ "start": "approach",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.0,
+ "hold_s": 300.0,
+ "survey": {
+  "seconds": 396.9560000000001,
+  "max_dist": 4.059377052283703,
+  "end_dist": 1.34327430809187,
+  "over_15m_s": 0.0,
+  "frames": 794,
+  "healthy": 1.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 6.903436920743752,
+  "pl_max": 8.611605926763588,
+  "err_median": 0.7117362978885533,
+  "err_max": 2.2680417031678846,
+  "err_healthy_max": 2.2680417031678846,
+  "px4_err_max": 3.1462451045248354,
+  "fixes_seen": 1.0,
+  "fixes_used": 1.0
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "wind_mps": 2.7072621120336935,
+ "gps_error_m": 2.0329679556999647,
+ "alt_amsl": 327.82872009277344,
+ "centre": [
+  454.0627784198139,
+  532.5405124521458
+ ],
+ "outcome": "flown",
+ "wall_s": 749.0308902263641,
+ "sim_s": 821.484,
+ "fixes_sent": 1509,
+ "fix_late_s_p99": 0.011999999999972033,
+ "events": [
+  [
+   1.7,
+   "mode 4"
+  ],
+  [
+   14.6,
+   "mode 6"
+  ],
+  [
+   14.6,
+   "phase climb"
+  ],
+  [
+   40.0,
+   "phase settle"
+  ],
+  [
+   45.0,
+   "phase approach"
+  ],
+  [
+   114.5,
+   "phase wait"
+  ],
+  [
+   124.5,
+   "phase hold"
+  ],
+  [
+   424.5,
+   "phase survey"
+  ]
+ ],
+ "render_s": 0.2889217594999991,
+ "navigate_s": 0.04511875649996,
+ "hold": {
+  "seconds": 299.964,
+  "max_dist": 4.95202587774794,
+  "end_dist": 0.8500852218853981,
+  "over_15m_s": 0.0,
+  "frames": 600,
+  "healthy": 1.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 7.9131204287494015,
+  "pl_max": 8.403621294137487,
+  "err_median": 1.9089748864282745,
+  "err_max": 2.3547294223491475,
+  "err_healthy_max": 2.3547294223491475,
+  "px4_err_max": 3.1354103211214035,
+  "fixes_seen": 1.0,
+  "fixes_used": 1.0
+ }
+}

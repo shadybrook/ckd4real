@@ -1,0 +1,80 @@
+{
+ "site": "central_valley",
+ "seed": 2,
+ "start": "approach",
+ "nav": "full",
+ "attack": {
+  "phase": "hold",
+  "after_s": 30.0,
+  "seconds": 30.0,
+  "angle": 2.525358907385205,
+  "offset": 30.0
+ },
+ "vio_bias": 0.0,
+ "hold_s": 120.0,
+ "survey": false,
+ "vio_sigma": 1.0,
+ "params": null,
+ "wind_mps": 2.776986282055341,
+ "gps_error_m": 0.9022753270222226,
+ "alt_amsl": 166.48159790039062,
+ "centre": [
+  499.36037286951415,
+  438.5815338478361
+ ],
+ "outcome": "flown",
+ "wall_s": 169.311217546463,
+ "sim_s": 238.688,
+ "fixes_sent": 0,
+ "fix_late_s_p99": null,
+ "events": [
+  [
+   1.5,
+   "mode 4"
+  ],
+  [
+   14.5,
+   "mode 6"
+  ],
+  [
+   14.5,
+   "phase climb"
+  ],
+  [
+   34.2,
+   "phase settle"
+  ],
+  [
+   39.2,
+   "phase approach"
+  ],
+  [
+   108.7,
+   "phase wait"
+  ],
+  [
+   118.7,
+   "phase hold"
+  ]
+ ],
+ "render_s": 0.21136602250044234,
+ "navigate_s": 0.0529343454991249,
+ "hold": {
+  "seconds": 119.99999999999999,
+  "max_dist": 1.8060990045559167,
+  "end_dist": 0.5419903489233608,
+  "over_15m_s": 0.0,
+  "frames": 240,
+  "healthy": 0.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 60.28966907627313,
+  "pl_max": 60.558527412837634,
+  "err_median": 11.195241147888655,
+  "err_max": 11.496344889789501,
+  "err_healthy_max": null,
+  "px4_err_max": 0.9767101331180456,
+  "fixes_seen": 0.0,
+  "fixes_used": 0.0
+ }
+}
