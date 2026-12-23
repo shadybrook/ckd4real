@@ -21,6 +21,8 @@ R_EARTH = 6378137.0
 
 class Sih:
     def __init__(self, params, instance=0):
+        if not 0 <= instance <= 9:
+            raise ValueError("PX4 gives all instances above 9 the same port: two flights would mix their messages")
         self.work = tempfile.mkdtemp(prefix="sih_")
         env = dict(os.environ, PX4_SIM_MODEL="sihsim_quadx", PX4_SYS_AUTOSTART="10040", **{f"PX4_PARAM_{k}": str(v) for k, v in params.items()})
         self.log = open(f"{self.work}/px4.log", "w")

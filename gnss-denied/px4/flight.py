@@ -22,6 +22,7 @@ import chain                                                                    
 import geo
 import evaluate_gauntlet as eg                                                  # read only: map_info
 from estimator import FIX_FIELDS
+from ground_lock import GroundLock
 from online import NAME, OnlineFilter
 from sih import M, Sih
 from sites import GauntletSite
@@ -73,8 +74,8 @@ def confirm_lap(home, heading, lap):
 
 
 class Flight(Sih):
-    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=False):
-        self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm, navigator=NAME)
+    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=False, lock=False):
+        self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm, lock=lock, navigator=NAME)
         self.vio_sigma, self.ulog, self.confirm = vio_sigma, ulog, confirm
         self.site, self.f, self.nav, self.start, self.attack, self.hold_s, self.survey = GauntletSite(site), geo.SiteFrame(site), nav, start, attack, hold_s, survey
         r = [np.random.default_rng([4242, seed, len(site), k]) for k in range(6)]                                   # separate streams
@@ -95,6 +96,7 @@ class Flight(Sih):
         self.t = 0.0; self.last_truth = None; self.origin = None; self.gps_ctrl = None; self.mode = None
         self.phase, self.cmd_xy, self.cmd_v, self.cmd_z, self.yaw = "ground", self.start_xy.copy(), np.zeros(2), None, self.yaw0
         self.filter = None; self.n = 0; self.next_frame = None; self.queue, self.track, self.frames, self.events, self.sent = [], [], [], [], 0
+        self.lock, self.vio_xy, self.odo = GroundLock() if lock else None, None, None
         self.px4_xy = (math.nan, math.nan); self.proc_s = []; self.late = []
         for m in QUIET:
             self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, m, -1)
@@ -193,6 +195,7 @@ class Flight(Sih):
             if self.filter is None:
                 self.info_filter = dict(init_xy=(p[:2] + self.init_err).tolist(), init_sigma_m=INIT_SIGMA_M, map_info=self.map_info)
                 self.filter = OnlineFilter(p[:2] + self.init_err, INIT_SIGMA_M, self.map_info)                      # the GNSS position, 2 m wrong per axis
+            vio_xy, (ox, oy), locked = (ox, oy), *self.ground_lock(t, img, r_est, z_baro, ox, oy)
             prior = self.filter.predict_xy(ox, oy)
             f = dict(self.front.fix(img, np.array([prior[0], prior[1], z_baro]), r_est), t=t, odo_x=ox, odo_y=oy)
             attacked = self.attack_now(t)
@@ -213,10 +216,30 @@ class Flight(Sih):
                                     used=o["used"], reason=o["reason"] or "", attacked=attacked, fix_x=math.nan if fx is None else fx,
                                     fix_y=math.nan if fx is None else f["v2_est_y"], source=f["fix_source"], v2_reason=f["v2_reason"], prior_x=prior[0], prior_y=prior[1],
                                     px4_x=self.px4_xy[0], px4_y=self.px4_xy[1], ncc=f["v2_ncc_best"] or 0.0, margin=f["v2_ncc_margin"] or 0.0,
-                                    cmd_x=self.cmd_xy[0], cmd_y=self.cmd_xy[1], **{k: math.nan if f.get(k) in (None, "") else float(f[k]) for k in INPUTS}))
+                                    cmd_x=self.cmd_xy[0], cmd_y=self.cmd_xy[1], vio_x=vio_xy[0], vio_y=vio_xy[1], locked=locked, **{k: math.nan if f.get(k) in (None, "") else float(f[k]) for k in INPUTS}))
             self.n += 1
         finally:
             os.kill(self.proc.pid, signal.SIGCONT)
+
+    def ground_lock(self, t, img, r_est, z_baro, ox, oy):
+        """Odometry for the filter: VIO's increments, replaced by the ground lock's while the mission holds position; elsewhere less the error the lock found. Returns ((x, y), locked)."""
+        if self.lock is None:
+            return (ox, oy), False
+        new, locked = np.array([ox, oy]), False
+        if self.vio_xy is None:
+            self.odo = new.copy()
+        else:
+            step, dt = new - self.vio_xy, t - self.frames[-1]["t"]
+            if self.phase in ("wait", "hold"):
+                e = self.filter.predict_xy(*(self.odo + step))
+                step, locked, _ = self.lock.step(t, img, r_est, z_baro - float(self.site.map_dem.sample(np.array([e[0]]), np.array([e[1]]))[0]), step)
+            else:
+                step = step - self.lock.vio_error() * dt
+                if self.lock.keys:
+                    self.lock.reset()
+            self.odo = self.odo + step
+        self.vio_xy = new
+        return (float(self.odo[0]), float(self.odo[1])), locked
 
     def attack_now(self, t):
         a = self.attack
@@ -344,8 +367,9 @@ def main():
     ap.add_argument("--nav", default="full"); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--hold", type=float, default=HOLD_S)
     ap.add_argument("--no-survey", action="store_true"); ap.add_argument("--speed", type=float, default=4.0); ap.add_argument("--out")
     ap.add_argument("--vio-bias", type=float, default=0.0); ap.add_argument("--confirm", action="store_true", help="no hover before the position is confirmed")
+    ap.add_argument("--lock", action="store_true", help="ground lock in the hover (ground_lock.py)")
     a = ap.parse_args()
-    r = Flight(a.site, a.seed, a.start, a.nav, None, a.vio_bias, not a.no_survey, a.hold, a.instance, a.speed, confirm=a.confirm).fly()
+    r = Flight(a.site, a.seed, a.start, a.nav, None, a.vio_bias, not a.no_survey, a.hold, a.instance, a.speed, confirm=a.confirm, lock=a.lock).fly()
     out = summarise(*r)
     print(json.dumps(out, indent=1))
     if a.out:

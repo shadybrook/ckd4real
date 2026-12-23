@@ -2,6 +2,7 @@
 
 Seeds 1-5 are the exam; seeds from 900 are for development and never reported as results. Dev sites only (asserted).
 Sets: shadow exam attack vertical control bias bias_control attack_lost s1_confirm s1_confirm_control vertical_confirm attack_confirm
+      lock_bias20 lock_bias20_off lock_creep lock_s1 (marks: results/ground_lock/PASS_MARKS.md)
       creep; creep_v14 = the same flights by the former champion (fly_candidate.py nav_system_v14hover).
 Usage: python campaign.py --set exam [--workers 4] [--minutes 9]     (stops starting new flights after --minutes; call again to go on)
 """
@@ -83,6 +84,12 @@ def tasks(name):
             T.append((f"{s}_survey_30m_30s", dict(site=s, seed=1, hold_s=20.0, attack=creep(s, "survey", 30, 1.0, 30.0))))
             # known limit: it starts with the confirming loop, before anything is trusted
             T.append((f"{s}_confirm_36m_120s", dict(site=s, seed=1, start="vertical", hold_s=60.0, survey=False, confirm=True, attack=creep(s, "confirm", 120, 0.3, 0.0))))
+    if name in ("lock_bias20", "lock_bias20_off"):                              # ground lock against a VIO error four times S1's
+        T = [(f"{s}_{k}", dict(site=s, seed=k, vio_bias=0.2, confirm=True, lock=name == "lock_bias20")) for k in (1, 2) for s in GOOD + POOR]
+    if name == "lock_s1":                                                       # the flights of s1_confirm with the lock
+        T = [(f"{s}_{k}", dict(site=s, seed=k, vio_bias=0.05, confirm=True, lock=True)) for k in range(1, 6) for s in GOOD]
+    if name == "lock_creep":                                                    # the hold flights of creep with the lock
+        T = [(n, dict(a, lock=True)) for n, a in tasks("creep") if "_hold_" in n]
     if name == "vertical_r9":                                                   # does the stricter rule delay a normal start?
         T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=60.0)) for s in GOOD + POOR]
     split = json.loads(eg.LOCK.read_text())["sites"]
