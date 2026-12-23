@@ -24,6 +24,13 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 - VIO velocity state: FAILED, 15 variants (gnss-denied/results/velocity_state/README.md). Map fixes alone cannot tell a VIO velocity error from a creep. Champion checked with VIO scale errors of 2-6 %: honest, 7-9 points less available at 6 %.
 - Ground lock in the hover (gnss-denied/results/ground_lock, branch code off by default): offline marks 2, 3 met, mark 1 missed at one site 330 m above ground. It also measures VIO's velocity error without the map; that is taken off in moving flight.
   Next: campaign sets lock_bias20, lock_bias20_off, lock_creep, lock_s1. PX4 instances above 9 share a port: never fly them side by side (two pilot flights were void because of that; sih.py refuses them now).
+- **First hazardous outputs of the champion without any attack** (swarm, S1's flight in PX4 at random wave sites, VIO error 0.05 m/s, interim: 39 valid flights at 39 sites, branches swarm/wave2-loop-0..3): 11 hazardous and 892 misleading of 69,561 outputs.
+  Hazardous at r169 (matches 14.6 m wrong) and r190 (no matches in the hover, VIO drifts 15 m in 5 min while "healthy"), both 15.3 m. Misleading also at r011, r090 and r164 (matches 5-6 m off: map shift), r142.
+  Usability: hover healthy on average 65 %, survey after it only 26 %; an alarm there is mostly false and never recovers. The five dev sites had hidden this.
+  Emulated on the same logs (lock = logged truth + 2 cm, best case): survey 61 %, sites with a survey over 90 % healthy 5 -> 18 of 39, hazardous 11 -> 0, misleading 892 -> 131 (all r169). To be flown for real.
+- Ground lock now also tells the filter VIO's error for the past (it had explained it as heading or scale). Two development flights with 0.2 m/s: hover and survey 100 % healthy, worst error 2.9 m; before that step the survey was 9 % healthy and drifted 65 m.
+- **Correction:** computer load CAN affect PX4 flights: under heavy load frames were missing for seconds. Longest frame gap is now a validity check (over 2.5 s: invalid, fly again). `creep` is clean (0.76 s). `creep_v14` has three flights over that (8.9, 7.5, 3.0 s); its clean flights show the same hazards.
+  `s1_moving` has gaps up to 8.8 s in single flights and still passed. Swarm: r119 (time jumped) and r127 (PX4 did not start) must be flown again.
 - New research, `frontier-2026-12-23.md`: real VIO drifts 2-6 % of distance (we simulate 1 %): test scale errors of 2, 4, 6 %. Count sites or episodes, not outputs. Best cheap idea: ground lock in hover, matching to our own stored image. First real-flight dataset to try: "Leaving the City" (CC BY 4.0).
 
 ## Queue, highest expected safety gain first

@@ -992,4 +992,7 @@ by how they distort the picture. Offline, 5 min hovers on the 12 dev sites with 
 | 2, simulated attitude errors | 95 % under 2 m, none over 5 m | met: all under 1.1 m |
 | 3, unrelated images and bare ground | none over 5 m wrong | met: none accepted in 2,028 pairs; no lock at all on `black_rock_playa`, `chandler`, `kelso_dunes` |
 
-Marks 4 to 6 (closed loop) are being flown. First development flight (amboy, 150 s hover, 0.2 m/s): healthy 28 % -> 100 %, worst error 34.7 -> 3.1 m, odometry drift 30.1 -> 0.2 m. One flight is no proof. Our simulated ground never moves, so real hover video is still needed.
+Marks 4 to 6 (closed loop) are being flown. Development flights so far, VIO error 0.2 m/s: amboy without the lock 28 % healthy in the hover and 34.7 m of error; with it 100 % and 3.1 m. With the VIO error also taken off the past, hover and survey are
+100 % healthy at amboy and west_texas, worst error 2.9 m. Three flights are no proof. Our simulated ground never moves, so real hover video is still needed.
+
+**Open, found by the swarm on random terrain (interim, 39 valid flights):** the champion gives 11 hazardous and 892 misleading outputs of 69,561 in ordinary PX4 flights with S1's VIO error of 0.05 m/s, and is healthy only 26 % of the survey after the hover. Details in `../research/LOG.md`.
