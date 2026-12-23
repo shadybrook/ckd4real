@@ -1,0 +1,80 @@
+{
+ "site": "garden_city",
+ "seed": 1,
+ "start": "approach",
+ "nav": "full",
+ "attack": {
+  "phase": "hold",
+  "after_s": 30.0,
+  "seconds": 60.0,
+  "angle": 5.254294400591696,
+  "offset": 30.0
+ },
+ "vio_bias": 0.0,
+ "hold_s": 150.0,
+ "survey": false,
+ "vio_sigma": 1.0,
+ "params": null,
+ "wind_mps": 0.6386865539106112,
+ "gps_error_m": 0.4213950722931064,
+ "alt_amsl": 963.5304565429688,
+ "centre": [
+  532.8156526428327,
+  474.1369345847685
+ ],
+ "outcome": "flown",
+ "wall_s": 203.18637537956238,
+ "sim_s": 269.272,
+ "fixes_sent": 294,
+ "fix_late_s_p99": 0.011999999999943611,
+ "events": [
+  [
+   1.7,
+   "mode 4"
+  ],
+  [
+   14.7,
+   "mode 6"
+  ],
+  [
+   14.7,
+   "phase climb"
+  ],
+  [
+   34.8,
+   "phase settle"
+  ],
+  [
+   39.8,
+   "phase approach"
+  ],
+  [
+   109.3,
+   "phase wait"
+  ],
+  [
+   119.3,
+   "phase hold"
+  ]
+ ],
+ "render_s": 0.23821458300017184,
+ "navigate_s": 0.04682975300011094,
+ "hold": {
+  "seconds": 149.96400000000003,
+  "max_dist": 2.2116099789740824,
+  "end_dist": 1.4551170652407666,
+  "over_15m_s": 0.0,
+  "frames": 300,
+  "healthy": 0.6,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 7.276112332554806,
+  "pl_max": 37.71701100917988,
+  "err_median": 1.0877772300714148,
+  "err_max": 1.8463779235187734,
+  "err_healthy_max": 1.588689130052996,
+  "px4_err_max": 1.5846610086629975,
+  "fixes_seen": 1.0,
+  "fixes_used": 0.6
+ }
+}
