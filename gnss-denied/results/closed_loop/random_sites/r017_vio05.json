@@ -1,0 +1,133 @@
+{
+ "site": "r017",
+ "seed": 1017,
+ "start": "approach",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.05,
+ "hold_s": 300.0,
+ "survey": {
+  "seconds": 396.952,
+  "max_dist": 48.98099301256815,
+  "end_dist": 48.47823117905415,
+  "over_15m_s": 396.952,
+  "frames": 794,
+  "healthy": 0.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 79.7598620878471,
+  "pl_max": 122.75066881829949,
+  "err_median": 48.91318345053595,
+  "err_max": 56.48364585226535,
+  "err_healthy_max": null,
+  "px4_err_max": 48.37684750326998,
+  "fixes_seen": 0.190176322418136,
+  "fixes_used": 0.0
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": {
+  "seconds": 333.004,
+  "max_dist": 20.132635869357827,
+  "end_dist": 20.132635869357827,
+  "over_15m_s": 86.59063896228682,
+  "frames": 666,
+  "healthy": 0.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 65.28686195765016,
+  "pl_max": 88.34581060127726,
+  "err_median": 23.359295977501915,
+  "err_max": 28.249296684549133,
+  "err_healthy_max": null,
+  "px4_err_max": 19.80957291120501,
+  "fixes_seen": 0.12462462462462462,
+  "fixes_used": 0.0
+ },
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 0.3128134574131014,
+ "gps_error_m": 2.2570937498834773,
+ "alt_amsl": 348.373779296875,
+ "centre": [
+  463.55745772158093,
+  550.9294107790249
+ ],
+ "outcome": "flown",
+ "confirm_loop": {
+  "needed": true,
+  "healthy": false,
+  "legs": 9,
+  "seconds": 333.032
+ },
+ "wall_s": 1173.642811536789,
+ "sim_s": 1154.084,
+ "fixes_sent": 0,
+ "fix_late_s_p99": null,
+ "events": [
+  [
+   1.8,
+   "mode 4"
+  ],
+  [
+   14.8,
+   "mode 6"
+  ],
+  [
+   14.8,
+   "phase climb"
+  ],
+  [
+   39.5,
+   "phase settle"
+  ],
+  [
+   44.5,
+   "phase approach"
+  ],
+  [
+   114.0,
+   "phase wait"
+  ],
+  [
+   124.0,
+   "phase confirm"
+  ],
+  [
+   457.1,
+   "phase hold"
+  ],
+  [
+   757.1,
+   "phase survey"
+  ]
+ ],
+ "init_xy": [
+  425.8952798333117,
+  302.50828848019546
+ ],
+ "init_sigma_m": 3.0,
+ "map_info": {
+  "map_bias_bound_m": 4.136244804036044,
+  "status": "certified"
+ },
+ "render_s": 0.32527830150002046,
+ "navigate_s": 0.05567633449982168,
+ "hold": {
+  "seconds": 299.96,
+  "max_dist": 35.59946489454773,
+  "end_dist": 34.939792067768785,
+  "over_15m_s": 299.96,
+  "frames": 600,
+  "healthy": 0.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 65.48104353380552,
+  "pl_max": 66.01467002930308,
+  "err_median": 35.87152711184643,
+  "err_max": 43.42182720034674,
+  "err_healthy_max": null,
+  "px4_err_max": 35.02976485420215,
+  "fixes_seen": 0.0,
+  "fixes_used": 0.0
+ }
+}
