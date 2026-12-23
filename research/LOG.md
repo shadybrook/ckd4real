@@ -8,7 +8,8 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 - Ramps confirmed on real dev logs (`stress_ramp.py`, realism/wave2 @ f9ef178): 0.3 m/s for 120 s gives hazardous output in 51 of 60 dev flights, 0.3 m/s x 60 s in 37, 1 m/s x 30 s in 19. 6 m: none; 12 m: misleading only. HIGHEST OPEN HOLE.
 - Phase A, camera timing 0-60 ms: 0 hazardous, 0 misleading on dev and 195 random sites; availability unchanged. Rate-aware noise (U1) costs 0.4-0.7 points and gains nothing on smooth flights: keep off until rough flight (R2b) is built.
 - Hover hole: closed-loop 10/10 captured -> 0/10 with unproven_ratio 8, flown without the 4 m minimum. Adopted. Exam test sites: neutral (482 -> 478 injected).
-- 4 m minimum map bound adopted by the owner. Harder S1 mark adopted; being flown.
+- 4 m minimum map bound adopted by the owner. Harder S1 mark adopted.
+- S1 moving flight: FAIL, 19 of 20 (0 of 20 without our fixes). garden_city seed 4 reached the hover before any position was confirmed; a hover cannot confirm, so 5 min of right fixes were refused and it drifted to 17.8 m. 0 hazardous, 0 misleading. Flown with nav_system_v13map4.
 
 ## Queue, highest expected safety gain first
 1. Sequential innovation test (window or CUSUM) against ramps. Confirms: ramp hazards near 0 with dev availability down by <= 1 point. Rules out: natural false alarms cost more.
@@ -17,9 +18,10 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 4. Search window that follows the filter's own uncertainty.
 5. P(wrong match) from best peak against strongest sidelobe, checked against 0.19 % truly wrong places.
 6. Lidar map correction, 6 m where there is no lidar.
+7. S1: confirm before hovering (small loop until healthy). Confirms: garden_city seed 4 and the vertical start pass, attack_lost stays 0 of 10 captured. Then all 20 S1 flights again with the current champion.
 
 ## Where to resume
-Strips swarm (swarm/wave2-0..6, shard 7 local) and S1 moving flights (s1/moving-with, s1/moving-control): collect about 08:06 UTC. Then re-fly attack_lost (10 flights) and, if the S1 mark passes, the S1 moving flights with the current champion; both sets in the air use older filters. Then queue item 1, after the usage reset at 09:50 UTC (paused at 65% on 2026-12-23 06:46 UTC).
+Strips swarm (swarm/wave2-0..6, shard 7 local) and S1 moving flights (s1/moving-with, s1/moving-control): collect about 08:06 UTC. Then re-fly attack_lost (10 flights) with the current champion. S1 moving flights are collected (FAIL, 19 of 20). Then queue item 1, after the usage reset at 09:50 UTC (paused at 65% on 2026-12-23 06:46 UTC).
 
 ## Decisions by the owner, 2026-12-23
 - Slow creeps are part of the locked exam (`fb386b272852`): 18 m in 60 s, 36 m in 120 s, 30 m in 30 s. Champion: 7,030 creep hazards on dev, 7,248 on test. Baseline file score_creepexam_champion.json.

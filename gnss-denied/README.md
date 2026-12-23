@@ -865,7 +865,7 @@ Random sites: availability 37.0 → 32.9%, misleading 46 → 0, injected 8,357 �
 | Exam test (scored once): availability / injected | 38.01% / 678 | 34.92% / 482 |
 
    **Champion now:** `nav_system.py` = `fused+relevel+attitude+conflict+memory+skeptic+mapcert4+refuse+confirm80`. Previous: `nav_system_v12memory.py`.
-2. **S1 needs a moving flight with worse odometry** (requirements table above), because the hold can be passed without our navigation. Not yet flown with this champion.
+2. **S1 needs a moving flight with worse odometry** (requirements table above), because the hold can be passed without our navigation. Flown 2026-12-23: **FAIL, 19 of 20** (last section).
 3. **The hover fix** (`unproven_ratio=8`): as long as the filter has never trusted a story, a rival needs 8 instead of 3 times the independent ground. Adopted **against the locked rule**, which stays unchanged
    and says REJECT (exam dev, 60 s hazards 708 → 818).
 
@@ -877,7 +877,7 @@ Random sites: availability 37.0 → 32.9%, misleading 46 → 0, injected 8,357 �
 | Exam test (scored once) | 0 / 164 / 318 = 482 | 0 / 152 / 326 = 478, i.e. neutral |
 
    Natural hazardous and misleading outputs stay 0; exam availability does not change. **New limit** (pinned in `test_estimator.py`): after a hover, a wrong match still wins once it covers 8 separate patches, 560 m.
-   To do: re-fly the 10 closed-loop flights with this exact champion. The S1 moving flights now in the air use the previous one (`nav_system_v13map4.py`).
+   To do: re-fly the 10 closed-loop flights with this exact champion. The S1 moving flights of 2026-12-23 used the previous one (`nav_system_v13map4.py`).
 
    **Champion now:** `nav_system.py` = `fused+relevel+attitude+conflict+memory+unproven8+skeptic+mapcert4+refuse+confirm80`.
    **Biggest open hole:** a wrong fix that creeps away slowly is followed while healthy (51 of 60 dev flights at 0.3 m/s for 2 min); see `../research/LOG.md`.
@@ -896,3 +896,21 @@ earlier rounds**.
 | Round 8, dev / test | 1,198 / 1,051 | 5,507 / 5,476 | 913 / 1,331 |
 
 Baseline for the next candidate: `results/gauntlet/score_creepexam_champion.json`, injected sum dev 8,008 / test 7,726. It happens at 18 of 25 sites, the good ones included.
+
+## S1 moving flight: FAIL, 19 of 20 (2026-12-23)
+
+4 sites x 5 seeds, VIO with 0.05 m/s extra velocity error, each flown with and without our fixes (`px4/s1_mark.py`; recounted from the raw logs). Flown with `nav_system_v13map4`, i.e. without the hover fix.
+
+| | With our fixes | Without |
+|---|---|---|
+| Flights within 15 m, hold and survey | **19 of 20** (the mark needs all 20) | 0 of 20 |
+| Farthest from the commanded point in the survey | 4.1-7.2 m in the 19; **17.8 m** in `garden_city` seed 4 | 26.2-43.0 m |
+| Hazardous / misleading outputs | 0 / 0 of 31,080 | 0 hazardous |
+
+All 20 control flights leave 15 m, so all 20 count: this mark can be failed, unlike the first one.
+
+**The failure:** in the first minute the ground gave almost no distinct match, so the drone reached the hover before any position was confirmed. Confirmation needs several separate patches of ground, and a hovering
+camera sees one. The filter therefore refused five minutes of fixes that were right to 0.4-2.3 m (median per 20 s; "unconfirmed") while the VIO drifted 25 m. It never called itself healthy, and recovered about 50 s after the
+survey began. The hover fix is not aimed at this: it makes a rival story harder to accept, not a first position easier. Two ways out, neither built:
+1. Fly a small loop until the position is confirmed, before any hover. The filter stays as strict as it is.
+2. Let a hover count one fix as limited evidence. This weakens the guard that stops a wrong match in a hover, so it needs the `attack_lost` flights again.
