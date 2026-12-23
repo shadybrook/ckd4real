@@ -6,7 +6,7 @@ distorts it towards the edges; from the small patches a least-squares fit separa
 each held by a prior). The result does not grow with time, and no map is involved, so a wrong map match cannot influence it. While the
 match is clear it replaces the VIO increments; otherwise VIO is used as before and the lock is tried again. Onboard quantities only.
 The difference between VIO and the lock over a hover is VIO's own velocity error, measured without the map; after learn_s seconds of hover it is
-taken off VIO's increments (assumption: it stays the same when the vehicle moves again; anchors and Skeptic guard against the case that not).
+taken off VIO's increments, for the past as well (flight.renavigate; assumption: it stays the same when the vehicle moves again; anchors and Skeptic guard against the case that not).
 Marks and known limits (our simulated ground never moves): results/ground_lock/PASS_MARKS.md.
 """
 import math
@@ -58,10 +58,12 @@ def turn(w):
 class GroundLock:
     def __init__(self, cfg=LockConfig()):
         self.base = self.c = cfg; self.cam = Camera()
-        self.diff, self.hover_s = np.zeros(2), 0.0                              # VIO minus lock, and over how long; kept from hover to hover
+        self.diff, self.locked_s = np.zeros(2), 0.0                             # VIO minus lock, and over how long; kept from hover to hover
+        self.open = [np.zeros(2), 0.0]                                          # the same since the last locked frame: counts once the lock is back
         self.reset()
 
     def reset(self):
+        self.open = [np.zeros(2), 0.0]
         self.keys, self.d, self.unlocked_s, self.t, self.ratio, self.small = [], np.zeros(2), 0.0, None, 0.0, 0     # d: displacement since the hover began, map axes
         self.starts, self.w, self.dh = 0, np.zeros(3), 0.0                                      # rotation and height correction that make the images consistent with the first key
 
@@ -157,14 +159,17 @@ class GroundLock:
 
     def vio_error(self):
         """VIO's velocity error as measured in the hovers so far, m/s."""
-        v = self.diff / max(self.hover_s, 1e-9)
-        return v if self.hover_s >= self.base.learn_s and np.hypot(*v) <= self.base.learn_max_mps else np.zeros(2)
+        v = self.diff / max(self.locked_s, 1e-9)
+        return v if self.locked_s >= self.base.learn_s and np.hypot(*v) <= self.base.learn_max_mps else np.zeros(2)
 
     def step(self, t, img, r_est, height, vio_step):
         """One frame in the hover, see _step. Keeps the books on VIO's error."""
         dt = 0.0 if self.t is None else t - self.t
+        n = self.starts
         used, locked, why = self._step(t, img, r_est, height, vio_step - self.vio_error() * dt)
-        self.diff, self.hover_s = self.diff + vio_step - used, self.hover_s + dt
+        self.open = [np.zeros(2), 0.0] if self.starts > n else [self.open[0] + vio_step - used, self.open[1] + dt]      # a new start: what VIO did before it was not measured
+        if locked:
+            self.diff, self.locked_s, self.open = self.diff + self.open[0], self.locked_s + self.open[1], [np.zeros(2), 0.0]
         return used, locked, why
 
     def _step(self, t, img, r_est, height, vio_step):

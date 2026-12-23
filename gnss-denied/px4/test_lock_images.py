@@ -20,4 +20,13 @@ for move, tilt_deg, dh in (((0, 0), (0, 0, 0), 0), ((3, -2), (0, 0, 0), 0), ((0,
 noise = np.clip(rng.normal(115, 5, img0.shape), 0, 255).astype(np.uint8)
 lock = GroundLock(); lock.step(0, noise, r0, H, np.zeros(2))
 assert not any(lock.step(0.5 * i, np.clip(rng.normal(115, 5, img0.shape), 0, 255).astype(np.uint8), r0, H, np.zeros(2))[1] for i in range(1, 6)), "locked on noise"
+# VIO's error is learned from locked time only: 60 s without a picture to hold on to, then 90 s locked with one gap of 6 s
+lock, v, dt = GroundLock(), np.array([0.15, -0.1]), 3.0
+for i in range(50):
+    bad = i < 20 or i in (35, 36)
+    lock.step(i * dt, np.clip(rng.normal(115, 5, img0.shape), 0, 255).astype(np.uint8) if bad else img0, r0, H, v * dt if i else np.zeros(2))
+    if i == 19:
+        assert lock.locked_s == 0 and not lock.vio_error().any(), "learned without a lock"
+print(f"VIO error {v} m/s, found {lock.vio_error().round(3)} from {lock.locked_s:.0f} s locked, {lock.starts} starts")
+assert np.hypot(*(lock.vio_error() - v)) < 0.01 and 75 <= lock.locked_s <= 90, "wrong VIO error"
 print("GROUND LOCK CHECKS PASSED")

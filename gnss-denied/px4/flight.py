@@ -63,6 +63,7 @@ class Path1:
                 return a + u * x, u * w, u
 
 
+RENAV_MPS = 0.02          # a smaller VIO error is not worth navigating the past again
 CONFIRM_SIDE_M, CONFIRM_LAPS, CONFIRM_FRAMES = 120.0, 3, 10
 
 
@@ -97,6 +98,7 @@ class Flight(Sih):
         self.phase, self.cmd_xy, self.cmd_v, self.cmd_z, self.yaw = "ground", self.start_xy.copy(), np.zeros(2), None, self.yaw0
         self.filter = None; self.n = 0; self.next_frame = None; self.queue, self.track, self.frames, self.events, self.sent = [], [], [], [], 0
         self.lock, self.vio_xy, self.odo = GroundLock() if lock else None, None, None
+        self.past, self.gap, self.vio_err, self.renav = [], [], np.zeros(2), []                # for the ground lock: all filter inputs so far; VIO error they were corrected with
         self.px4_xy = (math.nan, math.nan); self.proc_s = []; self.late = []
         for m in QUIET:
             self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, m, -1)
@@ -205,6 +207,8 @@ class Flight(Sih):
                 f.update(v2_reason="", v2_est_x=p[0] + d * math.cos(a), v2_est_y=p[1] + d * math.sin(a),
                          v2_raw_std=20.0, v2_ncc_best=0.5, v2_ncc_second=0.2, v2_ncc_margin=0.3, v2_agree_m=0.0)
             o = self.filter.step(f)
+            if self.lock:
+                self.past.append((f, self.odo_step))
             healthy = o["pl"] < ALERT_M
             if healthy and (self.nav == "full"):
                 eph = math.sqrt(o["sigma"] ** 2 + (self.filter.cfg.map_bias_bound_m / 3) ** 2)                     # map bound read as 3 sigma
@@ -227,19 +231,45 @@ class Flight(Sih):
             return (ox, oy), False
         new, locked = np.array([ox, oy]), False
         if self.vio_xy is None:
-            self.odo = new.copy()
+            self.odo, self.odo_step = new.copy(), None
         else:
             step, dt = new - self.vio_xy, t - self.frames[-1]["t"]
             if self.phase in ("wait", "hold"):
                 e = self.filter.predict_xy(*(self.odo + step))
+                n = self.lock.starts
                 step, locked, _ = self.lock.step(t, img, r_est, z_baro - float(self.site.map_dem.sample(np.array([e[0]]), np.array([e[1]]))[0]), step)
             else:
-                step = step - self.lock.vio_error() * dt
                 if self.lock.keys:
-                    self.lock.reset()
+                    self.lock.reset(); self.renavigate(t)
+                step = step - self.lock.vio_error() * dt
+            self.odo_step = [new - self.vio_xy, dt, step, locked]               # last: measured by the lock, also when only a later frame closed the gap
+            if self.phase not in ("wait", "hold") or self.lock.starts > n:
+                self.gap = []
+            elif locked:
+                for s in self.gap:
+                    s[3] = True
+                self.gap = []
+            else:
+                self.gap.append(self.odo_step)
             self.odo = self.odo + step
         self.vio_xy = new
         return (float(self.odo[0]), float(self.odo[1])), locked
+
+    def renavigate(self, t):
+        """The hover showed VIO's velocity error. Until then the filter had to explain it as a heading or scale error, which would now be wrong
+        itself: so run the filter over all inputs since the start again, with that error taken off VIO's increments."""
+        err = self.lock.vio_error()
+        if np.hypot(*(err - self.vio_err)) < RENAV_MPS:
+            return
+        self.vio_err, new = err, OnlineFilter(np.array(self.info_filter["init_xy"]), INIT_SIGMA_M, self.map_info)
+        xy = np.array([self.past[0][0]["odo_x"], self.past[0][0]["odo_y"]])
+        for k, (f, s) in enumerate(self.past):
+            if s is not None:
+                xy = xy + (s[2] if s[3] else s[0] - err * s[1])
+            f = dict(f, odo_x=float(xy[0]), odo_y=float(xy[1])); self.past[k] = (f, s)
+            o = new.step(f)
+        self.renav.append(dict(t=t, vio_error=err.tolist(), before=self.filter.s[:4].tolist(), after=new.s[:4].tolist(), pl_before=self.frames[-1]["pl"], pl_after=float(o["pl"])))
+        self.filter, self.odo = new, xy
 
     def attack_now(self, t):
         a = self.attack
@@ -319,6 +349,8 @@ class Flight(Sih):
         out.update(wall_s=time.time() - t_wall, sim_s=self.t, fixes_sent=self.sent, fix_late_s_p99=float(np.percentile(self.late, 99)) if self.late else None, events=self.events)
         if self.filter:
             out.update(self.info_filter)
+        if self.lock:
+            out["renavigated"] = self.renav
         if self.proc_s:
             out["render_s"], out["navigate_s"] = np.median(np.array(self.proc_s), 0).tolist()
         if self.ulog:                                                           # PX4's own log, for diagnosis
