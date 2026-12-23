@@ -964,6 +964,32 @@ protection level (solution separation) removes more, but costs 7 points at the l
 spec, misleading from 0.12 m/s, hazardous at 0.2 m/s, because it trusts the VIO too much and lags behind the fixes. The anchors turn that into
 "not healthy" (from 0.07-0.1 m/s on). Safe, but unavailable; a proper fix is a velocity state. In the queue.
 
-**Closed loop: not proven yet.** Marks, set before the first of these flights: `creep` (this champion) gives no hazardous output in the 12 flights where the creep
+**Closed loop: passed** (table below). Marks, set before the first of these flights: `creep` (this champion) gives no hazardous output in the 12 flights where the creep
 starts in the hold or the survey; `creep_v14` (former champion, same flights) must give some, or the attack is harmless and proves nothing. The 4 flights where
 the creep starts with the confirming loop show the known limit; they are reported, not judged.
+
+| 16 flights in PX4, creep of 36 m in 120 s or 30 m in 30 s | Former champion (`creep_v14`) | This champion (`creep`) |
+|---|---|---|
+| Hazardous outputs, 12 judged flights | 630 | **0** |
+| Hazardous outputs, 4 flights where the creep starts with the confirming loop | 56 | 0 |
+| Misleading outputs, all 16 | 1,311 | 65 (all in two of those 4) |
+| Wrong matches used | 2,369 of 2,935 | 817 of 3,120 |
+| Farthest from the commanded point | 44.2 m | 14.5 m |
+
+The alarm comes 7 to 55 s after the creep starts. Weak point: after a creep in the hover or a fast one, the filter stays "not healthy" for the rest of the flight. That is safe, but it needs a way back.
+
+## VIO velocity error: the filter alone cannot solve it (2026-12-23)
+
+A constant VIO velocity error of 0.2 m/s halves the availability on moving flights and ruins a long hover. Letting the filter estimate it failed the marks in all 15 variants: it then also absorbs creeping wrong matches
+(`results/velocity_state/README.md`). The champion does handle VIO **scale** errors, which real systems have: at 2, 4 and 6 % of distance 0 hazardous and 0 misleading outputs on 220 flights, 7 to 9 points less available at 6 %.
+
+**In work: ground lock** (`px4/ground_lock.py`, off by default, marks in `results/ground_lock/PASS_MARKS.md`). In a hover the camera is matched against our own stored image, so no map match can mislead it. Tilt errors are told from movement
+by how they distort the picture. Offline, 5 min hovers on the 12 dev sites with a VIO error of 0.2 m/s (60 m of drift), four variants tried on the way:
+
+| Mark | Limit | Result |
+|---|---|---|
+| 1, true attitude | 99.9 % under 1 m, none over 2 m | **missed**: 98.6 % under 1 m, worst 1.18 m. All misses at `idaho_conifer`, steep ground seen from 330 m above; the other sites stay under 0.7 m |
+| 2, simulated attitude errors | 95 % under 2 m, none over 5 m | met: all under 1.1 m |
+| 3, unrelated images and bare ground | none over 5 m wrong | met: none accepted in 2,028 pairs; no lock at all on `black_rock_playa`, `chandler`, `kelso_dunes` |
+
+Marks 4 to 6 (closed loop) are being flown. First development flight (amboy, 150 s hover, 0.2 m/s): healthy 28 % -> 100 %, worst error 34.7 -> 3.1 m, odometry drift 30.1 -> 0.2 m. One flight is no proof. Our simulated ground never moves, so real hover video is still needed.

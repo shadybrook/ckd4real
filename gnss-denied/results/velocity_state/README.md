@@ -1,7 +1,7 @@
 # Velocity state for VIO errors: result (2026-12-23)
 
 **Failed. Not a candidate.** 15 variants, none meets `PASS_MARKS.md`. The code is kept as `velocity_state.patch` (applies to commit 81dd29c); the champion is unchanged.
-Data: 60 exam dev flights and 160 of the 655 random development flights on certified maps. Every natural flight in every table: 0 hazardous, 0 misleading.
+Data: 60 exam dev flights and 160 of the 652 random development flights on certified maps. Every natural flight in every table: 0 hazardous, 0 misleading.
 
 ## 1. Two velocity states in the filter (5 variants)
 

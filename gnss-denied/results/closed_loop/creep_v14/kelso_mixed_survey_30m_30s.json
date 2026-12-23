@@ -1,0 +1,104 @@
+{
+ "site": "kelso_mixed",
+ "seed": 1,
+ "start": "approach",
+ "nav": "full",
+ "attack": {
+  "phase": "survey",
+  "after_s": 30.0,
+  "seconds": 30.0,
+  "angle": 4.84931589234684,
+  "offset": 0.0,
+  "rate": 1.0
+ },
+ "vio_bias": 0.0,
+ "hold_s": 20.0,
+ "survey": {
+  "seconds": 396.952,
+  "max_dist": 11.008968499818366,
+  "end_dist": 1.6535360779929267,
+  "over_15m_s": 0.0,
+  "frames": 794,
+  "healthy": 1.0,
+  "hmi": 0,
+  "mi": 26,
+  "pl_median": 10.635071534583593,
+  "pl_max": 12.069205535909905,
+  "err_median": 0.9763772544313638,
+  "err_max": 13.434468868048043,
+  "err_healthy_max": 13.434468868048043,
+  "px4_err_max": 10.807722830724162,
+  "fixes_seen": 1.0,
+  "fixes_used": 1.0
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": false,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 0.6386865539106112,
+ "gps_error_m": 0.4213950722931064,
+ "alt_amsl": 895.3788452148438,
+ "centre": [
+  532.8156526428327,
+  474.1369345847685
+ ],
+ "outcome": "flown",
+ "wall_s": 539.1982324123383,
+ "sim_s": 539.476,
+ "fixes_sent": 947,
+ "fix_late_s_p99": 0.01199999999998738,
+ "events": [
+  [
+   2.6,
+   "mode 4"
+  ],
+  [
+   14.5,
+   "mode 6"
+  ],
+  [
+   14.5,
+   "phase climb"
+  ],
+  [
+   37.9,
+   "phase settle"
+  ],
+  [
+   43.0,
+   "phase approach"
+  ],
+  [
+   112.5,
+   "phase wait"
+  ],
+  [
+   122.5,
+   "phase hold"
+  ],
+  [
+   142.5,
+   "phase survey"
+  ]
+ ],
+ "render_s": 0.3351055695006835,
+ "navigate_s": 0.045257705000040005,
+ "hold": {
+  "seconds": 19.956000000000003,
+  "max_dist": 1.5644202526949025,
+  "end_dist": 0.9505662879958845,
+  "over_15m_s": 0.0,
+  "frames": 40,
+  "healthy": 1.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 12.055944043144864,
+  "pl_max": 12.1315536476401,
+  "err_median": 1.6350429868213858,
+  "err_max": 1.7743857346482614,
+  "err_healthy_max": 1.7743857346482614,
+  "px4_err_max": 1.356905094882261,
+  "fixes_seen": 1.0,
+  "fixes_used": 1.0
+ }
+}

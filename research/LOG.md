@@ -20,8 +20,10 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 
 - Closed-loop creeps, champion of round 11 (set `creep`, `confirm_report.py`): 16 flights, 0 hazardous. The 12 judged ones (creep in the hold or the survey): 0 hazardous, 0 misleading, alarm 7-55 s after the start. The 4 that start with the confirming loop (known limit):
   0 hazardous, 65 misleading in two. After a 1 m/s creep, or one in a hover, the filter stays "not healthy" for the rest of the flight: safe, but recovery needs work. The former champion flies the same 16 as the control (`creep_v14`).
-- VIO velocity state (round 12, in work, marks in gnss-denied/results/velocity_state): simply adding the states FAILS its marks. 0.1 m/s state: with a 0.2 m/s VIO error 17.9 -> 31.1 % available on dev flights, but without one 35.3 -> 32.9 % and creep hazards up, 3,057 -> 5,303. The states can
-  absorb a creep, as frontier-2026-12-23.md also warns. Next: both filters side by side, handover only if the VIO error was learned before the disputed minute (`bank_study.py`).
+- The control for those creeps, former champion (`creep_v14`): 686 hazardous, up to 44 m from the commanded point. Closed-loop marks of round 11 met.
+- VIO velocity state: FAILED, 15 variants (gnss-denied/results/velocity_state/README.md). Map fixes alone cannot tell a VIO velocity error from a creep. Champion checked with VIO scale errors of 2-6 %: honest, 7-9 points less available at 6 %.
+- Ground lock in the hover (gnss-denied/results/ground_lock, branch code off by default): offline marks 2, 3 met, mark 1 missed at one site 330 m above ground. It also measures VIO's velocity error without the map; that is taken off in moving flight.
+  Next: campaign sets lock_bias20, lock_bias20_off, lock_creep, lock_s1. PX4 instances above 9 share a port: never fly them side by side (two pilot flights were void because of that; sih.py refuses them now).
 - New research, `frontier-2026-12-23.md`: real VIO drifts 2-6 % of distance (we simulate 1 %): test scale errors of 2, 4, 6 %. Count sites or episodes, not outputs. Best cheap idea: ground lock in hover, matching to our own stored image. First real-flight dataset to try: "Leaving the City" (CC BY 4.0).
 
 ## Queue, highest expected safety gain first

@@ -1,0 +1,104 @@
+{
+ "site": "west_texas",
+ "seed": 1,
+ "start": "approach",
+ "nav": "full",
+ "attack": {
+  "phase": "survey",
+  "after_s": 30.0,
+  "seconds": 120.0,
+  "angle": 1.2818839857722557,
+  "offset": 0.0,
+  "rate": 0.3
+ },
+ "vio_bias": 0.0,
+ "hold_s": 20.0,
+ "survey": {
+  "seconds": 396.952,
+  "max_dist": 33.77759938321194,
+  "end_dist": 31.758174279101006,
+  "over_15m_s": 301.6035296725441,
+  "frames": 794,
+  "healthy": 0.3778337531486146,
+  "hmi": 115,
+  "mi": 165,
+  "pl_median": 38.46075791974979,
+  "pl_max": 51.17102843075243,
+  "err_median": 28.262014483923707,
+  "err_max": 39.28433195371109,
+  "err_healthy_max": 32.28417363774348,
+  "px4_err_max": 33.83764537097694,
+  "fixes_seen": 1.0,
+  "fixes_used": 0.3778337531486146
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": false,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 1.5040470209734162,
+ "gps_error_m": 4.453297775036633,
+ "alt_amsl": 926.5382080078125,
+ "centre": [
+  492.0216064792912,
+  569.0890324073674
+ ],
+ "outcome": "flown",
+ "wall_s": 702.1064820289612,
+ "sim_s": 541.356,
+ "fixes_sent": 454,
+ "fix_late_s_p99": 0.011999999999972033,
+ "events": [
+  [
+   2.4,
+   "mode 4"
+  ],
+  [
+   14.3,
+   "mode 6"
+  ],
+  [
+   14.3,
+   "phase climb"
+  ],
+  [
+   39.8,
+   "phase settle"
+  ],
+  [
+   44.8,
+   "phase approach"
+  ],
+  [
+   114.3,
+   "phase wait"
+  ],
+  [
+   124.3,
+   "phase hold"
+  ],
+  [
+   144.4,
+   "phase survey"
+  ]
+ ],
+ "render_s": 0.3827776634998372,
+ "navigate_s": 0.053854978000345,
+ "hold": {
+  "seconds": 19.959999999999994,
+  "max_dist": 2.7772248178066024,
+  "end_dist": 2.6998066798156546,
+  "over_15m_s": 0.0,
+  "frames": 40,
+  "healthy": 1.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 10.19473367220812,
+  "pl_max": 10.262827257152079,
+  "err_median": 1.4019580835590795,
+  "err_max": 1.756028782874968,
+  "err_healthy_max": 1.756028782874968,
+  "px4_err_max": 1.9483199523313013,
+  "fixes_seen": 1.0,
+  "fixes_used": 1.0
+ }
+}
