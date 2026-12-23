@@ -79,6 +79,8 @@ class FilterConfig:
     anchor_max_s: float = 60.0
     anchor_floor_m: float = 1.5        # fix errors are correlated (the map bends), the filter's covariance does not know: added to the test
     anchor_vio_mps: float = 0.0        # constant VIO velocity error the test allows for; it adds up over a copy's age, the covariance does not know
+    anchor_exact: str = ""             # "spread" or "bounded": instead of anchor_vio_mps x age, allow for what that error really does to filter and copy (Drift), see Anchors.check
+    anchor_wander: tuple = ()          # (heading, deg, and scale, per square root of a second) VIO's wander the test allows for, where it is more than the filter's own; needs anchor_exact
     anchor_pl_k: float = 0.0           # > 0: the protection level reaches from every copy, see Anchors.reach
     anchor_patches: int = 3            # after an alarm the disowned story needs conflict_ratio times this many patches to come back
     pl_vio_mps: float = 0.0            # > 0: a constant VIO velocity error of this size is carried through the filter into the protection level, see Drift
@@ -220,34 +222,83 @@ class Drift:
     and scale have taken the error in (and are wrong as soon as the vehicle moves differently). The estimate itself is not touched."""
 
     def __init__(self, cfg, dim):
-        self.v, self.v_age = cfg.pl_vio_mps, cfg.pl_vio_age_mps
+        self.v, self.v_age, self.in_pl = cfg.pl_vio_mps or (cfg.anchor_vio_mps if cfg.anchor_exact else 0.0), cfg.pl_vio_age_mps, cfg.pl_vio_mps > 0
+        assert not (cfg.anchor_exact and cfg.pl_vio_mps > 0) or cfg.pl_vio_mps == cfg.anchor_vio_mps, "one VIO spec for both"
         self.B, self.age, self.copies = np.zeros((dim, 2)), 0.0, {}             # copies: the same for every anchor, by its time
+        self.q = np.zeros(dim)                                                  # variance per second that VIO wanders more than the filter assumes
+        if cfg.anchor_wander:
+            th, k = cfg.anchor_wander
+            self.q[2] = max(0.0, math.radians(th) ** 2 - math.radians(cfg.theta_rw_deg_per_sqrt_s) ** 2); self.q[3] = max(0.0, k ** 2 - cfg.scale_rw_per_sqrt_s ** 2)
+        self.X, self.Xc = np.zeros((dim, dim)), {}                              # covariance from that alone: filter's; per copy: (filter with copy, copy's)
 
     def predict(self, F, dt, locked):
         """locked: this step was measured by the ground lock, not by VIO."""
-        dt = 0.0 if locked else dt
+        seconds, dt = dt, 0.0 if locked else dt
         self.B = F @ self.B; self.B[0:2] += np.eye(2) * self.v * dt; self.age += dt
         for q, (B, age) in self.copies.items():
             B = F @ B; B[0:2] += np.eye(2) * self.v * dt
             self.copies[q] = B, age + dt
+        if self.q.any():
+            step = lambda X: F @ X @ F.T + np.diag(self.q * seconds)
+            self.X, self.Xc = step(self.X), {q: (step(a), step(b)) for q, (a, b) in self.Xc.items()}
 
     def used(self, K, H):
         self.B, self.age = self.B - K @ (H @ self.B), 0.0
+        if self.q.any():
+            self.through(np.eye(len(self.q)) - K @ H)
+
+    def through(self, T):
+        """The filter's error became T times itself; the copies' did not."""
+        self.X, self.Xc = T @ self.X @ T.T, {q: (T @ a, b) for q, (a, b) in self.Xc.items()}
+
+    def apart(self, q):
+        """Between filter and the copy of time q: (M, M v is what a velocity error of v times the spec does; covariance from the wander the filter does not know)."""
+        M = self.B[0:2] - self.copies[q][0][0:2]
+        if not self.q.any():
+            return M, np.zeros((2, 2))
+        a, b = self.Xc[q]
+        return M, (self.X - a - a.T + b)[0:2, 0:2]
 
     def restart(self, sens):
         """The position was taken from a fix: what is left of the error comes through the attitude states."""
         self.B, self.age = self.B.copy(), 0.0
         self.B[0:2] = -sens @ self.B[4:] if sens is not None else 0.0
+        if self.q.any():
+            T = np.eye(len(self.q)); T[0:2] = 0.0
+            if sens is not None:
+                T[0:2, 4:] = -sens
+            self.through(T)
 
     def follow(self, anchors):
         self.copies = {q: self.copies.get(q, (self.B, self.age)) for q in anchors.t}
+        self.Xc = {q: self.Xc.get(q, (self.X, self.X)) for q in anchors.t}
 
     def back_to(self, q):
         (self.B, self.age), self.copies = self.copies[q], {}
+        self.X, self.Xc = self.Xc[q][1], {}
 
     def reach(self):
         """Metres added to the protection level: (exact form, simple form)."""
-        return float(np.linalg.norm(self.B[0:2], 2)), self.v_age * self.age
+        return float(np.linalg.norm(self.B[0:2], 2)) if self.in_pl else 0.0, self.v_age * self.age
+
+    @staticmethod
+    def wanted(cfg):
+        return cfg.pl_vio_mps > 0 or cfg.pl_vio_age_mps > 0 or (cfg.anchor_exact != "" and cfg.anchor_gate > 0)
+
+
+def bounded_chi2(d, M, C):
+    """Smallest (d - M v)' C^-1 (d - M v) over |v| <= 1 (M already carries the size of the error)."""
+    W = np.linalg.inv(C); lam, U = np.linalg.eigh(M.T @ W @ M); g = U.T @ (M.T @ W @ d); lam = np.maximum(lam, 0.0)
+    size = lambda mu: math.hypot(*(g / (lam + mu)))
+    if lam[0] > 1e-12 and size(0.0) <= 1.0:
+        mu = 0.0
+    else:
+        lo, hi = 1e-12, max(math.hypot(*g), 1e-9)                               # |v(hi)| <= 1
+        for _ in range(50):
+            mu = 0.5 * (lo + hi); lo, hi = (mu, hi) if size(mu) > 1.0 else (lo, mu)
+        mu = hi
+    r = d - M @ (U @ (g / (lam + mu)))
+    return float(r @ W @ r)
 
 
 class Anchors:
@@ -267,8 +318,11 @@ class Anchors:
             S[:, 4:] *= decay
             self.P = F @ self.P @ F.T + Q
 
-    def check(self, t, s, P):
-        """The copy that disagrees too much, or None. Older copies are dropped, and with them creeps slower than they can show."""
+    def check(self, t, s, P, drift=None):
+        """The copy that disagrees too much, or None. Older copies are dropped, and with them creeps slower than they can show.
+
+        A constant VIO velocity error v moves filter and copy apart by M v, M = B(filter) - B(copy) from Drift, heading and scale errors it caused included.
+        anchor_exact "spread": M M' in the covariance, v being as likely as a normal error of that size; "bounded": the smallest chi-square over all |v| <= anchor_vio_mps."""
         self.stat = 0.0
         if not self.t:
             return None
@@ -278,10 +332,18 @@ class Anchors:
             return None
         D = s[0:2] - self.s[:, 0:2]
         C = self.P[:, 0:2, 0:2] - P[0:2, 0:2]
-        extra = self.cfg.anchor_floor_m ** 2 + (self.cfg.anchor_vio_mps * (t - np.array(self.t))) ** 2
+        exact = self.cfg.anchor_exact
+        extra = self.cfg.anchor_floor_m ** 2 + (0.0 if exact else self.cfg.anchor_vio_mps * (t - np.array(self.t))) ** 2 * np.ones(len(self.t))
         C = 0.5 * (C + C.transpose(0, 2, 1)) + np.eye(2) * extra[:, None, None]
+        if exact:
+            M, W = map(np.array, zip(*[drift.apart(q) for q in self.t]))
+            C = C + 0.5 * (W + W.transpose(0, 2, 1))
+            if exact == "spread":
+                C = C + M @ M.transpose(0, 2, 1)
         a, b, c = C[:, 0, 0], C[:, 0, 1], C[:, 1, 1]
         q = (c * D[:, 0] ** 2 - 2 * b * D[:, 0] * D[:, 1] + a * D[:, 1] ** 2) / (a * c - b * b)
+        if exact == "bounded" and q.max() > self.cfg.anchor_gate:
+            q = np.array([bounded_chi2(D[k], M[k], C[k]) for k in range(len(q))])
         i = int(np.argmax(q)); self.stat, self.age = float(q[i]), t - self.t[i]
         return i if q[i] > self.cfg.anchor_gate else None
 
@@ -336,7 +398,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
     rival = Conflict(cfg) if cfg.conflict else None
     doubt = Skeptic(cfg) if cfg.skeptic > 0 else None
     anchors = Anchors(cfg) if cfg.anchor_gate > 0 else None
-    drift = Drift(cfg, dim) if cfg.pl_vio_mps > 0 or cfg.pl_vio_age_mps > 0 else None
+    drift = Drift(cfg, dim) if Drift.wanted(cfg) else None
     out, prev = [], None
     for f in frames:
         t = f["t"]
@@ -426,7 +488,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 if rival:
                     rival.accept(match)
         if anchors:
-            i = anchors.check(t, s, P)
+            i = anchors.check(t, s, P, drift)
             if i is not None:
                 if drift:
                     drift.back_to(anchors.t[i])

@@ -34,7 +34,7 @@ class OnlineFilter:
         self.history, self.innov, self.sigma_fix = [], [], cfg.sigma_fix_m
         self.rival, self.doubt, self.prev = Conflict(cfg), Skeptic(cfg), None
         self.anchors = Anchors(cfg) if cfg.anchor_gate > 0 else None
-        self.drift = Drift(cfg, 8) if cfg.pl_vio_mps > 0 or cfg.pl_vio_age_mps > 0 else None
+        self.drift = Drift(cfg, 8) if Drift.wanted(cfg) else None
 
     def predict_xy(self, odo_x, odo_y):
         if self.prev is None:
@@ -125,7 +125,7 @@ class OnlineFilter:
                 used, reason = True, None
                 rival.accept(match)
         if self.anchors:
-            i = self.anchors.check(t, s, P)
+            i = self.anchors.check(t, s, P, self.drift)
             if i is not None:
                 if self.drift:
                     self.drift.back_to(self.anchors.t[i])

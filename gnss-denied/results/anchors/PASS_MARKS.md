@@ -26,3 +26,18 @@ for heading or scale, and after a turn, or when it moves off from a hover, the c
 C2 to C5 choose the form. C6 decides the promotion, as always; the exam has no VIO velocity error, so it can show the price but not the gain. If C6 says no and everything else is met, the owner decides.
 
 **Known beforehand.** Allowing for more must let slower attacks pass: a creep that looks exactly like a VIO error of up to 0.05 m/s can never be told from one. C5 measures that price. With the ground lock (on by default since today) the error is mostly gone, M is small, and both forms are stricter than today's term.
+
+## Entry 2, 2026-12-23, 20:45 UTC: the cause above was wrong for the surveys; variants 3 and 4
+
+**Result of variants 1 and 2 so far.** C3 met by both (survey healthy 52.8 -> 98.6 %, no alarm). C2 missed by both, worse than round 12: 50 and 48 alarms in 10 surveys against 27.
+
+**Correction.** "What is wrong" above explains the flights (hover, then moving off), not the surveys. There the velocity error does nothing: without it 6 surveys give as many alarms. Without the slow wander of VIO's heading and scale error they give none (19 -> 0). Two reasons:
+
+1. The test allows for less wander than S1's VIO has: the filter's 0.11 deg and 0.1 % per square root of a second, against 0.137 and 0.137 (1.5 deg and 1.5 %, half of the variance wandering with 120 s: sqrt(2/120) x 1.06).
+2. The gate, 6.0, is the 95 % point of chi-square with two axes. A right model would still raise an alarm in 5 % of independent tests, and there is a new copy every 10 s.
+
+**Variant 3, *spec + gate*.** Like *spread*, plus the covariance that S1's wander adds to the difference of filter and copy beyond what the filter assumes (exact, linear, carried along as B is; the filter itself is not changed). The gate is set from false alarms only: at most 1 in 100 flight hours, from the statistic's distribution in 40 new surveys (seeds 100 to 139, 31 h) without alarms, upper tail extrapolated as exp(-q/2) if needed. It is fixed before any attack is looked at.
+
+**Variant 4, *two steps*.** Only if variant 3 misses C5 or C6. Between today's gate 6.0 and the new one no alarm, but the protection level reaches from that copy (distance to it + pl_k of its sigmas, `Anchors.reach`): a doubt makes the output unhealthy for as long as it lasts and does not throw the position away.
+
+Marks C1 to C8 stay as they are.
