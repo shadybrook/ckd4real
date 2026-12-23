@@ -107,4 +107,5 @@ Options:
   4S switching loss, so they are pessimistic.
 - Margins are thin (about 1.5 °C) and rest on the stage 1 board model's assumptions. **Bench rule:**
   thermocouple on the hottest half-bridge, 10 A on all four motors for 60 s and 15 A for 4 s, before flight.
-- **Firmware rule (stage 7):** set AM32's current limit and temperature limit to enforce the rating.
+- **Firmware rule (stage 7):** set AM32's current limit and temperature limit to enforce the rating. *Replaced 23 Dec 2026 (owner): AM32 has no per-motor
+  current to measure, so a temperature limit plus a Betaflight motor output cap; see `study/BRINGUP.md`, section 4.*
