@@ -11,8 +11,10 @@ of seq_surfaces.py (offset space, o = drone position minus VIO position). Causal
    present position: the best of a small grid of (a, b) is taken, with a Gaussian penalty.
 3. Candidate = best present offset within +-60 m of the present prior, the same search area as a single frame.
 4. Two independent halves must each put their own peak there: h = the half's evidence at the candidate minus
-   its best evidence >= 6 m away, per sqrt(independent patch). score = min(h_old, h_new). A strip whose old
-   half is good and whose new half is empty would otherwise coast on odometry and be metres off now.
+   its best evidence >= 6 m away, per sqrt(independent patch). A strip whose old half is good and whose new
+   half is empty would otherwise coast on odometry and be metres off now. The whole strip must also beat every
+   other place under ANY drift of the grid, not only the winner's: over crop rows, "one row further with a
+   slightly different VIO heading" is a real rival. score = min(h_old, h_new, margin).
 5. Only patches whose map tiles held still in both archive years vote (frontend.StableGround): moved ground
    is wrong the same way in every patch, and a sequence only makes it more certain (kelso_dunes).
 """
@@ -37,7 +39,6 @@ class SeqConfig:
     scale_sigma: float = 0.0                # > 0: Gaussian penalty on the drift (0 = flat within the grid)
     turn_sigma: float = 0.0
     min_patches: float = 1.0                # independent patches needed in each half
-    evidence: str = "rank"                  # "rank" or "soft" (rank with a floor: an empty patch does not vote)
 
 
 def rank_evidence(a):
@@ -114,18 +115,23 @@ class SequenceMatcher:
     def _best(self, looks, w):
         n = 2 * self.h + 1
         c = np.round(looks[-1].prior / CELL_M).astype(int)
-        best = None
+        best, env, peaks = None, np.full((n, n), -np.inf, np.float32), []
         for a, b, pen in self.grid:
             acc = np.full((n, n), -pen, np.float32)
             for _, s, e in self._maps(looks, w, c, a, b):
                 acc[s] += e
-            v = float(acc.max())
+            q = np.unravel_index(int(acc.argmax()), acc.shape); v = float(acc[q]); env = np.maximum(env, acc)
+            peaks.append((v, q[1] + subcell(acc, q)[0], q[0] + subcell(acc, q)[1]))
             if best is None or v > best[0]:
-                best = (v, a, b, acc)
-        v, a, b, acc = best
-        k = np.unravel_index(int(acc.argmax()), acc.shape)
-        o = (np.array([k[1], k[0]]) + c - self.h + subcell(acc, k)) * CELL_M
-        return k, c, a, b, acc, o
+                best = (v, a, b, q)
+        v, a, b, k = best
+        # Position: mean over all drifts that put the peak at the same place (within the exclusion), weighted by
+        # exp(evidence). Drifts that fit equally well can put the PRESENT position metres apart; spread says so.
+        P = np.array(peaks); near = np.hypot(P[:, 1] - k[1], P[:, 2] - k[0]) <= EXCL + 1.5
+        w8 = np.exp(P[near, 0] - v); w8 /= w8.sum(); xy = P[near, 1:]
+        mean = w8 @ xy; self.spread_m = float(np.sqrt(w8 @ ((xy - mean) ** 2).sum(1))) * CELL_M
+        o = (mean + c - self.h) * CELL_M
+        return k, c, a, b, env, o
 
     def _weights(self, looks):
         p = np.array([q.path for q in looks])
@@ -138,7 +144,7 @@ class SequenceMatcher:
         if not looks or looks[-1].path - looks[0].path < 0.5 * cfg.length_m:
             return None
         p, w = self._weights(looks)
-        k, c, a, b, acc, o = self._best(looks, w)
+        k, c, a, b, env, o = self._best(looks, w)
         if self.stable is not None:
             now = looks[-1]
             keep = [self.stable(*(q.patch + self._at(q, now, o, a, b) - q.prior), q.half_m) for q in looks]
@@ -146,7 +152,7 @@ class SequenceMatcher:
                 if not keep[-1]:                                    # present patch must be on stable ground too
                     return None
                 looks = [q for q, s in zip(looks, keep) if s]; w = w[np.array(keep)]; p = p[np.array(keep)]
-                k, c, a, b, acc, o2 = self._best(looks, w)
+                k, c, a, b, env, o2 = self._best(looks, w)
                 if np.hypot(*(o2 - o)) > 3.0:
                     return None
                 o = o2
@@ -162,8 +168,9 @@ class SequenceMatcher:
                 if id(q) in ids:
                     M[s] += e
             H.append(beats(M, k) / math.sqrt(wt))
-        return dict(offset=o, score=min(H), h_old=H[0], h_new=H[1], patches=sum(W), scale=a, turn=b,
-                    margin=beats(acc, k) / math.sqrt(sum(W)), looks=looks, weights=w)
+        margin = beats(env, k) / math.sqrt(sum(W))
+        return dict(offset=o, score=min(*H, margin), h_old=H[0], h_new=H[1], patches=sum(W), scale=a, turn=b,
+                    margin=margin, spread=self.spread_m, looks=looks, weights=w)
 
     @staticmethod
     def _at(q, now, o, a, b):

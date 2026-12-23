@@ -137,7 +137,7 @@ def site_maps(site):
 
 
 def job(a):
-    site, loop, out, every, seed = a
+    site, loop, out, every, seed, decoy = a
     s, map_v2, map_st = site_maps(site)
     res, src = s.res, SRC / site / loop
     rows = load(src / "frames.csv")
@@ -157,6 +157,7 @@ def job(a):
             continue
         q = data[off_[i]:off_[i + 1]].reshape(n, n).astype(np.float32)
         r0, c0 = int(rc_[i]) - n // 2, int(cc_[i]) - n // 2
+        r0, c0 = r0 + int(round(decoy[1] / res)), c0 + int(round(decoy[0] / res))
         a2 = ncc_surface(lcn(q, LCN_M / res), map_v2, None, r0, c0, reach, "v2")
         a3 = ncc_surface(edge_channels(q, res), map_st, None, r0, c0, reach, "struct")
         g_est, _ = attitude.ground(c_est[i], r_est[i], s.map_dem)
@@ -188,11 +189,13 @@ def main():
     ap.add_argument("--out", required=True); ap.add_argument("--sites", nargs="+")
     ap.add_argument("--loops", nargs="+", type=int, default=list(range(6)))
     ap.add_argument("--every", type=int, default=2); ap.add_argument("--workers", type=int, default=2)
-    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--seed", type=int, default=0, help="persistent attitude error, as rederive_flights.py --seed")
+    ap.add_argument("--decoy", nargs=2, type=float, default=(0.0, 0.0), metavar=("EAST", "NORTH"),
+                    help="match against map windows this far (m) from the right ones: every answer is then wrong")
     a = ap.parse_args(); t0, dev = time.time(), dev_sites()
     sites = a.sites or dev
     assert all(s in dev for s in sites), "dev sites only"
-    jobs = [(s, f"loop{k:03d}", a.out, a.every, a.seed) for s in sites for k in a.loops
+    jobs = [(s, f"loop{k:03d}", a.out, a.every, a.seed, tuple(a.decoy)) for s in sites for k in a.loops
             if not (Path(a.out) / s / f"loop{k:03d}.npz").exists()]
     with Pool(a.workers, initializer=cv2.setNumThreads, initargs=(1,)) as pool:
         for r in pool.imap(job, jobs):
