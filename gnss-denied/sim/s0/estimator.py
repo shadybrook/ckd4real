@@ -74,6 +74,12 @@ class FilterConfig:
                                        # safe; once a story was trusted and is contradicted, conflict_ratio applies, to recover fast
     skeptic: float = 0.0               # extra independent patches needed per barren patch flown, see Skeptic
     skeptic_window_s: float = 120.0
+    anchor_gate: float = 0.0           # > 0: compare with copies that stopped listening to fixes, see Anchors
+    anchor_every_s: float = 10.0
+    anchor_max_s: float = 60.0
+    anchor_floor_m: float = 1.5        # fix errors are correlated (the map bends), the filter's covariance does not know: added to the test
+    anchor_pl_k: float = 0.0           # > 0: the protection level reaches from every copy, see Anchors.reach
+    anchor_patches: int = 3            # after an alarm the disowned story needs conflict_ratio times this many patches to come back
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
     yaw_white_deg: float = 2.0
 
@@ -192,9 +198,71 @@ class Conflict:
         ratio = self.cfg.unproven_ratio if self.cfg.unproven_ratio > 0 and not self.proven else self.cfg.conflict_ratio
         return self.n_s >= ratio * max(self.n_t, 1)
 
+    def disown(self, t):
+        """Anchors raised the alarm: the matches trusted lately become the rival story."""
+        self.suspects = [h for h in self.trusted if t - h[0] <= self.cfg.support_window_s]
+        self.trusted, self.n_t, self.last_t, self.n_s, self.last_s = [], self.cfg.anchor_patches, None, 0, None
+
     def take_over(self):
         self.trusted, self.suspects = self.suspects, []
         self.n_t, self.last_t, self.n_s, self.last_s, self.reach = min(self.n_s, 10), self.last_s, 0, None, 0.0
+
+
+class Anchors:
+    """Copies of the filter that stopped listening to fixes 10, 20, ... s ago and flew on by odometry alone.
+
+    One frame at a time, a wrong match that creeps away looks right: each step is small, and position, heading and scale give way. Against
+    a copy from before the creep the steps add up. If the main filter and a copy are further apart than both covariances allow (chi-square
+    > anchor_gate), the fixes since that copy are disowned: back to the copy, unhealthy, and the disowned story is a rival (Conflict)."""
+
+    def __init__(self, cfg):
+        self.cfg, self.t, self.s, self.P, self.stat, self.age = cfg, [], None, None, 0.0, 0.0
+
+    def predict(self, d, F, Q, decay):
+        if self.t:
+            S = self.s
+            S[:, 0:2] += d - np.outer(S[:, 2], J @ d) - np.outer(S[:, 3], d)
+            S[:, 4:] *= decay
+            self.P = F @ self.P @ F.T + Q
+
+    def check(self, t, s, P):
+        """The copy that disagrees too much, or None. Older copies are dropped, and with them creeps slower than they can show."""
+        self.stat = 0.0
+        if not self.t:
+            return None
+        keep = [i for i, q in enumerate(self.t) if t - q <= self.cfg.anchor_max_s]
+        self.t, self.s, self.P = [self.t[i] for i in keep], self.s[keep], self.P[keep]
+        if not keep:
+            return None
+        D = s[0:2] - self.s[:, 0:2]
+        C = self.P[:, 0:2, 0:2] - P[0:2, 0:2]
+        C = 0.5 * (C + C.transpose(0, 2, 1)) + np.eye(2) * self.cfg.anchor_floor_m ** 2
+        a, b, c = C[:, 0, 0], C[:, 0, 1], C[:, 1, 1]
+        q = (c * D[:, 0] ** 2 - 2 * b * D[:, 0] * D[:, 1] + a * D[:, 1] ** 2) / (a * c - b * b)
+        i = int(np.argmax(q)); self.stat, self.age = float(q[i]), t - self.t[i]
+        return i if q[i] > self.cfg.anchor_gate else None
+
+    def keep(self, t, s, P):
+        """Called while healthy, after a used fix."""
+        if not self.t or t - self.t[-1] >= self.cfg.anchor_every_s:
+            self.t = self.t + [t]
+            self.s = s[None].copy() if self.s is None or not len(self.s) else np.concatenate([self.s, s[None]])
+            self.P = P[None].copy() if self.P is None or not len(self.P) else np.concatenate([self.P, P[None]])
+
+    def reach(self, s):
+        """Solution separation, as in aviation integrity monitoring: if the fixes went wrong after copy i, that copy is still right within its
+        own uncertainty, so the truth is no further from the main filter than the distance to the copy plus anchor_pl_k of the copy's sigmas."""
+        if not self.t:
+            return 0.0
+        D = np.hypot(*(s[0:2] - self.s[:, 0:2]).T)
+        return float((D + self.cfg.anchor_pl_k * np.sqrt(np.linalg.eigvalsh(self.P[:, 0:2, 0:2])[:, -1])).max())
+
+    def back_to(self, i):
+        """State of copy i, at least wide enough to be unhealthy."""
+        s, P, need = self.s[i].copy(), self.P[i].copy(), (self.cfg.healthy_pl_m - self.cfg.map_bias_bound_m) / self.cfg.pl_k
+        P[0:2, 0:2] += np.eye(2) * max(need, 1.0) ** 2
+        self.t, self.s, self.P = [], None, None
+        return s, P
 
 
 def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig(),
@@ -224,6 +292,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
     sigma_fix = cfg.sigma_fix_m
     rival = Conflict(cfg) if cfg.conflict else None
     doubt = Skeptic(cfg) if cfg.skeptic > 0 else None
+    anchors = Anchors(cfg) if cfg.anchor_gate > 0 else None
     out, prev = [], None
     for f in frames:
         t = f["t"]
@@ -243,6 +312,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 s[4:] = a * s[4:]
                 Q = np.diag(np.concatenate([np.diag(Q), (1 - a * a) * b_var]))
             P = F @ P @ F.T + Q
+            if anchors:
+                anchors.predict(d, F, Q, a if cfg.attitude else 1.0)
         prev = f
         ok, reason = stage1(f, gate_cfg)
         used = False
@@ -304,11 +375,22 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 used, reason = True, None
                 if rival:
                     rival.accept(match)
+        if anchors:
+            i = anchors.check(t, s, P)
+            if i is not None:
+                (s, P), reason, used = anchors.back_to(i), "anchor_alarm", False
+                history = []
+                if rival:
+                    rival.disown(t)
+            elif used and cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m < cfg.healthy_pl_m:
+                anchors.keep(t, s, P)
         sigma = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
         pl = cfg.pl_k * sigma + cfg.map_bias_bound_m
         if rival and rival.reach > 0:
             pl = max(pl, rival.reach + cfg.pl_k * sigma_fix + cfg.map_bias_bound_m)
+        if anchors and cfg.anchor_pl_k > 0:
+            pl = max(pl, anchors.reach(s) + cfg.map_bias_bound_m)
         out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(),
                         used=used, reason=reason, theta_deg=math.degrees(s[2]), scale=float(s[3]),
-                        sigma_fix=sigma_fix))
+                        sigma_fix=sigma_fix, **(dict(anchor_stat=anchors.stat, anchor_age=anchors.age) if anchors else {})))
     return out

@@ -50,7 +50,7 @@ def main():
     V = [(float(q[0]), float(q[1]), json.loads(q[2]) if len(q) > 2 else {}) for q in (a.split("/", 2) for a in sys.argv[1:])]
     with Pool(4) as pool:
         R = [x for x in pool.map(job, [(str(p), V) for p in sorted(WAVE.glob("r*.json"))], chunksize=4) if x]
-    print(f"{len(R)} random sites\n| Map bound | Availability | Hazardous | Misleading (sites) | Injected single / 10 / 30 / 60 s |\n|---|---|---|---|---|")
+    print(f"{len(R)} random sites\n| Map bound | Availability | Hazardous | Misleading (sites) | Injected {' / '.join(eg.INJECT)} |\n|---|---|---|---|---|")
     for i, (fl, fa, ov) in enumerate(V):
         o = [x[1][i] for x in R]
         print(f"| max({fl:g} m, {fa:g} x certified){' ' + json.dumps(ov) if ov else ''} | {100 * np.mean([q[0] for q in o]):.1f}% | {sum(q[1] for q in o)} | {sum(q[2] for q in o)} ({sum(q[2] > 0 for q in o)}) | "

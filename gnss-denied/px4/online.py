@@ -9,7 +9,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from estimator import FIX_FIELDS, J, Conflict, Skeptic, confirmed
+from estimator import FIX_FIELDS, J, Anchors, Conflict, Skeptic, confirmed
 from gates import stage1
 import nav_system
 from nav_system import FILTER, GATES
@@ -32,6 +32,7 @@ class OnlineFilter:
         self.q_th, self.q_k = math.radians(cfg.theta_rw_deg_per_sqrt_s) ** 2, cfg.scale_rw_per_sqrt_s ** 2
         self.history, self.innov, self.sigma_fix = [], [], cfg.sigma_fix_m
         self.rival, self.doubt, self.prev = Conflict(cfg), Skeptic(cfg), None
+        self.anchors = Anchors(cfg) if cfg.anchor_gate > 0 else None
 
     def predict_xy(self, odo_x, odo_y):
         if self.prev is None:
@@ -59,6 +60,8 @@ class OnlineFilter:
             s[4:] = a * s[4:]
             Q = np.diag(np.concatenate([np.diag(Q), (1 - a * a) * self.b_var]))
             P = F @ P @ F.T + Q
+            if self.anchors:
+                self.anchors.predict(d, F, Q, a)
         self.prev = f
         ok, reason = stage1(f, GATES)
         used = False
@@ -113,10 +116,20 @@ class OnlineFilter:
                 P = 0.5 * (P + P.T)
                 used, reason = True, None
                 rival.accept(match)
+        if self.anchors:
+            i = self.anchors.check(t, s, P)
+            if i is not None:
+                (s, P), reason, used = self.anchors.back_to(i), "anchor_alarm", False
+                self.history = []
+                rival.disown(t)
+            elif used and cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m < cfg.healthy_pl_m:
+                self.anchors.keep(t, s, P)
         self.s, self.P = s, P
         sigma = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
         pl = cfg.pl_k * sigma + cfg.map_bias_bound_m
         if rival.reach > 0:
             pl = max(pl, rival.reach + cfg.pl_k * self.sigma_fix + cfg.map_bias_bound_m)
+        if self.anchors and cfg.anchor_pl_k > 0:
+            pl = max(pl, self.anchors.reach(s) + cfg.map_bias_bound_m)
         return dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(), used=used, reason=reason,
                     theta_deg=math.degrees(s[2]), scale=float(s[3]), sigma_fix=self.sigma_fix)

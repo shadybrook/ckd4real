@@ -203,6 +203,24 @@ def main():
     pl_at = lambda b: min(o["pl"] for o in champ.navigate(g, start(g), 25.0, map_info=info(b)))
     check(champ.map_bound(info(2.0)) == 4.0 and champ.map_bound(info(9.0)) == 9.0, "no map is assumed better than 4 m; a worse certificate is kept")
     check(pl_at(2.0) == pl_at(4.0) >= 4.0 and pl_at(9.0) > pl_at(4.0) + 4.9, "and the protection level carries it")
+    print("anchors (creeping wrong matches):")
+    anc = replace(mem, anchor_gate=9.21, anchor_patches=5)
+
+    def creep(frames, i0, n, rate, ang=0.7):
+        for j in range(i0, i0 + n):
+            wrong(frames, j, 1, (rate * (j - i0) / 2 * math.cos(ang), rate * (j - i0) / 2 * math.sin(ang)))
+        return frames
+    g = flight(seconds=400, fix_sigma=0.8); a, b = run_filter(g, start(g), 25.0, mem, GATES), run_filter(g, start(g), 25.0, anc, GATES)
+    check(all(x[k] == y[k] for x, y in zip(a, b) for k in x), "without a creep the anchors change nothing, bit for bit")
+    four = lambda c: replace(c, map_bias_bound_m=4.0)                                    # the champion's own minimum
+    for rate, n, late in ((0.3, 120, 2), (0.3, 240, 2), (1.0, 60, 0)):
+        g = creep(flight(seconds=400, fix_sigma=0.8), 160, n, rate); o = run_filter(g, start(g), 25.0, four(anc), GATES)
+        al = [i for i, x in enumerate(o) if x["reason"] == "anchor_alarm"]
+        check(al and haz(g, four(mem)) > 7 * late and hazards(g, o) <= late and o[-1]["pl"] < 15 and err(g, o, -1) < 3,
+              f"creep {rate} m/s for {n // 2} s: hazardous outputs {haz(g, four(mem))} -> {hazards(g, o)}; alarm after {(al[0] - 160) / 2:.0f} s, healthy on the right place at the end"
+              + (" (KNOWN LIMIT: at this rate the alarm is up to 1 s late)" if late else ""))
+    g = creep(flight(seconds=400, fix_sigma=0.8), 0, 240, 0.3); o = run_filter(g, start(g), 25.0, anc, GATES)
+    print(f"  note: a creep from the very first frame gives {hazards(g, o)} hazardous outputs with anchors, {haz(g, mem)} without (nothing trusted to compare with)")
     print("ALL ESTIMATOR CHECKS PASSED")
 
 
