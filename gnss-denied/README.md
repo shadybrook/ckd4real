@@ -743,8 +743,28 @@ construction. So the 12% measures disagreement between photos; it does not show 
 truth for a 2 m map bound in woodland**; that needs surveyed ground truth or real flights with RTK.
 
 **Blind spot of the certificate.** It takes one median over the site. At `r072`, `r111` and `r129` the archive years differ from the map locally by 4-12 m
-while the certified bounds are 2.0-2.5 m. That is visible before flight, so the bound should be local. Next step. The cause is unproven; leaning trees fit
+while the certified bounds are 2.0-2.5 m. That is visible before flight, so a local bound was tried next; it did not help (see "An independent referee"). The cause is unproven; leaning trees fit
 the wooded, flat `r072`, but some shifted sites are open ground.
+
+### An independent referee: lidar (`lidar_truth.py`, `lidar_summary.py`)
+
+**A local archive check does not work** (`local_map_check.py`, 43 sites, which over-represent the bad ones). Refusing fixes where an archive year contradicts the
+certified bound locally catches 21% of the fixes beyond it with 250 m tiles and 13% with 120 m tiles; about 3 in 10 refusals are right. Dropped.
+
+USGS 3DEP lidar (2 m intensity and height above ground) is surveyed, not photographed. It covers 98 of the 200 random sites. Each photo year is registered to it by edge
+direction. At open sites all years agree with it within ~1 m; intensity and height agree with each other within 0.4 m (median; 90%: 1.6 m). 44 certified sites give a
+verdict on the map (at least 10 of 25 tiles agreeing); dense woodland mostly gives none.
+
+| Against lidar | Median | 90% | Max |
+|---|---|---|---|
+| Onboard map | 0.8 m | 2.5 m | 4.7 m |
+| Newest photo, the simulator's "real world" | 1.0 m | 2.8 m | 4.9 m |
+
+- **The certified bound is really exceeded at 3 of 44 sites (7%)**: `r185` 4.7 m against 3.1, `r102` 3.1 against 2.4, `r184` 2.2 against 2.1.
+- **Why the certificate misses them:** photo years share errors. 10 maps are more than 2 m off, and at 4 of them an archive year has the same error within 1 m, so it "confirms" the map.
+- **`r102`, the only site with misleading output:** map 3.1 m off one way, world photo 3.0 m the other. Half of that error is the simulator's.
+- **Consequences.** (1) The simulator's truth is as uncertain as its maps, so position errors of 1-3 m cannot be judged with it. (2) Lidar is available before flight, so it can check and **correct** a
+  map where it exists. Neither is adopted: maps and truth are part of the locked exam.
 
 ## Candidate, not promoted: matching on strips (`seq_*.py`, `test_seq.py`)
 
