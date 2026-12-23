@@ -21,6 +21,8 @@ def load(name):
         d, z = json.loads(p.read_text()), np.load(p.with_suffix(".npz"))
         c = np.hypot(z["true_x"] - z["cmd_x"], z["true_y"] - z["cmd_y"]); e = np.hypot(z["est_x"] - z["true_x"], z["est_y"] - z["true_y"])
         far = [float(c[z["phase"] == PHASES.index(q)].max()) if (z["phase"] == PHASES.index(q)).any() else float("inf") for q in ("hold", "survey")]
+        loop = c[z["phase"] == PHASES.index("confirm")]                         # stricter than the mark: the confirming loop must stay within 15 m too
+        far[0] = max(far[0], float(loop.max())) if len(loop) else far[0]
         assert d["vio_bias"] == 0.05, f"{p.name}: not flown with the extra VIO error"
         out[(d["site"], d["seed"])] = (*far, int(((e > LIMIT_M) & (z["pl"] < LIMIT_M)).sum()), float((z["pl"] < LIMIT_M).mean()), d["outcome"])
     return out

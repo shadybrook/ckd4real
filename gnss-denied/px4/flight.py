@@ -60,10 +60,20 @@ class Path1:
                 return a + u * x, u * w, u
 
 
+CONFIRM_SIDE_M, CONFIRM_LAPS, CONFIRM_FRAMES = 120.0, 3, 10
+
+
+def confirm_lap(home, heading, lap):
+    """Corners of one lap: a triangle from the hover point and back. The filter wants agreeing matches >= 80 m apart within 40 s, so the sides
+    are 120 m; each further lap is turned by 120 degrees, onto ground the earlier ones did not see."""
+    a = heading + lap * 2 * math.pi / 3
+    return [np.array(home) + CONFIRM_SIDE_M * np.array([math.cos(a + d), math.sin(a + d)]) for d in (0.0, math.pi / 3)] + [np.array(home, float)]
+
+
 class Flight(Sih):
-    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None):
-        self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params)
-        self.vio_sigma, self.ulog = vio_sigma, ulog
+    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=False):
+        self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm)
+        self.vio_sigma, self.ulog, self.confirm = vio_sigma, ulog, confirm
         self.site, self.f, self.nav, self.start, self.attack, self.hold_s, self.survey = GauntletSite(site), geo.SiteFrame(site), nav, start, attack, hold_s, survey
         r = [np.random.default_rng([4242, seed, len(site), k]) for k in range(6)]                                   # separate streams
         plan = r[0]
@@ -137,14 +147,14 @@ class Flight(Sih):
             self.z0 = z
             self.cmd_z = min(z + CLIMB * (t - self.t_phase), self.alt)
             self.cmd_vz = CLIMB if self.cmd_z < self.alt else 0.0
-        if self.phase in ("approach", "survey"):
-            q, self.cmd_v, u = self.route.at(t - self.t_phase)
+        if self.phase in ("approach", "survey", "confirm"):
+            q, self.cmd_v, u = self.route.at(t - self.t_route)
             self.cmd_xy = q
             want = math.atan2(u[1], u[0])
             self.yaw += max(-0.03, min(0.03, (want - self.yaw + math.pi) % (2 * math.pi) - math.pi))                 # 0.03 rad per 40 ms: 43 deg/s
 
     def go(self, phase):
-        self.phase, self.t_phase, self.z0 = phase, self.t, None
+        self.phase, self.t_phase, self.t_route, self.z0 = phase, self.t, self.t, None
         self.events.append((round(self.t, 1), "phase " + phase))
 
     def run_for(self, seconds, until=lambda: False):
@@ -161,7 +171,7 @@ class Flight(Sih):
             while self.queue and self.t >= self.queue[0][0]:
                 due, lat, lon, eph = self.queue.pop(0)
                 self.send_fix((lat, lon, self.alt), eph); self.sent += 1; self.late.append(self.t - due)
-            if self.last_truth is not None and self.phase in ("hold", "survey") and np.hypot(*(self.last_truth[1][:2] - self.cmd_xy)) > 100:
+            if self.last_truth is not None and self.phase in ("hold", "survey", "confirm") and np.hypot(*(self.last_truth[1][:2] - self.cmd_xy)) > 100:
                 raise Lost()
             time.sleep(0.0003)
 
@@ -211,6 +221,34 @@ class Flight(Sih):
         s = t - self.t_phase - a["after_s"]
         return 0 <= s < a["seconds"]
 
+    # ---------------------------------------------------------------- confirm before hovering
+    def healthy(self):
+        """Healthy in each of the last CONFIRM_FRAMES outputs. An onboard quantity."""
+        last = self.frames[-CONFIRM_FRAMES:]
+        return len(last) == CONFIRM_FRAMES and all(f["pl"] < ALERT_M for f in last)
+
+    def confirm_position(self):
+        """A hover shows one patch of ground and can never confirm a position. So if the filter is not healthy when a hover is due, fly laps
+        until it is, checking at every corner, then return and hover. After CONFIRM_LAPS laps hover anyway: the output then stays unhealthy."""
+        if self.healthy():
+            return dict(needed=False)
+        home, legs, t0 = self.cmd_xy.copy(), 0, self.t
+        self.route = Path1([home, home]); self.go("confirm")
+        for lap in range(CONFIRM_LAPS):
+            for corner in confirm_lap(home, self.turn, lap):
+                self.leg(corner); legs += 1
+                if self.healthy():
+                    if np.hypot(*(self.cmd_xy - home)) > 1:
+                        self.leg(home); legs += 1
+                    if self.healthy():
+                        return dict(needed=True, healthy=True, legs=legs, seconds=self.t - t0)
+                    break                                                       # lost it again on the way home: next lap
+        return dict(needed=True, healthy=False, legs=legs, seconds=self.t - t0)
+
+    def leg(self, to):
+        self.route, self.t_route = Path1([self.cmd_xy.copy(), to]), self.t
+        self.run_for(self.route.duration + 1)
+
     # ---------------------------------------------------------------- the flight
     def fly(self):
         out = dict(self.key, **self.info, outcome="flown")
@@ -239,6 +277,8 @@ class Flight(Sih):
                 self.run_for(3, lambda: self.gps_ctrl == 0)
                 if self.gps_ctrl != 0:
                     raise RuntimeError("EKF2_GPS_CTRL not confirmed")
+            if self.confirm:
+                out["confirm_loop"] = self.confirm_position()
             self.go("hold"); self.run_for(self.hold_s)
             if self.survey:
                 c, s = math.cos(self.turn), math.sin(self.turn)
@@ -259,7 +299,7 @@ class Flight(Sih):
         return out, np.array(self.track), self.frames
 
 
-PHASES = ["ground", "climb", "settle", "approach", "wait", "hold", "survey"]
+PHASES = ["ground", "climb", "settle", "approach", "wait", "hold", "survey", "confirm"]
 
 
 class Lost(Exception):
@@ -268,7 +308,7 @@ class Lost(Exception):
 
 def summarise(out, track, frames):
     """Per phase with GNSS off: worst true distance from the commanded point, and the filter's integrity."""
-    for ph in ("hold", "survey"):
+    for ph in ("confirm", "hold", "survey"):
         k = PHASES.index(ph)
         T, fr = track[track[:, 8] == k] if len(track) else track, [f for f in frames if f["phase"] == k]
         if not len(T) or not fr:
@@ -297,9 +337,9 @@ def main():
     ap.add_argument("--site", required=True); ap.add_argument("--seed", type=int, required=True); ap.add_argument("--start", default="approach")
     ap.add_argument("--nav", default="full"); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--hold", type=float, default=HOLD_S)
     ap.add_argument("--no-survey", action="store_true"); ap.add_argument("--speed", type=float, default=4.0); ap.add_argument("--out")
-    ap.add_argument("--vio-bias", type=float, default=0.0)
+    ap.add_argument("--vio-bias", type=float, default=0.0); ap.add_argument("--confirm", action="store_true", help="no hover before the position is confirmed")
     a = ap.parse_args()
-    r = Flight(a.site, a.seed, a.start, a.nav, None, a.vio_bias, not a.no_survey, a.hold, a.instance, a.speed).fly()
+    r = Flight(a.site, a.seed, a.start, a.nav, None, a.vio_bias, not a.no_survey, a.hold, a.instance, a.speed, confirm=a.confirm).fly()
     out = summarise(*r)
     print(json.dumps(out, indent=1))
     if a.out:

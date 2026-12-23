@@ -1,7 +1,7 @@
 """Fly named sets of closed-loop flights, 4 at a time, into results/closed_loop/<set>/. Finished flights are skipped.
 
 Seeds 1-5 are the exam; seeds from 900 are for development and never reported as results. Dev sites only (asserted).
-Sets: shadow exam attack vertical control bias bias_control attack_lost.
+Sets: shadow exam attack vertical control bias bias_control attack_lost s1_confirm s1_confirm_control vertical_confirm attack_confirm.
 Usage: python campaign.py --set exam [--workers 4] [--minutes 9]     (stops starting new flights after --minutes; call again to go on)
 """
 import argparse
@@ -61,6 +61,18 @@ def tasks(name):
     if name in ("s1_moving", "s1_moving_control"):                              # S1's moving flight (owner, 2026-12-23) and the same flights without our fixes
         nav = "full" if name == "s1_moving" else "vio_only"
         T = [(f"{s}_{k}", dict(site=s, seed=k, nav=nav, vio_bias=0.05)) for k in range(1, 6) for s in GOOD]
+    if name in ("s1_confirm", "s1_confirm_control"):                            # S1's moving flight again, with the confirming loop before the hover (owner, 2026-12-23)
+        nav = "full" if name == "s1_confirm" else "vio_only"
+        T = [(f"{s}_{k}", dict(site=s, seed=k, nav=nav, vio_bias=0.05, confirm=True)) for k in range(1, 6) for s in GOOD]
+    if name == "vertical_confirm":                                              # a vertical start always reaches the hover unconfirmed
+        T = [(f"{s}_{k}", dict(site=s, seed=k, start="vertical", hold_s=60.0, survey=False, confirm=True)) for k in (1, 2) for s in GOOD + POOR]
+    if name == "attack_confirm":                                                # the loop must not open a door: a wrong match for its first 60 s, while nothing is confirmed
+        T = [(f"{s}_{k}", dict(site=s, seed=k, start="vertical", hold_s=60.0, confirm=True, attack=dict(attack(s, k, "confirm", 60), after_s=0.0))) for k in (1, 2) for s in GOOD + POOR]
+    if name == "pilot_confirm":                                                 # development seeds
+        v = dict(start="vertical", hold_s=20.0, survey=False, confirm=True)
+        T = [("amboy_901", dict(site="amboy", seed=901, **v)), ("central_valley_903", dict(site="central_valley", seed=903, **v)),
+             ("amboy_901_attack", dict(site="amboy", seed=901, attack=dict(attack("amboy", 901, "confirm", 60), after_s=0.0), **v)),
+             ("garden_city_905", dict(site="garden_city", seed=905, vio_bias=0.05, **v))]
     if name == "vertical_r9":                                                   # does the stricter rule delay a normal start?
         T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=60.0)) for s in GOOD + POOR]
     split = json.loads(eg.LOCK.read_text())["sites"]
