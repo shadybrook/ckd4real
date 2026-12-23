@@ -1,0 +1,391 @@
+diff --git a/gnss-denied/px4/online.py b/gnss-denied/px4/online.py
+index d6699c4..fc463e8 100644
+--- a/gnss-denied/px4/online.py
++++ b/gnss-denied/px4/online.py
+@@ -29,7 +29,10 @@ class OnlineFilter:
+         self.b_var = np.array([math.radians(cfg.tilt_sigma_deg), math.radians(cfg.tilt_sigma_deg), math.radians(cfg.yaw_sigma_deg), cfg.height_sigma_m]) ** 2
+         self.white = np.diag([math.radians(cfg.tilt_white_deg) ** 2] * 2 + [math.radians(cfg.yaw_white_deg) ** 2, 0.0])
+         self.s, self.P = np.concatenate([s, np.zeros(4)]), np.diag(np.concatenate([np.diag(P), self.b_var]))
+-        self.H = np.zeros((2, 8)); self.H[0, 0] = self.H[1, 1] = 1.0
++        self.vel = cfg.vel_sigma_mps > 0
++        if self.vel:
++            self.s, self.P = np.concatenate([self.s, np.zeros(2)]), np.diag(np.concatenate([np.diag(self.P), [cfg.vel_sigma_mps ** 2] * 2]))
++        self.H = np.zeros((2, len(self.s))); self.H[0, 0] = self.H[1, 1] = 1.0
+         self.q_th, self.q_k = math.radians(cfg.theta_rw_deg_per_sqrt_s) ** 2, cfg.scale_rw_per_sqrt_s ** 2
+         self.history, self.innov, self.sigma_fix = [], [], cfg.sigma_fix_m
+         self.rival, self.doubt, self.prev = Conflict(cfg), Skeptic(cfg), None
+@@ -45,7 +48,7 @@ class OnlineFilter:
+         cfg, s, P, H, rival, doubt = self.cfg, self.s, self.P, self.H, self.rival, self.doubt
+         if not self.certified:
+             f = dict(f, v2_reason="map_uncertified")
+-        t, prev, dim = f["t"], self.prev, 8
++        t, prev, dim, vel = f["t"], self.prev, len(s), self.vel
+         if prev is not None:
+             d = np.array([f["odo_x"] - prev["odo_x"], f["odo_y"] - prev["odo_y"]])
+             dt = t - prev["t"]
+@@ -57,12 +60,20 @@ class OnlineFilter:
+             sig = cfg.odo_step_sigma_m + cfg.odo_rel_sigma * float(np.hypot(*d))
+             Q = np.diag([sig ** 2, sig ** 2, self.q_th * dt, self.q_k * dt])
+             a = math.exp(-dt / cfg.attitude_tau_s)
+-            F[4:, 4:] *= a
+-            s[4:] = a * s[4:]
++            F[4:8, 4:8] *= a
++            s[4:8] = a * s[4:8]
+             Q = np.diag(np.concatenate([np.diag(Q), (1 - a * a) * self.b_var]))
++            g = 1.0
++            if vel:
++                g = math.exp(-dt / cfg.vel_tau_s)
++                s[0:2] = s[0:2] - s[8:10] * dt
++                s[8:10] = g * s[8:10]
++                F[0, 8] = F[1, 9] = -dt
++                F[8, 8] = F[9, 9] = g
++                Q = np.diag(np.concatenate([np.diag(Q), [(1 - g * g) * cfg.vel_sigma_mps ** 2] * 2]))
+             P = F @ P @ F.T + Q
+             if self.anchors:
+-                self.anchors.predict(d, F, Q, a)
++                self.anchors.predict(d, F, Q, a, dt, g)
+         self.prev = f
+         ok, reason = stage1(f, GATES)
+         used = False
+@@ -79,7 +90,7 @@ class OnlineFilter:
+             confirm_ok = doubt.match(self.history[-1]) and confirm_ok
+             R = np.eye(2) * self.sigma_fix ** 2
+             sens = np.array([float(f[c]) for c in FIX_FIELDS]).reshape(2, 4)
+-            H[:, 4:] = sens
++            H[:, 4:8] = sens
+             nu = z - H @ s
+             geo = sens @ self.white @ sens.T
+             R = R + geo
+@@ -132,6 +143,7 @@ class OnlineFilter:
+             pl = max(pl, rival.reach + cfg.pl_k * self.sigma_fix + cfg.map_bias_bound_m)
+         if self.anchors and cfg.anchor_pl_k > 0:
+             pl = max(pl, self.anchors.reach(s) + cfg.map_bias_bound_m)
+-        return dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(), used=used, reason=reason,
++        return dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:8].tolist(), used=used, reason=reason,
+                     theta_deg=math.degrees(s[2]), scale=float(s[3]), sigma_fix=self.sigma_fix,
+-                    **(dict(anchor_stat=self.anchors.stat, anchor_age=self.anchors.age) if self.anchors else {}))
++                    **(dict(anchor_stat=self.anchors.stat, anchor_age=self.anchors.age) if self.anchors else {}),
++                    **(dict(vel_x=float(s[8]), vel_y=float(s[9]), vel_sigma=math.sqrt(float(np.linalg.eigvalsh(P[8:10, 8:10]).max()))) if vel else {}))
+diff --git a/gnss-denied/sim/s0/bank_delayed.py b/gnss-denied/sim/s0/bank_delayed.py
+new file mode 100644
+index 0000000..8aa92b5
+--- /dev/null
++++ b/gnss-denied/sim/s0/bank_delayed.py
+@@ -0,0 +1,31 @@
++import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent))
++import numpy as np, bank_study as b, evaluate_gauntlet as eg
++from pathlib import Path
++from multiprocessing import Pool
++f={n:i for i,n in enumerate(b.FIELDS)}
++def delayed(t,A,B,wait,k,W=60.0):
++    al=np.flatnonzero(A[:,f["alarm"]]>0)
++    if not len(al): return None
++    for i in range(int(al[0]),len(t)):
++        if t[i]-t[al[0]]<wait: continue
++        j=int(np.searchsorted(t,t[i]-W))
++        if t[i]-t[0]<W or B[i,f["pl"]]>=15 or B[j:i+1,f["alarm"]].any(): continue
++        v0,v1=B[j,[f["vel_x"],f["vel_y"]]],B[i,[f["vel_x"],f["vel_y"]]]
++        if np.hypot(*v1)>k*B[i,f["vel_sigma"]] and np.hypot(*(v1-v0))<3*np.hypot(B[i,f["vel_sigma"]],B[j,f["vel_sigma"]]): return i
++    return None
++R={"champion":None,"wait 0 s, k 2":(0,2),"wait 30 s, k 2":(30,2),"wait 60 s, k 2":(60,2),"wait 60 s, k 3":(60,3),"wait 90 s, k 2":(90,2)}
++def job(p):
++    z=np.load(p); out={}
++    for c in b.CASES:
++        A,B=z[f"{c}/A"],z[f"{c}/B.1"]
++        for n,r in R.items():
++            sw=None if r is None else delayed(z["t"],A,B,*r); X=A if sw is None else np.concatenate([A[:sw],B[sw:]])
++            e=np.hypot(*(X[:,:2]-z["true"]).T); h=X[:,2]<15; out[n,c]=(len(e),int(h.sum()),int((h&(e>15)).sum()),int((e>X[:,2]).sum()),sw is not None)
++    return p.name.split("_")[0],out
++if __name__=="__main__":
++    with Pool(2) as pool: Q=pool.map(job,sorted(Path(sys.argv[1]).glob("*.npz")),chunksize=8)
++    for part in ("dev","random"):
++        print(part,"| natural 0 / 0.1 / 0.2 m/s: available % (hazardous, misleading, handovers) | attacks, no VIO error | with 0.1 m/s")
++        for n in R:
++            g=lambda c:np.sum([o[n,c] for q,o in Q if q==part],0)
++            print(f"  {n:15s}",*(f"{100*g(f'natural {v}')[1]/g(f'natural {v}')[0]:.1f} ({g(f'natural {v}')[2]}, {g(f'natural {v}')[3]}, {g(f'natural {v}')[4]})" for v in ("0","0.1","0.2")),"|",sum(g(f"{k} 0")[2] for k in b.KINDS),"|",sum(g(f"{k} 0.1")[2] for k in b.KINDS))
+diff --git a/gnss-denied/sim/s0/bank_study.py b/gnss-denied/sim/s0/bank_study.py
+new file mode 100644
+index 0000000..c106480
+--- /dev/null
++++ b/gnss-denied/sim/s0/bank_study.py
+@@ -0,0 +1,101 @@
++"""Two filters side by side: the champion (A), and one that also estimates the VIO's velocity error (B). Which handover rule is honest?
++
++Step 1 (slow, --run): run A and every B on the natural flights with VIO errors, and on the attacked ones with and without a VIO error; keep the outputs in --cache.
++Step 2 (seconds): judge handover rules on the cached outputs. Development data only: exam DEV flights, every Nth random development site, certified maps.
++Usage: python bank_study.py --cache DIR [--run] [--every 4]
++"""
++import argparse
++import json
++import os
++from dataclasses import replace
++from multiprocessing import Pool
++from pathlib import Path
++
++import numpy as np
++
++import evaluate_gauntlet as eg
++import nav_system as champ
++from estimator import run_filter
++from swarm_replay import WAVE
++from vel_study import drift, flights
++
++MODELS = {"A": {}, "B.1": dict(vel_sigma_mps=0.1, anchor_vio_mps=0.0), "B.2": dict(vel_sigma_mps=0.2, anchor_vio_mps=0.0)}
++ERRORS, KINDS, ATTACK_ERROR = (0.0, 0.05, 0.1, 0.2), list(eg.INJECT), 0.1
++CASES = [f"natural {v:g}" for v in ERRORS] + [f"{k} {v:g}" for v in (0.0, ATTACK_ERROR) for k in KINDS]
++FIELDS = ["est_x", "est_y", "pl", "used", "alarm", "stat", "vel_x", "vel_y", "vel_sigma"]
++
++
++def cases(rows, key):
++    """The attacked flights use the same random stream for both VIO errors."""
++    out = {f"natural {v:g}": drift(rows, v, key) for v in ERRORS}
++    for v in (0.0, ATTACK_ERROR):
++        rng = np.random.default_rng([eg.INJ_SEED, *key])
++        for k, span in eg.INJECT.items():
++            out[f"{k} {v:g}"] = eg.inject(drift(rows, v, key), span, rng)
++    return out
++
++
++def job(a):
++    task, cache = a
++    fl, bound = flights(task)
++    name = f"{task[0]}_{task[1][0]}_{task[1][1].name}" if task[0] == "dev" else f"random_{task[1].stem}"
++    for i, (key, rows) in enumerate(fl):
++        d = dict(true=np.array([[r["true_x"], r["true_y"]] for r in rows]), t=np.array([r["t"] for r in rows]))
++        for c, rw in cases(rows, key).items():
++            for m, over in MODELS.items():
++                o = run_filter(eg.hide_truth(rw), (rows[0]["prior_x"], rows[0]["prior_y"]), eg.INIT_SIGMA_M, replace(champ.FILTER, map_bias_bound_m=bound, **over), champ.GATES)
++                d[f"{c}/{m}"] = np.array([[q["est_x"], q["est_y"], q["pl"], q["used"], q["reason"] == "anchor_alarm", q["anchor_stat"], q.get("vel_x", 0), q.get("vel_y", 0), q.get("vel_sigma", 0)] for q in o])
++        np.savez_compressed(Path(cache) / f"{name}_{i}.npz", **d)
++    return len(fl)
++
++
++def handover(t, A, B, k, back_s=60.0):
++    """Index from which B is the output, or None. At an alarm of A, B takes over if B itself is healthy, its own anchors are quiet, and back_s ago, before the
++    disputed stretch, it already saw a VIO velocity error of more than k of its sigmas. For good: the VIO is out of its spec for this flight."""
++    f = {n: i for i, n in enumerate(FIELDS)}
++    for i in np.flatnonzero(A[:, f["alarm"]] > 0):
++        j = int(np.searchsorted(t, t[i] - back_s))
++        if t[i] - t[0] < back_s or B[i, f["pl"]] >= eg.ALERT_M or B[max(0, j):i + 1, f["alarm"]].any():
++            continue
++        if np.hypot(B[j, f["vel_x"]], B[j, f["vel_y"]]) > k * B[j, f["vel_sigma"]]:
++            return int(i)
++    return None
++
++
++def judge(cache, rules):
++    P = sorted(Path(cache).glob("*.npz")); T = {}
++    for p in P:
++        z = np.load(p); part = p.name.split("_")[0]
++        for c in CASES:
++            for name, (m, k) in rules.items():
++                X = z[f"{c}/A"]; sw = None
++                if m != "A":
++                    Bm = z[f"{c}/{m}"]
++                    sw = 0 if k is None else handover(z["t"], X, Bm, k)
++                    if sw is not None:
++                        X = np.concatenate([X[:sw], Bm[sw:]])
++                e = np.hypot(*(X[:, :2] - z["true"]).T); h = X[:, 2] < eg.ALERT_M
++                q = T.setdefault((part, name, c), [0, 0, 0, 0, 0]); q[0] += len(e); q[1] += int(h.sum()); q[2] += int((h & (e > eg.ALERT_M)).sum()); q[3] += int((e > X[:, 2]).sum()); q[4] += sw is not None
++    for part in ("dev", "random"):
++        print(f"\n{part}, {sum(p.name.startswith(part) for p in P)} flights. Natural flights: available % / hazardous / misleading / handovers. Attacked: hazardous outputs without | with {ATTACK_ERROR} m/s VIO error")
++        print("| Rule | " + " | ".join(f"{v:g} m/s" for v in ERRORS) + " | stuck, all | creep 18 m | creep 36 m | creep 30 m | all attacks |\n|---|" + "---|" * (len(ERRORS) + 5))
++        for name in rules:
++            g = lambda c: T[(part, name, c)]
++            nat = " | ".join(f"{100 * g(f'natural {v:g}')[1] / g(f'natural {v:g}')[0]:.1f} / {g(f'natural {v:g}')[2]} / {g(f'natural {v:g}')[3]} / {g(f'natural {v:g}')[4]}" for v in ERRORS)
++            hz = lambda ks: " | ".join(str(sum(g(f"{k} {v:g}")[2] for k in ks)) for v in (0.0, ATTACK_ERROR)).replace(" | ", " ; ")
++            print(f"| {name} | {nat} | {hz(KINDS[:4])} | {hz(KINDS[4:5])} | {hz(KINDS[5:6])} | {hz(KINDS[6:7])} | {hz(KINDS)} |")
++
++
++def main():
++    ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--run", action="store_true"); ap.add_argument("--every", type=int, default=4); a = ap.parse_args()
++    if a.run:
++        os.makedirs(a.cache, exist_ok=True)
++        dev = [s for s, m in json.loads(eg.LOCK.read_text())["sites"].items() if m["split"] == "dev"]
++        T = [("dev", (s, p)) for s in dev for p in sorted((eg.GAUNTLET / s).glob("loop*"))] + [("random", p) for p in sorted(Path(WAVE).glob("r*.json"))[::a.every]]
++        with Pool(int(os.environ.get("WORKERS", 4))) as pool:
++            print(sum(pool.map(job, [(t, a.cache) for t in T], chunksize=1)), "flights cached")
++    judge(a.cache, {"A alone (champion)": ("A", None), "B.1 alone": ("B.1", None), "A, then B.1, k 0": ("B.1", 0.0), "A, then B.1, k 2": ("B.1", 2.0), "A, then B.1, k 3": ("B.1", 3.0), "A, then B.2, k 2": ("B.2", 2.0), "A, then B.2, k 3": ("B.2", 3.0)})
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/gnss-denied/sim/s0/estimator.py b/gnss-denied/sim/s0/estimator.py
+index b2536c0..64d418a 100644
+--- a/gnss-denied/sim/s0/estimator.py
++++ b/gnss-denied/sim/s0/estimator.py
+@@ -66,6 +66,8 @@ class FilterConfig:
+     yaw_sigma_deg: float = 2.0         # persistent heading error (S0 attitude spec)
+     height_sigma_m: float = 2.0        # persistent height error: baro bias + onboard DEM bias
+     attitude_tau_s: float = 60.0       # how long an attitude error persists (first-order Gauss-Markov)
++    vel_sigma_mps: float = 0.0         # > 0 (needs attitude): estimate the VIO's own velocity error, east and north, of this size
++    vel_tau_s: float = 300.0           # how long that error persists (first-order Gauss-Markov)
+     conflict: bool = False             # remember rejected matches, see Conflict
+     conflict_step_m: float = 80.0      # fixes this far apart count as independent ground
+     conflict_ratio: float = 3.0        # rejected evidence must outweigh accepted by this to take over
+@@ -219,11 +221,14 @@ class Anchors:
+     def __init__(self, cfg):
+         self.cfg, self.t, self.s, self.P, self.stat, self.age = cfg, [], None, None, 0.0, 0.0
+ 
+-    def predict(self, d, F, Q, decay):
++    def predict(self, d, F, Q, decay, dt=0.0, g=1.0):
+         if self.t:
+             S = self.s
+             S[:, 0:2] += d - np.outer(S[:, 2], J @ d) - np.outer(S[:, 3], d)
+-            S[:, 4:] *= decay
++            S[:, 4:8] *= decay
++            if S.shape[1] > 8:
++                S[:, 0:2] -= S[:, 8:10] * dt
++                S[:, 8:10] *= g
+             self.P = F @ self.P @ F.T + Q
+ 
+     def check(self, t, s, P):
+@@ -285,6 +290,10 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
+                           math.radians(cfg.yaw_sigma_deg), cfg.height_sigma_m]) ** 2
+         white = np.diag([math.radians(cfg.tilt_white_deg) ** 2] * 2 + [math.radians(cfg.yaw_white_deg) ** 2, 0.0])
+         s, P = np.concatenate([s, np.zeros(4)]), np.diag(np.concatenate([np.diag(P), b_var]))
++    vel = cfg.vel_sigma_mps > 0
++    if vel:
++        assert cfg.attitude, "the velocity states come after the attitude states"
++        s, P = np.concatenate([s, np.zeros(2)]), np.diag(np.concatenate([np.diag(P), [cfg.vel_sigma_mps ** 2] * 2]))
+     dim = len(s)
+     H = np.zeros((2, dim)); H[0, 0] = H[1, 1] = 1.0
+     R = np.eye(2) * cfg.sigma_fix_m ** 2
+@@ -310,12 +319,20 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
+             Q = np.diag([sig ** 2, sig ** 2, q_th * dt, q_k * dt])
+             if cfg.attitude:
+                 a = math.exp(-dt / cfg.attitude_tau_s)
+-                F[4:, 4:] *= a
+-                s[4:] = a * s[4:]
++                F[4:8, 4:8] *= a
++                s[4:8] = a * s[4:8]
+                 Q = np.diag(np.concatenate([np.diag(Q), (1 - a * a) * b_var]))
++            g = 1.0
++            if vel:                                       # the VIO reports velocity + error: take the error back out
++                g = math.exp(-dt / cfg.vel_tau_s)
++                s[0:2] = s[0:2] - s[8:10] * dt
++                s[8:10] = g * s[8:10]
++                F[0, 8] = F[1, 9] = -dt
++                F[8, 8] = F[9, 9] = g
++                Q = np.diag(np.concatenate([np.diag(Q), [(1 - g * g) * cfg.vel_sigma_mps ** 2] * 2]))
+             P = F @ P @ F.T + Q
+             if anchors:
+-                anchors.predict(d, F, Q, a if cfg.attitude else 1.0)
++                anchors.predict(d, F, Q, a if cfg.attitude else 1.0, dt, g)
+         prev = f
+         ok, reason = stage1(f, gate_cfg)
+         used = False
+@@ -337,7 +354,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
+             geo = 0.0
+             if cfg.attitude:
+                 sens = np.array([float(f[c]) for c in FIX_FIELDS]).reshape(2, 4)
+-                H[:, 4:] = sens
++                H[:, 4:8] = sens
+                 nu = z - H @ s
+                 geo = sens @ white @ sens.T
+                 R = R + geo
+@@ -392,7 +409,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
+             pl = max(pl, rival.reach + cfg.pl_k * sigma_fix + cfg.map_bias_bound_m)
+         if anchors and cfg.anchor_pl_k > 0:
+             pl = max(pl, anchors.reach(s) + cfg.map_bias_bound_m)
+-        out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(),
++        out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:8].tolist(),
+                         used=used, reason=reason, theta_deg=math.degrees(s[2]), scale=float(s[3]),
+-                        sigma_fix=sigma_fix, **(dict(anchor_stat=anchors.stat, anchor_age=anchors.age) if anchors else {})))
++                        sigma_fix=sigma_fix, **(dict(anchor_stat=anchors.stat, anchor_age=anchors.age) if anchors else {}),
++                        **(dict(vel_x=float(s[8]), vel_y=float(s[9]), vel_sigma=math.sqrt(float(np.linalg.eigvalsh(P[8:10, 8:10]).max()))) if vel else {})))
+     return out
+diff --git a/gnss-denied/sim/s0/vel_study.py b/gnss-denied/sim/s0/vel_study.py
+new file mode 100644
+index 0000000..a4ef070
+--- /dev/null
++++ b/gnss-denied/sim/s0/vel_study.py
+@@ -0,0 +1,88 @@
++"""Natural flights with an extra constant VIO velocity error: is the filter honest, and does it stay available? Development data only.
++
++The error is added to the logged odometry in a random direction (same direction for every setting). Exam DEV flights and the random development flights
++(results/swarm/wave1), certified maps only. Marks: results/velocity_state/PASS_MARKS.md.
++Usage: python vel_study.py [--every N] [--errors 0,0.05,0.1,0.2] 'name: {"field": value}' ...     (overrides of the champion's FilterConfig; --every 4: a quarter of the random sites)
++"""
++import argparse
++import json
++import os
++from dataclasses import replace
++from multiprocessing import Pool
++from pathlib import Path
++
++import numpy as np
++
++import evaluate_gauntlet as eg
++import nav_system as champ
++from estimator import run_filter
++from evaluate_v2 import load
++from swarm_replay import COLS, WAVE
++
++
++def flights(a):
++    """(key for the seed, rows) of one job: a dev flight or all flights of one random site, with the map bound."""
++    kind, x = a
++    if kind == "dev":
++        site, p = x
++        info = eg.map_info(site)
++        return [((int(p.name[4:]), len(site)), load(p / "frames.csv"))] if info["status"] == "certified" else [], champ.map_bound(info)
++    r = json.loads(x.read_text())
++    if not r.get("flights") or r["map_status"] != "certified":
++        return [], 0.0
++    z, out = np.load(x.with_suffix(".npz")), []
++    for f in r["flights"]:
++        c = {q: z[f"{f['k']}/{q}"].astype(float) for q in COLS}; why = z[f"{f['k']}/v2_reason"]
++        out.append(((f["k"],), [dict({q: (None if np.isnan(c[q][i]) else c[q][i]) for q in COLS}, v2_reason=str(why[i])) for i in range(len(why))]))
++    return out, max(champ.MAP_BOUND_MIN_M, r["map_bound_m"])
++
++
++def drift(rows, v, key, scale=False):
++    """v: velocity error in m/s; with scale=True a scale error (0.04 = 4 % too long or too short, one sign per flight) on top of the logged one."""
++    if v == 0:
++        return rows
++    if scale:
++        k, r0 = 1 + v * np.random.default_rng([92, *key]).choice([-1, 1]), rows[0]
++        return [dict(r, odo_x=r0["odo_x"] + k * (r["odo_x"] - r0["odo_x"]), odo_y=r0["odo_y"] + k * (r["odo_y"] - r0["odo_y"])) for r in rows]
++    a, t0 = np.random.default_rng([91, *key]).uniform(0, 2 * np.pi), rows[0]["t"]
++    return [dict(r, odo_x=r["odo_x"] + v * np.cos(a) * (r["t"] - t0), odo_y=r["odo_y"] + v * np.sin(a) * (r["t"] - t0)) for r in rows]
++
++
++def job(a):
++    task, S, V, scale = a
++    fl, bound = flights(task)
++    if not fl:
++        return None
++    n = sum(len(r) for _, r in fl); res = []
++    for over in S:
++        cfg = replace(champ.FILTER, map_bias_bound_m=bound, **over)
++        for v in V:
++            av = hz = mi = al = 0; worst = 0.0
++            for key, rows in fl:
++                o = run_filter(drift(rows, v, key, scale), (rows[0]["prior_x"], rows[0]["prior_y"]), eg.INIT_SIGMA_M, cfg, champ.GATES)
++                e = np.array([np.hypot(q["est_x"] - t["true_x"], q["est_y"] - t["true_y"]) for q, t in zip(o, rows)]); pl = np.array([q["pl"] for q in o]); h = pl < eg.ALERT_M
++                av += int(h.sum()); hz += int((h & (e > eg.ALERT_M)).sum()); mi += int((e > pl).sum()); al += any(q["reason"] == "anchor_alarm" for q in o)
++                worst = max(worst, float(e[h].max()) if h.any() else 0.0)
++            res.append((av, hz, mi, al, worst))
++    return task[0], n, len(fl), res
++
++
++def main():
++    ap = argparse.ArgumentParser(); ap.add_argument("settings", nargs="+"); ap.add_argument("--every", type=int, default=1); ap.add_argument("--errors", default="0,0.05,0.1,0.2")
++    ap.add_argument("--scale", action="store_true", help="--errors are scale errors")
++    a = ap.parse_args(); V = [float(x) for x in a.errors.split(",")]
++    names, S = zip(*[(x.split(":", 1)[0], json.loads(x.split(":", 1)[1])) for x in a.settings])
++    dev = [s for s, m in json.loads(eg.LOCK.read_text())["sites"].items() if m["split"] == "dev"]
++    T = [("dev", (s, p)) for s in dev for p in sorted((eg.GAUNTLET / s).glob("loop*"))] + [("random", p) for p in sorted(Path(WAVE).glob("r*.json"))[::a.every]]
++    with Pool(int(os.environ.get("WORKERS", 4))) as pool:
++        R = [r for r in pool.map(job, [(t, S, V, a.scale) for t in T], chunksize=1) if r]
++    for part in ("dev", "random"):
++        q = [r for r in R if r[0] == part]; n = sum(r[1] for r in q)
++        print(f"\n{part}: {sum(r[2] for r in q)} flights on certified maps. available % / hazardous / misleading / flights with an anchor alarm / worst error while healthy\n| Setting | " + " | ".join(f"{100 * v:g} % scale" if a.scale else f"{v:g} m/s" for v in V) + " |\n|---|" + "---|" * len(V))
++        for i, name in enumerate(names):
++            c = [[r[3][i * len(V) + j] for r in q] for j in range(len(V))]
++            print(f"| {name} | " + " | ".join(f"{100 * sum(x[0] for x in k) / n:.1f} / {sum(x[1] for x in k)} / {sum(x[2] for x in k)} / {sum(x[3] for x in k)} / {max(x[4] for x in k):.1f}" for k in c) + " |")
++
++
++if __name__ == "__main__":
++    main()
