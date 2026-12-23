@@ -998,7 +998,7 @@ Closed loop in PX4 (sets `lock_bias20`, `lock_bias20_off`, `lock_creep`, `lock_s
 |---|---|---|
 | 4, VIO error 0.2 m/s | 0 hazardous, 0 misleading, never over 15 m from the commanded point; hover healthy as often as without, over 90 % where there are matches | **missed**: 0 hazardous, but 1,007 misleading, and 2 of 10 flights stopped 100 m away, both at `central_valley`. The other 8: 0 misleading, at most 5.6 m away, hover and survey 100 % healthy. Without the lock all 10 were stopped at 100 m, hover healthy 15 to 39 % |
 | 5, creep in the hover | 0 hazardous, alarm at most 5 s later | met: 0 hazardous, 0 misleading, alarm 0.5 to 3 s earlier than without |
-| 6, VIO error 0.05 m/s | not worse than without | **not judged yet**: 16 of 20 flights valid; the other 4 had a hole of 37 s in their frames (`lock_s1_invalid`) and are being flown again |
+| 6, VIO error 0.05 m/s | not worse than without | met, 20 pairs with the same sites and seeds: over 15 m from the commanded point 10 flights -> 0 (worst 27.3 m -> 4.8 m), healthy in the survey 53 % -> 99 %, false alarms in 11 flights -> 0, hover 100 % healthy both ways, 0 hazardous and 0 misleading both ways. 4 flights had a hole of 37 s in their frames, were invalid by the rule set before (`lock_s1_invalid`) and were flown again |
 | 7, lock off | as before | met: the online filter is bit-identical (20,770 frames); 7 logged flights replay to 0.06 mm (the log is float32) |
 
 **Why `central_valley` failed.** Not one map match was used in the whole flight (farmland, matches not distinct), so the filter was never healthy. The lock worked: in the hover our estimate stood still. But PX4 never hears of it: it steers on VIO's
@@ -1017,7 +1017,7 @@ matches before each alarm were right (median 0.7 to 2.1 m). In the hover the fil
 | 122 random sites | 26 % | 53 % |
 | Hazardous outputs, random sites | 53 at 4 sites | 53 at the same 4 sites |
 
-The anchors remain what stops creeping wrong matches (630 hazardous outputs to 0 in PX4, above). They stay until there is something better, but S1 is **not** met with them.
+The anchors remain what stops creeping wrong matches (630 hazardous outputs to 0 in PX4, above). They stay until there is something better, but S1 is **not** met with them alone. With the ground lock all 20 flights stay within 4.8 m (mark 6 above); S1 itself is judged when the control flights (`s1_confirm_control`) are flown.
 
 **2. Without matches the protection level grows too slowly.** 51 of the 53 hazardous outputs come more than 60 s after the last match used: the error then grows by the VIO's 0.05 m/s, the protection level by about 0.01 m/s, so after some 4 minutes the filter is wrong by over 15 m and still
 "healthy". The other 2 (`r169`) come from matches that agree with each other and are all 14.6 m wrong.
