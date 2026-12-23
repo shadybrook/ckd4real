@@ -1006,7 +1006,7 @@ raw velocity and gets a position from us only while we are healthy. So it drifte
 
 ## Two weaknesses of the champion that the exam cannot see (2026-12-23)
 
-The exam has no hover. 122 flights at 122 random sites (`results/closed_loop/random_sites`, swarm wave 2, VIO error 0.05 m/s as in S1; the last 41 sites are still being flown) and the 20 S1 flights again with the present champion (`s1_confirm`) show:
+The exam has no hover. 163 flights at 163 random sites (`results/closed_loop/random_sites`, swarm wave 2, VIO error 0.05 m/s as in S1) and the 20 S1 flights again with the present champion (`s1_confirm`) show:
 
 **1. The anchors (round 11) raise false alarms after a hover, and that costs S1.** Same sites, seeds and VIO error: the former champion passed 19 of 20 S1 flights (`s1_moving`), this one leaves 15 m in 10 of 20 (`s1_confirm`; its control set is not flown yet). No match was attacked, and the
 matches before each alarm were right (median 0.7 to 2.1 m). In the hover the filter explains VIO's velocity error as scale or heading; that is wrong as soon as the vehicle moves, and the anchors take the contradiction for an attack. Replayed on identical inputs:
@@ -1014,12 +1014,29 @@ matches before each alarm were right (median 0.7 to 2.1 m). In the hover the fil
 | Healthy in the survey | This champion | Without anchors (`nav_system_v14hover`) |
 |---|---|---|
 | 20 S1 flights | 53 % | 99 % |
-| 122 random sites | 26 % | 53 % |
-| Hazardous outputs, random sites | 53 at 4 sites | 53 at the same 4 sites |
+| 163 random sites | 25 % | 53 % |
+| Hazardous outputs, random sites | 469 at 7 sites | 469 at the same 7 sites |
 
 The anchors remain what stops creeping wrong matches (630 hazardous outputs to 0 in PX4, above). They stay until there is something better, but S1 is **not** met with them alone. With the ground lock all 20 flights stay within 4.8 m (mark 6 above); S1 itself is judged when the control flights (`s1_confirm_control`) are flown.
 
-**2. Without matches the protection level grows too slowly.** 51 of the 53 hazardous outputs come more than 60 s after the last match used: the error then grows by the VIO's 0.05 m/s, the protection level by about 0.01 m/s, so after some 4 minutes the filter is wrong by over 15 m and still
-"healthy". The other 2 (`r169`) come from matches that agree with each other and are all 14.6 m wrong.
+**2. Without matches the protection level grows too slowly.** 51 of the 53 hazardous outputs at the first 122 sites come more than 60 s after the last match used: the error then grows by the VIO's 0.05 m/s, the protection level by about 0.01 m/s, so after some 4 minutes
+the filter is wrong by over 15 m and still "healthy". The other 2 (`r169`) come from matches that agree with each other and are all 14.6 m wrong. All 163 sites are flown now: hazardous at 7 (4.3 %, 95 % interval 2.1 to 8.6 %), misleading at 25 (15 %), never healthy in the hover at 52 (32 %). No flight was lost,
+but 122 went more than 15 m from the commanded point at some time.
 
-Per site, because outputs of one flight are not independent: hazardous at 4 of 122 sites (3.3 %, 95 % interval 1.3 to 8.1 %), misleading at 18 (15 %). Never healthy in the hover: 40 sites (33 %). No flight was lost, but 92 went more than 15 m from the commanded point at some time.
+## Both fixes (2026-12-23, marks in `results/vio_drift/PASS_MARKS.md`, written before any code)
+
+**Fix B, the protection level: round 12, `nav_system_r12.py`.** Since the last match used the protection level also grows by the VIO's specified velocity error, 0.05 m/s (S1's number, not tuned; not while the ground lock holds). Position, matches used and alarms stay bit-identical, the level is never lower.
+Two forms were tried: the exact effect of a constant velocity error on the estimate, carried through every prediction and update (`pl_vio_mps`), and simply 0.05 m/s times the time since the last match used (`pl_vio_age_mps`).
+
+| Mark | Limit | Today | Exact form | Simple form |
+|---|---|---|---|---|
+| B1, same estimate, level never lower | every output | | met | met |
+| B2, 140 random sites | 0 hazardous but for `r169` | 53 at 4 sites | met: 0 | met: 2, both `r169` |
+| B3, the 23 sites flown after the choice of the form | 0 hazardous | 416 at 3 sites | met: 0 | met: 0 |
+| B4, exam dev, locked rule, at most 1.0 point less | promoted | 29.48 % | 28.66 % (not scored with the locked exam) | **promoted**: 29.44 %, injected hazardous 3,057 -> 2,996 |
+| B5, 780 random development flights | at most 1.0 point less | 31.98 % | **missed**: 30.07 % | met: 31.80 % |
+| B6, S1 flights with the ground lock, replayed | at most 1 point less | survey 99.1 % | met: 98.5 % | met: 98.7 % |
+
+So the simple form is the candidate. Exam test split, scored once, for the record: availability 34.86 -> 34.62 %, 0 hazardous natural. Its price is honest: misleading outputs (error over the level, not yet over 15 m) fall at the 163 sites from 3,221 at 25 sites to 814 at 8, not to 0. After a hover with matches the
+filter has taken part of the VIO error for heading or scale, and only the exact form shows that (4 left, at 1 site). The ground lock removes most of the cause (emulated on the first 122 sites: 2,064 -> 140). B2 and B3 are replays of logged flights: a filter that is healthy less often would have sent PX4 fewer positions.
+
