@@ -1,4 +1,4 @@
-"""The online filter must equal run_filter EXACTLY (==, not close) on logged dev flights. Run: python test_online.py [--all]
+"""The online filter must equal run_filter EXACTLY (==, not close) on logged dev flights. Run: python test_online.py [--all] [--nav nav_system_r13]
 
 Default: 5 sites x 6 loops, natural and with 30 s stuck wrong matches. --all: every dev site and every kind of injection."""
 import argparse
@@ -14,9 +14,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sim" / "s0"))
 import evaluate_gauntlet as eg                                                   # noqa: E402  (read only: injection and map_info)
 from estimator import run_filter                                                 # noqa: E402
 from evaluate_v2 import load                                                     # noqa: E402
-import nav_system
-from nav_system import FILTER, GATES, navigate                                   # noqa: E402
+import importlib                                                                 # noqa: E402
+import online                                                                    # noqa: E402
 from online import OnlineFilter                                                  # noqa: E402
+
+NAV = next((b for a, b in zip(sys.argv, sys.argv[1:]) if a == "--nav"), "nav_system")
+nav_system = importlib.import_module(NAV)                                         # the champion, or a candidate by name
+FILTER, GATES, navigate = nav_system.FILTER, nav_system.GATES, nav_system.navigate
+online.FILTER, online.GATES = FILTER, GATES
 
 DEV = ["kelso_mixed", "amboy", "west_texas", "garden_city", "central_valley"]
 
@@ -41,7 +46,7 @@ def job(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--all", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--all", action="store_true"); ap.add_argument("--nav"); a = ap.parse_args()
     lock = json.loads(eg.LOCK.read_text())["sites"]
     sites = [s for s, m in lock.items() if m["split"] == "dev"] if a.all else DEV
     kinds = ["natural", *eg.INJECT] if a.all else ["natural", "stuck_30s"]

@@ -143,6 +143,8 @@ class OnlineFilter:
             pl = max(pl, rival.reach + cfg.pl_k * self.sigma_fix + cfg.map_bias_bound_m)
         if self.anchors and cfg.anchor_pl_k > 0:
             pl = max(pl, self.anchors.reach(s) + cfg.map_bias_bound_m)
+        if self.anchors and cfg.anchor_doubt > 0:
+            pl = max(pl, self.anchors.doubt(s))
         if self.drift:
             pl += sum(self.drift.reach())
         return dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(), used=used, reason=reason,

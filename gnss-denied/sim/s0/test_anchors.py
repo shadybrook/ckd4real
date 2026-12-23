@@ -5,7 +5,7 @@ from dataclasses import replace
 import numpy as np
 
 import nav_system
-from estimator import Anchors, bounded_chi2
+from estimator import Anchors, Drift, bounded_chi2
 from test_drift import G, flight, go, holes, pushed, wrong
 
 V = 0.05
@@ -51,6 +51,19 @@ def main():
         top = max(top, max(float(np.abs(y - x - m @ [math.cos(a), math.sin(a)]).max()) for x, y, m in zip(d0, d1, m0)))
     big = max(float(np.linalg.norm(m, 2, axis=(1, 2)).max()) for m in m0)
     check(top < 0.05 * big + 0.02, f"M v is what a real VIO error of {V} m/s does between filter and copy, {len(m0)} frames x 8 directions: at most {top:.3f} m off, M up to {big:.2f} m (today's allowance: at most {V * CFG.anchor_max_s:.1f} m)")
+    # the wander's covariance against many flights with a random walk of heading and scale of just that size
+    F, own = holes(flight(seed=5)[:260], [(60, 80)]), (0.11, 0.001); cfg = replace(fixed, anchor_wander=(0.25, 0.0025), chi2_gate=1e9, pl_k=0.0); W, was = [], Drift.apart
+    Drift.apart = lambda self, q: (lambda r: (W.append(r[1]), r)[1])(was(self, q))
+    d0, _ = seen(F, cfg); Drift.apart = was
+    walk, rng, got = [math.radians(math.sqrt(0.25 ** 2 - own[0] ** 2)), math.sqrt(0.0025 ** 2 - own[1] ** 2)], np.random.default_rng(3), []
+    od = np.array([[f["odo_x"], f["odo_y"]] for f in F]); dt = np.diff([f["t"] for f in F]); step = np.diff(od, axis=0)
+    for _ in range(150):
+        e = np.concatenate([[[0, 0]], np.cumsum(rng.normal(0, 1, (len(dt), 2)) * np.sqrt(dt)[:, None] * walk, axis=0)])[:-1]             # as in F, which uses the state before the step
+        q = od.copy(); q[1:] += np.cumsum(np.stack([-step[:, 1] * e[:, 0] + step[:, 0] * e[:, 1], step[:, 0] * e[:, 0] + step[:, 1] * e[:, 1]], 1), axis=0)
+        d1, _ = seen([dict(f, odo_x=a, odo_y=b) for f, (a, b) in zip(F, q)], cfg); got.append(np.concatenate([y - x for x, y in zip(d0, d1)]))
+    want, have = np.trace(np.array(W), axis1=1, axis2=2), (np.array(got) ** 2).mean(0).sum(1); big = want > 0.25 * want.max()
+    ratio = have[big].mean() / want[big].mean()
+    check(0.8 < ratio < 1.25, f"wander: variance between filter and copy in 150 flights / carried along = {ratio:.2f} (up to {math.sqrt(want.max()):.1f} m)")
     for name, F in (("natural", flight(seed=7)), ("wrong match for 30 s", wrong(flight(seed=8), 160, 60, (40.0, 25.0)))):
         a, b = go(F, CFG), go(F, replace(CFG, anchor_exact="", pl_vio_mps=0.0))
         check(a == b, f"{name}: off is off")

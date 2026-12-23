@@ -41,3 +41,20 @@ C2 to C5 choose the form. C6 decides the promotion, as always; the exam has no V
 **Variant 4, *two steps*.** Only if variant 3 misses C5 or C6. Between today's gate 6.0 and the new one no alarm, but the protection level reaches from that copy (distance to it + pl_k of its sigmas, `Anchors.reach`): a doubt makes the output unhealthy for as long as it lasts and does not throw the position away.
 
 Marks C1 to C8 stay as they are.
+
+**Gate of variant 3: 17**, fixed 2026-12-23, 20:55 UTC, before any attack was run. 40 surveys, 30.9 h, exact allowance and S1's wander in the test: median 1.52 (a right model: 1.39), 29 separate crossings of 8 (0.94 per hour), 3 of 10, 1 of 14, worst 15.6.
+From the best counted point: 8 + 2 ln(0.94 / 0.01) = 17.1. Without the wander in the test: 11 crossings of 6 per hour, 1 per hour even at 12.
+
+## Entry 3, 2026-12-23, 21:25 UTC: results of variants 3 and 4; variants 5 and 6, the last two
+
+| Variant | C2: alarms / available (at least 99.2 %) | C3: survey | C4: survey (without anchors 53.9 %) | C5, `s1_confirm`: creeps, hazardous (round 12: 0) | C6 preview, injected (round 12: 2,996) |
+|---|---|---|---|---|---|
+| 3, spec + gate | 0 / 99.7 % | 98.6 % | 53.9 % | 602, missed | 7,047, missed |
+| 4, two steps | 0 / 97.8 %, missed | 98.6 % | not run | 34, missed | 3,430, missed |
+
+**Why.** The exam flies at 10 m/s. There a match that creeps at 0.3 m/s looks like a heading error of 1.7 deg or a scale error of 3 %, about two sigma of S1's VIO (1.5 deg, 1.5 %). A test that allows for S1's wander must see it later. The exam's own VIO hardly wanders (heading 0.37 deg within a flight), so there the allowance is pure loss. C2 and C6 pull against each other, and I do not expect any setting to meet both.
+
+**Variant 5.** Doubt by the exact allowance *without* the wander, gate 6.0 (today's strictness, right about the velocity error); alarm as in variant 3 (with the wander, 17). Expected: C3, C4 as without anchors, C6 near round 12, C2 missed at about 94 %.
+**Variant 6.** Variant 5 with copies kept up to 120 s instead of 60 s, because the longest creep of the exam takes 120 s.
+
+These are the last variants. If none meets C1 to C6, the best goes to the owner with its price, unpromoted.

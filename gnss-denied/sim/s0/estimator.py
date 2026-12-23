@@ -81,6 +81,8 @@ class FilterConfig:
     anchor_vio_mps: float = 0.0        # constant VIO velocity error the test allows for; it adds up over a copy's age, the covariance does not know
     anchor_exact: str = ""             # "spread" or "bounded": instead of anchor_vio_mps x age, allow for what that error really does to filter and copy (Drift), see Anchors.check
     anchor_wander: tuple = ()          # (heading, deg, and scale, per square root of a second) VIO's wander the test allows for, where it is more than the filter's own; needs anchor_exact
+    anchor_doubt: float = 0.0          # > 0: from this chi-square up to anchor_gate no alarm, but the protection level reaches from the copies in doubt, see Anchors.doubt
+    anchor_doubt_wander: bool = True   # False: the doubt does not allow for anchor_wander (stricter), only the alarm does
     anchor_pl_k: float = 0.0           # > 0: the protection level reaches from every copy, see Anchors.reach
     anchor_patches: int = 3            # after an alarm the disowned story needs conflict_ratio times this many patches to come back
     pl_vio_mps: float = 0.0            # > 0: a constant VIO velocity error of this size is carried through the filter into the protection level, see Drift
@@ -310,6 +312,7 @@ class Anchors:
 
     def __init__(self, cfg):
         self.cfg, self.t, self.s, self.P, self.stat, self.age = cfg, [], None, None, 0.0, 0.0
+        self.unsure = []                                                        # times of the copies in doubt
 
     def predict(self, d, F, Q, decay):
         if self.t:
@@ -323,7 +326,7 @@ class Anchors:
 
         A constant VIO velocity error v moves filter and copy apart by M v, M = B(filter) - B(copy) from Drift, heading and scale errors it caused included.
         anchor_exact "spread": M M' in the covariance, v being as likely as a normal error of that size; "bounded": the smallest chi-square over all |v| <= anchor_vio_mps."""
-        self.stat = 0.0
+        self.stat, self.unsure = 0.0, []
         if not self.t:
             return None
         keep = [i for i, q in enumerate(self.t) if t - q <= self.cfg.anchor_max_s]
@@ -332,18 +335,22 @@ class Anchors:
             return None
         D = s[0:2] - self.s[:, 0:2]
         C = self.P[:, 0:2, 0:2] - P[0:2, 0:2]
-        exact = self.cfg.anchor_exact
+        exact, strict = self.cfg.anchor_exact, None
+        chi2 = lambda C: (C[:, 1, 1] * D[:, 0] ** 2 - 2 * C[:, 0, 1] * D[:, 0] * D[:, 1] + C[:, 0, 0] * D[:, 1] ** 2) / (C[:, 0, 0] * C[:, 1, 1] - C[:, 0, 1] ** 2)
         extra = self.cfg.anchor_floor_m ** 2 + (0.0 if exact else self.cfg.anchor_vio_mps * (t - np.array(self.t))) ** 2 * np.ones(len(self.t))
         C = 0.5 * (C + C.transpose(0, 2, 1)) + np.eye(2) * extra[:, None, None]
         if exact:
             M, W = map(np.array, zip(*[drift.apart(q) for q in self.t]))
-            C = C + 0.5 * (W + W.transpose(0, 2, 1))
             if exact == "spread":
                 C = C + M @ M.transpose(0, 2, 1)
-        a, b, c = C[:, 0, 0], C[:, 0, 1], C[:, 1, 1]
-        q = (c * D[:, 0] ** 2 - 2 * b * D[:, 0] * D[:, 1] + a * D[:, 1] ** 2) / (a * c - b * b)
+            if not self.cfg.anchor_doubt_wander:
+                strict = chi2(C)
+            C = C + 0.5 * (W + W.transpose(0, 2, 1))
+        q = chi2(C)
         if exact == "bounded" and q.max() > self.cfg.anchor_gate:
             q = np.array([bounded_chi2(D[k], M[k], C[k]) for k in range(len(q))])
+        if self.cfg.anchor_doubt > 0:
+            self.unsure = [self.t[k] for k in np.flatnonzero((q if strict is None else strict) > self.cfg.anchor_doubt)]
         i = int(np.argmax(q)); self.stat, self.age = float(q[i]), t - self.t[i]
         return i if q[i] > self.cfg.anchor_gate else None
 
@@ -361,6 +368,14 @@ class Anchors:
             return 0.0
         D = np.hypot(*(s[0:2] - self.s[:, 0:2]).T)
         return float((D + self.cfg.anchor_pl_k * np.sqrt(np.linalg.eigvalsh(self.P[:, 0:2, 0:2])[:, -1])).max())
+
+    def doubt(self, s):
+        """Too far from a copy to be sure, not far enough for an alarm: the truth may be at the copy, so the level reaches there and pl_k of the copy's sigmas further."""
+        k = [self.t.index(q) for q in self.unsure if q in self.t]
+        if not k:
+            return 0.0
+        D = np.hypot(*(s[0:2] - self.s[k, 0:2]).T)
+        return float((D + self.cfg.pl_k * np.sqrt(np.linalg.eigvalsh(self.P[k][:, 0:2, 0:2])[:, -1])).max()) + self.cfg.map_bias_bound_m
 
     def back_to(self, i):
         """State of copy i, at least wide enough to be unhealthy."""
@@ -506,6 +521,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
             pl = max(pl, rival.reach + cfg.pl_k * sigma_fix + cfg.map_bias_bound_m)
         if anchors and cfg.anchor_pl_k > 0:
             pl = max(pl, anchors.reach(s) + cfg.map_bias_bound_m)
+        if anchors and cfg.anchor_doubt > 0:
+            pl = max(pl, anchors.doubt(s))
         if drift:
             pl += sum(drift.reach())
         out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(),

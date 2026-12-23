@@ -1,7 +1,7 @@
 """Marks C2 to C5 of results/anchors/PASS_MARKS.md and a preview of C6 (the decision is the locked scorer's). Nothing is flown: logged or synthetic inputs go through the filter again.
 
 Usage: python anchor_study.py surveys|dev [--workers 4]
-       python anchor_study.py flights SET [--only NAMES.txt] [--attack] [--workers 4]        --attack: the exam's injected wrong matches on top of the flights' own VIO error
+       python anchor_study.py flights SET [--only NAMES.txt] [--attack] [--forms "round 12,spec + gate"] [--workers 4]        --attack: the exam's injected wrong matches on top of the flights' own VIO error
 """
 import argparse
 import sys
@@ -19,7 +19,12 @@ from estimator import run_filter
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE, GATES = nav_system_r12.FILTER, nav_system_r12.GATES
-FORMS = {"round 12": {}, "no anchors": dict(anchor_gate=0.0), "spread": dict(anchor_exact="spread"), "bounded": dict(anchor_exact="bounded")}
+S1_WANDER = (1.5 * (0.5 * 2 / 120) ** 0.5, 0.015 * (0.5 * 2 / 120) ** 0.5)         # chain.Vio: 1.5 deg and 1.5 %, half of the variance wandering with 120 s
+FORMS = {"round 12": {}, "no anchors": dict(anchor_gate=0.0), "spread": dict(anchor_exact="spread"), "bounded": dict(anchor_exact="bounded"),
+         "spec + gate": dict(anchor_exact="spread", anchor_wander=S1_WANDER, anchor_gate=17.0),
+         "two steps": dict(anchor_exact="spread", anchor_wander=S1_WANDER, anchor_gate=17.0, anchor_doubt=6.0)}
+FORMS["strict doubt"] = dict(FORMS["two steps"], anchor_doubt_wander=False)
+FORMS["strict doubt, 120 s"] = dict(FORMS["strict doubt"], anchor_max_s=120.0)
 
 
 def survey(a):
@@ -73,7 +78,9 @@ def dev(a):
     site, path = a
     rows, info, rng = eg.load(Path(path) / "frames.csv"), eg.map_info(site), np.random.default_rng([eg.INJ_SEED, int(path[-3:]), len(site)])
     kinds, out = {"natural": rows, **{k: eg.inject(rows, n, rng) for k, n in eg.INJECT.items()}}, {}
-    for name in ("round 12", "spread", "bounded"):
+    for name in FORMS:
+        if name == "no anchors":
+            continue
         cfg = replace(BASE, map_bias_bound_m=nav_system_r12.map_bound(info), **FORMS[name])
         for k, rw in kinds.items():
             fr = eg.hide_truth(rw)
@@ -86,7 +93,10 @@ def dev(a):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("surveys", "flights", "dev")); ap.add_argument("set", nargs="?")
-    ap.add_argument("--only"); ap.add_argument("--attack", action="store_true"); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
+    ap.add_argument("--only"); ap.add_argument("--attack", action="store_true"); ap.add_argument("--forms", help="only these, comma separated")
+    ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
+    for n in [n for n in FORMS if a.forms and n not in a.forms.split(",")]:
+        del FORMS[n]                                                            # before the workers start
     with Pool(a.workers) as pool:
         if a.what == "surveys":
             R = pool.map(survey, [(s, n) for n in FORMS for s in range(10)], chunksize=1)
@@ -105,14 +115,14 @@ def main():
                     print("    hazardous at", [(p, o[n, "natural"][2]) for p, o in R if o[n, "natural"][2]])
             if a.attack:
                 print("\nInjected, hazardous outputs (flights):\n| Anchors | " + " | ".join(eg.INJECT) + " |\n|" + "---|" * (len(eg.INJECT) + 1))
-                for n in ("round 12", "spread", "bounded"):
+                for n in [q for q in FORMS if q != "no anchors"]:
                     print(f"| {n} | " + " | ".join(f"{sum(o[n, k][2] for _, o in R)} ({sum(o[n, k][2] > 0 for _, o in R)})" for k in eg.INJECT) + " |")
         else:
             import json
             lock = json.loads(eg.LOCK.read_text())["sites"]; ter = {s: m["terrain"] for s, m in lock.items() if m["split"] == "dev"}
             R = pool.map(dev, [(s, str(p)) for s in ter for p in sorted((eg.GAUNTLET / s).glob("loop*")) if (p / "metrics.json").exists()], chunksize=1)
             print("| Anchors | Available, dev | Natural hazardous / misleading | " + " | ".join(eg.INJECT) + " | Sum |\n|" + "---|" * (len(eg.INJECT) + 4))
-            for n in ("round 12", "spread", "bounded"):
+            for n in [q for q in FORMS if q != "no anchors"]:
                 S = {}; [S.setdefault(s, []).append(o[n, "natural"]) for s, o in R]
                 av = np.mean([np.mean([sum(x[0] for x in S[s]) / sum(x[1] for x in S[s]) for s in S if ter[s] == c]) for c in {ter[s] for s in S}])
                 j = Counter({k: sum(o[n, k][2] for _, o in R) for k in eg.INJECT}); nat = np.array([o[n, "natural"] for _, o in R])
