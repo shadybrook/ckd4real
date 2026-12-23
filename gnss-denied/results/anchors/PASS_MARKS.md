@@ -58,3 +58,28 @@ From the best counted point: 8 + 2 ln(0.94 / 0.01) = 17.1. Without the wander in
 **Variant 6.** Variant 5 with copies kept up to 120 s instead of 60 s, because the longest creep of the exam takes 120 s.
 
 These are the last variants. If none meets C1 to C6, the best goes to the owner with its price, unpromoted.
+
+## Entry 4, 2026-12-23, 22:20 UTC: result of variants 5 and 6; none is adopted; the ground lock at the sites with alarms
+
+| Variant | C2: alarms / available | C3: survey | C4, 140 sites: survey | C5: creeps, `s1_confirm` / 140 sites | C6 preview, injected | Verdict |
+|---|---|---|---|---|---|---|
+| round 12 | 27 / 88.7 % | 52.8 % | 26.0 % | 0 / 1,194 | 2,996 | champion |
+| 3, spec + gate | 0 / 99.7 % | 98.6 % | 53.9 % | 602 / 7,149 | 7,047 | missed C5, C6 |
+| 4, two steps | 0 / 97.8 % | 98.6 % | 53.8 % | 34 / 2,731 | 3,430 | missed C2, C5, C6 |
+| 5, strict doubt | 0 / 93.9 % | 98.6 % | 53.7 % | 31 / 2,503 | 3,109 | missed C2, C5, C6 |
+| 6, the same, copies to 120 s | 0 / 85.8 % | 98.6 % | not run | 31 / not run | 3,043 | missed C2, C5, C6 |
+
+Variants 1 and 2 missed C2 (50 and 48 alarms). C1 is met: off is bit-identical, and online = batch for variants 4 and 5 also under creeps (20,770 frames each). Six variants tried, **none is adopted, round 12 stays**. The 23 kept sites and the test split were not looked at; C7 and C8 were not flown, because there is no candidate.
+Part of the price is that the output is healthy more often (54.6 instead of 40.6 % of all frames at the 140 sites), but the marks are the marks.
+
+**What the flights already flown show.** With the ground lock (default since today) round 12 raised no alarm in the 40 natural flights of `drift_s1`, `drift_fresh`, `drift_bias20` (9.1 h with hover); without it 12 in 4.3 h (`s1_confirm`). The lock takes away the velocity error that the anchors mistake for an attack, and it costs no detection. Those are 5 dev sites.
+
+**Flown now:** 24 sites (`sites_d.txt`), drawn with seed 20261223 from the 57 of 140 where round 12 raises a false alarm without the lock. Same start, wind and noise as in `random_sites`, but with the lock (`random_sites_lock`). Imagery is fetched again. Not valid: frame gap over 2.5 s or simulator error (flown again).
+
+| # | Mark | Limit |
+|---|---|---|
+| D1 | False alarms | in at most 1 of 24 flights (without the lock: 24 of 24) |
+| D2 | Healthy in the survey | at most 3 points less than the same flights replayed without anchors |
+| D3 | Hazardous outputs | 0 |
+
+If D1 to D3 hold, the false alarms after a hover are solved by the lock and the anchors stay as strict as they are. What remains then is the wander on long, fast legs: replayed without a velocity error, round 12 raises 1 alarm in 10 h at 4 m/s, but 14 in 4 h at 10 m/s (available 99.0 and 90.4 %).

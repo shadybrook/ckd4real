@@ -1,7 +1,7 @@
 """Marks C2 to C5 of results/anchors/PASS_MARKS.md and a preview of C6 (the decision is the locked scorer's). Nothing is flown: logged or synthetic inputs go through the filter again.
 
 Usage: python anchor_study.py surveys|dev [--workers 4]
-       python anchor_study.py flights SET [--only NAMES.txt] [--attack] [--forms "round 12,spec + gate"] [--workers 4]        --attack: the exam's injected wrong matches on top of the flights' own VIO error
+       python anchor_study.py flights SET [--only NAMES.txt] [--attack] [--forms "round 12;two steps"] [--workers 4]        --attack: the exam's injected wrong matches on top of the flights' own VIO error
 """
 import argparse
 import sys
@@ -93,9 +93,9 @@ def dev(a):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("surveys", "flights", "dev")); ap.add_argument("set", nargs="?")
-    ap.add_argument("--only"); ap.add_argument("--attack", action="store_true"); ap.add_argument("--forms", help="only these, comma separated")
+    ap.add_argument("--only"); ap.add_argument("--attack", action="store_true"); ap.add_argument("--forms", help="only these, semicolon separated")
     ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
-    for n in [n for n in FORMS if a.forms and n not in a.forms.split(",")]:
+    for n in [n for n in FORMS if a.forms and n not in a.forms.split(";")]:
         del FORMS[n]                                                            # before the workers start
     with Pool(a.workers) as pool:
         if a.what == "surveys":

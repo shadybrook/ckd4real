@@ -4,7 +4,7 @@ Per site: fetch the imagery, certify the map, then S1's flight (250 m approach, 
 --errors, with the same wind, noise and start. Default: a VIO velocity error of 0.05 m/s, S1's spec, one flight per site, because sites are the independent samples, not outputs. The logs hold
 the truth and all filter inputs, so other filters and other VIO errors can be tried on them later (replay.py). Imagery is deleted afterwards.
 Sites: those of set "wave" whose map was certified in wave 1, in one random order, so any finished part is a fair sample. Sealed sites are refused.
-Usage: python swarm_loop.py --shard 0 --of 4 [--limit 20] [--workers 4] [--minutes 100]      (finished flights are skipped; run again to go on)
+Usage: python swarm_loop.py --shard 0 --of 4 [--limit 20] [--workers 4] [--minutes 100] [--lock] [--only NAMES.txt]      (finished flights are skipped; run again to go on)
 """
 import argparse
 import json
@@ -50,7 +50,7 @@ def order():
 def one(name, seed, v, kw, slot, slots):
     try:
         cv2.setNumThreads(1)
-        r = flight.Flight(site=name, seed=seed, vio_bias=v, confirm=True, instance=slot, **{"lock": False, **kw}).fly()       # random_sites was flown without the lock
+        r = flight.Flight(site=name, seed=seed, vio_bias=v, confirm=True, instance=slot, **kw).fly()
         flight.summarise(*r); flight.save(OUT / f"{name}_vio{round(100 * v):02d}", *r)
     finally:
         slots.put(slot)
@@ -61,10 +61,15 @@ def main():
     ap.add_argument("--shard", type=int, required=True); ap.add_argument("--of", type=int, required=True); ap.add_argument("--limit", type=int, default=1000)
     ap.add_argument("--errors", type=float, nargs="+", default=[0.05]); ap.add_argument("--short", action="store_true", help="smoke test: 20 s hover, no survey, not kept with the results")
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--minutes", type=float, default=1e9); ap.add_argument("--first-slot", type=int, default=0)
-    a = ap.parse_args(); kw = {}
+    ap.add_argument("--lock", action="store_true", help="with the ground lock, kept in random_sites_lock; random_sites was flown without")
+    ap.add_argument("--only", help="file with site names")
+    a = ap.parse_args(); kw = dict(lock=a.lock)
+    global OUT
+    if a.lock:
+        OUT = OUT.with_name("random_sites_lock")
+    only = Path(a.only).read_text().split() if a.only else None
     if a.short:
-        global OUT
-        OUT, kw = WORK.parent / "smoke", dict(hold_s=20.0, survey=False)
+        OUT, kw = WORK.parent / "smoke", dict(kw, hold_s=20.0, survey=False)
     OUT.mkdir(parents=True, exist_ok=True)
     slots, t0, live = mp.Queue(), time.time(), {}
     for i in range(a.workers):
@@ -75,7 +80,7 @@ def main():
             if not any(p.is_alive() for p in ps):
                 shutil.rmtree(WORK / n, ignore_errors=True); del live[n]
                 print(f"{n} done, {(time.time() - t0) / 60:.0f} min", flush=True)
-    for s in order()[a.shard::a.of][:a.limit]:
+    for s in [s for s in order() if only is None or s["name"] in only][a.shard::a.of][:a.limit]:
         name = s["name"]; todo = [v for v in a.errors if not (OUT / f"{name}_vio{round(100 * v):02d}.json").exists()]
         if not todo:
             continue
