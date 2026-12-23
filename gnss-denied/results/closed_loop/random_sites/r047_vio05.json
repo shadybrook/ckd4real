@@ -1,0 +1,44 @@
+{
+ "site": "r047",
+ "seed": 1047,
+ "start": "approach",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.05,
+ "hold_s": 300.0,
+ "survey": true,
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": true,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 3.357200491768518,
+ "gps_error_m": 0.7723092091939978,
+ "alt_amsl": 1293.31494140625,
+ "centre": [
+  427.965853509746,
+  517.7987405875604
+ ],
+ "outcome": "error: RuntimeError: PX4 stopped: to enable network)\nINFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)\nINFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)\nINFO  [px4] Startup script returned successfully\nINFO  [mavlink] partner IP: 127.0.0.1\nWARN  [commander] Arming denied: Resolve system health failures first\t\nINFO  [tone_alarm] notify negative\n",
+ "wall_s": 115.37635803222656,
+ "sim_s": 292.664,
+ "fixes_sent": 0,
+ "fix_late_s_p99": null,
+ "events": [
+  [
+   8.3,
+   "mode 4"
+  ],
+  [
+   292.7,
+   "mode 6"
+  ],
+  [
+   292.7,
+   "mode 4"
+  ],
+  [
+   292.7,
+   "mode 6"
+  ]
+ ]
+}

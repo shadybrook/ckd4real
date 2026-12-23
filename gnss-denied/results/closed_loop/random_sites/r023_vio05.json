@@ -1,0 +1,96 @@
+{
+ "site": "r023",
+ "seed": 1023,
+ "start": "approach",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.05,
+ "hold_s": 300.0,
+ "survey": true,
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": {
+  "seconds": 803.3599999999997,
+  "max_dist": 963.9199180952086,
+  "end_dist": 960.7228750578032,
+  "over_15m_s": 702.6824915212173,
+  "frames": 490,
+  "healthy": 0.02857142857142857,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 21.04997896092625,
+  "pl_max": 202.60090312236196,
+  "err_median": 4.879461254137065,
+  "err_max": 40.95033813811239,
+  "err_healthy_max": 3.1907670855936616,
+  "px4_err_max": 993.9668010234672,
+  "fixes_seen": 0.47551020408163264,
+  "fixes_used": 0.12040816326530612
+ },
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 4.340681568067864,
+ "gps_error_m": 2.8139973161973044,
+ "alt_amsl": 1863.1624755859375,
+ "centre": [
+  433.8059790066668,
+  552.477253530832
+ ],
+ "outcome": "stopped: over 100 m from the commanded point",
+ "wall_s": 2448.707000732422,
+ "sim_s": 6109.812,
+ "fixes_sent": 14,
+ "fix_late_s_p99": 0.007999999999810825,
+ "events": [
+  [
+   2.7,
+   "mode 4"
+  ],
+  [
+   503.6,
+   "mode 6"
+  ],
+  [
+   503.6,
+   "phase climb"
+  ],
+  [
+   1966.9,
+   "phase settle"
+  ],
+  [
+   5226.9,
+   "phase approach"
+  ],
+  [
+   5296.4,
+   "phase wait"
+  ],
+  [
+   5306.4,
+   "phase confirm"
+  ],
+  [
+   5575.7,
+   "mode 4"
+  ],
+  [
+   6109.4,
+   "mode 6"
+  ],
+  [
+   6109.7,
+   "mode 4"
+  ]
+ ],
+ "init_xy": [
+  623.5818717308838,
+  385.17338830861024
+ ],
+ "init_sigma_m": 3.0,
+ "map_info": {
+  "map_bias_bound_m": 6.214706236577738,
+  "status": "certified"
+ },
+ "render_s": 1.0694530709997707,
+ "navigate_s": 0.09789206249934068
+}
