@@ -69,6 +69,8 @@ class FilterConfig:
     conflict: bool = False             # remember rejected matches, see Conflict
     conflict_step_m: float = 80.0      # fixes this far apart count as independent ground
     conflict_ratio: float = 3.0        # rejected evidence must outweigh accepted by this to take over
+    remember: bool = False             # unconfirmed matches count as evidence too, see Conflict.remember
+    lost_ratio: float = 0.0            # > 0: conflict_ratio while not healthy. Waiting is safe then; a confident filter must recover fast
     skeptic: float = 0.0               # extra independent patches needed per barren patch flown, see Skeptic
     skeptic_window_s: float = 120.0
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
@@ -164,7 +166,18 @@ class Conflict:
         if self._far(m, self.last_t):
             self.n_t, self.last_t = min(self.n_t + 1, 10), m
 
-    def reject(self, m, distance):
+    def remember(self, m):
+        """An unconfirmed match (cfg.remember): too little independent ground to act on, but it happened. A hovering vehicle sees the
+        same patch for minutes; forgetting that let a wrong match arriving later face no opposition (closed loop, 10 of 10 captured)."""
+        self.trusted = [h for h in self.trusted if m[0] - h[0] <= self.cfg.confirm_window_s] + [m]
+        if self._far(m, self.last_t):
+            self.n_t, self.last_t = min(self.n_t + 1, 10), m
+
+    def contradicts(self, m):
+        """Recent evidence exists and this match agrees with none of it."""
+        return any(m[0] - h[0] <= self.cfg.confirm_window_s for h in self.trusted) and not self.agrees(m, self.trusted)
+
+    def reject(self, m, distance, lost=False):
         """Returns True when the suspect story has earned a takeover."""
         if self.agrees(m, self.trusted):
             return False                                  # an outlier of the accepted story, not a rival
@@ -174,7 +187,8 @@ class Conflict:
         self.reach = distance
         if self._far(m, self.last_s):
             self.n_s, self.last_s = self.n_s + 1, m
-        return self.n_s >= self.cfg.conflict_ratio * max(self.n_t, 1)
+        ratio = self.cfg.lost_ratio if lost and self.cfg.lost_ratio > 0 else self.cfg.conflict_ratio
+        return self.n_s >= ratio * max(self.n_t, 1)
 
     def take_over(self):
         self.trusted, self.suspects = self.suspects, []
@@ -259,9 +273,9 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
             acquiring = sigma_now > cfg.acquire_sigma_m
             unhealthy = cfg.pl_k * sigma_now + cfg.map_bias_bound_m >= cfg.healthy_pl_m
             match = (t, z[0], z[1], f["odo_x"], f["odo_y"])
-            if d2 >= cfg.chi2_gate or (rival and rival.suspicious(match)):
+            if d2 >= cfg.chi2_gate or (rival and (rival.suspicious(match) or (cfg.remember and unhealthy and rival.contradicts(match)))):
                 reason = "innovation_gate" if d2 >= cfg.chi2_gate else "suspect"
-                if rival and rival.reject(match, float(np.hypot(*nu))):
+                if rival and rival.reject(match, float(np.hypot(*nu)), unhealthy):
                     rival.take_over()                     # start again from the rival story, unhealthy until confirmed
                     s[0:2] = s[0:2] + nu
                     P[0:2, :] = 0.0; P[:, 0:2] = 0.0
@@ -270,6 +284,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 reason = "acquiring_no_support"
             elif unhealthy and not confirm_ok:
                 reason = "unconfirmed"
+                if rival and cfg.remember:
+                    rival.remember(match)
             else:
                 if cfg.adapt_window > 0:
                     # Covariance matching: E[nu nu^T] = H P H^T + R, so R ~ mean(nu nu^T - H P H^T).

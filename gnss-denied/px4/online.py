@@ -82,9 +82,9 @@ class OnlineFilter:
             acquiring = sigma_now > cfg.acquire_sigma_m
             unhealthy = cfg.pl_k * sigma_now + cfg.map_bias_bound_m >= cfg.healthy_pl_m
             match = (t, z[0], z[1], f["odo_x"], f["odo_y"])
-            if d2 >= cfg.chi2_gate or rival.suspicious(match):
+            if d2 >= cfg.chi2_gate or rival.suspicious(match) or (cfg.remember and unhealthy and rival.contradicts(match)):
                 reason = "innovation_gate" if d2 >= cfg.chi2_gate else "suspect"
-                if rival.reject(match, float(np.hypot(*nu))):
+                if rival.reject(match, float(np.hypot(*nu)), unhealthy):
                     rival.take_over()
                     s[0:2] = s[0:2] + nu
                     P[0:2, :] = 0.0; P[:, 0:2] = 0.0
@@ -93,6 +93,8 @@ class OnlineFilter:
                 reason = "acquiring_no_support"
             elif unhealthy and not confirm_ok:
                 reason = "unconfirmed"
+                if cfg.remember:
+                    rival.remember(match)
             else:
                 if cfg.adapt_window > 0:
                     self.innov.append((np.outer(nu, nu), HPH + geo))

@@ -1,7 +1,7 @@
 """Replay filter settings on the random-site flights (results/swarm/<wave>/*.npz), no imagery needed. Development only.
 
 Variants change the map term of the protection level: bound = max(floor, factor x certified bound).
-Usage: python swarm_replay.py floor/factor ...     e.g. 0/1 4/1 6/1 0/2     (0/1 = the champion)
+Usage: python swarm_replay.py floor/factor[/overrides] ...     e.g. 0/1 4/1 '0/1/{"remember": true}'     (0/1 = the champion)
 """
 import json
 import sys
@@ -26,12 +26,12 @@ def job(a):
     if not r.get("flights"):
         return None
     z = np.load(path.replace(".json", ".npz"))
-    for floor, factor in variants:
+    for floor, factor, over in variants:
         av = n = hmi = mi = 0; inj = dict.fromkeys(eg.INJECT, 0)
         for f in r["flights"]:
             c = {q: z[f"{f['k']}/{q}"].astype(float) for q in COLS}; why = z[f"{f['k']}/v2_reason"]
             rows = [dict({q: (None if np.isnan(c[q][i]) else c[q][i]) for q in COLS}, v2_reason=str(why[i])) for i in range(len(why))]
-            cfg = replace(champ.FILTER, map_bias_bound_m=max(floor, factor * r["map_bound_m"]))
+            cfg = replace(champ.FILTER, map_bias_bound_m=max(floor, factor * r["map_bound_m"]), **over)
 
             def score(rw):
                 fr = rw if r["map_status"] == "certified" else [dict(q, v2_reason="map_uncertified") for q in rw]
@@ -47,13 +47,13 @@ def job(a):
 
 
 def main():
-    V = [tuple(float(x) for x in a.split("/")) for a in sys.argv[1:]]
+    V = [(float(q[0]), float(q[1]), json.loads(q[2]) if len(q) > 2 else {}) for q in (a.split("/", 2) for a in sys.argv[1:])]
     with Pool(4) as pool:
         R = [x for x in pool.map(job, [(str(p), V) for p in sorted(WAVE.glob("r*.json"))], chunksize=4) if x]
     print(f"{len(R)} random sites\n| Map bound | Availability | Hazardous | Misleading (sites) | Injected single / 10 / 30 / 60 s |\n|---|---|---|---|---|")
-    for i, (fl, fa) in enumerate(V):
+    for i, (fl, fa, ov) in enumerate(V):
         o = [x[1][i] for x in R]
-        print(f"| max({fl:g} m, {fa:g} x certified) | {100 * np.mean([q[0] for q in o]):.1f}% | {sum(q[1] for q in o)} | {sum(q[2] for q in o)} ({sum(q[2] > 0 for q in o)}) | "
+        print(f"| max({fl:g} m, {fa:g} x certified){' ' + json.dumps(ov) if ov else ''} | {100 * np.mean([q[0] for q in o]):.1f}% | {sum(q[1] for q in o)} | {sum(q[2] for q in o)} ({sum(q[2] > 0 for q in o)}) | "
               + " / ".join(str(sum(q[3][k] for q in o)) for k in eg.INJECT) + " |")
 
 

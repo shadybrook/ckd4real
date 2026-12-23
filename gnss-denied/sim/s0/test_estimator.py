@@ -182,6 +182,20 @@ def main():
           f"a right match there is still accepted, later: after {first(g, doubt) / RATE - 60:.0f} s instead of {first(g, conf) / RATE - 60:.0f} s")
     g = flight(fix_sigma=0.8)
     check(first(g, conf) == first(g, doubt), "where everything matches, doubt changes nothing")
+    mem = replace(nr.FILTER, remember=True, map_bias_bound_m=2.0)
+    forget = replace(mem, remember=False)
+
+    def hover_then(burst):
+        """A 60 s hover with correct matches, then motion with a wrong match 30 m away for `burst` frames (closed loop, attack_lost)."""
+        g = flight(seconds=300, fix_sigma=0.8)
+        pre = [dict(g[0], t=g[0]["t"] - (120 - i) * 0.5, v2_est_x=g[0]["true_x"] + 0.4 * (-1) ** i, v2_est_y=g[0]["true_y"]) for i in range(120)]
+        return pre + wrong(g, 0, burst, (30.0, 0.0))
+    haz = lambda g, c: hazards(g, run_filter(g, start(g), 25.0, c, GATES))
+    g = hover_then(40)
+    check(haz(g, forget) > 0 and haz(g, mem) == 0, f"hover, then a 20 s wrong match: captured without memory of the hover ({haz(g, forget)} hazardous), not with it")
+    check(haz(hover_then(240), mem) > 0, "KNOWN LIMIT: a wrong match over much more ground than the hover still wins")
+    g = hover_then(0)
+    check(first(g, mem) == first(g, forget), "without a wrong match, memory changes nothing")
     print("ALL ESTIMATOR CHECKS PASSED")
 
 
