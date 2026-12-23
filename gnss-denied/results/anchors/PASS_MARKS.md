@@ -1,6 +1,6 @@
 # Anchors without false alarms: pass marks
 
-Written 2026-12-23, 20:00 UTC, before any code or result. Ordered by the owner ("Fix the anchor false alarms after the reset").
+Written 2026-12-23, 19:54 UTC, before any code or result. Ordered by the owner ("Fix the anchor false alarms after the reset").
 
 **What is wrong.** The anchors compare the filter with copies of itself that stopped listening to fixes. The test allows for a constant VIO velocity error of 0.05 m/s (S1's spec) as 0.05 m/s x age of the copy. But by then the filter has taken part of that error
 for heading or scale, and after a turn, or when it moves off from a hover, the copy flies on with a wrong heading or scale. The test does not know that and calls right matches an attack: 7 alarms in 3 surveys with a perfect match in every frame.
@@ -27,7 +27,9 @@ C2 to C5 choose the form. C6 decides the promotion, as always; the exam has no V
 
 **Known beforehand.** Allowing for more must let slower attacks pass: a creep that looks exactly like a VIO error of up to 0.05 m/s can never be told from one. C5 measures that price. With the ground lock (on by default since today) the error is mostly gone, M is small, and both forms are stricter than today's term.
 
-## Entry 2, 2026-12-23, 20:45 UTC: the cause above was wrong for the surveys; variants 3 and 4
+(Times corrected at 20:26: entries first carried estimated times, up to two hours late; these are the commits'.)
+
+## Entry 2, 2026-12-23, 19:59 UTC: the cause above was wrong for the surveys; variants 3 and 4
 
 **Result of variants 1 and 2 so far.** C3 met by both (survey healthy 52.8 -> 98.6 %, no alarm). C2 missed by both, worse than round 12: 50 and 48 alarms in 10 surveys against 27.
 
@@ -42,10 +44,10 @@ C2 to C5 choose the form. C6 decides the promotion, as always; the exam has no V
 
 Marks C1 to C8 stay as they are.
 
-**Gate of variant 3: 17**, fixed 2026-12-23, 20:55 UTC, before any attack was run. 40 surveys, 30.9 h, exact allowance and S1's wander in the test: median 1.52 (a right model: 1.39), 29 separate crossings of 8 (0.94 per hour), 3 of 10, 1 of 14, worst 15.6.
+**Gate of variant 3: 17**, fixed 2026-12-23 before any attack was run (written right after the 40 surveys; committed only with entry 3 at 20:08, so the commits alone do not prove the order). 40 surveys, 30.9 h, exact allowance and S1's wander in the test: median 1.52 (a right model: 1.39), 29 separate crossings of 8 (0.94 per hour), 3 of 10, 1 of 14, worst 15.6.
 From the best counted point: 8 + 2 ln(0.94 / 0.01) = 17.1. Without the wander in the test: 11 crossings of 6 per hour, 1 per hour even at 12.
 
-## Entry 3, 2026-12-23, 21:25 UTC: results of variants 3 and 4; variants 5 and 6, the last two
+## Entry 3, 2026-12-23, 20:08 UTC: results of variants 3 and 4; variants 5 and 6, the last two
 
 | Variant | C2: alarms / available (at least 99.2 %) | C3: survey | C4: survey (without anchors 53.9 %) | C5, `s1_confirm`: creeps, hazardous (round 12: 0) | C6 preview, injected (round 12: 2,996) |
 |---|---|---|---|---|---|
@@ -59,7 +61,7 @@ From the best counted point: 8 + 2 ln(0.94 / 0.01) = 17.1. Without the wander in
 
 These are the last variants. If none meets C1 to C6, the best goes to the owner with its price, unpromoted.
 
-## Entry 4, 2026-12-23, 22:20 UTC: result of variants 5 and 6; none is adopted; the ground lock at the sites with alarms
+## Entry 4, 2026-12-23, 20:22 UTC: result of variants 5 and 6; none is adopted; the ground lock at the sites with alarms
 
 | Variant | C2: alarms / available | C3: survey | C4, 140 sites: survey | C5: creeps, `s1_confirm` / 140 sites | C6 preview, injected | Verdict |
 |---|---|---|---|---|---|---|
