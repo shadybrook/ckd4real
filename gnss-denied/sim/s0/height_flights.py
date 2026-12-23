@@ -6,7 +6,7 @@
 
 A flight is (site, loop, height above ground); height 0 = the exam's flight, constant altitude, unchanged.
 Usage: python height_flights.py render|match|score --loops 0 [--variants today plan] [--fault none|step|drift] [--budget 60]
-Exit code 3: more to do, run again. One process, no pool.
+Exit code 3: more to do, run again. No pool: start one process per site with --sites.
 """
 
 import argparse
@@ -203,14 +203,14 @@ def collect(name, k, agl, v, fault, work):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=("render", "match", "score"))
-    ap.add_argument("--loops", type=int, nargs="+", default=[0]); ap.add_argument("--heights", type=int, nargs="+", default=HEIGHTS)
+    ap.add_argument("--sites", nargs="+", default=SITES, choices=SITES); ap.add_argument("--loops", type=int, nargs="+", default=[0]); ap.add_argument("--heights", type=int, nargs="+", default=HEIGHTS)
     ap.add_argument("--variants", nargs="+", default=["today", "plan", "low30", "wide30"]); ap.add_argument("--fault", default="none", choices=FAULTS)
     ap.add_argument("--budget", type=float, default=60.0)
     ap.add_argument("--work", required=True, help="work folder for pictures and matches, outside the repository")
     a = ap.parse_args()
     work, t0 = Path(a.work), time.time()
     cv2.setNumThreads(1)
-    for name in SITES:
+    for name in a.sites:
         for k in a.loops:
             cols = {}
             for agl in a.heights:
