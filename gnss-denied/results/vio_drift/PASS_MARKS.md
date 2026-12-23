@@ -1,6 +1,6 @@
 # VIO drift, two fixes: pass marks
 
-Written 2026-12-23, 16:20 UTC, before any code or result. Ordered by the owner ("Build both fixes").
+Written 2026-12-23, 16:11 UTC, before any code or result. Ordered by the owner ("Build both fixes").
 
 ## A. PX4 gets the corrected velocity (only with the ground lock on)
 

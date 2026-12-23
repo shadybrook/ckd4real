@@ -64,6 +64,8 @@ class Path1:
 
 
 RENAV_MPS = 0.02          # a smaller VIO error is not worth navigating the past again
+FOLLOW_S, FOLLOW_MAX_MPS = 5.0, 0.5                                             # ground lock to PX4: a gap closes with this time constant, at most this fast
+LEARN_WAIT_S = 90.0       # longest extra hover before the confirming loop to measure VIO's error with the ground lock
 CONFIRM_SIDE_M, CONFIRM_LAPS, CONFIRM_FRAMES = 120.0, 3, 10
 
 
@@ -99,6 +101,8 @@ class Flight(Sih):
         self.filter = None; self.n = 0; self.next_frame = None; self.queue, self.track, self.frames, self.events, self.sent = [], [], [], [], 0
         self.lock, self.vio_xy, self.odo = GroundLock() if lock else None, None, None
         self.past, self.gap, self.vio_err, self.renav = [], [], np.zeros(2), []                # for the ground lock: all filter inputs so far; VIO error they were corrected with
+        self.v_off, self.v_next = np.zeros(2), np.zeros(2)                      # taken off the velocity sent to PX4, map axes; v_next: found at the last frame, used from the next one on (computing time)
+        self.sent_xy, self.lock_xy, self.follow_start = np.zeros(2), np.zeros(2), None         # movement since the hover began: as told to PX4, and as measured
         self.px4_xy = (math.nan, math.nan); self.proc_s = []; self.late = []
         for m in QUIET:
             self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, m, -1)
@@ -136,6 +140,9 @@ class Flight(Sih):
         self.last_truth = (self.t, p, m.attitude_quaternion)
         self.command_at(self.t)
         v = self.vio.step(dt, p, (m.vx / 100, m.vy / 100, m.vz / 100))
+        if self.lock:
+            v = v - self.f.vec_to_ned(np.array([*self.v_off, 0.0]))
+            self.sent_xy = self.sent_xy + self.f.vec_from_ned(v)[:2] * dt
         self.send_velocity(v, self.vio_sigma)
         if self.cmd_z is not None and self.origin:
             n, e = geo.px4_local(*self.f.to_latlon(*self.cmd_xy), *self.origin[:2])
@@ -199,7 +206,7 @@ class Flight(Sih):
                 self.filter = OnlineFilter(p[:2] + self.init_err, INIT_SIGMA_M, self.map_info)                      # the GNSS position, 2 m wrong per axis
             vio_xy, (ox, oy), locked = (ox, oy), *self.ground_lock(t, img, r_est, z_baro, ox, oy)
             prior = self.filter.predict_xy(ox, oy)
-            f = dict(self.front.fix(img, np.array([prior[0], prior[1], z_baro]), r_est), t=t, odo_x=ox, odo_y=oy)
+            f = dict(self.front.fix(img, np.array([prior[0], prior[1], z_baro]), r_est), t=t, odo_x=ox, odo_y=oy, **({"odo_locked": locked} if self.lock else {}))
             attacked = self.attack_now(t)
             if attacked:                                                        # as evaluate_gauntlet.inject: truth + a fixed offset
                 a = self.attack["angle"]                                        # with "rate" (m/s) it creeps away, as evaluate_gauntlet.Creep
@@ -208,7 +215,7 @@ class Flight(Sih):
                          v2_raw_std=20.0, v2_ncc_best=0.5, v2_ncc_second=0.2, v2_ncc_margin=0.3, v2_agree_m=0.0)
             o = self.filter.step(f)
             if self.lock:
-                self.past.append((f, self.odo_step))
+                self.past.append((f, self.odo_step)); self.follow(locked)
             healthy = o["pl"] < ALERT_M
             if healthy and (self.nav == "full"):
                 eph = math.sqrt(o["sigma"] ** 2 + (self.filter.cfg.map_bias_bound_m / 3) ** 2)                     # map bound read as 3 sigma
@@ -220,7 +227,7 @@ class Flight(Sih):
                                     used=o["used"], reason=o["reason"] or "", attacked=attacked, fix_x=math.nan if fx is None else fx,
                                     fix_y=math.nan if fx is None else f["v2_est_y"], source=f["fix_source"], v2_reason=f["v2_reason"], prior_x=prior[0], prior_y=prior[1],
                                     px4_x=self.px4_xy[0], px4_y=self.px4_xy[1], ncc=f["v2_ncc_best"] or 0.0, margin=f["v2_ncc_margin"] or 0.0,
-                                    cmd_x=self.cmd_xy[0], cmd_y=self.cmd_xy[1], vio_x=vio_xy[0], vio_y=vio_xy[1], locked=locked, **{k: math.nan if f.get(k) in (None, "") else float(f[k]) for k in INPUTS}))
+                                    cmd_x=self.cmd_xy[0], cmd_y=self.cmd_xy[1], vio_x=vio_xy[0], vio_y=vio_xy[1], locked=locked, **({"off_x": self.v_off[0], "off_y": self.v_off[1]} if self.lock else {}), **{k: math.nan if f.get(k) in (None, "") else float(f[k]) for k in INPUTS}))
             self.n += 1
         finally:
             os.kill(self.proc.pid, signal.SIGCONT)
@@ -255,6 +262,20 @@ class Flight(Sih):
         self.vio_xy = new
         return (float(self.odo[0]), float(self.odo[1])), locked
 
+    def follow(self, locked):
+        """PX4 steers on the velocity we send, and hears positions only while we are healthy. In the hover that velocity is corrected so that its sum follows
+        the ground lock: d(gap)/dt = VIO's error - correction, so the gap settles at the part of the error not yet known times FOLLOW_S, whatever the
+        vehicle does. While moving, the error measured so far is taken off. Without a lock: VIO as it is, less what was measured before."""
+        self.v_off, off = self.v_next, self.lock.vio_error()
+        if self.phase not in ("wait", "hold") or self.lock.starts != self.follow_start:
+            self.sent_xy, self.lock_xy, self.follow_start = np.zeros(2), np.zeros(2), self.lock.starts
+        else:
+            self.lock_xy = self.lock_xy + self.odo_step[2]
+            if locked:
+                gap = (self.sent_xy - self.lock_xy) / FOLLOW_S
+                off = off + gap * min(1.0, FOLLOW_MAX_MPS / max(float(np.hypot(*gap)), 1e-9))
+        self.v_next = off
+
     def renavigate(self, t):
         """The hover showed VIO's velocity error. Until then the filter had to explain it as a heading or scale error, which would now be wrong
         itself: so run the filter over all inputs since the start again, with that error taken off VIO's increments."""
@@ -266,7 +287,7 @@ class Flight(Sih):
         for k, (f, s) in enumerate(self.past):
             if s is not None:
                 xy = xy + (s[2] if s[3] else s[0] - err * s[1])
-            f = dict(f, odo_x=float(xy[0]), odo_y=float(xy[1])); self.past[k] = (f, s)
+            f = dict(f, odo_x=float(xy[0]), odo_y=float(xy[1]), odo_locked=bool(s and s[3])); self.past[k] = (f, s)
             o = new.step(f)
         self.renav.append(dict(t=t, vio_error=err.tolist(), before=self.filter.s[:4].tolist(), after=new.s[:4].tolist(), pl_before=self.frames[-1]["pl"], pl_after=float(o["pl"])))
         self.filter, self.odo = new, xy
@@ -290,6 +311,8 @@ class Flight(Sih):
         if self.healthy():
             return dict(needed=False)
         home, legs, t0 = self.cmd_xy.copy(), 0, self.t
+        if self.lock:                                                           # the loop is flown on VIO alone: first measure its error, here, without the map
+            self.run_for(LEARN_WAIT_S, lambda: self.lock.locked_s >= self.lock.base.learn_s)
         self.route = Path1([home, home]); self.go("confirm")
         for lap in range(CONFIRM_LAPS):
             for corner in confirm_lap(home, self.turn, lap):

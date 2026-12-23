@@ -81,6 +81,8 @@ class FilterConfig:
     anchor_vio_mps: float = 0.0        # constant VIO velocity error the test allows for; it adds up over a copy's age, the covariance does not know
     anchor_pl_k: float = 0.0           # > 0: the protection level reaches from every copy, see Anchors.reach
     anchor_patches: int = 3            # after an alarm the disowned story needs conflict_ratio times this many patches to come back
+    pl_vio_mps: float = 0.0            # > 0: a constant VIO velocity error of this size is carried through the filter into the protection level, see Drift
+    pl_vio_age_mps: float = 0.0        # > 0: the simple form instead: this times the time since the last used fix
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
     yaw_white_deg: float = 2.0
 
@@ -209,6 +211,45 @@ class Conflict:
         self.n_t, self.last_t, self.n_s, self.last_s, self.reach = min(self.n_s, 10), self.last_s, 0, None, 0.0
 
 
+class Drift:
+    """What a constant VIO velocity error does to the estimate, for the protection level.
+
+    The covariance takes VIO's error as fresh noise in every step; a constant error adds up instead. The filter is linear, so its effect on
+    the state is known exactly: B (states x 2 directions) goes through the same predictions and updates as the state's own error, with
+    pl_vio_mps x dt added per step. Without fixes it grows with time; with fixes it settles where the filter lags behind, or where heading
+    and scale have taken the error in (and are wrong as soon as the vehicle moves differently). The estimate itself is not touched."""
+
+    def __init__(self, cfg, dim):
+        self.v, self.v_age = cfg.pl_vio_mps, cfg.pl_vio_age_mps
+        self.B, self.age, self.copies = np.zeros((dim, 2)), 0.0, {}             # copies: the same for every anchor, by its time
+
+    def predict(self, F, dt, locked):
+        """locked: this step was measured by the ground lock, not by VIO."""
+        dt = 0.0 if locked else dt
+        self.B = F @ self.B; self.B[0:2] += np.eye(2) * self.v * dt; self.age += dt
+        for q, (B, age) in self.copies.items():
+            B = F @ B; B[0:2] += np.eye(2) * self.v * dt
+            self.copies[q] = B, age + dt
+
+    def used(self, K, H):
+        self.B, self.age = self.B - K @ (H @ self.B), 0.0
+
+    def restart(self, sens):
+        """The position was taken from a fix: what is left of the error comes through the attitude states."""
+        self.B, self.age = self.B.copy(), 0.0
+        self.B[0:2] = -sens @ self.B[4:] if sens is not None else 0.0
+
+    def follow(self, anchors):
+        self.copies = {q: self.copies.get(q, (self.B, self.age)) for q in anchors.t}
+
+    def back_to(self, q):
+        (self.B, self.age), self.copies = self.copies[q], {}
+
+    def reach(self):
+        """Metres added to the protection level: (exact form, simple form)."""
+        return float(np.linalg.norm(self.B[0:2], 2)), self.v_age * self.age
+
+
 class Anchors:
     """Copies of the filter that stopped listening to fixes 10, 20, ... s ago and flew on by odometry alone.
 
@@ -295,6 +336,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
     rival = Conflict(cfg) if cfg.conflict else None
     doubt = Skeptic(cfg) if cfg.skeptic > 0 else None
     anchors = Anchors(cfg) if cfg.anchor_gate > 0 else None
+    drift = Drift(cfg, dim) if cfg.pl_vio_mps > 0 or cfg.pl_vio_age_mps > 0 else None
     out, prev = [], None
     for f in frames:
         t = f["t"]
@@ -316,6 +358,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
             P = F @ P @ F.T + Q
             if anchors:
                 anchors.predict(d, F, Q, a if cfg.attitude else 1.0)
+            if drift:
+                drift.predict(F, dt, f.get("odo_locked", False))
         prev = f
         ok, reason = stage1(f, gate_cfg)
         used = False
@@ -355,6 +399,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                     s[0:2] = s[0:2] + nu
                     P[0:2, :] = 0.0; P[:, 0:2] = 0.0
                     P[0, 0] = P[1, 1] = cfg.acquire_sigma_m ** 2
+                    if drift:
+                        drift.restart(H[:, 4:] if cfg.attitude else None)
             elif acquiring and support < 1:
                 reason = "acquiring_no_support"
             elif unhealthy and not confirm_ok:
@@ -374,25 +420,34 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 s = s + K @ nu
                 P = (np.eye(dim) - K @ H) @ P
                 P = 0.5 * (P + P.T)
+                if drift:
+                    drift.used(K, H)
                 used, reason = True, None
                 if rival:
                     rival.accept(match)
         if anchors:
             i = anchors.check(t, s, P)
             if i is not None:
+                if drift:
+                    drift.back_to(anchors.t[i])
                 (s, P), reason, used = anchors.back_to(i), "anchor_alarm", False
                 history = []
                 if rival:
                     rival.disown(t)
             elif used and cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m < cfg.healthy_pl_m:
                 anchors.keep(t, s, P)
+            if drift:
+                drift.follow(anchors)
         sigma = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
         pl = cfg.pl_k * sigma + cfg.map_bias_bound_m
         if rival and rival.reach > 0:
             pl = max(pl, rival.reach + cfg.pl_k * sigma_fix + cfg.map_bias_bound_m)
         if anchors and cfg.anchor_pl_k > 0:
             pl = max(pl, anchors.reach(s) + cfg.map_bias_bound_m)
+        if drift:
+            pl += sum(drift.reach())
         out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(),
                         used=used, reason=reason, theta_deg=math.degrees(s[2]), scale=float(s[3]),
-                        sigma_fix=sigma_fix, **(dict(anchor_stat=anchors.stat, anchor_age=anchors.age) if anchors else {})))
+                        sigma_fix=sigma_fix, **(dict(anchor_stat=anchors.stat, anchor_age=anchors.age) if anchors else {}),
+                        **(dict(drift=drift.reach()) if drift else {})))
     return out

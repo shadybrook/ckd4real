@@ -9,7 +9,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from estimator import FIX_FIELDS, J, Anchors, Conflict, Skeptic, confirmed
+from estimator import FIX_FIELDS, J, Anchors, Conflict, Drift, Skeptic, confirmed
 from gates import stage1
 import nav_system
 from nav_system import FILTER, GATES
@@ -34,6 +34,7 @@ class OnlineFilter:
         self.history, self.innov, self.sigma_fix = [], [], cfg.sigma_fix_m
         self.rival, self.doubt, self.prev = Conflict(cfg), Skeptic(cfg), None
         self.anchors = Anchors(cfg) if cfg.anchor_gate > 0 else None
+        self.drift = Drift(cfg, 8) if cfg.pl_vio_mps > 0 or cfg.pl_vio_age_mps > 0 else None
 
     def predict_xy(self, odo_x, odo_y):
         if self.prev is None:
@@ -63,6 +64,8 @@ class OnlineFilter:
             P = F @ P @ F.T + Q
             if self.anchors:
                 self.anchors.predict(d, F, Q, a)
+            if self.drift:
+                self.drift.predict(F, dt, f.get("odo_locked", False))
         self.prev = f
         ok, reason = stage1(f, GATES)
         used = False
@@ -97,6 +100,8 @@ class OnlineFilter:
                     s[0:2] = s[0:2] + nu
                     P[0:2, :] = 0.0; P[:, 0:2] = 0.0
                     P[0, 0] = P[1, 1] = cfg.acquire_sigma_m ** 2
+                    if self.drift:
+                        self.drift.restart(H[:, 4:])
             elif acquiring and support < 1:
                 reason = "acquiring_no_support"
             elif unhealthy and not confirm_ok:
@@ -115,16 +120,22 @@ class OnlineFilter:
                 s = s + K @ nu
                 P = (np.eye(dim) - K @ H) @ P
                 P = 0.5 * (P + P.T)
+                if self.drift:
+                    self.drift.used(K, H)
                 used, reason = True, None
                 rival.accept(match)
         if self.anchors:
             i = self.anchors.check(t, s, P)
             if i is not None:
+                if self.drift:
+                    self.drift.back_to(self.anchors.t[i])
                 (s, P), reason, used = self.anchors.back_to(i), "anchor_alarm", False
                 self.history = []
                 rival.disown(t)
             elif used and cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m < cfg.healthy_pl_m:
                 self.anchors.keep(t, s, P)
+            if self.drift:
+                self.drift.follow(self.anchors)
         self.s, self.P = s, P
         sigma = math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max()))
         pl = cfg.pl_k * sigma + cfg.map_bias_bound_m
@@ -132,6 +143,9 @@ class OnlineFilter:
             pl = max(pl, rival.reach + cfg.pl_k * self.sigma_fix + cfg.map_bias_bound_m)
         if self.anchors and cfg.anchor_pl_k > 0:
             pl = max(pl, self.anchors.reach(s) + cfg.map_bias_bound_m)
+        if self.drift:
+            pl += sum(self.drift.reach())
         return dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(), used=used, reason=reason,
                     theta_deg=math.degrees(s[2]), scale=float(s[3]), sigma_fix=self.sigma_fix,
-                    **(dict(anchor_stat=self.anchors.stat, anchor_age=self.anchors.age) if self.anchors else {}))
+                    **(dict(anchor_stat=self.anchors.stat, anchor_age=self.anchors.age) if self.anchors else {}),
+                    **(dict(drift=self.drift.reach()) if self.drift else {}))

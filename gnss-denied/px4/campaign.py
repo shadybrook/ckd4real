@@ -90,6 +90,12 @@ def tasks(name):
         T = [(f"{s}_{k}", dict(site=s, seed=k, vio_bias=0.05, confirm=True, lock=True)) for k in range(1, 6) for s in GOOD]
     if name == "lock_creep":                                                    # the hold flights of creep with the lock
         T = [(n, dict(a, lock=True)) for n, a in tasks("creep") if "_hold_" in n]
+    if name in ("drift_bias20", "drift_fresh"):                                 # ground lock and corrected velocity for PX4 (results/vio_drift): marks A2 and A3
+        T = [(f"{s}_{k}", dict(site=s, seed=k, vio_bias=0.2, confirm=True, lock=True)) for k in ((1, 2) if name == "drift_bias20" else (3, 4)) for s in GOOD + POOR]
+    if name == "drift_creep":                                                   # A4
+        T = tasks("lock_creep")
+    if name == "drift_s1":                                                      # A5
+        T = tasks("lock_s1")
     if name == "vertical_r9":                                                   # does the stricter rule delay a normal start?
         T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=60.0)) for s in GOOD + POOR]
     split = json.loads(eg.LOCK.read_text())["sites"]
