@@ -54,7 +54,7 @@ def tasks(name):
                     for sec in (10, 30, 60):
                         hold, a = (30.0 + sec + 60.0, attack(s, k, ph, sec)) if ph == "hold" else (20.0, attack(s, k, ph, sec))
                         T.append((f"{s}_{k}_{ph}_{sec}", dict(site=s, seed=k, attack=a, hold_s=hold, survey=ph == "survey")))
-    if name == "attack_lost":                                                   # added after the attack set: the filter is not healthy (vertical start) and
+    if name in ("attack_lost", "attack_lost_r8"):                                                   # added after the attack set: the filter is not healthy (vertical start) and
         for k in range(1, 3):                                                   # the wrong match is there for the first 60 s of motion, README round 7's open hole
             for s in GOOD + POOR:
                 T.append((f"{s}_{k}", dict(site=s, seed=k, start="vertical", hold_s=30.0, attack=dict(attack(s, k, "survey", 60), after_s=0.0))))

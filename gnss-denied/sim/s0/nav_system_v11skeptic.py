@@ -1,6 +1,6 @@
-"""Candidate "fused+relevel+attitude+conflict+memory+skeptic+mapcert+refuse+confirm80" (round 8). The round-7 champion, plus memory
-(estimator.Conflict.remember): matches it could not yet confirm count as evidence, so a wrong match that contradicts them is a suspect.
-Found by the closed loop (hover, then a wrong match: captured 10 of 10). Chosen on dev and random development sites only.
+"""Former champion (2026-12-22) "fused+relevel+attitude+conflict+skeptic+mapcert+refuse+confirm80" (round 7, second step). Conflict
+memory, plus doubt (estimator.Skeptic): after flying over ground where nothing matched, a sudden confident
+match must cover more independent ground before the system calls itself healthy. Chosen on dev sites only.
 """
 
 import math
@@ -9,12 +9,12 @@ from dataclasses import replace
 from estimator import FilterConfig, run_filter
 from gates import GateConfig
 
-NAME = "fused+relevel+attitude+conflict+memory+skeptic+mapcert+refuse+confirm80"
+NAME = "fused+relevel+attitude+conflict+skeptic+mapcert+refuse+confirm80"
 GATES = GateConfig(ncc_best_min=0.2, ncc_margin_min=0.15, agree_max_m=math.inf)
 FILTER = FilterConfig(adapt_window=20, sigma_fix_max_m=5.0, theta_rw_deg_per_sqrt_s=0.11,
                       confirm_step_m=80.0, confirm_steps=1,
                       attitude=True, attitude_tau_s=180.0, sigma_fix_m=1.0,
-                      conflict=True, skeptic=0.5, remember=True)
+                      conflict=True, skeptic=0.5)
 
 
 def navigate(frames, init_xy, init_sigma_m, map_info=None):

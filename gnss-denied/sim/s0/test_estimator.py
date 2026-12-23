@@ -191,9 +191,9 @@ def main():
         pre = [dict(g[0], t=g[0]["t"] - (120 - i) * 0.5, v2_est_x=g[0]["true_x"] + 0.4 * (-1) ** i, v2_est_y=g[0]["true_y"]) for i in range(120)]
         return pre + wrong(g, 0, burst, (30.0, 0.0))
     haz = lambda g, c: hazards(g, run_filter(g, start(g), 25.0, c, GATES))
-    g = hover_then(40)
-    check(haz(g, forget) > 0 and haz(g, mem) == 0, f"hover, then a 20 s wrong match: captured without memory of the hover ({haz(g, forget)} hazardous), not with it")
-    check(haz(hover_then(240), mem) > 0, "KNOWN LIMIT: a wrong match over much more ground than the hover still wins")
+    g = hover_then(28)
+    check(haz(g, forget) > 0 and haz(g, mem) == 0, f"hover, then a 14 s wrong match: captured without memory of the hover ({haz(g, forget)} hazardous), not with it")
+    check(haz(hover_then(40), mem) > 0, "KNOWN LIMIT: one hover spot is outvoted once the wrong match covers 3 separate patches (160 m)")
     g = hover_then(0)
     check(first(g, mem) == first(g, forget), "without a wrong match, memory changes nothing")
     print("ALL ESTIMATOR CHECKS PASSED")

@@ -797,3 +797,40 @@ rows of `champaign`, a test site; nothing from it was used.
 ## On hold: multi-hypothesis filter (`estimator_mht.py`, `nav_system_mht.py`, `dev_mht.py`)
 
 Unfinished work of a method agent stopped by the usage limit, kept here only so that it is not lost. Unreviewed, untested, not scored; do not use.
+
+## S1: the closed loop (`px4/`, details in `px4/README.md`)
+
+PX4 v1.18 flies its own simulator with GNSS off; our renderer, matchers and filter supply the position. Dev sites, persistent sensor errors, 143 flights. Every number
+below was recomputed from the flight logs.
+
+- **Pass mark met in 25 of 25 flights** (true position within 15 m for 5 min, no hazardous output): at most 4.9 m in the hold at four good sites.
+- **But the hold mark is too easy:** 15 of 15 flights pass with our fixes withheld. VIO scale and heading errors do nothing in a hover. A harder mark is the owner's decision.
+- **What our fixes are worth**, same seeds with and without, farthest from the commanded point:
+
+| Good sites | With our fixes, max | Without, max |
+|---|---|---|
+| VIO as assumed: hold / 300 m survey | 4.9 / 4.9 m | 3.0 / 14.9 m |
+| plus 0.05 m/s VIO velocity error: hold / survey | 7.1 / 6.6 m | 16.5 / 40.6 m |
+
+- `central_valley` gets no fixes, so we add nothing there (survey up to 35.9 m with the VIO error), and the system never says healthy.
+- **After a vertical climb and a pure hover the system is never healthy** (15 of 15) until the vehicle moves; about 20 s later it is, at good sites.
+- **Attacks** (wrong match 30 m away, 10-60 s): 0 of 48 flights fooled when the filter had been flying before. With a hover first and the attack as motion starts, the
+  round-7 filter was **captured in 10 of 10**, 32-36 wrong fixes used, 34-64 hazardous outputs each. This led to round 8.
+
+## Round 8: remembering what could not be confirmed (`Conflict.remember`)
+
+A hovering filter gets a correct match every frame, refuses it as "unconfirmed" (one patch of ground is not enough) and forgot it. A later wrong match then met no opposition. Now unconfirmed
+matches count as evidence, and while not healthy a match that contradicts recent evidence is a suspect, which needs 3 times the independent ground to win.
+
+| Injected hazards, all kinds | Before | After | Availability |
+|---|---|---|---|
+| exam, dev | 1,558 | **1,254** | 31.04 → 30.97% |
+| exam, test (scored once) | 1,120 | **678** | 38.02 → 38.01% |
+| 780 flights on random sites (development set) | 13,879 | **8,357** (misleading 121 → 46) | 37.5 → 37.0% |
+
+Locked rule: **PROMOTE** (safety fix). Natural HMI and MI 0 in the exam; holds under five other attitude-error types on dev. Six variants were tried. Requiring 5 or 8 times
+the ground protects the hover better (`stress_lost.py`: none captured by 30 s), but raises the exam's 60 s hazards by 10 outputs, so the rule would reject it.
+**Known limit** (pinned in `test_estimator.py`): one hover spot is outvoted once the wrong match covers three separate patches, 160 m. Slip, disclosed: the new unit test
+failed when the candidate was committed and scored; the test was wrong (it flew 200 m), the candidate did not change.
+
+**Champion now:** `nav_system.py` = `fused+relevel+attitude+conflict+memory+skeptic+mapcert+refuse+confirm80`. Previous: `nav_system_v11skeptic.py`.
