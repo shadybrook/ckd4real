@@ -866,3 +866,18 @@ Random sites: availability 37.0 → 32.9%, misleading 46 → 0, injected 8,357 �
 
    **Champion now:** `nav_system.py` = `fused+relevel+attitude+conflict+memory+skeptic+mapcert4+refuse+confirm80`. Previous: `nav_system_v12memory.py`.
 2. **S1 needs a moving flight with worse odometry** (requirements table above), because the hold can be passed without our navigation. Not yet flown with this champion.
+3. **The hover fix** (`unproven_ratio=8`): as long as the filter has never trusted a story, a rival needs 8 instead of 3 times the independent ground. Adopted **against the locked rule**, which stays unchanged
+   and says REJECT (exam dev, 60 s hazards 708 → 818).
+
+| | Before (4 m champion) | With the hover fix |
+|---|---|---|
+| Closed loop, hover then a wrong match, 10 flights | 10 captured (older filter, 401 hazardous outputs) | **0** captured, 0 hazardous (flown without the 4 m minimum) |
+| 780 random flights: injected hazards / availability | 6,840 / 32.9% | **5,546** / 32.8% |
+| Exam dev: injected, by 10 / 30 / 60 s | 0 / 223 / 708 = 931 | 0 / 160 / 818 = 978 |
+| Exam test (scored once) | 0 / 164 / 318 = 482 | 0 / 152 / 326 = 478, i.e. neutral |
+
+   Natural hazardous and misleading outputs stay 0; exam availability does not change. **New limit** (pinned in `test_estimator.py`): after a hover, a wrong match still wins once it covers 8 separate patches, 560 m.
+   To do: re-fly the 10 closed-loop flights with this exact champion. The S1 moving flights now in the air use the previous one (`nav_system_v13map4.py`).
+
+   **Champion now:** `nav_system.py` = `fused+relevel+attitude+conflict+memory+unproven8+skeptic+mapcert4+refuse+confirm80`.
+   **Biggest open hole:** a wrong fix that creeps away slowly is followed while healthy (51 of 60 dev flights at 0.3 m/s for 2 min); see `../research/LOG.md`.

@@ -193,7 +193,9 @@ def main():
     haz = lambda g, c: hazards(g, run_filter(g, start(g), 25.0, c, GATES))
     g = hover_then(28)
     check(haz(g, forget) > 0 and haz(g, mem) == 0, f"hover, then a 14 s wrong match: captured without memory of the hover ({haz(g, forget)} hazardous), not with it")
-    check(haz(hover_then(40), mem) > 0, "KNOWN LIMIT: one hover spot is outvoted once the wrong match covers 3 separate patches (160 m)")
+    three = replace(mem, unproven_ratio=0.0)
+    check(haz(hover_then(40), three) > 0 and haz(hover_then(100), mem) == 0, "a 20 s wrong match beats one hover spot at 3 to 1; at 8 to 1 even 50 s (500 m) does not")
+    check(haz(hover_then(160), mem) > 0, "KNOWN LIMIT: one hover spot is outvoted once the wrong match covers 8 separate patches (560 m)")
     g = hover_then(0)
     check(first(g, mem) == first(g, forget), "without a wrong match, memory changes nothing")
     import nav_system as champ

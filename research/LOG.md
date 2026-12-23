@@ -7,7 +7,7 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 ## Results, 2026-12-23
 - Ramps confirmed on real dev logs (`stress_ramp.py`, realism/wave2 @ f9ef178): 0.3 m/s for 120 s gives hazardous output in 51 of 60 dev flights, 0.3 m/s x 60 s in 37, 1 m/s x 30 s in 19. 6 m: none; 12 m: misleading only. HIGHEST OPEN HOLE.
 - Phase A, camera timing 0-60 ms: 0 hazardous, 0 misleading on dev and 195 random sites; availability unchanged. Rate-aware noise (U1) costs 0.4-0.7 points and gains nothing on smooth flights: keep off until rough flight (R2b) is built.
-- Hover hole: closed-loop 10/10 captured -> 0/10 with unproven_ratio 8 (nav_system_r10); locked rule rejects on dev; owner decides.
+- Hover hole: closed-loop 10/10 captured -> 0/10 with unproven_ratio 8, flown without the 4 m minimum. Adopted. Exam test sites: neutral (482 -> 478 injected).
 - 4 m minimum map bound adopted by the owner. Harder S1 mark adopted; being flown.
 
 ## Queue, highest expected safety gain first
@@ -19,9 +19,9 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 6. Lidar map correction, 6 m where there is no lidar.
 
 ## Where to resume
-Strips swarm (swarm/wave2-0..6, shard 7 local) and S1 moving flights (s1/moving-with, s1/moving-control): collect about 08:06 UTC. Then queue item 1.
+Strips swarm (swarm/wave2-0..6, shard 7 local) and S1 moving flights (s1/moving-with, s1/moving-control): collect about 08:06 UTC. Then re-fly attack_lost (10 flights) and, if the S1 mark passes, the S1 moving flights with the current champion; both sets in the air use older filters. Then queue item 1, after the usage reset at 09:50 UTC (paused at 65% on 2026-12-23 06:46 UTC).
 
 ## Decisions by the owner, 2026-12-23
 - 4 m minimum map error bound: yes. Harder S1 mark (moving flight, worse odometry, counts only where the same flight fails without our fixes): yes.
 - Repo stays public; research published here with name and links left in.
-- Open: adopt nav_system_r10 (closes the hover hole; the locked rule rejects it on dev).
+- Hover fix (unproven_ratio 8): yes, against the locked rule. It is the champion now, `nav_system.py`. No open decisions.

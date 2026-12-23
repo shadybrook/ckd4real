@@ -1,7 +1,6 @@
-"""Candidate "...+conflict+memory+unproven8+skeptic+mapcert4+..." (round 9, on the 4 m champion), NOT adopted: the locked rule rejects it.
-As long as no story was ever accepted, a rival needs 8 instead of 3 times the independent ground (estimator.Conflict.proven).
-For: closed loop, hover then wrong match: 10 of 10 captured -> 0 of 10 (flown as nav_system_r9, without the 4 m minimum); 780 random flights:
-injected 6,840 -> 5,546. Against: exam dev 60 s hazards 708 -> 818.
+"""Former champion (adopted by the owner 2026-12-23, against the locked rule) "fused+relevel+attitude+conflict+memory+skeptic+mapcert4+refuse+confirm80".
+The round-8 champion (nav_system_v12memory), but no map is assumed better than 4 m. The rule rejects it for costing 1.49 points of dev
+availability (limit 1.0); the owner took that cost for no misleading output on 780 random flights. See README, "Owner's decisions 2026-12-23".
 """
 
 import math
@@ -10,13 +9,13 @@ from dataclasses import replace
 from estimator import FilterConfig, run_filter
 from gates import GateConfig
 
-NAME = "fused+relevel+attitude+conflict+memory+unproven8+skeptic+mapcert4+refuse+confirm80"
+NAME = "fused+relevel+attitude+conflict+memory+skeptic+mapcert4+refuse+confirm80"
 MAP_BOUND_MIN_M = 4.0      # owner's decision 2026-12-23; the certificate alone promised too little at 4 of 49 sites with lidar
 GATES = GateConfig(ncc_best_min=0.2, ncc_margin_min=0.15, agree_max_m=math.inf)
 FILTER = FilterConfig(adapt_window=20, sigma_fix_max_m=5.0, theta_rw_deg_per_sqrt_s=0.11,
                       confirm_step_m=80.0, confirm_steps=1,
                       attitude=True, attitude_tau_s=180.0, sigma_fix_m=1.0,
-                      conflict=True, skeptic=0.5, remember=True, unproven_ratio=8.0)
+                      conflict=True, skeptic=0.5, remember=True)
 
 
 def map_bound(map_info):
