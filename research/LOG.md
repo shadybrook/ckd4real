@@ -1,0 +1,27 @@
+# Research log
+
+Read this first in every round and every new session; update it at the end of every round. The other files here are background, exported word for word on 2026-12-23.
+
+Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold, moving flight with worse odometry).
+
+## Results, 2026-12-23
+- Ramps confirmed on real dev logs (`stress_ramp.py`, realism/wave2 @ f9ef178): 0.3 m/s for 120 s gives hazardous output in 51 of 60 dev flights, 0.3 m/s x 60 s in 37, 1 m/s x 30 s in 19. 6 m: none; 12 m: misleading only. HIGHEST OPEN HOLE.
+- Phase A, camera timing 0-60 ms: 0 hazardous, 0 misleading on dev and 195 random sites; availability unchanged. Rate-aware noise (U1) costs 0.4-0.7 points and gains nothing on smooth flights: keep off until rough flight (R2b) is built.
+- Hover hole: closed-loop 10/10 captured -> 0/10 with unproven_ratio 8 (nav_system_r10); locked rule rejects on dev; owner decides.
+- 4 m minimum map bound adopted by the owner. Harder S1 mark adopted; being flown.
+
+## Queue, highest expected safety gain first
+1. Sequential innovation test (window or CUSUM) against ramps. Confirms: ramp hazards near 0 with dev availability down by <= 1 point. Rules out: natural false alarms cost more.
+2. Correlation of fix error on the 780 random flights (sigma, time constant). Confirms a bias state is needed: sigma > 1.5 m with time constant > 20 s on a certified site.
+3. Realism R1, R2b, R3, R4 (branch realism/wave2, pass marks committed): build, then 4 shards (needs the owner's direct go).
+4. Search window that follows the filter's own uncertainty.
+5. P(wrong match) from best peak against strongest sidelobe, checked against 0.19 % truly wrong places.
+6. Lidar map correction, 6 m where there is no lidar.
+
+## Where to resume
+Strips swarm (swarm/wave2-0..6, shard 7 local) and S1 moving flights (s1/moving-with, s1/moving-control): collect about 08:06 UTC. Then queue item 1.
+
+## Decisions by the owner, 2026-12-23
+- 4 m minimum map error bound: yes. Harder S1 mark (moving flight, worse odometry, counts only where the same flight fails without our fixes): yes.
+- Repo stays public; research published here with name and links left in.
+- Open: adopt nav_system_r10 (closes the hover hole; the locked rule rejects it on dev).
