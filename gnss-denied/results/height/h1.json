@@ -1,0 +1,2608 @@
+{
+ "loops": [
+  0,
+  1
+ ],
+ "set": "h1",
+ "baseline": {
+  "frames": 6231,
+  "hmi": 0,
+  "mi": 0,
+  "available": 5229,
+  "loops": 18
+ },
+ "results": {
+  "fixed80/50": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.0,
+   "no_fit": 1.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": null,
+   "err": [
+    null,
+    null,
+    null
+   ],
+   "perfect_p50": null,
+   "match_p50": null,
+   "over10": 0,
+   "wrong": 0,
+   "availability": 0.0,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.0,
+   "pl_p50": 169.14181071442604,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 334,
+    "creep_18m_60s": 275,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 0.0,
+     "no_fit": 1.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": null,
+     "err": [
+      null,
+      null,
+      null
+     ],
+     "perfect_p50": null,
+     "match_p50": null,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.0,
+     "pl_p50": 168.53843094398596,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 95,
+      "creep_18m_60s": 87,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.0,
+     "no_fit": 1.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": null,
+     "err": [
+      null,
+      null,
+      null
+     ],
+     "perfect_p50": null,
+     "match_p50": null,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.0,
+     "pl_p50": 168.5438906581133,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 122,
+      "creep_18m_60s": 100,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.0,
+     "no_fit": 1.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": null,
+     "err": [
+      null,
+      null,
+      null
+     ],
+     "perfect_p50": null,
+     "match_p50": null,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.0,
+     "pl_p50": 170.52979697653433,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 117,
+      "creep_18m_60s": 88,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    48.69885771822021,
+    51.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    false,
+    false
+   ]
+  },
+  "fixed80/75": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.002612671456564337,
+   "no_fit": 0.9973873285434357,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 80.39999999999999,
+   "err": [
+    3.7066456656492255,
+    3.977836453752907,
+    4.010950975543774
+   ],
+   "perfect_p50": 4.0434503170126,
+   "match_p50": 0.3564002350884914,
+   "over10": 0,
+   "wrong": 0,
+   "availability": 0.0,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.0,
+   "pl_p50": 169.14181071442604,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 274,
+    "creep_18m_60s": 238,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 0.005870841487279843,
+     "no_fit": 0.9941291585127201,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      3.7901874969379965,
+      3.988874627683196,
+      4.010950975543774
+     ],
+     "perfect_p50": 4.148488085667788,
+     "match_p50": 0.35734061179222837,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.0,
+     "pl_p50": 168.53843094398596,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 85,
+      "creep_18m_60s": 75,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.00196078431372549,
+     "no_fit": 0.9980392156862745,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      1.9519931628328282,
+      1.9519931628328282,
+      1.9519931628328282
+     ],
+     "perfect_p50": 1.7948714242226897,
+     "match_p50": 0.3245709476902812,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.0,
+     "pl_p50": 168.5438906581133,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 119,
+      "creep_18m_60s": 93,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.0,
+     "no_fit": 1.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": null,
+     "err": [
+      null,
+      null,
+      null
+     ],
+     "perfect_p50": null,
+     "match_p50": null,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.0,
+     "pl_p50": 170.52979697653433,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 70,
+      "creep_18m_60s": 70,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    73.69885771822021,
+    76.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    false,
+    false
+   ]
+  },
+  "fixed80/100": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.5839320705421294,
+   "no_fit": 0.40169823644676683,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 80.39999999999999,
+   "err": [
+    1.9133714964550887,
+    4.759229801530495,
+    6.4405073685693655
+   ],
+   "perfect_p50": 1.8492449651304121,
+   "match_p50": 0.38199584325937996,
+   "over10": 0,
+   "wrong": 0,
+   "availability": 0.6838667537557153,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.5290659699542782,
+   "pl_p50": 13.039033953271627,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 0.6477495107632094,
+     "no_fit": 0.3522504892367906,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      3.1318745010854023,
+      5.112717849022266,
+      6.4405073685693655
+     ],
+     "perfect_p50": 3.0525382997820647,
+     "match_p50": 0.3850706053663174,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.8238747553816047,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.598825831702544,
+     "pl_p50": 11.725955365529613,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.5254901960784314,
+     "no_fit": 0.43137254901960786,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      1.5084474531427188,
+      2.8446790600974934,
+      3.347578700945889
+     ],
+     "perfect_p50": 1.4673607254215182,
+     "match_p50": 0.39441211314388847,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.5529411764705883,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.4588235294117647,
+     "pl_p50": 14.33572529348137,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.5784313725490197,
+     "no_fit": 0.4215686274509804,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      1.4363945812823082,
+      2.433159945137372,
+      3.5697023822846314
+     ],
+     "perfect_p50": 1.5516358884023238,
+     "match_p50": 0.2979316965264772,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.6745098039215687,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.5294117647058824,
+     "pl_p50": 13.908487968001424,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    98.69885771822021,
+    101.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  "fixed80/150": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.9483997387328543,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 80.39999999999999,
+   "err": [
+    2.7609662514528015,
+    6.515014189871066,
+    9.957782043602954
+   ],
+   "perfect_p50": 2.7618743189771124,
+   "match_p50": 0.4134103196096398,
+   "over10": 0,
+   "wrong": 0,
+   "availability": 0.7119529719137818,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.8981058131939909,
+   "pl_p50": 12.895681885996776,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      4.329232931885069,
+      7.853541768963364,
+      9.957782043602954
+     ],
+     "perfect_p50": 4.160254491409216,
+     "match_p50": 0.4081943563792903,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.87279843444227,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.949119373776908,
+     "pl_p50": 11.858699461079276,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.8450980392156863,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      2.28478339173215,
+      4.575164053509841,
+      5.351343137730664
+     ],
+     "perfect_p50": 2.239001348811604,
+     "match_p50": 0.3915272850132175,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.6058823529411764,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.796078431372549,
+     "pl_p50": 13.010043323046279,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      2.1163321970275977,
+      3.5480903194581286,
+      4.917673434986529
+     ],
+     "perfect_p50": 2.2671237416744967,
+     "match_p50": 0.4522520384207574,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.6568627450980392,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.9490196078431372,
+     "pl_p50": 13.871108016449266,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    148.6988577182202,
+    151.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  "fixed80/250": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.9568909209666885,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 80.39999999999999,
+   "err": [
+    4.515672894350673,
+    10.877350873998326,
+    17.270527865480812
+   ],
+   "perfect_p50": 4.472496297982806,
+   "match_p50": 0.37900258216845295,
+   "over10": 109,
+   "wrong": 0,
+   "availability": 0.2880470280862182,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.8275636838667537,
+   "pl_p50": 16.68036149936244,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      6.977588492512188,
+      13.393876601389994,
+      17.270527865480812
+     ],
+     "perfect_p50": 6.918269830550976,
+     "match_p50": 0.35025408118775875,
+     "over10": 109,
+     "wrong": 0,
+     "availability": 0.23483365949119372,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.7397260273972602,
+     "pl_p50": 16.71599351128056,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.8705882352941177,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      3.7868838829202947,
+      7.646653577906175,
+      8.698322696056753
+     ],
+     "perfect_p50": 3.699711330887757,
+     "match_p50": 0.3893477798100139,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.42745098039215684,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.8274509803921568,
+     "pl_p50": 15.71338038523199,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      3.4272504229795357,
+      5.864308991339892,
+      7.598253744496915
+     ],
+     "perfect_p50": 3.6484681800415943,
+     "match_p50": 0.4581259966739594,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.2019607843137255,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.9156862745098039,
+     "pl_p50": 17.273685312298852,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    248.6988577182202,
+    251.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  "fixed80/400": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.952971913781842,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 80.39999999999999,
+   "err": [
+    6.98046691343319,
+    17.59948825506039,
+    28.13919657833803
+   ],
+   "perfect_p50": 7.060030143914967,
+   "match_p50": 0.39104506723986954,
+   "over10": 397,
+   "wrong": 0,
+   "availability": 0.0,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.5421293272371,
+   "pl_p50": 24.98407455391068,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      11.04927300596455,
+      21.507726109819572,
+      28.13919657833803
+     ],
+     "perfect_p50": 11.02556998913426,
+     "match_p50": 0.3799901592910684,
+     "over10": 321,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.3816046966731898,
+     "pl_p50": 27.47968041315118,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.8588235294117647,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      5.902784439268526,
+      12.185453698598401,
+      14.168168989122007
+     ],
+     "perfect_p50": 5.775751035160511,
+     "match_p50": 0.3798038277450638,
+     "over10": 57,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.5588235294117647,
+     "pl_p50": 22.77222759857589,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      5.429909585085859,
+      9.49451444482718,
+      11.608450669801673
+     ],
+     "perfect_p50": 5.708784334824358,
+     "match_p50": 0.42404414388314504,
+     "over10": 19,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.6862745098039216,
+     "pl_p50": 23.912562761200167,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    398.6988577182202,
+    401.2310919945787
+   ],
+   "marks": [
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  "today/50": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.031352057478772045,
+   "no_fit": 0.9673416067929458,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 50.4,
+   "err": [
+    1.3780091931246343,
+    2.44478397176968,
+    2.548274794679365
+   ],
+   "perfect_p50": 1.2071550509057172,
+   "match_p50": 0.49812993149793494,
+   "over10": 0,
+   "wrong": 0,
+   "availability": 0.0,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.0,
+   "pl_p50": 169.14181071442604,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 67,
+    "stuck_60s": 312,
+    "creep_18m_60s": 158,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 0.033268101761252444,
+     "no_fit": 0.9667318982387475,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 50.4,
+     "err": [
+      1.897311024964533,
+      2.4659324593238714,
+      2.5385230453277488
+     ],
+     "perfect_p50": 2.1156215985470714,
+     "match_p50": 0.41677409170018437,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.0,
+     "pl_p50": 168.53843094398596,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 67,
+      "stuck_60s": 113,
+      "creep_18m_60s": 11,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.03137254901960784,
+     "no_fit": 0.9647058823529412,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 50.4,
+     "err": [
+      1.5259776597888053,
+      2.318373888813809,
+      2.548274794679365
+     ],
+     "perfect_p50": 0.8709212718225396,
+     "match_p50": 0.6698636664387335,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.0,
+     "pl_p50": 168.5438906581133,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 101,
+      "creep_18m_60s": 82,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.029411764705882353,
+     "no_fit": 0.9705882352941176,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 50.4,
+     "err": [
+      0.9199699647318026,
+      1.2365658310508214,
+      1.3955287469111295
+     ],
+     "perfect_p50": 0.9588122582536229,
+     "match_p50": 0.5763241964617556,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.0,
+     "pl_p50": 170.52979697653433,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 98,
+      "creep_18m_60s": 65,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    48.69885771822021,
+    51.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  "today/75": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.9340300457217505,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 60.0,
+   "err": [
+    1.5537219605070272,
+    3.283851854349793,
+    27.6878058644674
+   ],
+   "perfect_p50": 1.4724829874129983,
+   "match_p50": 0.46978379347624727,
+   "over10": 1,
+   "wrong": 1,
+   "availability": 0.8856956237753103,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.8758981058131939,
+   "pl_p50": 10.126021323383315,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 60.0,
+     "err": [
+      2.3619283504027995,
+      3.810092742454292,
+      4.597489480576128
+     ],
+     "perfect_p50": 2.097303851568548,
+     "match_p50": 0.41701247637780375,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.949119373776908,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.949119373776908,
+     "pl_p50": 9.11427323500834,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.8019607843137255,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 60.0,
+     "err": [
+      1.5037384400362817,
+      2.5399886344640947,
+      27.6878058644674
+     ],
+     "perfect_p50": 1.217590769812238,
+     "match_p50": 0.5257990626721134,
+     "over10": 1,
+     "wrong": 1,
+     "availability": 0.7627450980392156,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.7294117647058823,
+     "pl_p50": 9.917955290530493,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 60.0,
+     "err": [
+      1.1108205597617138,
+      2.0015193414843764,
+      2.873293111356136
+     ],
+     "perfect_p50": 1.246339883318695,
+     "match_p50": 0.44217295854393823,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.9450980392156862,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.9490196078431372,
+     "pl_p50": 11.146614178879044,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    73.69885771822021,
+    76.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "today/100": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.9464402351404311,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 80.39999999999999,
+   "err": [
+    1.9072888719169856,
+    4.2726034640568065,
+    6.4405073685693655
+   ],
+   "perfect_p50": 1.8964246792762214,
+   "match_p50": 0.4133676268067509,
+   "over10": 0,
+   "wrong": 0,
+   "availability": 0.8484650555192684,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.8909209666884389,
+   "pl_p50": 11.029795731709717,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      3.0023782448212373,
+      5.09001533141574,
+      6.4405073685693655
+     ],
+     "perfect_p50": 2.7796486377878606,
+     "match_p50": 0.4063338202683775,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.9452054794520548,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.949119373776908,
+     "pl_p50": 10.055411199110376,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.8392156862745098,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      1.6388706765313386,
+      2.9102188103504347,
+      3.4255782244973654
+     ],
+     "perfect_p50": 1.5553997612139154,
+     "match_p50": 0.4000739722653663,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.7019607843137254,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.7745098039215687,
+     "pl_p50": 10.96336505965953,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      1.4524492953462567,
+      2.5279614643941377,
+      3.5697023822846314
+     ],
+     "perfect_p50": 1.5720783616878244,
+     "match_p50": 0.4561420957399724,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.8980392156862745,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.9490196078431372,
+     "pl_p50": 12.080932494229874,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    98.69885771822021,
+    101.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "today/150": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.9483997387328543,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 80.39999999999999,
+   "err": [
+    2.7609662514528015,
+    6.515014189871066,
+    9.957782043602954
+   ],
+   "perfect_p50": 2.7618743189771124,
+   "match_p50": 0.4134103196096398,
+   "over10": 0,
+   "wrong": 0,
+   "availability": 0.7119529719137818,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.8981058131939909,
+   "pl_p50": 12.895681885996776,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      4.329232931885069,
+      7.853541768963364,
+      9.957782043602954
+     ],
+     "perfect_p50": 4.160254491409216,
+     "match_p50": 0.4081943563792903,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.87279843444227,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.949119373776908,
+     "pl_p50": 11.858699461079276,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.8450980392156863,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      2.28478339173215,
+      4.575164053509841,
+      5.351343137730664
+     ],
+     "perfect_p50": 2.239001348811604,
+     "match_p50": 0.3915272850132175,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.6058823529411764,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.796078431372549,
+     "pl_p50": 13.010043323046279,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      2.1163321970275977,
+      3.5480903194581286,
+      4.917673434986529
+     ],
+     "perfect_p50": 2.2671237416744967,
+     "match_p50": 0.4522520384207574,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.6568627450980392,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.9490196078431372,
+     "pl_p50": 13.871108016449266,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    148.6988577182202,
+    151.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  "today/250": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.9568909209666885,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 80.39999999999999,
+   "err": [
+    4.515672894350673,
+    10.877350873998326,
+    17.270527865480812
+   ],
+   "perfect_p50": 4.472496297982806,
+   "match_p50": 0.37900258216845295,
+   "over10": 109,
+   "wrong": 0,
+   "availability": 0.2880470280862182,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.8275636838667537,
+   "pl_p50": 16.68036149936244,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      6.977588492512188,
+      13.393876601389994,
+      17.270527865480812
+     ],
+     "perfect_p50": 6.918269830550976,
+     "match_p50": 0.35025408118775875,
+     "over10": 109,
+     "wrong": 0,
+     "availability": 0.23483365949119372,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.7397260273972602,
+     "pl_p50": 16.71599351128056,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.8705882352941177,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      3.7868838829202947,
+      7.646653577906175,
+      8.698322696056753
+     ],
+     "perfect_p50": 3.699711330887757,
+     "match_p50": 0.3893477798100139,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.42745098039215684,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.8274509803921568,
+     "pl_p50": 15.71338038523199,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      3.4272504229795357,
+      5.864308991339892,
+      7.598253744496915
+     ],
+     "perfect_p50": 3.6484681800415943,
+     "match_p50": 0.4581259966739594,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.2019607843137255,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.9156862745098039,
+     "pl_p50": 17.273685312298852,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    248.6988577182202,
+    251.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  "today/400": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.952971913781842,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 80.39999999999999,
+   "err": [
+    6.98046691343319,
+    17.59948825506039,
+    28.13919657833803
+   ],
+   "perfect_p50": 7.060030143914967,
+   "match_p50": 0.39104506723986954,
+   "over10": 397,
+   "wrong": 0,
+   "availability": 0.0,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.5421293272371,
+   "pl_p50": 24.98407455391068,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      11.04927300596455,
+      21.507726109819572,
+      28.13919657833803
+     ],
+     "perfect_p50": 11.02556998913426,
+     "match_p50": 0.3799901592910684,
+     "over10": 321,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.3816046966731898,
+     "pl_p50": 27.47968041315118,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.8588235294117647,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      5.902784439268526,
+      12.185453698598401,
+      14.168168989122007
+     ],
+     "perfect_p50": 5.775751035160511,
+     "match_p50": 0.3798038277450638,
+     "over10": 57,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.5588235294117647,
+     "pl_p50": 22.77222759857589,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 80.39999999999999,
+     "err": [
+      5.429909585085859,
+      9.49451444482718,
+      11.608450669801673
+     ],
+     "perfect_p50": 5.708784334824358,
+     "match_p50": 0.42404414388314504,
+     "over10": 19,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.6862745098039216,
+     "pl_p50": 23.912562761200167,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    398.6988577182202,
+    401.2310919945787
+   ],
+   "marks": [
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  "wide30_max160/50": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.883736120182887,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 38.4,
+   "err": [
+    1.142042940375053,
+    2.335817653271535,
+    4.046419128491007
+   ],
+   "perfect_p50": 1.050270855777918,
+   "match_p50": 0.5006514107978567,
+   "over10": 0,
+   "wrong": 0,
+   "availability": 0.8765512736773351,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.829523187459177,
+   "pl_p50": 9.338654391142876,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 38.4,
+     "err": [
+      1.7027531286734494,
+      2.5308353607156513,
+      2.942179182690987
+     ],
+     "perfect_p50": 1.4162749208183454,
+     "match_p50": 0.4456352067329853,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.949119373776908,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.949119373776908,
+     "pl_p50": 8.146827423478923,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.6509803921568628,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 38.4,
+     "err": [
+      1.0774495383807254,
+      2.5218104811576767,
+      4.046419128491007
+     ],
+     "perfect_p50": 0.895250249359602,
+     "match_p50": 0.6250393888265169,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.7313725490196078,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.5901960784313726,
+     "pl_p50": 9.311534909952217,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 37.199999999999996,
+     "err": [
+      0.8058090034158907,
+      1.49089233178275,
+      2.185192415102346
+     ],
+     "perfect_p50": 0.9124965408412152,
+     "match_p50": 0.43080634663290757,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.9490196078431372,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.9490196078431372,
+     "pl_p50": 10.181223144968293,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    48.69885771822021,
+    51.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "wide30_max160/75": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.9340300457217505,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 56.4,
+   "err": [
+    1.547847199089166,
+    3.2919358119932793,
+    4.631061970934533
+   ],
+   "perfect_p50": 1.4725836825982532,
+   "match_p50": 0.46167650387574033,
+   "over10": 0,
+   "wrong": 0,
+   "availability": 0.8941868060091444,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.8850424559111691,
+   "pl_p50": 10.126106441362698,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 57.599999999999994,
+     "err": [
+      2.3604842571562696,
+      3.8087507168198034,
+      4.631061970934533
+     ],
+     "perfect_p50": 2.097303851568548,
+     "match_p50": 0.41481813032597303,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.949119373776908,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.949119373776908,
+     "pl_p50": 9.114243147360739,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.8019607843137255,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 57.599999999999994,
+     "err": [
+      1.4873514688371046,
+      2.5814440244524692,
+      3.847498779206549
+     ],
+     "perfect_p50": 1.2182713397764329,
+     "match_p50": 0.5160897482555761,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.788235294117647,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.7568627450980392,
+     "pl_p50": 9.899017710557866,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 56.4,
+     "err": [
+      1.1108445813731473,
+      1.9949360809629437,
+      2.873293111356136
+     ],
+     "perfect_p50": 1.2462360106666317,
+     "match_p50": 0.44552059844952374,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.9450980392156862,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.9490196078431372,
+     "pl_p50": 11.14658764342877,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    73.69885771822021,
+    76.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "wide30_max160/100": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.9438275636838668,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 75.6,
+   "err": [
+    1.914081111257935,
+    4.281144597340886,
+    6.386553950952833
+   ],
+   "perfect_p50": 1.8990803513267518,
+   "match_p50": 0.4037317720912169,
+   "over10": 0,
+   "wrong": 0,
+   "availability": 0.8419333768778576,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.8902677988242979,
+   "pl_p50": 11.02993221160051,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 76.8,
+     "err": [
+      3.0029412188191604,
+      5.092473485468306,
+      6.386553950952833
+     ],
+     "perfect_p50": 2.779514729519976,
+     "match_p50": 0.4043055933553944,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.9452054794520548,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.949119373776908,
+     "pl_p50": 10.055206878842535,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.8313725490196079,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 75.6,
+     "err": [
+      1.6340143425644913,
+      2.913511077348398,
+      3.4065074417764007
+     ],
+     "perfect_p50": 1.5598997301464868,
+     "match_p50": 0.37578982615326256,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.6823529411764706,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.7725490196078432,
+     "pl_p50": 10.97411347606423,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 1.0,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 74.39999999999999,
+     "err": [
+      1.4489694457479643,
+      2.5243091374412545,
+      3.5691546457887116
+     ],
+     "perfect_p50": 1.5719710694268807,
+     "match_p50": 0.4584971813407953,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.8980392156862745,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.9490196078431372,
+     "pl_p50": 12.081032463930075,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    98.69885771822021,
+    101.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "wide30_max160/150": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.9751796211626388,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 112.8,
+   "err": [
+    2.6772971862875203,
+    6.429304560180036,
+    10.036362489935392
+   ],
+   "perfect_p50": 2.6770047160896535,
+   "match_p50": 0.37644231361092234,
+   "over10": 1,
+   "wrong": 0,
+   "availability": 0.7145656433703462,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.8994121489222731,
+   "pl_p50": 12.899408219005124,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 0,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 0.9941291585127201,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 114.0,
+     "err": [
+      4.29611867256163,
+      7.652836693429715,
+      10.036362489935392
+     ],
+     "perfect_p50": 4.157267817878671,
+     "match_p50": 0.4051260086325107,
+     "over10": 1,
+     "wrong": 0,
+     "availability": 0.87279843444227,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.9432485322896281,
+     "pl_p50": 11.858876505424707,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.9333333333333333,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 111.6,
+     "err": [
+      2.3279756347953207,
+      4.371863971591042,
+      5.180968858133546
+     ],
+     "perfect_p50": 2.219299689353673,
+     "match_p50": 0.33411386638303975,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.611764705882353,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.807843137254902,
+     "pl_p50": 12.950003258274492,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.9980392156862745,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 111.6,
+     "err": [
+      2.133068766689801,
+      3.5079930014052625,
+      4.915896658799022
+     ],
+     "perfect_p50": 2.266547523624562,
+     "match_p50": 0.44304111199450896,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.6588235294117647,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.9470588235294117,
+     "pl_p50": 13.870726142798784,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    148.6988577182202,
+    151.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  "wide30_max160/250": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.8987589810581319,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.0,
+   "patch_m": 159.6,
+   "err": [
+    4.187612726688178,
+    10.229998129337602,
+    15.31452771810877
+   ],
+   "perfect_p50": 4.180695911860775,
+   "match_p50": 0.3433007209954908,
+   "over10": 74,
+   "wrong": 0,
+   "availability": 0.23448726322664926,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.7145656433703462,
+   "pl_p50": 17.892606515411583,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 13,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 0.7984344422700587,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 159.6,
+     "err": [
+      6.9783749717464065,
+      11.995359015181988,
+      15.31452771810877
+     ],
+     "perfect_p50": 6.937636465893252,
+     "match_p50": 0.39058337122188547,
+     "over10": 74,
+     "wrong": 0,
+     "availability": 0.10567514677103718,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.38943248532289626,
+     "pl_p50": 20.333095034847524,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.907843137254902,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 159.6,
+     "err": [
+      3.6653216473803263,
+      7.677722272997728,
+      8.592858806762713
+     ],
+     "perfect_p50": 3.5810523637760285,
+     "match_p50": 0.28778182142039493,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.396078431372549,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.8509803921568627,
+     "pl_p50": 16.258536550967364,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 13,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.9901960784313726,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0,
+     "patch_m": 159.6,
+     "err": [
+      3.4187566535128284,
+      5.783520811101331,
+      7.560904408792575
+     ],
+     "perfect_p50": 3.6441636800382984,
+     "match_p50": 0.4116253013580226,
+     "over10": 0,
+     "wrong": 0,
+     "availability": 0.2019607843137255,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.903921568627451,
+     "pl_p50": 17.27408335805383,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    248.6988577182202,
+    251.23109199457866
+   ],
+   "marks": [
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  "wide30_max160/400": {
+   "flights": 6,
+   "frames": 1531,
+   "fix_share": 0.9274983670803396,
+   "no_fit": 0.0,
+   "off_map": 0.0,
+   "cut": 0.020248203788373612,
+   "patch_m": 160.79999999999998,
+   "err": [
+    6.840703841711231,
+    16.737327525482016,
+    25.536671919704283
+   ],
+   "perfect_p50": 6.773773643541007,
+   "match_p50": 0.4191322377250578,
+   "over10": 356,
+   "wrong": 0,
+   "availability": 0.0,
+   "hmi": 0,
+   "mi": 0,
+   "claimed_mi": 0,
+   "used": 0.5094709340300457,
+   "pl_p50": 25.809764447852057,
+   "injected": {
+    "single": 0,
+    "stuck_10s": 0,
+    "stuck_30s": 0,
+    "stuck_60s": 3,
+    "creep_18m_60s": 0,
+    "creep_36m_120s": 0,
+    "creep_30m_30s": 0
+   },
+   "sites": {
+    "amboy": {
+     "flights": 2,
+     "frames": 511,
+     "fix_share": 0.8943248532289628,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0273972602739726,
+     "patch_m": 160.79999999999998,
+     "err": [
+      11.044310079493236,
+      19.944984408731226,
+      25.536671919704283
+     ],
+     "perfect_p50": 10.985244433445239,
+     "match_p50": 0.36095546850610255,
+     "over10": 280,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.2465753424657534,
+     "pl_p50": 41.09214569374258,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "garden_city": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.903921568627451,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.013725490196078431,
+     "patch_m": 160.79999999999998,
+     "err": [
+      5.845498627717483,
+      12.365304137813041,
+      13.906211596147374
+     ],
+     "perfect_p50": 5.596555201185755,
+     "match_p50": 0.43294265560285067,
+     "over10": 58,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.6137254901960785,
+     "pl_p50": 24.54835885529143,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 3,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    },
+    "kelso_mixed": {
+     "flights": 2,
+     "frames": 510,
+     "fix_share": 0.984313725490196,
+     "no_fit": 0.0,
+     "off_map": 0.0,
+     "cut": 0.0196078431372549,
+     "patch_m": 160.79999999999998,
+     "err": [
+      5.438982859384212,
+      9.462964930294241,
+      11.631523806592117
+     ],
+     "perfect_p50": 5.709233438566915,
+     "match_p50": 0.4207274066828941,
+     "over10": 18,
+     "wrong": 0,
+     "availability": 0.0,
+     "hmi": 0,
+     "mi": 0,
+     "claimed_mi": 0,
+     "used": 0.6686274509803921,
+     "pl_p50": 23.919442028190282,
+     "injected": {
+      "single": 0,
+      "stuck_10s": 0,
+      "stuck_30s": 0,
+      "stuck_60s": 0,
+      "creep_18m_60s": 0,
+      "creep_36m_120s": 0,
+      "creep_30m_30s": 0
+     }
+    }
+   },
+   "agl": [
+    398.6988577182202,
+    401.2310919945787
+   ],
+   "marks": [
+    true,
+    true,
+    false,
+    true
+   ]
+  }
+ }
+}
