@@ -21,6 +21,7 @@ import numpy as np
 import chain                                                                    # first: sets the path to sim/s0
 import geo
 import evaluate_gauntlet as eg                                                  # read only: map_info
+from estimator import FIX_FIELDS
 from online import NAME, OnlineFilter
 from sih import M, Sih
 from sites import GauntletSite
@@ -32,6 +33,7 @@ VIO_SIGMA_MPS = 1.0        # told to PX4, which takes it as white: a persistent 
 PARAMS = dict(EKF2_AGP0_ID=1, EKF2_AGP0_CTRL=1, EKF2_AGP0_MODE=1, EKF2_AGP0_NOISE=1.0, EKF2_AGP0_DELAY=1000 * LATENCY_S, EKF2_DELAY_MAX=500,
               EKF2_EV_CTRL=4, EKF2_EV_DELAY=0, COM_RC_IN_MODE=4, NAV_RCL_ACT=0, NAV_DLL_ACT=0, COM_DISARM_PRFLT=-1, SDLOG_MODE=-1,
               MPC_Z_VEL_MAX_UP=6.0, SIH_KDV=0.3)
+INPUTS = ["odo_x", "odo_y", "v2_raw_std", "v2_ncc_best", "v2_ncc_second", "v2_ncc_margin", "v2_agree_m", *FIX_FIELDS]   # with t, fix_x, fix_y, v2_reason: all the filter reads (replay.py)
 QUIET = (30, 31, 74, 83, 85, 105, 116, 132, 140, 141, 230, 241, 290, 291, 331, 111, 12904)                        # streams we do not read
 
 
@@ -189,6 +191,7 @@ class Flight(Sih):
             t1 = time.perf_counter()
             # from here on: onboard quantities only
             if self.filter is None:
+                self.info_filter = dict(init_xy=(p[:2] + self.init_err).tolist(), init_sigma_m=INIT_SIGMA_M, map_info=self.map_info)
                 self.filter = OnlineFilter(p[:2] + self.init_err, INIT_SIGMA_M, self.map_info)                      # the GNSS position, 2 m wrong per axis
             prior = self.filter.predict_xy(ox, oy)
             f = dict(self.front.fix(img, np.array([prior[0], prior[1], z_baro]), r_est), t=t, odo_x=ox, odo_y=oy)
@@ -210,7 +213,7 @@ class Flight(Sih):
                                     used=o["used"], reason=o["reason"] or "", attacked=attacked, fix_x=math.nan if fx is None else fx,
                                     fix_y=math.nan if fx is None else f["v2_est_y"], source=f["fix_source"], v2_reason=f["v2_reason"], prior_x=prior[0], prior_y=prior[1],
                                     px4_x=self.px4_xy[0], px4_y=self.px4_xy[1], ncc=f["v2_ncc_best"] or 0.0, margin=f["v2_ncc_margin"] or 0.0,
-                                    cmd_x=self.cmd_xy[0], cmd_y=self.cmd_xy[1]))
+                                    cmd_x=self.cmd_xy[0], cmd_y=self.cmd_xy[1], **{k: math.nan if f.get(k) in (None, "") else float(f[k]) for k in INPUTS}))
             self.n += 1
         finally:
             os.kill(self.proc.pid, signal.SIGCONT)
@@ -291,6 +294,8 @@ class Flight(Sih):
         except Exception as exc:
             out["outcome"] = f"error: {type(exc).__name__}: {exc}"
         out.update(wall_s=time.time() - t_wall, sim_s=self.t, fixes_sent=self.sent, fix_late_s_p99=float(np.percentile(self.late, 99)) if self.late else None, events=self.events)
+        if self.filter:
+            out.update(self.info_filter)
         if self.proc_s:
             out["render_s"], out["navigate_s"] = np.median(np.array(self.proc_s), 0).tolist()
         if self.ulog:                                                           # PX4's own log, for diagnosis

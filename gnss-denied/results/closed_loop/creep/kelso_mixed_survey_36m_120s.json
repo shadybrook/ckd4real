@@ -1,0 +1,104 @@
+{
+ "site": "kelso_mixed",
+ "seed": 1,
+ "start": "approach",
+ "nav": "full",
+ "attack": {
+  "phase": "survey",
+  "after_s": 30.0,
+  "seconds": 120.0,
+  "angle": 3.9591520856132325,
+  "offset": 0.0,
+  "rate": 0.3
+ },
+ "vio_bias": 0.0,
+ "hold_s": 20.0,
+ "survey": {
+  "seconds": 396.95599999999996,
+  "max_dist": 9.286448741172514,
+  "end_dist": 1.9880487492838306,
+  "over_15m_s": 0.0,
+  "frames": 794,
+  "healthy": 0.7191435768261965,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 11.222515571773057,
+  "pl_max": 55.733930357380544,
+  "err_median": 1.2157307823292225,
+  "err_max": 9.315805039358768,
+  "err_healthy_max": 5.914103164992639,
+  "px4_err_max": 8.794714990049188,
+  "fixes_seen": 1.0,
+  "fixes_used": 0.7204030226700252
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": false,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 0.6386865539106112,
+ "gps_error_m": 0.4213950722931064,
+ "alt_amsl": 895.3788452148438,
+ "centre": [
+  532.8156526428327,
+  474.1369345847685
+ ],
+ "outcome": "flown",
+ "wall_s": 624.325617313385,
+ "sim_s": 539.768,
+ "fixes_sent": 724,
+ "fix_late_s_p99": 0.011999999999972033,
+ "events": [
+  [
+   1.9,
+   "mode 4"
+  ],
+  [
+   14.9,
+   "mode 6"
+  ],
+  [
+   14.9,
+   "phase climb"
+  ],
+  [
+   38.3,
+   "phase settle"
+  ],
+  [
+   43.3,
+   "phase approach"
+  ],
+  [
+   112.8,
+   "phase wait"
+  ],
+  [
+   122.8,
+   "phase hold"
+  ],
+  [
+   142.8,
+   "phase survey"
+  ]
+ ],
+ "render_s": 0.38441612700034966,
+ "navigate_s": 0.05070671399971616,
+ "hold": {
+  "seconds": 19.959999999999994,
+  "max_dist": 1.8490574242294509,
+  "end_dist": 0.955789382643426,
+  "over_15m_s": 0.0,
+  "frames": 40,
+  "healthy": 1.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 12.031979207951121,
+  "pl_max": 12.120666884420656,
+  "err_median": 1.9380523476493627,
+  "err_max": 2.0642569922076164,
+  "err_healthy_max": 2.0642569922076164,
+  "px4_err_max": 1.658400338582245,
+  "fixes_seen": 1.0,
+  "fixes_used": 1.0
+ }
+}

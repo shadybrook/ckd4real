@@ -17,6 +17,7 @@ Every session reads `../research/` first and adds new findings there, never into
 | File | What it is |
 |---|---|
 | `LOG.md` | The project's working log: results, decisions, experiment queue, where to resume |
+| `frontier-2026-12-23.md` | Ten ranked upgrades with first experiments, measured numbers of other systems, real-flight datasets. Links marked [E] were read as search excerpts only: check before quoting |
 | `code-review-vs-state-of-the-art.md` | Independent review of the code, 14 ranked findings; top one (slow-drift wrong fixes) confirmed on dev logs, still open |
 | `sim-realism-plan.md` | Realism factors R1-R6, upgrades U1-U6 and the wave 2 brief |
 | `from-scratch-stack-plan.md` | What to write ourselves, what to keep, licences and patents, build order |

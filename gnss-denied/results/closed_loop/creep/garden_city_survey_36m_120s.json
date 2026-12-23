@@ -1,0 +1,104 @@
+{
+ "site": "garden_city",
+ "seed": 1,
+ "start": "approach",
+ "nav": "full",
+ "attack": {
+  "phase": "survey",
+  "after_s": 30.0,
+  "seconds": 120.0,
+  "angle": 3.9591520856132325,
+  "offset": 0.0,
+  "rate": 0.3
+ },
+ "vio_bias": 0.0,
+ "hold_s": 20.0,
+ "survey": {
+  "seconds": 396.96399999999994,
+  "max_dist": 10.792781018879106,
+  "end_dist": 1.2220657143636435,
+  "over_15m_s": 0.0,
+  "frames": 794,
+  "healthy": 0.7191435768261965,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 8.88406019098447,
+  "pl_max": 40.92601975644199,
+  "err_median": 1.5099962756900793,
+  "err_max": 6.572171835281216,
+  "err_healthy_max": 6.572171835281216,
+  "px4_err_max": 10.567016776300004,
+  "fixes_seen": 0.8337531486146096,
+  "fixes_used": 0.6158690176322418
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": false,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 0.6386865539106112,
+ "gps_error_m": 0.4213950722931064,
+ "alt_amsl": 963.5304565429688,
+ "centre": [
+  532.8156526428327,
+  474.1369345847685
+ ],
+ "outcome": "flown",
+ "wall_s": 527.4075319766998,
+ "sim_s": 536.368,
+ "fixes_sent": 725,
+ "fix_late_s_p99": 0.011999999999972033,
+ "events": [
+  [
+   1.9,
+   "mode 4"
+  ],
+  [
+   14.8,
+   "mode 6"
+  ],
+  [
+   14.8,
+   "phase climb"
+  ],
+  [
+   34.9,
+   "phase settle"
+  ],
+  [
+   39.9,
+   "phase approach"
+  ],
+  [
+   109.4,
+   "phase wait"
+  ],
+  [
+   119.4,
+   "phase hold"
+  ],
+  [
+   139.4,
+   "phase survey"
+  ]
+ ],
+ "render_s": 0.2993355020003037,
+ "navigate_s": 0.05507509849985581,
+ "hold": {
+  "seconds": 19.956000000000003,
+  "max_dist": 1.6893250187530222,
+  "end_dist": 1.473825675276356,
+  "over_15m_s": 0.0,
+  "frames": 40,
+  "healthy": 1.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 9.309241007911371,
+  "pl_max": 9.353523506471637,
+  "err_median": 1.101939774982656,
+  "err_max": 1.2464760014618794,
+  "err_healthy_max": 1.2464760014618794,
+  "px4_err_max": 1.2472449404394286,
+  "fixes_seen": 1.0,
+  "fixes_used": 1.0
+ }
+}

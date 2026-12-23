@@ -1,0 +1,104 @@
+{
+ "site": "amboy",
+ "seed": 1,
+ "start": "approach",
+ "nav": "full",
+ "attack": {
+  "phase": "survey",
+  "after_s": 30.0,
+  "seconds": 120.0,
+  "angle": 2.575238391552674,
+  "offset": 0.0,
+  "rate": 0.3
+ },
+ "vio_bias": 0.0,
+ "hold_s": 20.0,
+ "survey": {
+  "seconds": 396.96399999999994,
+  "max_dist": 8.282815056975503,
+  "end_dist": 1.6501534447818078,
+  "over_15m_s": 0.0,
+  "frames": 794,
+  "healthy": 0.6763224181360201,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 9.632445939958224,
+  "pl_max": 47.02816571136791,
+  "err_median": 0.8287069307931509,
+  "err_max": 4.215062712805032,
+  "err_healthy_max": 4.215062712805032,
+  "px4_err_max": 7.342005355101967,
+  "fixes_seen": 1.0,
+  "fixes_used": 0.6775818639798489
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": false,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 3.2329565473566984,
+ "gps_error_m": 0.4615934609842032,
+ "alt_amsl": 327.82872009277344,
+ "centre": [
+  461.7840084101886,
+  505.75584439937126
+ ],
+ "outcome": "flown",
+ "wall_s": 540.9725806713104,
+ "sim_s": 538.532,
+ "fixes_sent": 691,
+ "fix_late_s_p99": 0.011999999999943611,
+ "events": [
+  [
+   1.7,
+   "mode 4"
+  ],
+  [
+   14.7,
+   "mode 6"
+  ],
+  [
+   14.7,
+   "phase climb"
+  ],
+  [
+   37.0,
+   "phase settle"
+  ],
+  [
+   42.0,
+   "phase approach"
+  ],
+  [
+   111.5,
+   "phase wait"
+  ],
+  [
+   121.5,
+   "phase hold"
+  ],
+  [
+   141.5,
+   "phase survey"
+  ]
+ ],
+ "render_s": 0.35183632100006434,
+ "navigate_s": 0.04635973049994391,
+ "hold": {
+  "seconds": 19.959999999999994,
+  "max_dist": 1.1705813689373394,
+  "end_dist": 0.695188256949576,
+  "over_15m_s": 0.0,
+  "frames": 40,
+  "healthy": 1.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 10.230815988898296,
+  "pl_max": 10.314206095468142,
+  "err_median": 1.0031801879914393,
+  "err_max": 1.201769816493075,
+  "err_healthy_max": 1.201769816493075,
+  "px4_err_max": 0.8889576461438315,
+  "fixes_seen": 1.0,
+  "fixes_used": 1.0
+ }
+}

@@ -18,6 +18,12 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
   (champion of round 11) 10 flights, 0 / 0 in 3,926, no anchor alarm. Healthy during the whole hover: 8 of 10 in both, after 74 s of loop (111 s under attack). The other 2 of 10 are central_valley: too few matches, three laps flown, "not healthy". So
   "the vertical start becomes healthy" is met at 4 of 5 sites, not at central_valley. There the drone also left the commanded point by 15.6 m once (attack_confirm, seed 2), drifting on VIO while saying "not healthy".
 
+- Closed-loop creeps, champion of round 11 (set `creep`, `confirm_report.py`): 16 flights, 0 hazardous. The 12 judged ones (creep in the hold or the survey): 0 hazardous, 0 misleading, alarm 7-55 s after the start. The 4 that start with the confirming loop (known limit):
+  0 hazardous, 65 misleading in two. After a 1 m/s creep, or one in a hover, the filter stays "not healthy" for the rest of the flight: safe, but recovery needs work. The former champion flies the same 16 as the control (`creep_v14`).
+- VIO velocity state (round 12, in work, marks in gnss-denied/results/velocity_state): simply adding the states FAILS its marks. 0.1 m/s state: with a 0.2 m/s VIO error 17.9 -> 31.1 % available on dev flights, but without one 35.3 -> 32.9 % and creep hazards up, 3,057 -> 5,303. The states can
+  absorb a creep, as frontier-2026-12-23.md also warns. Next: both filters side by side, handover only if the VIO error was learned before the disputed minute (`bank_study.py`).
+- New research, `frontier-2026-12-23.md`: real VIO drifts 2-6 % of distance (we simulate 1 %): test scale errors of 2, 4, 6 %. Count sites or episodes, not outputs. Best cheap idea: ground lock in hover, matching to our own stored image. First real-flight dataset to try: "Leaving the City" (CC BY 4.0).
+
 ## Queue, highest expected safety gain first
 1. DONE, promoted by the locked rule: anchors (round 11, README). Dev 8,008 -> 3,057, test 7,726 -> 2,080, random 78,514 -> 18,127, cost 0 / 0 / 0.8 points. Closed-loop proof queued: sets creep, creep_v14.
 1b. VIO velocity state in the filter. Without it the filter is misleading with correct fixes from 0.12 m/s VIO error, hazardous at 0.2 m/s; the anchors only make that safe. Confirms: healthy and honest at 0.2 m/s, dev availability down by <= 1 point.
