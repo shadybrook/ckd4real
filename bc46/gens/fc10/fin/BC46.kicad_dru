@@ -1,0 +1,70 @@
+(version 1)
+# 2 oz inner copper: JLC multilayer minimum 0.15 / 0.15 mm (study/STAGE5.md section 9)
+(rule inner_2oz_clearance (layer inner) (condition "A.Type != 'Zone' && B.Type != 'Zone'")
+  (constraint clearance (min 0.15mm)))
+(rule inner_2oz_track (layer inner) (condition "A.Type == 'Track'")
+  (constraint track_width (min 0.15mm)))
+
+# RF_50 grounded coplanar gap to the GND pour (fc8, study/FAB_FACTS.md)
+(rule rf_50_gap (condition "A.NetClass == 'RF_50' && B.Type == 'Zone'")
+  (constraint clearance (min 0.2mm)))
+
+# JLCPCB multilayer manufacturing minimums (Phase 3, 21 Dec 2026), appended to every BC46 board's .kicad_dru.
+# Source: jlcpcb.com/capabilities/pcb-capabilities, read 21 Dec 2026 (study/FAB_FACTS.md). Rules here only add checks;
+# where the board setup is already stricter (copper to edge 0.3, hole clearance 0.25, hole to hole 0.25) it stays.
+# Values carry mm: KiCad 10 ignores a unitless value without a word (memory: kicad10-dru-units).
+
+# PTH pad annular ring, multilayer 1 oz: absolute minimum 0.15 mm (0.20 recommended). Component holes (0.5 mm and up)
+# only: plated holes under 0.5 mm in a pad are thermal / via-in-pad vias, which JLC fills and caps (POFV, free on
+# 6 L) and rates as vias (hole to track 0.2 mm; the board's 0.25 holds). Never write a unitless number in a
+# condition ("> 0"): KiCad 10 then drops the WHOLE file without a word, the inner 2 oz rules with it.
+(rule jlc_pth_annular
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && A.Hole_Size_X >= 0.5mm")
+  (constraint annular_width (min 0.15mm)))
+
+# Via diameter at least 0.1 mm over the hole: ring 0.05 mm
+(rule jlc_via_annular
+  (condition "A.Type == 'Via'")
+  (constraint annular_width (min 0.05mm)))
+
+# Pad hole to pad hole 0.45 mm (via to via 0.2 mm: the board's 0.25 holds)
+(rule jlc_pad_hole_to_hole
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint hole_to_hole (min 0.45mm)))
+
+# PTH hole to track 0.28 mm minimum (0.35 recommended); inner layers 0.3 mm
+(rule jlc_pth_to_copper
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && A.Hole_Size_X >= 0.5mm")
+  (constraint hole_clearance (min 0.28mm)))
+(rule jlc_pth_to_copper_inner (layer inner)
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && A.Hole_Size_X >= 0.5mm")
+  (constraint hole_clearance (min 0.3mm)))
+
+# Non-plated holes: at least 0.5 mm, 0.2 mm to copper
+(rule jlc_npth_size
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'")
+  (constraint hole_size (min 0.5mm)))
+(rule jlc_npth_to_copper
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'")
+  (constraint hole_clearance (min 0.25mm)))
+
+# SMD pad to pad, different nets: 0.15 mm (outer layers)
+(rule jlc_smd_pad_to_pad (layer outer)
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B.Net")
+  (constraint clearance (min 0.15mm)))
+
+# Silkscreen: 0.15 mm to pads, text 1.0 mm high, 0.15 mm stroke
+(rule jlc_silk_to_pad
+  (layer "F.Silkscreen")
+  (constraint silk_clearance (min 0.15mm)))
+(rule jlc_silk_to_pad_b
+  (layer "B.Silkscreen")
+  (constraint silk_clearance (min 0.15mm)))
+(rule jlc_silk_text_f (layer "F.Silkscreen")
+  (condition "A.Type == 'Text' || A.Type == 'Text Box' || A.Type == 'Field'")
+  (constraint text_height (min 1.0mm))
+  (constraint text_thickness (min 0.15mm)))
+(rule jlc_silk_text_b (layer "B.Silkscreen")
+  (condition "A.Type == 'Text' || A.Type == 'Text Box' || A.Type == 'Field'")
+  (constraint text_height (min 1.0mm))
+  (constraint text_thickness (min 0.15mm)))

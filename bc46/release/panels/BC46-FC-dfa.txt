@@ -1,0 +1,17 @@
+heavy_bottom (owner list, not a gate): 7 parts
+      C10 C_1206_3216Metric 11 mm^2
+      C11 C_1206_3216Metric 11 mm^2
+      C4 C_1206_3216Metric 11 mm^2
+      C5 C_1206_3216Metric 11 mm^2
+      C9 C_1206_3216Metric 11 mm^2
+      J4 JST_SH_SM08B-SRSS-TB_1x08-1M 79 mm^2
+      U9 SOT-23-6 15 mm^2
+PASS rules_alive  jlc rules in file: True; probe rule hits: 499
+PASS jlc_drc      violations {}, unconnected 0, lib_footprint_issues 175 (listed)
+PASS panel_match  2 copies of this board, each 210 footprints and 2045 tracks / vias
+PASS panel_rules  jlc rules in file: True; probe rule hits: 499
+PASS panel_drc    violations {}, unconnected 0, lib_footprint_issues 199 (listed)
+PASS panel_fids   rails F: 3 (KiKit_FID_T_1,KiKit_FID_T_3,KiKit_FID_T_2), largest triangle 2604 mm^2; rails B: 3 (KiKit_FID_B_1,KiKit_FID_B_3,KiKit_FID_B_2), largest triangle 2604 mm^2
+PASS fiducials    board F: 3 (FID2,FID3,FID1), largest triangle 800 mm^2; board B: 3 (FID4,FID6,FID5), largest triangle 800 mm^2
+PASS part_edge    courtyards under 0.5 mm from the edge: none; at the edge by design: J1 (USB-C receptacle must reach the edge); bare wire pads (BC46:Pad_*) not counted
+dfa: 8 checks, PASS

@@ -1,0 +1,14 @@
+  shunt R1 0.25 mOhm, carries 4 i                                             1.00 mOhm
+  battery entry vias 53 VBAT + 40 GND (0.3 drill ASSUME), x4                  0.28 mOhm
+  plane spreading VBAT In3+In4, GND In1+In2, half-plane r 2..20 mm, x4        0.83 mOhm
+  FET terminal vias, VBAT 8 (0.3 ASSUME) + GND 5 (0.4)                        0.45 mOhm
+  two phases: 21 stitch vias + F||B pour 3.1 mm x 4 mm (length ASSUME)        0.79 mOhm
+  routed copper + shunt per motor: 3.35 mOhm at 20 C, 4.40 at 100 C; model R_COPPER 1.50
+as modelled (R_COPPER 1.5, FIXED 4.33 W, 2 x 32 x 32 mm)       4S Tj 108.5 / burst 109.2 | 2S Tj 108.1 / burst 109.2 | PASS
+routed copper at 20 C                                          4S Tj 112.0 / burst 112.2 | 2S Tj 110.7 / burst 111.8 | FAIL: 4S_max_rds continuous, 4S_max_rds burst, 2S_max_rds_4V5 continuous, 2S_max_rds_4V5 burst
+routed copper at 100 C                                         4S Tj 114.1 / burst 113.9 | 2S Tj 112.2 / burst 113.2 | FAIL: 4S_max_rds continuous, 4S_max_rds burst, 2S_max_rds_4V5 continuous, 2S_max_rds_4V5 burst
+100 C copper + ESC-only fixed heat 1.0 W (ASSUME)              4S Tj 97.9 / burst 97.8 | 2S Tj 96.1 / burst 97.1 | PASS
+  same, one 46.1 mm face (top face shadowed by the FC)         4S Tj 96.6 / burst 96.9 | 2S Tj 94.8 / burst 96.0 | PASS
+100 C copper + fixed 4.33 W + one 46.1 mm face                 4S Tj 112.4 / burst 112.7 | 2S Tj 110.6 / burst 111.8 | FAIL: 4S_max_rds continuous, 4S_max_rds burst, 2S_max_rds_4V5 continuous, 2S_max_rds_4V5 burst
+largest R_COPPER that still PASSes, all else as modelled: 2.03 mOhm
+copper mass: model 215 mm^3 (2 x 70 + 2 x 35 um on 32 x 32, solid); ESC board 667 mm^3 at 100 % (2 x 35 + 4 x 61 um on 46.1 x 46.1)

@@ -1,0 +1,39 @@
+{
+ "tj_gate_C": 110.0,
+ "tj_stage1_C": 125.0,
+ "gate_resistor_ohm": 15.0,
+ "4S_max_rds": {
+  "rating": "10 A continuous, 15 A for 4 s",
+  "steady_board_C": 99.1,
+  "steady_tj_C": 108.5,
+  "burst_tj_C": 109.2,
+  "max_continuous_A_at_110C": 10.0,
+  "continuous_verdict": "PASS",
+  "burst_verdict": "PASS"
+ },
+ "2S_max_rds_4V5": {
+  "rating": "8.5 A continuous, 11 A for 4 s",
+  "steady_board_C": 98.7,
+  "steady_tj_C": 108.1,
+  "burst_tj_C": 109.2,
+  "max_continuous_A_at_110C": 8.5,
+  "continuous_verdict": "PASS",
+  "burst_verdict": "PASS"
+ },
+ "typ_4S": {
+  "rating": "10 A continuous, 15 A for 4 s",
+  "steady_board_C": 92.0,
+  "steady_tj_C": 99.9,
+  "burst_tj_C": 100.4,
+  "max_continuous_A_at_110C": 11.0
+ },
+ "dead_time_4S": {
+  "r_total_ohm": 22.1,
+  "tau_ns": 34.3,
+  "vth_hot_V": 0.5,
+  "t_off_ns": 123.3,
+  "dead_time_ns": 200.0,
+  "verdict": "PASS"
+ },
+ "verdict": "PASS"
+}

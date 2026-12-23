@@ -1,0 +1,240 @@
+{
+ "start": "fin",
+ "start_unconnected": 16,
+ "now_unconnected": 15,
+ "violations": {},
+ "tries": [
+  {
+   "pass": 1,
+   "net": "3V3_RF",
+   "before": 16,
+   "after": 15,
+   "kept": true,
+   "s": 25
+  },
+  {
+   "pass": 1,
+   "net": "BOOT0",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 24
+  },
+  {
+   "pass": 1,
+   "net": "CAM_VIDEO",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 12
+  },
+  {
+   "pass": 1,
+   "net": "ESP_VDDPA",
+   "before": 15,
+   "after": 16,
+   "kept": false,
+   "s": 20
+  },
+  {
+   "pass": 1,
+   "net": "FLASH_MOSI",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 19
+  },
+  {
+   "pass": 1,
+   "net": "GYRO_MISO",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 13
+  },
+  {
+   "pass": 1,
+   "net": "GYRO_MOSI",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 11
+  },
+  {
+   "pass": 1,
+   "net": "GYRO_SCK",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 20
+  },
+  {
+   "pass": 1,
+   "net": "HSE_IN",
+   "before": 15,
+   "after": 16,
+   "kept": false,
+   "s": 34
+  },
+  {
+   "pass": 1,
+   "net": "LED_STRIP_FC",
+   "before": 15,
+   "after": 17,
+   "kept": false,
+   "s": 22
+  },
+  {
+   "pass": 1,
+   "net": "UART2_RX",
+   "before": 15,
+   "after": 16,
+   "kept": false,
+   "s": 22
+  },
+  {
+   "pass": 1,
+   "net": "UART2_TX",
+   "before": 15,
+   "after": 17,
+   "kept": false,
+   "s": 20
+  },
+  {
+   "pass": 1,
+   "net": "VTX_LE",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 10
+  },
+  {
+   "pass": 1,
+   "net": "VTX_LF",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 15
+  },
+  {
+   "pass": 1,
+   "net": "VTX_MOD",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 9
+  },
+  {
+   "pass": 2,
+   "net": "BOOT0",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 21
+  },
+  {
+   "pass": 2,
+   "net": "CAM_VIDEO",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 15
+  },
+  {
+   "pass": 2,
+   "net": "ESP_VDDPA",
+   "before": 15,
+   "after": 16,
+   "kept": false,
+   "s": 23
+  },
+  {
+   "pass": 2,
+   "net": "FLASH_MOSI",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 17
+  },
+  {
+   "pass": 2,
+   "net": "GYRO_MISO",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 13
+  },
+  {
+   "pass": 2,
+   "net": "GYRO_MOSI",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 11
+  },
+  {
+   "pass": 2,
+   "net": "GYRO_SCK",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 20
+  },
+  {
+   "pass": 2,
+   "net": "HSE_IN",
+   "before": 15,
+   "after": 16,
+   "kept": false,
+   "s": 36
+  },
+  {
+   "pass": 2,
+   "net": "LED_STRIP_FC",
+   "before": 15,
+   "after": 17,
+   "kept": false,
+   "s": 30
+  },
+  {
+   "pass": 2,
+   "net": "UART2_RX",
+   "before": 15,
+   "after": 16,
+   "kept": false,
+   "s": 19
+  },
+  {
+   "pass": 2,
+   "net": "UART2_TX",
+   "before": 15,
+   "after": 17,
+   "kept": false,
+   "s": 22
+  },
+  {
+   "pass": 2,
+   "net": "VTX_LE",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 12
+  },
+  {
+   "pass": 2,
+   "net": "VTX_LF",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 13
+  },
+  {
+   "pass": 2,
+   "net": "VTX_MOD",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 9
+  }
+ ]
+}

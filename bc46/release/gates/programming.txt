@@ -1,0 +1,137 @@
+programming gate: fc gens/fc10/fin, esc gens/esc5/fin
+  [swd_fc]
+    PASS     SWDIO
+             U8.36 net SWDIO
+             pad P28.1 F 1.0x1.0 mm at (143.40, 117.50)
+    PASS     SWCLK
+             U8.37 net SWCLK
+             pad P29.1 F 1.0x1.0 mm at (143.40, 119.25)
+    PASS     NRST
+             U8.7 net NRST
+             pad P30.1 F 1.0x1.0 mm at (101.60, 116.00)
+    PASS     3V3
+             U8.23 net 3V3
+             pad P32.1 B 1.0x1.0 mm at (120.28, 133.28)
+    PASS     GND
+             U8.49 net GND
+             pad P16.1 F 1.0x1.0 mm at (122.75, 144.00)
+             pad P19.1 F 1.0x1.0 mm at (126.25, 144.00)
+  [info]
+    INFO-OK  FC BOOT0 (DFU entry)
+             U8.46 net BOOT0
+             pad P31.1 F 1.0x1.0 mm at (101.60, 117.75)
+  [esp_fc]
+    PASS     BOOT (GPIO9)
+             U16.15 net ESP_BOOT
+             pad P42.1 B 1.0x1.0 mm at (129.80, 125.45)
+    PASS     U0RXD (GPIO20)
+             U16.27 net UART3_TX
+             pad P44.1 F 1.0x1.0 mm at (135.60, 122.80)
+    PASS     U0TXD (GPIO21)
+             U16.28 net UART3_RX
+             pad P45.1 F 1.0x1.0 mm at (135.60, 124.60)
+  [info]
+    INFO-NO  ESP32-C3 CHIP_EN
+             U16.7 net ESP_EN
+             no test pad on ESP_EN
+  [rails_fc]
+    PASS     VBAT
+             VBAT: 8 pads on the board
+             pad P46.1 F 1.0x1.0 mm at (106.80, 116.60)
+    PASS     V5
+             V5: 26 pads on the board
+             pad P15.1 F 1.0x1.0 mm at (114.25, 131.62)
+             pad P18.1 F 1.0x1.0 mm at (116.00, 131.62)
+    PASS     3V3
+             3V3: 37 pads on the board
+             pad P32.1 B 1.0x1.0 mm at (120.28, 133.28)
+    PASS     3V3_RF
+             3V3_RF: 23 pads on the board
+             pad P47.1 F 1.0x1.0 mm at (129.80, 127.40)
+    PASS     GND
+             GND: 183 pads on the board
+             pad P16.1 F 1.0x1.0 mm at (122.75, 144.00)
+             pad P19.1 F 1.0x1.0 mm at (126.25, 144.00)
+  [info]
+    INFO-NO  3V3_VTX
+             3V3_VTX: 24 pads on the board
+             no test pad on 3V3_VTX
+             fallback only (not counted): R39.2 (10R 0.54x0.64 F), C18.1 (10uF 0.90x0.95 B), C17.1 (4.7uF 0.56x0.62 B)
+  [swd_esc_1]
+    PASS     SWDIO (U18)
+             U18.23 net E1_SWDIO
+             pad P33.1 F 1.0x1.0 mm at (125.79, 134.60)
+    PASS     SWCLK (U18)
+             U18.24 net E1_SWCLK
+             pad P34.1 F 1.0x1.0 mm at (124.04, 135.10)
+    PASS     NRST (U18)
+             U18.4 net E1_NRST
+             pad P48.1 F 1.0x1.0 mm at (127.00, 133.00)
+    PASS     3V3_ESC (U18)
+             U18.1 net 3V3_ESC
+             pad P41.1 F 1.0x1.0 mm at (112.56, 109.23)
+    PASS     GND (U18)
+             U18.33 net GND
+             pad P2.1 F 3.0x4.0 mm at (125.50, 143.60)
+  [swd_esc_2]
+    PASS     SWDIO (U20)
+             U20.23 net E2_SWDIO
+             pad P35.1 F 1.0x1.0 mm at (133.44, 109.05)
+    PASS     SWCLK (U20)
+             U20.24 net E2_SWCLK
+             pad P36.1 F 1.0x1.0 mm at (131.69, 109.55)
+    PASS     NRST (U20)
+             U20.4 net E2_NRST
+             pad P49.1 F 1.0x1.0 mm at (126.80, 107.60)
+    PASS     3V3_ESC (U20)
+             U20.1 net 3V3_ESC
+             pad P41.1 F 1.0x1.0 mm at (112.56, 109.23)
+    PASS     GND (U20)
+             U20.33 net GND
+             pad P2.1 F 3.0x4.0 mm at (125.50, 143.60)
+  [swd_esc_3]
+    PASS     SWDIO (U22)
+             U22.23 net E3_SWDIO
+             pad P37.1 B 1.0x1.0 mm at (121.34, 144.91)
+    PASS     SWCLK (U22)
+             U22.24 net E3_SWCLK
+             pad P38.1 B 1.0x1.0 mm at (119.59, 144.91)
+    PASS     NRST (U22)
+             U22.4 net E3_NRST
+             pad P50.1 B 1.0x1.0 mm at (114.80, 144.80)
+    PASS     3V3_ESC (U22)
+             U22.1 net 3V3_ESC
+             pad P41.1 F 1.0x1.0 mm at (112.56, 109.23)
+    PASS     GND (U22)
+             U22.33 net GND
+             pad P2.1 F 3.0x4.0 mm at (125.50, 143.60)
+  [swd_esc_4]
+    PASS     SWDIO (U24)
+             U24.23 net E4_SWDIO
+             pad P39.1 B 1.0x1.0 mm at (119.44, 108.73)
+    PASS     SWCLK (U24)
+             U24.24 net E4_SWCLK
+             pad P40.1 B 1.0x1.0 mm at (119.44, 110.48)
+    PASS     NRST (U24)
+             U24.4 net E4_NRST
+             pad P51.1 B 1.0x1.0 mm at (110.40, 111.00)
+    PASS     3V3_ESC (U24)
+             U24.1 net 3V3_ESC
+             pad P41.1 F 1.0x1.0 mm at (112.56, 109.23)
+    PASS     GND (U24)
+             U24.33 net GND
+             pad P2.1 F 3.0x4.0 mm at (125.50, 143.60)
+  [rails_esc]
+    PASS     VBAT
+             VBAT: 86 pads on the board
+             pad P52.1 F 1.0x1.0 mm at (102.20, 140.40)
+    PASS     V5
+             V5: 9 pads on the board
+             pad P53.1 F 1.0x1.0 mm at (125.80, 125.60)
+    PASS     3V3_ESC
+             3V3_ESC: 34 pads on the board
+             pad P41.1 F 1.0x1.0 mm at (112.56, 109.23)
+    PASS     GND
+             GND: 161 pads on the board
+             pad P2.1 F 3.0x4.0 mm at (125.50, 143.60)
+programming PASS: 37 of 37 required items reached; 0 missing

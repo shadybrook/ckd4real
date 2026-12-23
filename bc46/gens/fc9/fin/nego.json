@@ -1,0 +1,46 @@
+{
+ "start": 4,
+ "best": 0,
+ "rounds": [
+  {
+   "round": 1,
+   "cfg": [
+    25,
+    0.3
+   ],
+   "model": 1,
+   "unconnected": 1,
+   "new_violations": {}
+  },
+  {
+   "round": 1,
+   "cfg": [
+    8,
+    1
+   ],
+   "model": 3,
+   "unconnected": 3,
+   "new_violations": {}
+  },
+  {
+   "round": 2,
+   "cfg": [
+    40,
+    0.6
+   ],
+   "model": 0,
+   "unconnected": 0,
+   "new_violations": {}
+  },
+  {
+   "round": 2,
+   "cfg": [
+    100,
+    1
+   ],
+   "model": 0,
+   "unconnected": 0,
+   "new_violations": {}
+  }
+ ]
+}

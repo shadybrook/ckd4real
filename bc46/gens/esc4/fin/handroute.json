@@ -1,0 +1,268 @@
+{
+ "start": "fin",
+ "start_unconnected": 22,
+ "now_unconnected": 21,
+ "violations": {},
+ "tries": [
+  {
+   "pass": 1,
+   "net": "VBAT",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 1,
+   "net": "E4_PH_B",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 1,
+   "net": "E1_PH_A",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 1,
+   "net": "E1_PH_B",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 1,
+   "net": "E1_PH_C",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 1,
+   "net": "E2_PH_B",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 1,
+   "net": "E3_PH_B",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 1,
+   "net": "E4_PH_C",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 1,
+   "net": "VBAT_IN",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 1,
+   "net": "E1_DSHOT",
+   "before": 22,
+   "after": 22,
+   "kept": false,
+   "s": 12
+  },
+  {
+   "pass": 1,
+   "net": "E1_FBB",
+   "before": 22,
+   "after": 24,
+   "kept": false,
+   "s": 14
+  },
+  {
+   "pass": 1,
+   "net": "E1_HB",
+   "before": 22,
+   "after": 22,
+   "kept": false,
+   "s": 11
+  },
+  {
+   "pass": 1,
+   "net": "E1_VBAT",
+   "before": 22,
+   "after": 22,
+   "kept": false,
+   "s": 13
+  },
+  {
+   "pass": 1,
+   "net": "E2_HB",
+   "before": 22,
+   "after": 22,
+   "kept": false,
+   "s": 17
+  },
+  {
+   "pass": 1,
+   "net": "E2_LB",
+   "before": 22,
+   "after": 22,
+   "kept": false,
+   "s": 17
+  },
+  {
+   "pass": 1,
+   "net": "E2_LC",
+   "before": 22,
+   "after": 22,
+   "kept": false,
+   "s": 17
+  },
+  {
+   "pass": 1,
+   "net": "E4_HA",
+   "before": 22,
+   "after": 21,
+   "kept": true,
+   "s": 13
+  },
+  {
+   "pass": 1,
+   "net": "E4_HB",
+   "before": 21,
+   "after": 21,
+   "kept": false,
+   "s": 11
+  },
+  {
+   "pass": 1,
+   "net": "E4_VDDA",
+   "before": 21,
+   "after": 21,
+   "kept": false,
+   "s": 17
+  },
+  {
+   "pass": 2,
+   "net": "VBAT",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 2,
+   "net": "E4_PH_B",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 2,
+   "net": "E1_PH_A",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 2,
+   "net": "E1_PH_B",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 2,
+   "net": "E1_PH_C",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 2,
+   "net": "E2_PH_B",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 2,
+   "net": "E3_PH_B",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 2,
+   "net": "E4_PH_C",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 2,
+   "net": "VBAT_IN",
+   "kept": false,
+   "skipped": "locked copper"
+  },
+  {
+   "pass": 2,
+   "net": "E1_DSHOT",
+   "before": 21,
+   "after": 21,
+   "kept": false,
+   "s": 12
+  },
+  {
+   "pass": 2,
+   "net": "E1_FBB",
+   "before": 21,
+   "after": 23,
+   "kept": false,
+   "s": 11
+  },
+  {
+   "pass": 2,
+   "net": "E1_HB",
+   "before": 21,
+   "after": 21,
+   "kept": false,
+   "s": 11
+  },
+  {
+   "pass": 2,
+   "net": "E1_VBAT",
+   "before": 21,
+   "after": 21,
+   "kept": false,
+   "s": 16
+  },
+  {
+   "pass": 2,
+   "net": "E2_HB",
+   "before": 21,
+   "after": 21,
+   "kept": false,
+   "s": 17
+  },
+  {
+   "pass": 2,
+   "net": "E2_LB",
+   "before": 21,
+   "after": 21,
+   "kept": false,
+   "s": 18
+  },
+  {
+   "pass": 2,
+   "net": "E2_LC",
+   "before": 21,
+   "after": 21,
+   "kept": false,
+   "s": 17
+  },
+  {
+   "pass": 2,
+   "net": "E4_HB",
+   "before": 21,
+   "after": 21,
+   "kept": false,
+   "s": 11
+  },
+  {
+   "pass": 2,
+   "net": "E4_VDDA",
+   "before": 21,
+   "after": 21,
+   "kept": false,
+   "s": 17
+  }
+ ]
+}

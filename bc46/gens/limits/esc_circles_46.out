@@ -1,0 +1,104 @@
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+VBAT entry field: 53 vias, distances from its centre: median 1.72, last six ['2.50', '2.57', '2.59', '2.64', '2.73', '4.68']; gate starts at r0 = 5.18 mm
+   r 2.00: copper carries  50.7 /  68.8 A; vias inside  66 % -> needs 26.4 / 39.6 A; full need 40 / 60 
+   r 2.25: copper carries  50.7 /  68.7 A; vias inside  79 % -> needs 31.7 / 47.5 A; full need 40 / 60 
+   r 2.50: copper carries  44.9 /  60.9 A; vias inside  87 % -> needs 34.7 / 52.1 A; full need 40 / 60 
+   r 2.75: copper carries  41.2 /  55.9 A; vias inside  98 % -> needs 39.2 / 58.9 A; full need 40 / 60 SHORT
+   r 3.00: copper carries  38.3 /  52.0 A; vias inside  98 % -> needs 39.2 / 58.9 A; full need 40 / 60 SHORT
+   r 3.25: copper carries  33.5 /  45.4 A; vias inside  98 % -> needs 39.2 / 58.9 A; full need 40 / 60 SHORT
+   r 3.50: copper carries  34.1 /  46.3 A; vias inside  98 % -> needs 39.2 / 58.9 A; full need 40 / 60 SHORT
+   r 3.75: copper carries  34.6 /  46.9 A; vias inside  98 % -> needs 39.2 / 58.9 A; full need 40 / 60 SHORT
+   r 4.00: copper carries  37.8 /  51.3 A; vias inside  98 % -> needs 39.2 / 58.9 A; full need 40 / 60 SHORT
+   r 4.25: copper carries  41.9 /  56.8 A; vias inside  98 % -> needs 39.2 / 58.9 A; full need 40 / 60 SHORT
+   r 4.50: copper carries  44.7 /  60.7 A; vias inside  98 % -> needs 39.2 / 58.9 A; full need 40 / 60 
+   r 4.75: copper carries  46.5 /  63.0 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 5.00: copper carries  45.1 /  61.2 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 5.25: copper carries  47.5 /  64.5 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 5.50: copper carries  52.2 /  70.8 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 5.75: copper carries  55.7 /  75.6 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 6.00: copper carries  56.5 /  76.7 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 6.25: copper carries  57.4 /  77.9 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 6.50: copper carries  56.6 /  76.8 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 6.75: copper carries  56.5 /  76.6 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 7.00: copper carries  61.8 /  83.8 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 7.25: copper carries  59.6 /  80.9 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 7.50: copper carries  58.6 /  79.5 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 7.75: copper carries  59.3 /  80.4 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+GND entry field: 40 vias, distances from its centre: median 1.46, last six ['2.06', '2.07', '2.22', '2.23', '2.36', '2.37']; gate starts at r0 = 2.87 mm
+   r 2.00: copper carries  71.1 /  96.4 A; vias inside  85 % -> needs 34.0 / 51.0 A; full need 40 / 60 
+   r 2.25: copper carries  75.2 / 102.1 A; vias inside  95 % -> needs 38.0 / 57.0 A; full need 40 / 60 
+   r 2.50: copper carries  77.5 / 105.2 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 2.75: copper carries  67.8 /  91.9 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 3.00: copper carries  55.7 /  75.5 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 3.25: copper carries  48.5 /  65.8 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 3.50: copper carries  45.1 /  61.2 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 3.75: copper carries  44.7 /  60.6 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 4.00: copper carries  48.7 /  66.1 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 4.25: copper carries  51.9 /  70.5 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 4.50: copper carries  57.0 /  77.3 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 4.75: copper carries  59.6 /  80.9 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 5.00: copper carries  63.9 /  86.7 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 5.25: copper carries  66.4 /  90.0 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 5.50: copper carries  68.7 /  93.2 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 5.75: copper carries  71.3 /  96.7 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 6.00: copper carries  74.4 / 100.9 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 6.25: copper carries  77.3 / 104.8 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 6.50: copper carries  80.1 / 108.6 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 6.75: copper carries  85.5 / 116.0 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 7.00: copper carries  93.0 / 126.1 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 7.25: copper carries 102.6 / 139.2 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 7.50: copper carries 103.5 / 140.4 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+   r 7.75: copper carries 104.7 / 142.0 A; vias inside 100 % -> needs 40.0 / 60.0 A; full need 40 / 60 
+PASS  Q10 VBAT terminal                    15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q10 GND terminal                     11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E3_PH_B B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E3_PH_B phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 2.45
+PASS  Q11 VBAT terminal                    15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q11 GND terminal                     11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E3_PH_C B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E3_PH_C phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 2.45
+PASS  Q12 VBAT terminal                    15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q12 GND terminal                     11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E4_PH_A B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E4_PH_A phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 2.45
+PASS  Q13 VBAT terminal                    15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q13 GND terminal                     11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E4_PH_B B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E4_PH_B phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 2.45
+PASS  Q14 VBAT terminal                    15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q14 GND terminal                     11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E4_PH_C B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E4_PH_C phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 2.45
+PASS  Q3 VBAT terminal                     15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q3 GND terminal                      11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E1_PH_A B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E1_PH_A phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 43.55
+PASS  Q4 VBAT terminal                     15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q4 GND terminal                      11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E1_PH_B B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E1_PH_B phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 43.55
+PASS  Q5 VBAT terminal                     15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q5 GND terminal                      11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E1_PH_C B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E1_PH_C phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 43.55
+PASS  Q6 VBAT terminal                     15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q6 GND terminal                      11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E2_PH_A B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E2_PH_A phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 43.55
+PASS  Q7 VBAT terminal                     15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q7 GND terminal                      11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E2_PH_B B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E2_PH_B phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 43.55
+PASS  Q8 VBAT terminal                     15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q8 GND terminal                      11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E2_PH_C B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E2_PH_C phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 43.55
+PASS  Q9 VBAT terminal                     15.4 A /  10.0 A cont    20.8 A /  15.0 A burst  8 vias
+PASS  Q9 GND terminal                      11.8 A /  10.0 A cont    16.0 A /  15.0 A burst  5 vias
+PASS  E3_PH_A B-F stitch                   40.3 A /  10.0 A cont    54.7 A /  15.0 A burst  21 vias
+PASS  E3_PH_A phase pour F+B               14.7 A /  10.0 A cont    20.0 A /  15.0 A burst  B 3.10 + F 3.10 mm at x 2.45
+PASS  battery VBAT entry vias             101.7 A /  40.0 A cont   138.0 A /  60.0 A burst  53 vias
+PASS  battery GND entry vias               76.8 A /  40.0 A cont   104.1 A /  60.0 A burst  40 vias
+PASS  VBAT planes spreading                46.6 A /  40.0 A cont    63.3 A /  60.0 A burst  worst circle r 5.2 mm: In3.Cu 21.9 mm, In4.Cu 23.5 mm
+PASS  GND planes spreading                 45.7 A /  40.0 A cont    61.9 A /  60.0 A burst  worst circle r 3.9 mm: B.Cu 3.9 mm, F.Cu 4.1 mm, In1.Cu 11.2 mm, In2.Cu 11.2 mm
+esc_current: 52 checks, PASS

@@ -1,0 +1,54 @@
+{
+ "fiducials": {
+  "F": {
+   "clear_spots": 217,
+   "chosen": [
+    [
+     136.45,
+     117.2
+    ],
+    [
+     102.95,
+     116.95
+    ],
+    [
+     102.95,
+     129.95
+    ]
+   ],
+   "triangle_mm2": 217.7
+  },
+  "B": {
+   "clear_spots": 482,
+   "chosen": [
+    [
+     136.95,
+     131.45
+    ],
+    [
+     102.95,
+     131.45
+    ],
+    [
+     119.95,
+     102.95
+    ]
+   ],
+   "triangle_mm2": 484.5
+  }
+ },
+ "silk_text_hidden": [
+  "D5"
+ ],
+ "silk_moved": [
+  "Q1 pin-1 dot"
+ ],
+ "silk_trimmed": {
+  "J1": [
+   2,
+   1
+  ]
+ },
+ "stackup": "JLC061612-1080 (er per JLC calculator class values; widths come from JLC's calculator, FAB_FACTS.md)",
+ "jlc_rules": true
+}

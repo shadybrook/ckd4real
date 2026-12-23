@@ -1,0 +1,9 @@
+# BC46 panel order files BC46-FC-panel, made by tools/panel_package.py
+kicad-cli 10.0.8
+input e3c4086c06c370114df4325126700db45d1d6146db7ca05877445762f0ae17ae bc46/gens/fc10/fin/BC46.kicad_pcb
+input bacade2300732a463ff56638dfd5c457872efcd74093ff7cc9c1f27058c2f15d bc46/release/panels/BC46-FC-panel.kicad_pcb
+input 87cf4daf97c2172570a92d2fcfce17d850bcb9e57479e06a7930dd16923480df bc46/release/BC46-FC/jlc/BC46-FC-CPL.csv
+input 949162b98f8c260ac1c9cc7e9fab583330945a9d92054578e56a4b83db950e2d bc46/release/BC46-FC/jlc/BC46-FC-BOM.csv
+input d4fe609c943ddbc3364c5fe00554a9f76270f94aa07def6ba2d20f8c7b44a8d3 bc46/tools/panel_package.py
+copy _1 offset 1.5,-67 mm (KiCad, y down)
+copy _2 offset 49.5,-67 mm (KiCad, y down)

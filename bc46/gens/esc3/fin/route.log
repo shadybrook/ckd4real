@@ -1,0 +1,9 @@
+protected (not targets, not victims): ['3V3_ESC', 'BUCK_SW', 'E1_PH_A', 'E1_PH_B', 'E1_PH_C', 'E2_PH_A', 'E2_PH_B', 'E2_PH_C', 'E3_PH_A', 'E3_PH_B', 'E3_PH_C', 'E4_PH_A', 'E4_PH_B', 'E4_PH_C', 'GND', 'V5', 'VBAT', 'VBAT_IN']
+targets dropped as protected: []
+victims capped: 3 per blocked path, targets only
+repair: routing again ['E4_HA']
+grid 921x921, 3360 items loaded in 2.4s
+first (parts with no-via areas []): []
+round 1: 0 nets with islands left [] (1s)
+routed in 1s: 28 tracks, 6 vias; rip-ups 2; unrouted islands: {'E1_DSHOT': 1, 'E1_FBB': 1, 'E1_HB': 1, 'E1_PH_A': 1, 'E1_PH_B': 1, 'E1_PH_C': 1, 'E1_VBAT': 1, 'E2_HB': 1, 'E2_LB': 1, 'E2_LC': 1, 'E2_PH_B': 1, 'E3_PH_B': 1, 'E4_HB': 1, 'E4_PH_B': 2, 'E4_PH_C': 1, 'E4_VDDA': 1, 'VBAT': 3, 'VBAT_IN': 1}
+routed in 2s: 28 tracks, 6 vias; rip-ups 2; unrouted islands: {'E1_DSHOT': 1, 'E1_FBB': 1, 'E1_HB': 1, 'E1_PH_A': 1, 'E1_PH_B': 1, 'E1_PH_C': 1, 'E1_VBAT': 1, 'E2_HB': 1, 'E2_LB': 1, 'E2_LC': 1, 'E2_PH_B': 1, 'E3_PH_B': 1, 'E4_HB': 1, 'E4_PH_B': 2, 'E4_PH_C': 1, 'E4_VDDA': 1, 'VBAT': 3, 'VBAT_IN': 1}

@@ -1,0 +1,220 @@
+{
+  "_doc": "BC46 flight MCU STM32G473CEU6 (UFQFPN48). base = copied unchanged from Betaflight BETAFPVG473_V3 (flown AIO). changed = BC46 decision, reason given.",
+  "pins": {
+    "PB0": {
+      "fn": "MOTOR1",
+      "need": "TIM",
+      "src": "base"
+    },
+    "PB1": {
+      "fn": "MOTOR2",
+      "need": "TIM",
+      "src": "base"
+    },
+    "PB6": {
+      "fn": "MOTOR3",
+      "need": "TIM",
+      "src": "base"
+    },
+    "PB9": {
+      "fn": "MOTOR4",
+      "need": "TIM",
+      "src": "base"
+    },
+    "PB2": {
+      "fn": "LED_STRIP",
+      "need": "TIM",
+      "src": "base"
+    },
+    "PA8": {
+      "fn": "BEEPER",
+      "need": "GPIO",
+      "src": "base"
+    },
+    "PC6": {
+      "fn": "LED0",
+      "need": "GPIO",
+      "src": "base"
+    },
+    "PA9": {
+      "fn": "UART1_TX",
+      "need": "USART1_TX",
+      "src": "base"
+    },
+    "PA10": {
+      "fn": "UART1_RX",
+      "need": "USART1_RX",
+      "src": "base"
+    },
+    "PA2": {
+      "fn": "UART2_TX",
+      "need": "USART2_TX",
+      "src": "base"
+    },
+    "PA3": {
+      "fn": "UART2_RX",
+      "need": "USART2_RX",
+      "src": "base"
+    },
+    "PB10": {
+      "fn": "UART3_TX -> ELRS C3 GPIO20 (RX)",
+      "need": "USART3_TX",
+      "src": "base"
+    },
+    "PB11": {
+      "fn": "UART3_RX <- ELRS C3 GPIO21 (TX)",
+      "need": "USART3_RX",
+      "src": "base"
+    },
+    "PA15": {
+      "fn": "I2C1_SCL (BMP581 baro)",
+      "need": "I2C1_SCL",
+      "src": "base"
+    },
+    "PB7": {
+      "fn": "I2C1_SDA (BMP581 baro)",
+      "need": "I2C1_SDA",
+      "src": "base"
+    },
+    "PA5": {
+      "fn": "SPI1_SCK gyro",
+      "need": "SPI1_SCK",
+      "src": "base"
+    },
+    "PA6": {
+      "fn": "SPI1_MISO gyro",
+      "need": "SPI1_MISO",
+      "src": "base"
+    },
+    "PA7": {
+      "fn": "SPI1_MOSI gyro",
+      "need": "SPI1_MOSI",
+      "src": "base"
+    },
+    "PC14": {
+      "fn": "GYRO_1_CS (BMI270)",
+      "need": "GPIO",
+      "src": "base"
+    },
+    "PC15": {
+      "fn": "GYRO_1_EXTI (BMI270 INT1)",
+      "need": "GPIO",
+      "src": "base"
+    },
+    "PB13": {
+      "fn": "SPI2_SCK OSD",
+      "need": "SPI2_SCK",
+      "src": "base"
+    },
+    "PB14": {
+      "fn": "SPI2_MISO OSD",
+      "need": "SPI2_MISO",
+      "src": "base"
+    },
+    "PB15": {
+      "fn": "SPI2_MOSI OSD",
+      "need": "SPI2_MOSI",
+      "src": "base"
+    },
+    "PB12": {
+      "fn": "MAX7456_CS (AT7456E)",
+      "need": "GPIO",
+      "src": "base"
+    },
+    "PB3": {
+      "fn": "SPI3_SCK flash",
+      "need": "SPI3_SCK",
+      "src": "base"
+    },
+    "PB4": {
+      "fn": "SPI3_MISO flash",
+      "need": "SPI3_MISO",
+      "src": "base"
+    },
+    "PB5": {
+      "fn": "SPI3_MOSI flash",
+      "need": "SPI3_MOSI",
+      "src": "base"
+    },
+    "PC13": {
+      "fn": "FLASH_CS (W25Q128)",
+      "need": "GPIO",
+      "src": "base"
+    },
+    "PA4": {
+      "fn": "ADC_VBAT",
+      "need": "ADC",
+      "src": "base"
+    },
+    "PA0": {
+      "fn": "ADC_CURR (battery shunt amp)",
+      "need": "ADC",
+      "src": "base"
+    },
+    "PF0": {
+      "fn": "HSE_IN 8 MHz",
+      "need": "RCC_OSC_IN",
+      "src": "base"
+    },
+    "PF1": {
+      "fn": "HSE_OUT 8 MHz",
+      "need": "RCC_OSC_OUT",
+      "src": "base"
+    },
+    "PA11": {
+      "fn": "USB_DM",
+      "need": "USB_DM",
+      "src": "base"
+    },
+    "PA12": {
+      "fn": "USB_DP",
+      "need": "USB_DP",
+      "src": "base"
+    },
+    "PA13": {
+      "fn": "SWDIO",
+      "need": "GPIO",
+      "src": "changed",
+      "why": "BETAFPV uses PA13 as PINIO1 (VTX power); BC46 keeps SWD for recovery (Board C lesson: always keep a debug path)"
+    },
+    "PA14": {
+      "fn": "SWCLK",
+      "need": "GPIO",
+      "src": "base"
+    },
+    "PC4": {
+      "fn": "RTC6705_POWER_PIN (active-low in Betaflight; 2N7002 inverts it to VTX_EN)",
+      "need": "GPIO",
+      "src": "changed",
+      "why": "was LED1; VTX power switch moved here from PA13"
+    },
+    "PA1": {
+      "fn": "RTC6705 SPICLK (soft SPI)",
+      "need": "GPIO",
+      "src": "changed",
+      "why": "was GYRO_1_CLKIN; BMI270 has no clock input"
+    },
+    "PC10": {
+      "fn": "RTC6705 SPILE / CS (soft SPI)",
+      "need": "GPIO",
+      "src": "changed",
+      "why": "was UART4_TX; on-board VTX replaces the external-VTX UART"
+    },
+    "PC11": {
+      "fn": "RTC6705 SPIDATA (soft SPI)",
+      "need": "GPIO",
+      "src": "changed",
+      "why": "was UART4_RX"
+    },
+    "PB8": {
+      "fn": "BOOT0 (10k pull-down, pad to 3V3)",
+      "need": "GPIO",
+      "src": "base"
+    },
+    "PG10": {
+      "fn": "NRST",
+      "need": "GPIO",
+      "src": "base"
+    }
+  }
+}

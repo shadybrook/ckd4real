@@ -1,0 +1,57 @@
+{
+ "pit": {
+  "i_5v_A": 0.38,
+  "i_3v3_A": 0.23,
+  "p_5v_out_W": 1.9,
+  "board_heat_W": 1.41,
+  "camera_W_offboard": 0.75,
+  "battery_W": 2.16
+ },
+ "vtx_25mW": {
+  "i_5v_A": 0.8,
+  "i_3v3_A": 0.33,
+  "p_5v_out_W": 4.0,
+  "board_heat_W": 3.77,
+  "camera_W_offboard": 0.75,
+  "battery_W": 4.55
+ },
+ "vtx_200mW": {
+  "i_5v_A": 0.93,
+  "i_3v3_A": 0.33,
+  "p_5v_out_W": 4.65,
+  "board_heat_W": 4.33,
+  "camera_W_offboard": 0.75,
+  "battery_W": 5.28
+ },
+ "buck_rating_check": {
+  "worst_5v_A": 0.93,
+  "buck_rating_A": 3.0
+ },
+ "loads": {
+  "fc": {
+   "rail": "3v3",
+   "A": 0.08,
+   "src": "ASSUME G473 170 MHz ~40 mA + BMI270 + AT7456E + flash + baro"
+  },
+  "esc_mcus": {
+   "rail": "3v3",
+   "A": 0.06,
+   "src": "ASSUME 4 x AT32F421 at 120 MHz, ~15 mA each"
+  },
+  "elrs": {
+   "rail": "3v3",
+   "A": 0.09,
+   "src": "ASSUME ESP32-C3 ~70 mA (Wi-Fi off) + SX1281 RX ~6 mA, TX bursts"
+  },
+  "rtc6705": {
+   "rail": "3v3",
+   "A": 0.1,
+   "src": "RTC6705 datasheet: 100 mA module at 13 dBm"
+  },
+  "camera": {
+   "rail": "5v",
+   "A": 0.15,
+   "src": "ASSUME typical analog micro camera 5 V 120-180 mA"
+  }
+ }
+}

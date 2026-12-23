@@ -1,0 +1,66 @@
+{
+ "status": "PASS",
+ "sections": {
+  "files": {
+   "status": "PASS",
+   "fail": [],
+   "info": [
+    "gerber present",
+    "BC46-FC-gerber.zip present",
+    "BC46-FC.d356 present",
+    "BC46-FC-pos.csv present",
+    "BC46-FC.step present",
+    "BC46-FC-assembly-top.pdf present",
+    "BC46-FC-assembly-bottom.pdf present",
+    "jlc/BC46-FC-CPL.csv present",
+    "jlc/BC46-FC-BOM.csv present"
+   ]
+  },
+  "gerber_netlist": {
+   "status": "PASS",
+   "fail": [],
+   "info": [
+    "L1: 320 copper islands, 1626.9 mm2",
+    "L2: 216 copper islands, 1935.1 mm2",
+    "L3: 317 copper islands, 100.8 mm2",
+    "L4: 321 copper islands, 93.7 mm2",
+    "L5: 330 copper islands, 1892.0 mm2",
+    "L6: 221 copper islands, 1727.8 mm2",
+    "352 plated holes",
+    "1017 IPC-D-356 points placed on copper, 0 shorts",
+    "681 pads: IPC-D-356 net == board net == schematic net",
+    "pad clusters: Gerber == pcbnew on 185 of 185 nets; opens Gerber 0, pcbnew 0"
+   ]
+  },
+  "cpl": {
+   "status": "PASS",
+   "fail": [],
+   "info": [
+    "J1: centroid lies between its paste and its through-hole pads SH (body centre)",
+    "174 of 174 CPL rows: centroid on paste, paste and pin 1 re-placed within 0.02 mm"
+   ]
+  },
+  "bom": {
+   "status": "PASS",
+   "fail": [],
+   "info": [
+    "BOM 174 refs on 75 lines, board 174 fitted, CPL 174 rows"
+   ]
+  },
+  "repro_archive": {
+   "status": "PASS",
+   "fail": [],
+   "info": [
+    "BC46-FC.step: same only canonically [canonical: STEP entity multiset, #ids stripped]",
+    "1 files compared, 0 byte-identical apart from timestamps"
+   ]
+  },
+  "repro": {
+   "status": "PASS",
+   "fail": [],
+   "info": [
+    "26 files compared, 26 byte-identical apart from timestamps"
+   ]
+  }
+ }
+}

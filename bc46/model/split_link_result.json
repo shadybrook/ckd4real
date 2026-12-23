@@ -1,0 +1,35 @@
+{
+ "pit": {
+  "fc_5v_A": 0.32,
+  "fc_battery_W": 1.82,
+  "vbat_pin_A": {
+   "2S_empty_6.0V": 0.303,
+   "2S_nominal_7.4V": 0.246,
+   "4S_empty_12.0V": 0.152
+  }
+ },
+ "vtx_25mW": {
+  "fc_5v_A": 0.74,
+  "fc_battery_W": 4.2,
+  "vbat_pin_A": {
+   "2S_empty_6.0V": 0.7,
+   "2S_nominal_7.4V": 0.568,
+   "4S_empty_12.0V": 0.35
+  }
+ },
+ "vtx_200mW": {
+  "fc_5v_A": 0.87,
+  "fc_battery_W": 4.94,
+  "vbat_pin_A": {
+   "2S_empty_6.0V": 0.823,
+   "2S_nominal_7.4V": 0.668,
+   "4S_empty_12.0V": 0.412
+  }
+ },
+ "check": {
+  "worst_vbat_pin_A": 0.823,
+  "pin_rating_A": 1.0,
+  "margin_A": 0.177,
+  "status": "PASS"
+ }
+}

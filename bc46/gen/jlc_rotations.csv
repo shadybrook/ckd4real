@@ -1,0 +1,73 @@
+# BC46 JLC CPL rotation table: one row per footprint fitted on BC46-FC (gens/fc7) or BC46-ESC (gens/esc2).
+# Read by tools/fab_package.sh (it writes the CPL) and loop/check_fab_package.py (it inverts the CPL).
+# A fitted footprint with no row here stops fab_package.sh: add the row, with its source, rather than defaulting to 0.
+#
+# Convention (fetched 2026-12-21):
+#   theta = KiCad footprint orientation (FOOTPRINT::GetOrientation, degrees), corr = the 'rotation' column below.
+#   top:    Rotation = (theta + corr) mod 360
+#   bottom: Rotation = (180 - theta + corr) mod 360      <- the bottom angle is mirrored first, then corr is ADDED
+#   Mid X / Mid Y: the footprint origin plus the offset below, Gerber frame (mm, y up), top view for both sides.
+#     Bottom X is NOT negated. Layer is Top or Bottom.
+#   Offsets are in the footprint's own library frame (KiCad, y down), before the bottom flip; all are 0 today.
+#   Sources for the bottom rule:
+#     Bouni/kicad-jlcpcb-tools fabrication.py (_rotation_for_match / rotate): "bottom angles need to be mirrored on Y-axis",
+#       rotation = (180 - rotation) % 360, then rotation = (rotation + correction % 360) % 360; X not negated.
+#     KiBot kibot/fil_rot_footprint.py: mirror_bottom "(180 - component rot + angle). This is used by JLCPCB";
+#       the internal _rot_footprint_jlcpcb filter is negative_bottom=false + mirror_bottom=true (KiBot 1.6.4, 2024-02-02,
+#       "to fix the JLCPCB bottom rotations"). KiBot docs notes_position.html: "KiCad mirrors components on the bottom
+#       side, but JLCPCB doesn't (november 2023)". This is the convention change: KiBot's old default
+#       (negative_bottom=true, i.e. theta - corr, no mirror) is wrong for JLC today.
+# Tables used:
+#   KiBot    = KiBot kibot/misc.py DEFAULT_ROTATIONS (master, docs 1.9.2-dev).
+#   JKT      = matthewlai/JLCKicadTools jlc_kicad_tools/cpl_rotations_db.csv (master). Bouni's plugin seeds its
+#              corrections from this file (library.py fetch_remote_corrections).
+#   no row   = neither table has a matching pattern.
+# status: AGREED  = both tables give this value.
+#         TABLE   = one table matches; the other has no row.
+#         VERIFY  = no row in either table, or the tables disagree, or a BC46 custom footprint (BC46.pretty).
+#                   The owner checks these parts in JLC's pre-production render before paying.
+#         SYM     = a 2-terminal non-polarised chip part: 0 and 180 place it identically, so 0 is safe.
+footprint,rotation,offset_x_mm,offset_y_mm,boards,status,source
+C_0201_0603Metric,0,0,0,fc esc,SYM,no row in KiBot or JKT; non-polarised chip capacitor
+C_0402_1005Metric,0,0,0,fc esc,SYM,no row in KiBot or JKT; non-polarised chip capacitor
+C_0603_1608Metric,0,0,0,fc,SYM,no row in KiBot or JKT; non-polarised chip capacitor
+C_0805_2012Metric,0,0,0,esc,SYM,no row in KiBot or JKT; non-polarised chip capacitor
+C_1206_3216Metric,0,0,0,fc esc,SYM,no row in KiBot or JKT; non-polarised chip capacitor
+R_0201_0603Metric,0,0,0,fc esc,SYM,no row in KiBot or JKT; chip resistor
+R_0402_1005Metric,0,0,0,fc esc,SYM,no row in KiBot or JKT; chip resistor
+R_0805_2012Metric,0,0,0,esc,SYM,no row in KiBot or JKT; chip resistor
+R_2512_6332Metric,0,0,0,esc,SYM,no row in KiBot or JKT; chip shunt resistor
+L_0402_1005Metric,0,0,0,fc,SYM,no row in KiBot or JKT; chip inductor
+L_0805_2012Metric,0,0,0,fc,SYM,no row in KiBot or JKT; chip inductor
+L_Sunlord_MWSA0402S,0,0,0,fc esc,SYM,no row in KiBot or JKT; 2-pad moulded inductor
+LED_0603_1608Metric,0,0,0,fc,VERIFY,no row in KiBot or JKT; polarised: check the cathode mark in the render
+D_SOD-323,0,0,0,fc,VERIFY,no row in KiBot or JKT; polarised: check the cathode band in the render
+D_SOD-523,0,0,0,esc,VERIFY,no row in KiBot or JKT; polarised: check the cathode band in the render
+D_SMB,0,0,0,esc,VERIFY,no row in KiBot or JKT; polarised TVS (SMBJ18A is unidirectional): check the band
+Crystal_SMD_2016-4Pin_2.0x1.6mm,0,0,0,fc,VERIFY,no row in KiBot or JKT
+Crystal_SMD_3225-4Pin_3.2x2.5mm,0,0,0,fc,VERIFY,no row in KiBot or JKT
+YXC_TCXO_2016,0,0,0,fc,VERIFY,BC46.pretty custom footprint; no row in KiBot or JKT
+Walsin_BPF_1608_3pad,0,0,0,fc,VERIFY,BC46.pretty custom footprint; no row in KiBot or JKT
+Bosch_LGA-10_2x2mm_P0.5mm_BMP581,90,0,0,fc,VERIFY,KiBot ^Bosch_LGA- = 90; JKT has only ^Bosch_LGA-8_2x2.5mm_P0.65mm_ClockwisePinNumbering = 90; BC46.pretty custom footprint
+Bosch_LGA-14_3x2.5mm_P0.5mm,90,0,0,fc,TABLE,KiBot ^Bosch_LGA- = 90; JKT no row for LGA-14
+HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.75x6.2mm,270,0,0,fc,AGREED,KiBot ^HTSSOP- = 270; JKT ^HTSSOP-28-1EP_4.4x9.7mm* = 270
+QFN-20-1EP_4x4mm_P0.5mm_EP2.6x2.6mm_Vias0.3,270,0,0,fc,VERIFY,KiBot ^QFN- = 270; JKT ^(.*?_|V)?QFN-(16|20|24|28|40)(-|_|$) = 270; BC46.pretty custom footprint
+QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,270,0,0,fc,AGREED,KiBot ^QFN- = 270; JKT ^(.*?_|V)?QFN-(16|20|24|28|40)(-|_|$) = 270
+QFN-24-1EP_4x4mm_P0.5mm_EP2.65x2.65mm,270,0,0,esc,AGREED,KiBot ^QFN- = 270; JKT ^(.*?_|V)?QFN-(16|20|24|28|40)(-|_|$) = 270
+QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm,270,0,0,fc,VERIFY,KiBot ^QFN- = 270; JKT has no QFN-32 row (its regex covers 16/20/24/28/40 only) so Bouni would use 0
+QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm,270,0,0,esc,VERIFY,KiBot ^QFN- = 270; JKT has no QFN-32 row (its regex covers 16/20/24/28/40 only) so Bouni would use 0
+QFN-40-1EP_6x6mm_P0.5mm_EP4.6x4.6mm,270,0,0,fc,AGREED,KiBot ^QFN- = 270; JKT ^(.*?_|V)?QFN-(16|20|24|28|40)(-|_|$) = 270
+QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm,270,0,0,fc,TABLE,KiBot ^QFN- = 270; JKT no QFN-48 row
+SOT-23-6,180,0,0,fc,VERIFY,DISAGREE: KiBot ^SOT-23 = 180; JKT ^SOT-23 = -90 (270). 180 chosen: KiBot is the maintained table and both give 180 for the SOT-23 family siblings TSOT-23/SOT-353/SOT-363
+SOT-363_SC-70-6,180,0,0,esc,AGREED,KiBot ^SOT-363 = 180; JKT ^SOT-363 = 180
+SOT-723,0,0,0,fc,VERIFY,no row in KiBot or JKT (^SOT-23 does not match SOT-723)
+TI_SO-PowerPAD-8_ThermalVias,270,0,0,fc esc,VERIFY,no direct row (^SO- and ^SOIC- do not match the TI_ prefix); 270 by analogy with KiBot ^SOIC-/^SO- = 270 and JKT ^SOIC- = 270 (same SO-8 outline)
+WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm,270,0,0,fc esc,VERIFY,no row in KiBot or JKT; 270 by analogy with the leadless SON family (KiBot/JKT ^DFN- ^VSON-8_ ^USON-10 ^UDFN-10 ^TDSON-8-1 = 270)
+WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm,270,0,0,fc,TABLE,JKT ^^WSON-8-1EP_6x5mm_P1.27mm = -90 (270); KiBot no row
+Texas_X2SON-4_1x1mm_P0.65mm_EP0.48mm,270,0,0,fc,VERIFY,BC46.pretty custom footprint; no row in KiBot or JKT; 270 by analogy with the leadless SON family
+Texas_X2SON-4_1x1mm_P0.65mm_NoEP,270,0,0,fc,VERIFY,BC46.pretty custom footprint; no row in KiBot or JKT; 270 by analogy with the leadless SON family
+Vishay_PowerPAIR-3x3_SiZ340DT,0,0,0,esc,VERIFY,BC46.pretty custom footprint; no row in KiBot or JKT
+JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal,0,0,0,fc esc,VERIFY,no row in KiBot or JKT; both give ^JST_GH_SM = 180 for the sibling GH series: 180 is the likely fix if the render shows the latch on the wrong side
+U.FL_Hirose_U.FL-R-SMT-1_Vertical,0,0,0,fc,VERIFY,no row in KiBot or JKT
+USB_C_Receptacle_HRO_TYPE-C-31-M-12,180,0,0,fc,AGREED,KiBot ^USB_C_Receptacle_HRO_TYPE-C-31-M-12* = 180; JKT same = 180; neither gives an offset
+LED_SK6812_EC15_1.5x1.5mm,0,0,0,fc,VERIFY,no row in KiBot or JKT (only WS2812B rows)

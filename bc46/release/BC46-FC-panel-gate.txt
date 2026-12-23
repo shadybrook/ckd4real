@@ -1,0 +1,57 @@
+files           PASS
+    zip == gerber/ (19 files)
+    bc46/gens/fc10/fin/BC46.kicad_pcb unchanged since the build
+    bc46/release/panels/BC46-FC-panel.kicad_pcb unchanged since the build
+    bc46/release/BC46-FC/jlc/BC46-FC-CPL.csv unchanged since the build
+    bc46/release/BC46-FC/jlc/BC46-FC-BOM.csv unchanged since the build
+    bc46/tools/panel_package.py unchanged since the build
+artwork         PASS
+    same 13 layers as the single board
+    Copper,L1,Top        3256.1 mm2, 2 x 1626.9; missing 0.0000; extra: 3 rail fiducials of 1 mm, 0 hole openings, 0 other (rounding 0.0000 mm2)
+    Copper,L2,Inr        3870.1 mm2, 2 x 1935.1; missing 0.0000; extra: none (rounding 0.0000 mm2)
+    Copper,L3,Inr         201.5 mm2, 2 x 100.8; missing 0.0000; extra: none (rounding 0.0000 mm2)
+    Copper,L4,Inr         187.3 mm2, 2 x 93.7; missing 0.0000; extra: none (rounding 0.0000 mm2)
+    Copper,L5,Inr        3784.0 mm2, 2 x 1892.0; missing 0.0000; extra: none (rounding 0.0000 mm2)
+    Copper,L6,Bot        3458.0 mm2, 2 x 1727.8; missing 0.0000; extra: 3 rail fiducials of 1 mm, 0 hole openings, 0 other (rounding 0.0000 mm2)
+    Legend,Bot             21.4 mm2, 2 x 10.7; missing 0.0000; extra: none (rounding 0.0000 mm2)
+    Legend,Top             99.3 mm2, 2 x 44.1; missing 0.0000; extra: the label on the rail, x 139.8-157.3 y -27.3--25.0 (rounding 0.0000 mm2)
+    Paste,Bot             135.6 mm2, 2 x 67.8; missing 0.0000; extra: none (rounding 0.0000 mm2)
+    Paste,Top             440.0 mm2, 2 x 220.0; missing 0.0000; extra: none (rounding 0.0000 mm2)
+    Soldermask,Bot        285.7 mm2, 2 x 127.8; missing 0.0000; extra: 3 rail fiducials of 2 mm, 43 hole openings, 0 other, copper bared at the holes 0.0000 mm2 (rounding 0.0000 mm2)
+    Soldermask,Top        729.0 mm2, 2 x 349.5; missing 0.0000; extra: 3 rail fiducials of 2 mm, 43 hole openings, 0 other, copper bared at the holes 0.0000 mm2 (rounding 0.0000 mm2)
+drill           PASS
+    PTH: 704 holes = 2 x 352; missing 0
+    NPTH: 55 holes = 2 x 6 + 40 of 0.6 mm, 3 of 2.0 mm; missing 0
+    breakaway holes reach 0.447 mm2 into the board edges (nub side)
+outline         PASS
+    panel 94.00 x 72.00 mm
+    milled out of the boards: 0.0000 mm2; 5 slots
+    board _1 held by 4 tabs, offset (1.5, 67.0) mm
+    board _2 held by 4 tabs, offset (49.5, 67.0) mm
+    gap between the boards is open
+gerber_netlist  PASS
+    no two nets differ only by capitals
+    L1: 643 copper islands, 3256.1 mm2
+    L2: 432 copper islands, 3870.1 mm2
+    L3: 634 copper islands, 201.5 mm2
+    L4: 642 copper islands, 187.3 mm2
+    L5: 660 copper islands, 3784.0 mm2
+    L6: 445 copper islands, 3458.0 mm2
+    704 plated holes
+    2040 IPC-D-356 points placed on copper, 0 shorts
+    1368 pads: IPC-D-356 net == board net == schematic net
+    pad clusters: Gerber == pcbnew on 370 of 370 nets; opens Gerber 0, pcbnew 0
+cpl             PASS
+    J1_1: centroid lies between its paste and its through-hole pads SH (body centre)
+    J1_2: centroid lies between its paste and its through-hole pads SH (body centre)
+    348 of 348 CPL rows: centroid on paste, paste and pin 1 re-placed within 0.02 mm
+    348 rows == 2 x 174 single-board rows, moved
+    every name once, whatever the case
+    closest two parts 0.31 mm apart (C60_1, C69_1), JLC wants 0.2
+bom             PASS
+    BOM 348 refs on 75 lines, board 348 fitted, CPL 348 rows
+    75 lines, each with twice the single-board parts
+    longest line 52 names, JLC allows 200
+repro           PASS
+    23 files compared, 23 byte-identical apart from timestamps
+panel_package BC46-FC-panel PASS

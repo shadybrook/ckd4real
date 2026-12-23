@@ -1,0 +1,34 @@
+# BC46 fab package BC46-FC, made by tools/fab_package.sh
+kicad-cli 10.0.8
+gen-dir /Users/chintandedhia/100xDevs/flight-computer/ckd4real/.claude/worktrees/suspicious-goldwasser-1d3b01/bc46/gens/fc10/fin
+input e3c4086c06c370114df4325126700db45d1d6146db7ca05877445762f0ae17ae bc46/gens/fc10/fin/BC46.kicad_pcb
+input 88ff2b687250399ef8ff28acdb1fce8bb33fba6940e3df8358bf9f7b2489ffe8 bc46/bom/parts_fc.csv
+input 755e30a4d777e066e9c6dbbbdfe424c16e3880c456b2e3c737937c1dc756424c bc46/gen/jlc_rotations.csv
+input aeba226de43520aaf6a86f1918c2239ec803c06ba59d50c9b79107724dd37cff bc46/tools/fab_package.sh
+file BC46-FC-assembly-bottom.pdf
+file BC46-FC-assembly-top.pdf
+file BC46-FC-gerber.zip
+file BC46-FC-pos.csv
+file BC46-FC.d356
+file BC46-FC.step
+file gerber/BC46-FC-B_Cu.gbl
+file gerber/BC46-FC-B_Mask.gbs
+file gerber/BC46-FC-B_Paste.gbp
+file gerber/BC46-FC-B_Silkscreen.gbo
+file gerber/BC46-FC-Edge_Cuts.gm1
+file gerber/BC46-FC-F_Cu.gtl
+file gerber/BC46-FC-F_Mask.gts
+file gerber/BC46-FC-F_Paste.gtp
+file gerber/BC46-FC-F_Silkscreen.gto
+file gerber/BC46-FC-In1_Cu.g1
+file gerber/BC46-FC-In2_Cu.g2
+file gerber/BC46-FC-In3_Cu.g3
+file gerber/BC46-FC-In4_Cu.g4
+file gerber/BC46-FC-NPTH-drl_map.gbr
+file gerber/BC46-FC-NPTH.drl
+file gerber/BC46-FC-PTH-drl_map.gbr
+file gerber/BC46-FC-PTH.drl
+file gerber/BC46-FC-drill-report.txt
+file gerber/BC46-FC-job.gbrjob
+file jlc/BC46-FC-BOM.csv
+file jlc/BC46-FC-CPL.csv

@@ -1,0 +1,10 @@
+{
+ "_doc": "Owner waivers for loop/check_rf_feed.py. Each waives one check on one net, down to a recorded floor; any other failing check on that net, or a value under the floor, still FAILs the gate. Listed in study/RELEASE_r1.md.",
+ "VTX_PAOUT": {
+  "check": "coplanar",
+  "min_percent": 28,
+  "owner": "owner, 22 Dec 2026",
+  "board": "fc8/hr",
+  "reason": "RTC6705 output node: the tie between pins 34 / 35 forks to L2 (feed) and C59 (DC block), 4.5 mm longest path; the RTC6705's own pins flank it, so F.Cu GND covers 28 % of its length. Without the side ground the 0.20 mm line is microstrip over In1.Cu GND, about 62 ohm (Hammerstad, h 0.1375 mm, eps_r 3.9): reflection 0.11, mismatch loss about 0.05 dB. Width, F.Cu only, no via, In1 reference and fence pass. A straight layout reaches about 3.5 mm, still over lambda/10 (3.0 mm)."
+ }
+}
