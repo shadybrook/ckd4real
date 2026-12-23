@@ -1,0 +1,61 @@
+{
+ "_why": "Owner OK 22 Dec 2026 ('Do the finishing', R94 slightly inward): courtyard 0.41 -> 0.56 mm from the board edge; JLC wants 0.5",
+ "move": [
+  {
+   "ref": "R94",
+   "dx": 0,
+   "dy": -0.15
+  }
+ ],
+ "remove": [
+  {
+   "net": "E3_BOOT0",
+   "box": [
+    17.4,
+    43.8,
+    18.0,
+    45.2
+   ],
+   "layer": "B.Cu"
+  },
+  {
+   "net": "GND",
+   "box": [
+    17.85,
+    44.5,
+    17.95,
+    44.55
+   ]
+  }
+ ],
+ "add": [
+  {
+   "net": "E3_BOOT0",
+   "layer": "B.Cu",
+   "w": 0.1,
+   "pts": [
+    [
+     17.475,
+     43.81
+    ],
+    [
+     17.475,
+     44.592
+    ],
+    [
+     17.9,
+     45.017
+    ]
+   ]
+  }
+ ],
+ "vias": [
+  {
+   "net": "GND",
+   "at": [
+    17.9,
+    44.377
+   ]
+  }
+ ]
+}

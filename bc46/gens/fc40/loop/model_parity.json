@@ -1,0 +1,89 @@
+{
+  "net_capacitance_min_uF": {
+    "V5": [
+      66.0,
+      "power_sim: 3 x 22 uF 25 V 1206 (32.8 uF effective on Samsung's DC-bias curve; TI Eq. 6 needs 28.9)"
+    ],
+    "VBAT": [
+      100.0,
+      "power_sim: 10 x 10 uF 50 V (ASSUME 4 uF effective each at 17 V) + 100 nF at each half-bridge"
+    ],
+    "E1_VDRV": [
+      11.0,
+      "power_sim: 10 uF 25 V + 1 uF per gate supply"
+    ],
+    "E2_VDRV": [
+      11.0,
+      "as E1"
+    ],
+    "E3_VDRV": [
+      11.0,
+      "as E1"
+    ],
+    "E4_VDRV": [
+      11.0,
+      "as E1"
+    ],
+    "3V3": [
+      4.7,
+      "TLV75533 output capacitor"
+    ],
+    "3V3_RF": [
+      10.0,
+      "power_sim: 12 uF effective, Wi-Fi bursts"
+    ]
+  },
+  "part_on_net": [
+    [
+      "SMBJ18A/TR13",
+      "VBAT",
+      "power_sim TVS: VBR 22.1 V max, 0.34 ohm"
+    ],
+    [
+      "LMR33630BDDAR",
+      "VBAT",
+      "power_sim buck"
+    ],
+    [
+      "TPS7A20285PDQNR",
+      "VREF_PA",
+      "power_tree SE5004L VREF 2.85 V"
+    ],
+    [
+      "0805W8F470JT5E",
+      "E1_VDRV",
+      "power_sim: 47 ohm gate-supply resistor (30 V spike -> 18.2 V)"
+    ],
+    [
+      "0805W8F470JT5E",
+      "E4_VDRV",
+      "as E1"
+    ],
+    [
+      "MM5Z18VT1G",
+      "E1_VDRV",
+      "power_sim: 18 V clamp; power_tree zener_steady: 500 mW part"
+    ],
+    [
+      "CL05A105KA5NQNC",
+      "E1_VB_A",
+      "power_tree: 1 uF bootstrap (2S, AM32 full duty from 50 k eRPM)"
+    ],
+    [
+      "CL05A105KA5NQNC",
+      "E4_VB_C",
+      "as E1_VB_A"
+    ],
+    [
+      "SIZ340DT-T1-GE3",
+      "E1_PH_A",
+      "esc_worst: SiZ340DT max RDS(on) 9.5 / 5.1 mOhm"
+    ],
+    [
+      "RC0201FR-0715RL",
+      "E1_GH_A",
+      "esc_worst: 15 ohm gate resistor (dead time 123 ns of 200)"
+    ]
+  ],
+  "ref_values": {}
+}

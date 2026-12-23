@@ -1,0 +1,2374 @@
+P  JOB   BC46-FC-panel                                                          
+P  CODE  00                                                                     
+P  UNITS CUST 0                                                                 
+P  arrayDim   N                                                                 
+P  VER   IPC-D-356A                                                             
+P  IMAGE PRIMARY                                                                
+P  NNAMEM0000 Board_0-3V3_VTX                                                   
+P  NNAMEM0001 Board_0-BARO_VDD                                                  
+P  NNAMEM0002 Board_0-BUCK_BOOT                                                 
+P  NNAMEM0003 Board_0-BUCK_FB                                                   
+P  NNAMEM0004 Board_0-BUCK_SW                                                   
+P  NNAMEM0005 Board_0-BUCK_VCC                                                  
+P  NNAMEM0006 Board_0-CAM_VIDEO                                                 
+P  NNAMEM0007 Board_0-CURR_ADC                                                  
+P  NNAMEM0008 Board_0-CURR_OUT                                                  
+P  NNAMEM0009 Board_0-E1_DSHOT                                                  
+P  NNAMEM000A Board_0-E2_DSHOT                                                  
+P  NNAMEM000B Board_0-E3_DSHOT                                                  
+P  NNAMEM000C Board_0-E4_DSHOT                                                  
+P  NNAMEM000D Board_0-ESP_BOOT                                                  
+P  NNAMEM000E Board_0-ESP_LED                                                   
+P  NNAMEM000F Board_0-ESP_LNA                                                   
+P  NNAMEM000G Board_0-ESP_TERM                                                  
+P  NNAMEM000H Board_0-ESP_VDDPA                                                 
+P  NNAMEM000I Board_0-ESP_VDDSPI                                                
+P  NNAMEM000J Board_0-ESP_XP2                                                   
+P  NNAMEM000K Board_0-FLASH_CS                                                  
+P  NNAMEM000L Board_0-FLASH_MISO                                                
+P  NNAMEM000M Board_0-FLASH_MOSI                                                
+P  NNAMEM000N Board_0-FLASH_SCK                                                 
+P  NNAMEM000O Board_0-GYRO_CS                                                   
+P  NNAMEM000P Board_0-GYRO_INT                                                  
+P  NNAMEM000Q Board_0-GYRO_MISO                                                 
+P  NNAMEM000R Board_0-GYRO_MOSI                                                 
+P  NNAMEM000S Board_0-GYRO_SCK                                                  
+P  NNAMEM000T Board_0-HSE_OUT                                                   
+P  NNAMEM000U Board_0-I2C_SCL                                                   
+P  NNAMEM000V Board_0-I2C_SDA                                                   
+P  NNAMEM000W Board_0-LED_STRIP                                                 
+P  NNAMEM000X Board_0-LED_STRIP_FC                                              
+P  NNAMEM000Y Board_0-OSD_MISO                                                  
+P  NNAMEM000Z Board_0-OSD_MOSI                                                  
+P  NNAMEM0010 Board_0-OSD_RST                                                   
+P  NNAMEM0011 Board_0-OSD_SCK                                                   
+P  NNAMEM0012 Board_0-OSD_VIN                                                   
+P  NNAMEM0013 Board_0-OSD_VOUT                                                  
+P  NNAMEM0014 Board_0-PA_DET_TP                                                 
+P  NNAMEM0015 Board_0-SX_BUSY                                                   
+P  NNAMEM0016 Board_0-SX_DCC_FB                                                 
+P  NNAMEM0017 Board_0-SX_DCC_SW                                                 
+P  NNAMEM0018 Board_0-SX_DIO1                                                   
+P  NNAMEM0019 Board_0-SX_MISO                                                   
+P  NNAMEM001A Board_0-SX_MOSI                                                   
+P  NNAMEM001B Board_0-SX_RFIO                                                   
+P  NNAMEM001C Board_0-SX_TCXO                                                   
+P  NNAMEM001D Board_0-SX_VRPA                                                   
+P  NNAMEM001E Board_0-UART1_RX                                                  
+P  NNAMEM001F Board_0-UART1_TX                                                  
+P  NNAMEM001G Board_0-UART2_RX                                                  
+P  NNAMEM001H Board_0-UART2_TX                                                  
+P  NNAMEM001I Board_0-UART3_RX                                                  
+P  NNAMEM001J Board_0-UART3_TX                                                  
+P  NNAMEM001K Board_0-VBAT_ADC                                                  
+P  NNAMEM001L Board_0-VID_OUT                                                   
+P  NNAMEM001M Board_0-VREF_PA                                                   
+P  NNAMEM001N Board_0-VTX_ANT                                                   
+P  NNAMEM001O Board_0-VTX_ATT_IN                                                
+P  NNAMEM001P Board_0-VTX_ATT_OUT                                               
+P  NNAMEM001Q Board_0-VTX_AVDD65                                                
+P  NNAMEM001R Board_0-VTX_CLK                                                   
+P  NNAMEM001S Board_0-VTX_CLK_R                                                 
+P  NNAMEM001T Board_0-VTX_DATA                                                  
+P  NNAMEM001U Board_0-VTX_DATA_R                                                
+P  NNAMEM001V Board_0-VTX_LDD                                                   
+P  NNAMEM001W Board_0-VTX_LE_R                                                  
+P  NNAMEM001X Board_0-VTX_MOD                                                   
+P  NNAMEM001Y Board_0-VTX_PAFEED                                                
+P  NNAMEM001Z Board_0-VTX_PAOUT                                                 
+P  NNAMEM0020 Board_0-VTX_PWR_N                                                 
+P  NNAMEM0021 Board_0-VTX_REG18A                                                
+P  NNAMEM0022 Board_0-VTX_REG18B                                                
+P  NNAMEM0023 Board_0-VTX_SPISE                                                 
+P  NNAMEM0024 Board_0-unconnected-(D5-DOUT-Pad3)                                
+P  NNAMEM0025 Board_0-unconnected-(J1-SBU1-PadA8)                               
+P  NNAMEM0026 Board_0-unconnected-(J1-SBU2-PadB8)                               
+P  NNAMEM0027 Board_0-unconnected-(J4-TLM-Pad4)                                 
+P  NNAMEM0028 Board_0-unconnected-(U10-ASCx-Pad3)                               
+P  NNAMEM0029 Board_0-unconnected-(U10-ASDx-Pad2)                               
+P  NNAMEM002A Board_0-unconnected-(U10-INT2-Pad9)                               
+P  NNAMEM002B Board_0-unconnected-(U10-OCSB-Pad10)                              
+P  NNAMEM002C Board_0-unconnected-(U10-OSDO-Pad11)                              
+P  NNAMEM002D Board_0-unconnected-(U13-CLKOUT-Pad7)                             
+P  NNAMEM002E Board_0-unconnected-(U13-NC-Pad1)                                 
+P  NNAMEM002F Board_0-unconnected-(U13-NC-Pad13)                                
+P  NNAMEM002G Board_0-unconnected-(U13-NC-Pad14)                                
+P  NNAMEM002H Board_0-unconnected-(U13-NC-Pad15)                                
+P  NNAMEM002I Board_0-unconnected-(U13-NC-Pad16)                                
+P  NNAMEM002J Board_0-unconnected-(U13-NC-Pad2)                                 
+P  NNAMEM002K Board_0-unconnected-(U13-NC-Pad27)                                
+P  NNAMEM002L Board_0-unconnected-(U13-NC-Pad28)                                
+P  NNAMEM002M Board_0-unconnected-(U13-~{HSYNC}-Pad18)                          
+P  NNAMEM002N Board_0-unconnected-(U13-~{LOS}-Pad12)                            
+P  NNAMEM002O Board_0-unconnected-(U13-~{VSYNC}-Pad17)                          
+P  NNAMEM002P Board_0-unconnected-(U14-BX-Pad4)                                 
+P  NNAMEM002Q Board_0-unconnected-(U14-NC-Pad12)                                
+P  NNAMEM002R Board_0-unconnected-(U14-NC-Pad13)                                
+P  NNAMEM002S Board_0-unconnected-(U14-NC-Pad14)                                
+P  NNAMEM002T Board_0-unconnected-(U14-NC-Pad15)                                
+P  NNAMEM002U Board_0-unconnected-(U14-NC-Pad16)                                
+P  NNAMEM002V Board_0-unconnected-(U14-NC-Pad18)                                
+P  NNAMEM002W Board_0-unconnected-(U14-NC-Pad19)                                
+P  NNAMEM002X Board_0-unconnected-(U14-NC-Pad2)                                 
+P  NNAMEM002Y Board_0-unconnected-(U14-NC-Pad20)                                
+P  NNAMEM002Z Board_0-unconnected-(U14-NC-Pad21)                                
+P  NNAMEM0030 Board_0-unconnected-(U14-NC-Pad36)                                
+P  NNAMEM0031 Board_0-unconnected-(U14-NC-Pad37)                                
+P  NNAMEM0032 Board_0-unconnected-(U14-RF_VT2-Pad11)                            
+P  NNAMEM0033 Board_0-unconnected-(U14-S-Pad3)                                  
+P  NNAMEM0034 Board_0-unconnected-(U15-SP1-Pad6)                                
+P  NNAMEM0035 Board_0-unconnected-(U15-SP2-Pad7)                                
+P  NNAMEM0036 Board_0-unconnected-(U16-GPIO10-Pad16)                            
+P  NNAMEM0037 Board_0-unconnected-(U16-GPIO18-Pad25)                            
+P  NNAMEM0038 Board_0-unconnected-(U16-GPIO19-Pad26)                            
+P  NNAMEM0039 Board_0-unconnected-(U16-SPICLK-Pad22)                            
+P  NNAMEM003A Board_0-unconnected-(U16-SPICS0-Pad21)                            
+P  NNAMEM003B Board_0-unconnected-(U16-SPID-Pad23)                              
+P  NNAMEM003C Board_0-unconnected-(U16-SPIHD-Pad19)                             
+P  NNAMEM003D Board_0-unconnected-(U16-SPIQ-Pad24)                              
+P  NNAMEM003E Board_0-unconnected-(U16-SPIWP-Pad20)                             
+P  NNAMEM003F Board_0-unconnected-(U16-XTAL_32K_P-Pad4)                         
+P  NNAMEM003G Board_0-unconnected-(U17-DIO2-Pad9)                               
+P  NNAMEM003H Board_0-unconnected-(U17-DIO3-Pad10)                              
+P  NNAMEM003I Board_0-unconnected-(U17-XTB-Pad6)                                
+P  NNAMEM003J Board_0-unconnected-(U2-PG-Pad4)                                  
+P  NNAMEM003K Board_0-unconnected-(U3-NC-Pad2)                                  
+P  NNAMEM003L Board_0-unconnected-(U3-NC-Pad5)                                  
+P  NNAMEM003M Board_0-unconnected-(U5-NC-Pad2)                                  
+P  NNAMEM003N Board_0-unconnected-(U5-NC-Pad5)                                  
+P  NNAMEM003O Board_0-unconnected-(U6-NC-Pad2)                                  
+P  NNAMEM003P Board_0-unconnected-(U6-NC-Pad5)                                  
+P  NNAMEM003Q Board_0-unconnected-(U7-Pad-Pad5)                                 
+P  NNAMEM003R Board_0-unconnected-(Y5-NC-Pad1)                                  
+P  NNAMEM003S Board_1-3V3_VTX                                                   
+P  NNAMEM003T Board_1-BARO_VDD                                                  
+P  NNAMEM003U Board_1-BUCK_BOOT                                                 
+P  NNAMEM003V Board_1-BUCK_FB                                                   
+P  NNAMEM003W Board_1-BUCK_SW                                                   
+P  NNAMEM003X Board_1-BUCK_VCC                                                  
+P  NNAMEM003Y Board_1-CAM_VIDEO                                                 
+P  NNAMEM003Z Board_1-CURR_ADC                                                  
+P  NNAMEM0040 Board_1-CURR_OUT                                                  
+P  NNAMEM0041 Board_1-E1_DSHOT                                                  
+P  NNAMEM0042 Board_1-E2_DSHOT                                                  
+P  NNAMEM0043 Board_1-E3_DSHOT                                                  
+P  NNAMEM0044 Board_1-E4_DSHOT                                                  
+P  NNAMEM0045 Board_1-ESP_BOOT                                                  
+P  NNAMEM0046 Board_1-ESP_LED                                                   
+P  NNAMEM0047 Board_1-ESP_LNA                                                   
+P  NNAMEM0048 Board_1-ESP_TERM                                                  
+P  NNAMEM0049 Board_1-ESP_VDDPA                                                 
+P  NNAMEM004A Board_1-ESP_VDDSPI                                                
+P  NNAMEM004B Board_1-ESP_XP2                                                   
+P  NNAMEM004C Board_1-FLASH_CS                                                  
+P  NNAMEM004D Board_1-FLASH_MISO                                                
+P  NNAMEM004E Board_1-FLASH_MOSI                                                
+P  NNAMEM004F Board_1-FLASH_SCK                                                 
+P  NNAMEM004G Board_1-GYRO_CS                                                   
+P  NNAMEM004H Board_1-GYRO_INT                                                  
+P  NNAMEM004I Board_1-GYRO_MISO                                                 
+P  NNAMEM004J Board_1-GYRO_MOSI                                                 
+P  NNAMEM004K Board_1-GYRO_SCK                                                  
+P  NNAMEM004L Board_1-HSE_OUT                                                   
+P  NNAMEM004M Board_1-I2C_SCL                                                   
+P  NNAMEM004N Board_1-I2C_SDA                                                   
+P  NNAMEM004O Board_1-LED_STRIP                                                 
+P  NNAMEM004P Board_1-LED_STRIP_FC                                              
+P  NNAMEM004Q Board_1-OSD_MISO                                                  
+P  NNAMEM004R Board_1-OSD_MOSI                                                  
+P  NNAMEM004S Board_1-OSD_RST                                                   
+P  NNAMEM004T Board_1-OSD_SCK                                                   
+P  NNAMEM004U Board_1-OSD_VIN                                                   
+P  NNAMEM004V Board_1-OSD_VOUT                                                  
+P  NNAMEM004W Board_1-PA_DET_TP                                                 
+P  NNAMEM004X Board_1-SX_BUSY                                                   
+P  NNAMEM004Y Board_1-SX_DCC_FB                                                 
+P  NNAMEM004Z Board_1-SX_DCC_SW                                                 
+P  NNAMEM0050 Board_1-SX_DIO1                                                   
+P  NNAMEM0051 Board_1-SX_MISO                                                   
+P  NNAMEM0052 Board_1-SX_MOSI                                                   
+P  NNAMEM0053 Board_1-SX_RFIO                                                   
+P  NNAMEM0054 Board_1-SX_TCXO                                                   
+P  NNAMEM0055 Board_1-SX_VRPA                                                   
+P  NNAMEM0056 Board_1-UART1_RX                                                  
+P  NNAMEM0057 Board_1-UART1_TX                                                  
+P  NNAMEM0058 Board_1-UART2_RX                                                  
+P  NNAMEM0059 Board_1-UART2_TX                                                  
+P  NNAMEM005A Board_1-UART3_RX                                                  
+P  NNAMEM005B Board_1-UART3_TX                                                  
+P  NNAMEM005C Board_1-VBAT_ADC                                                  
+P  NNAMEM005D Board_1-VID_OUT                                                   
+P  NNAMEM005E Board_1-VREF_PA                                                   
+P  NNAMEM005F Board_1-VTX_ANT                                                   
+P  NNAMEM005G Board_1-VTX_ATT_IN                                                
+P  NNAMEM005H Board_1-VTX_ATT_OUT                                               
+P  NNAMEM005I Board_1-VTX_AVDD65                                                
+P  NNAMEM005J Board_1-VTX_CLK                                                   
+P  NNAMEM005K Board_1-VTX_CLK_R                                                 
+P  NNAMEM005L Board_1-VTX_DATA                                                  
+P  NNAMEM005M Board_1-VTX_DATA_R                                                
+P  NNAMEM005N Board_1-VTX_LDD                                                   
+P  NNAMEM005O Board_1-VTX_LE_R                                                  
+P  NNAMEM005P Board_1-VTX_MOD                                                   
+P  NNAMEM005Q Board_1-VTX_PAFEED                                                
+P  NNAMEM005R Board_1-VTX_PAOUT                                                 
+P  NNAMEM005S Board_1-VTX_PWR_N                                                 
+P  NNAMEM005T Board_1-VTX_REG18A                                                
+P  NNAMEM005U Board_1-VTX_REG18B                                                
+P  NNAMEM005V Board_1-VTX_SPISE                                                 
+P  NNAMEM005W Board_1-unconnected-(D5-DOUT-Pad3)                                
+P  NNAMEM005X Board_1-unconnected-(J1-SBU1-PadA8)                               
+P  NNAMEM005Y Board_1-unconnected-(J1-SBU2-PadB8)                               
+P  NNAMEM005Z Board_1-unconnected-(J4-TLM-Pad4)                                 
+P  NNAMEM0060 Board_1-unconnected-(U10-ASCx-Pad3)                               
+P  NNAMEM0061 Board_1-unconnected-(U10-ASDx-Pad2)                               
+P  NNAMEM0062 Board_1-unconnected-(U10-INT2-Pad9)                               
+P  NNAMEM0063 Board_1-unconnected-(U10-OCSB-Pad10)                              
+P  NNAMEM0064 Board_1-unconnected-(U10-OSDO-Pad11)                              
+P  NNAMEM0065 Board_1-unconnected-(U13-CLKOUT-Pad7)                             
+P  NNAMEM0066 Board_1-unconnected-(U13-NC-Pad1)                                 
+P  NNAMEM0067 Board_1-unconnected-(U13-NC-Pad13)                                
+P  NNAMEM0068 Board_1-unconnected-(U13-NC-Pad14)                                
+P  NNAMEM0069 Board_1-unconnected-(U13-NC-Pad15)                                
+P  NNAMEM006A Board_1-unconnected-(U13-NC-Pad16)                                
+P  NNAMEM006B Board_1-unconnected-(U13-NC-Pad2)                                 
+P  NNAMEM006C Board_1-unconnected-(U13-NC-Pad27)                                
+P  NNAMEM006D Board_1-unconnected-(U13-NC-Pad28)                                
+P  NNAMEM006E Board_1-unconnected-(U13-~{HSYNC}-Pad18)                          
+P  NNAMEM006F Board_1-unconnected-(U13-~{LOS}-Pad12)                            
+P  NNAMEM006G Board_1-unconnected-(U13-~{VSYNC}-Pad17)                          
+P  NNAMEM006H Board_1-unconnected-(U14-BX-Pad4)                                 
+P  NNAMEM006I Board_1-unconnected-(U14-NC-Pad12)                                
+P  NNAMEM006J Board_1-unconnected-(U14-NC-Pad13)                                
+P  NNAMEM006K Board_1-unconnected-(U14-NC-Pad14)                                
+P  NNAMEM006L Board_1-unconnected-(U14-NC-Pad15)                                
+P  NNAMEM006M Board_1-unconnected-(U14-NC-Pad16)                                
+P  NNAMEM006N Board_1-unconnected-(U14-NC-Pad18)                                
+P  NNAMEM006O Board_1-unconnected-(U14-NC-Pad19)                                
+P  NNAMEM006P Board_1-unconnected-(U14-NC-Pad2)                                 
+P  NNAMEM006Q Board_1-unconnected-(U14-NC-Pad20)                                
+P  NNAMEM006R Board_1-unconnected-(U14-NC-Pad21)                                
+P  NNAMEM006S Board_1-unconnected-(U14-NC-Pad36)                                
+P  NNAMEM006T Board_1-unconnected-(U14-NC-Pad37)                                
+P  NNAMEM006U Board_1-unconnected-(U14-RF_VT2-Pad11)                            
+P  NNAMEM006V Board_1-unconnected-(U14-S-Pad3)                                  
+P  NNAMEM006W Board_1-unconnected-(U15-SP1-Pad6)                                
+P  NNAMEM006X Board_1-unconnected-(U15-SP2-Pad7)                                
+P  NNAMEM006Y Board_1-unconnected-(U16-GPIO10-Pad16)                            
+P  NNAMEM006Z Board_1-unconnected-(U16-GPIO18-Pad25)                            
+P  NNAMEM0070 Board_1-unconnected-(U16-GPIO19-Pad26)                            
+P  NNAMEM0071 Board_1-unconnected-(U16-SPICLK-Pad22)                            
+P  NNAMEM0072 Board_1-unconnected-(U16-SPICS0-Pad21)                            
+P  NNAMEM0073 Board_1-unconnected-(U16-SPID-Pad23)                              
+P  NNAMEM0074 Board_1-unconnected-(U16-SPIHD-Pad19)                             
+P  NNAMEM0075 Board_1-unconnected-(U16-SPIQ-Pad24)                              
+P  NNAMEM0076 Board_1-unconnected-(U16-SPIWP-Pad20)                             
+P  NNAMEM0077 Board_1-unconnected-(U16-XTAL_32K_P-Pad4)                         
+P  NNAMEM0078 Board_1-unconnected-(U17-DIO2-Pad9)                               
+P  NNAMEM0079 Board_1-unconnected-(U17-DIO3-Pad10)                              
+P  NNAMEM007A Board_1-unconnected-(U17-XTB-Pad6)                                
+P  NNAMEM007B Board_1-unconnected-(U2-PG-Pad4)                                  
+P  NNAMEM007C Board_1-unconnected-(U3-NC-Pad2)                                  
+P  NNAMEM007D Board_1-unconnected-(U3-NC-Pad5)                                  
+P  NNAMEM007E Board_1-unconnected-(U5-NC-Pad2)                                  
+P  NNAMEM007F Board_1-unconnected-(U5-NC-Pad5)                                  
+P  NNAMEM007G Board_1-unconnected-(U6-NC-Pad2)                                  
+P  NNAMEM007H Board_1-unconnected-(U6-NC-Pad5)                                  
+P  NNAMEM007I Board_1-unconnected-(U7-Pad-Pad5)                                 
+P  NNAMEM007J Board_1-unconnected-(Y5-NC-Pad1)                                  
+317BOARD_0-3V3      VIA        MD0118PA00X+050659Y-019390X0236Y0000R000 S3      
+317BOARD_0-3V3      VIA        MD0079PA00X+049803Y-023661X0138Y0000R000 S3      
+317BOARD_0-3V3      VIA        MD0079PA00X+048031Y-025157X0138Y0000R000 S3      
+317BOARD_0-3V3      VIA        MD0079PA00X+047874Y-023484X0138Y0000R000 S3      
+317BOARD_0-3V3      VIA        MD0079PA00X+050335Y-018150X0138Y0000R000 S3      
+317BOARD_0-3V3      VIA        MD0079PA00X+047441Y-018996X0138Y0000R000 S3      
+317BOARD_0-3V3      VIA        MD0079PA00X+047874Y-024134X0138Y0000R000 S3      
+317BOARD_0-3V3      VIA        MD0079PA00X+049469Y-025866X0138Y0000R000 S3      
+317BOARD_0-3V3      VIA        MD0079PA00X+047579Y-022835X0138Y0000R000 S3      
+317BOARD_0-3V3      VIA        MD0079PA00X+049075Y-017972X0138Y0000R000 S3      
+317BOARD_0-3V3      VIA        MD0079PA00X+045610Y-018819X0138Y0000R000 S3      
+327BOARD_0-3V3      R8_1  -2          A01X+047766Y-022192X0181Y0157R270 S2      
+327BOARD_0-3V3      C35_1 -1          A01X+048211Y-025010X0181Y0157R000 S2      
+327BOARD_0-3V3      C13_1 -1          A01X+045236Y-018457X0220Y0244R270 S2      
+327BOARD_0-3V3      U13_1 -3          A01X+048337Y-026093X0610Y0157R000 S2      
+327BOARD_0-3V3      U13_1 -21         A01X+050600Y-027372X0610Y0157R000 S2      
+327BOARD_0-3V3      U13_1 -24         A01X+050600Y-026604X0610Y0157R000 S2      
+327BOARD_0-3V3      C31_1 -1          A01X+048031Y-024146X0181Y0157R270 S2      
+327BOARD_0-3V3      U3_1  -1          A01X+045753Y-018012X0148Y0157R000 S2      
+327BOARD_0-3V3      R22_1 -2          A01X+048912Y-018009X0181Y0157R270 S2      
+327BOARD_0-3V3      C33_1 -1          A01X+045754Y-017535X0181Y0157R000 S2      
+327BOARD_0-3V3      U10_1 -5          A01X+048819Y-024021X0098Y0266R000 S2      
+327BOARD_0-3V3      U10_1 -8          A01X+049513Y-023917X0266Y0098R000 S2      
+327BOARD_0-3V3      R24_1 -2          A01X+050037Y-029459X0181Y0157R000 S2      
+327BOARD_0-3V3      C32_1 -1          A01X+048031Y-023457X0181Y0157R270 S2      
+327BOARD_0-3V3      R20_1 -2          A01X+045006Y-017535X0181Y0157R000 S2      
+327BOARD_0-3V3      U8_1  -1          A01X+047466Y-019193X0344Y0098R000 S2      
+327BOARD_0-3V3      U8_1  -20         A01X+049114Y-021629X0098Y0344R000 S2      
+327BOARD_0-3V3      U8_1  -21         A01X+049311Y-021629X0098Y0344R000 S2      
+327BOARD_0-3V3      U8_1  -23         A01X+049705Y-021629X0098Y0344R000 S2      
+327BOARD_0-3V3      U8_1  -35         A01X+050172Y-019390X0344Y0098R000 S2      
+327BOARD_0-3V3      U8_1  -48         A01X+047736Y-018922X0098Y0344R000 S2      
+327BOARD_0-3V3      R23_1 -2          A01X+050492Y-018112X0181Y0157R270 S2      
+327BOARD_0-3V3      U11_1 -3          A01X+045880Y-017043X0295Y0197R270 S2      
+327BOARD_0-3V3      U11_1 -7          A01X+045380Y-014917X0295Y0197R270 S2      
+327BOARD_0-3V3      U11_1 -8          A01X+044880Y-014917X0295Y0197R270 S2      
+327BOARD_0-3V3      R19_1 -2          A01X+049831Y-022731X0181Y0157R000 S2      
+327BOARD_0-3V3      C36_1 -1          A06X+047817Y-025600X0181Y0157R000 S1      
+327BOARD_0-3V3      P32_1 -1          A06X+047943Y-026093X0394Y0394R000 S1      
+327BOARD_0-3V3      C25_1 -1          A06X+047276Y-019193X0220Y0244R000 S1      
+327BOARD_0-3V3      R7_1  -2          A06X+048226Y-022554X0181Y0157R000 S1      
+327BOARD_0-3V3      C22_1 -1          A06X+047339Y-018799X0181Y0157R000 S1      
+327BOARD_0-3V3      C26_1 -1          A06X+047339Y-019980X0181Y0157R000 S1      
+327BOARD_0-3V3      C23_1 -1          A06X+047339Y-019587X0181Y0157R000 S1      
+327BOARD_0-3V3      C24_1 -1          A06X+048056Y-019319X0181Y0157R270 S1      
+327BOARD_0-3V3      R21_1 -1          A06X+049995Y-017965X0181Y0157R270 S1      
+327BOARD_0-3V3      C27_1 -1          A06X+047957Y-020008X0181Y0157R270 S1      
+327BOARD_0-3V3      C37_1 -1          A06X+047817Y-026585X0181Y0157R000 S1      
+317BOARD_0-3V3_RF   VIA        MD0079PA00X+053720Y-020748X0138Y0000R000 S3      
+317BOARD_0-3V3_RF   VIA        MD0079PA00X+050984Y-023071X0138Y0000R000 S3      
+317BOARD_0-3V3_RF   VIA        MD0079PA00X+051437Y-023524X0138Y0000R000 S3      
+317BOARD_0-3V3_RF   VIA        MD0079PA00X+051831Y-020846X0138Y0000R000 S3      
+317BOARD_0-3V3_RF   VIA        MD0079PA00X+052008Y-023406X0138Y0000R000 S3      
+317BOARD_0-3V3_RF   VIA        MD0079PA00X+051949Y-015157X0138Y0000R000 S3      
+317BOARD_0-3V3_RF   VIA        MD0079PA00X+051201Y-016161X0138Y0000R000 S3      
+317BOARD_0-3V3_RF   VIA        MD0079PA00X+053484Y-022697X0138Y0000R000 S3      
+327BOARD_0-3V3_RF   C72_1 -1          A01X+050807Y-023138X0181Y0157R270 S2      
+327BOARD_0-3V3_RF   U6_1  -1          A01X+053784Y-020925X0148Y0157R000 S2      
+327BOARD_0-3V3_RF   U17_1 -11         A01X+052067Y-015458X0098Y0325R180 S2      
+327BOARD_0-3V3_RF   U17_1 -15         A01X+051599Y-016122X0325Y0098R180 S2      
+327BOARD_0-3V3_RF   Y5_1  -4          A01X+051732Y-014336X0236Y0315R000 S2      
+327BOARD_0-3V3_RF   C86_1 -1          A01X+052827Y-014966X0181Y0157R000 S2      
+327BOARD_0-3V3_RF   C88_1 -1          A01X+051606Y-013844X0181Y0157R000 S2      
+327BOARD_0-3V3_RF   U16_1 -11         A01X+051988Y-023012X0098Y0315R000 S2      
+327BOARD_0-3V3_RF   U16_1 -17         A01X+053248Y-022736X0315Y0098R000 S2      
+327BOARD_0-3V3_RF   U16_1 -31         A01X+051791Y-021083X0098Y0315R000 S2      
+327BOARD_0-3V3_RF   U16_1 -32         A01X+051594Y-021083X0098Y0315R000 S2      
+327BOARD_0-3V3_RF   P47_1 -1          A01X+051693Y-023780X0394Y0394R000 S2      
+327BOARD_0-3V3_RF   C19_1 -1          A06X+053480Y-020925X0354Y0374R000 S1      
+327BOARD_0-3V3_RF   R47_1 -2          A06X+051890Y-021508X0181Y0157R270 S1      
+327BOARD_0-3V3_RF   R45_1 -2          A06X+051248Y-022146X0181Y0157R000 S1      
+327BOARD_0-3V3_RF   L3_1  -1          A06X+051128Y-021555X0232Y0252R000 S1      
+327BOARD_0-3V3_RF   C87_1 -1          A06X+052165Y-015485X0181Y0157R270 S1      
+327BOARD_0-3V3_RF   C20_1 -1          A06X+052333Y-023051X0354Y0374R000 S1      
+327BOARD_0-3V3_RF   C73_1 -1          A06X+051665Y-022520X0181Y0157R000 S1      
+327BOARD_0-3V3_RF   C74_1 -1          A06X+051201Y-023138X0181Y0157R270 S1      
+327BOARD_0-3V3_RF   R44_1 -2          A06X+051248Y-022539X0181Y0157R000 S1      
+327BOARD_0-3V3_RF   C75_1 -1          A06X+051665Y-022126X0181Y0157R000 S1      
+327BOARD_0-3V3_RF   R46_1 -2          A06X+052508Y-021634X0181Y0157R000 S1      
+317BOARD_0-BEEPER   VIA        MD0079PA00X+050144Y-020374X0138Y0000R000 S3      
+327BOARD_0-BEEPER   U8_1  -30         A01X+050172Y-020374X0344Y0098R000 S2      
+327BOARD_0-BEEPER   R16_1 -1          A06X+049552Y-020657X0181Y0157R270 S1      
+327BOARD_0-BEEPER   Q2_1  -1          A06X+049946Y-020531X0177Y0157R000 S1      
+317BOARD_0-BOOT0    VIA        MD0079PA00X+045610Y-017776X0138Y0000R000 S3      
+317BOARD_0-BOOT0    VIA        MD0079PA00X+046083Y-017776X0138Y0000R000 S3      
+327BOARD_0-BOOT0    P31_1 -1          A01X+040591Y-019980X0394Y0394R000 S2      
+327BOARD_0-BOOT0    R9_1  -1          A01X+048004Y-018430X0181Y0157R000 S2      
+327BOARD_0-BOOT0    U8_1  -46         A01X+048130Y-018922X0098Y0344R000 S2      
+317BOARD_0-BZ_N     VIA        MD0079PA00X+057047Y-021260X0138Y0000R000 S3      
+317BOARD_0-BZ_N     VIA        MD0079PA00X+050484Y-020419X0138Y0000R000 S3      
+327BOARD_0-BZ_N     P27_1 -1          A01X+057047Y-021260X0394Y0394R000 S2      
+327BOARD_0-BZ_N     Q2_1  -3          A06X+050399Y-020374X0177Y0157R000 S1      
+327BOARD_0-CC1      J1_1  -A5         A01X+049508Y-016236X0118Y0571R180 S2      
+327BOARD_0-CC1      R17_1 -1          A01X+049382Y-016925X0181Y0157R000 S2      
+327BOARD_0-CC2      J1_1  -B5         A01X+048327Y-016236X0118Y0571R180 S2      
+327BOARD_0-CC2      R18_1 -1          A01X+048201Y-016925X0181Y0157R000 S2      
+317BOARD_0-ESP_EN   VIA        MD0079PA00X+050996Y-022539X0138Y0000R000 S3      
+327BOARD_0-ESP_EN   U16_1 -7          A01X+051319Y-022539X0315Y0098R000 S2      
+327BOARD_0-ESP_EN   C78_1 -1          A01X+050827Y-022469X0181Y0157R270 S2      
+327BOARD_0-ESP_EN   R44_1 -1          A06X+050996Y-022539X0181Y0157R000 S1      
+327BOARD_0-ESP_XN   C80_1 -1          A01X+052008Y-019732X0181Y0157R270 S2      
+327BOARD_0-ESP_XN   U16_1 -29         A01X+052185Y-021083X0098Y0315R000 S2      
+327BOARD_0-ESP_XN   Y4_1  -3          A01X+052500Y-019606X0354Y0315R270 S2      
+327BOARD_0-ESP_XP   L4_1  -1          A01X+051929Y-020585X0232Y0252R270 S2      
+327BOARD_0-ESP_XP   U16_1 -30         A01X+051988Y-021083X0098Y0315R000 S2      
+317BOARD_0-GND      VIA        MD0118PA00X+049469Y-028642X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+046274Y-017535X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046287Y-026033X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+050827Y-021429X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+053784Y-021437X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+045487Y-022709X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+055837Y-025394X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+051131Y-015426X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+051080Y-022886X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052104Y-029390X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+047136Y-026781X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+051917Y-022398X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+044872Y-026457X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+048819Y-020276X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+053004Y-018012X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046105Y-022539X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+045487Y-021004X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+047894Y-020957X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+043179Y-018071X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+044613Y-024102X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+050592Y-016606X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+051415Y-029518X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+052496Y-029429X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+053632Y-023051X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+050551Y-022886X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+053407Y-026547X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046457Y-027303X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+045807Y-023590X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+043536Y-023366X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046879Y-026809X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+045363Y-022063X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+048730Y-025010X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+054331Y-017884X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+049902Y-016925X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+048031Y-022938X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+041654Y-018976X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+050802Y-016866X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+049109Y-018466X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+050571Y-022217X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046380Y-017043X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+047776Y-023894X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046043Y-020512X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+053425Y-020031X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046191Y-029173X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+045004Y-025571X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046713Y-019646X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+047569Y-026230X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+045431Y-028171X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+043799Y-026203X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+049142Y-022441X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+048256Y-018430X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+047352Y-029173X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+047103Y-025217X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052402Y-014808X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+045236Y-018079X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+047957Y-020445X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046772Y-027618X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+042150Y-021783X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+048469Y-017220X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+047560Y-025905X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+045630Y-015980X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+047459Y-027313X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+047591Y-018406X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+051370Y-018524X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+051102Y-019504X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+048917Y-030315X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+053780Y-024409X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+045020Y-020950X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+042741Y-022776X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052165Y-027638X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+053346Y-014966X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+045315Y-020346X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+044092Y-026918X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+047219Y-024626X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+054331Y-019045X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+049142Y-022736X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+047441Y-016236X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052338Y-016327X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046988Y-027994X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+048280Y-018110X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+052496Y-025472X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+045004Y-024783X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+048337Y-026348X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046429Y-024311X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052464Y-015925X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+051358Y-017528X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+047439Y-016606X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+055837Y-024409X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+050295Y-030058X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052067Y-016983X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+049137Y-021265X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+046589Y-021358X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+045315Y-019559X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046102Y-018268X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052933Y-019606X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+048069Y-025363X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+044823Y-023794X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+048425Y-021928X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+050600Y-026860X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+053063Y-017500X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+049213Y-024020X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+051220Y-027628X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052008Y-019480X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052402Y-022402X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+044206Y-023130X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+047957Y-019756X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+044924Y-024472X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046949Y-017921X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+044272Y-027482X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+045753Y-018524X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052500Y-020157X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046386Y-026427X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+051858Y-013588X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052900Y-025886X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+052657Y-016983X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+044703Y-028459X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0118PA00X+053602Y-015925X0236Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046614Y-026634X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+043179Y-021850X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+046988Y-027165X0138Y0000R000 S3      
+317BOARD_0-GND      VIA        MD0079PA00X+054090Y-020925X0138Y0000R000 S3      
+327BOARD_0-GND      U7_1  -2          A01X+044644Y-028356X0058Y0058R000 S3      
+327BOARD_0-GND      R42_1 -2          A01X+045004Y-025571X0213Y0252R000 S2      
+327BOARD_0-GND      C72_1 -2          A01X+050807Y-022886X0181Y0157R270 S2      
+327BOARD_0-GND      U6_1  -3          A01X+053784Y-021437X0148Y0157R000 S2      
+327BOARD_0-GND      U6_1  -7          A01X+054134Y-021181X0394Y0630R000 S2      
+327BOARD_0-GND      C35_1 -2          A01X+048463Y-025010X0181Y0157R000 S2      
+327BOARD_0-GND      R48_1 -2          A01X+051102Y-019504X0213Y0252R270 S2      
+327BOARD_0-GND      C13_1 -2          A01X+045236Y-018079X0220Y0244R270 S2      
+327BOARD_0-GND      U17_1 -5          A01X+053125Y-015925X0325Y0098R180 S2      
+327BOARD_0-GND      U17_1 -13         A01X+051599Y-015728X0325Y0098R180 S2      
+327BOARD_0-GND      U17_1 -20         A01X+052067Y-016983X0098Y0325R180 S2      
+327BOARD_0-GND      U17_1 -21         A01X+052264Y-016983X0098Y0325R180 S2      
+327BOARD_0-GND      U17_1 -23         A01X+052657Y-016983X0098Y0325R180 S2      
+327BOARD_0-GND      U17_1 -24         A01X+052854Y-016983X0098Y0325R180 S2      
+327BOARD_0-GND      U17_1 -25         A01X+052362Y-016220X1024Y1024R180 S2      
+327BOARD_0-GND      Y3_1  -2          A01X+043410Y-021909X0551Y0472R270 S2      
+327BOARD_0-GND      Y3_1  -4          A01X+042741Y-022776X0551Y0472R270 S2      
+327BOARD_0-GND      C21_1 -2          A01X+045431Y-028171X0181Y0157R270 S2      
+327BOARD_0-GND      J2_1  -2          A01X+047352Y-029173X0866Y0413R090 S2      
+327BOARD_0-GND      J2_1  -2          A01X+046191Y-029173X0866Y0413R090 S2      
+327BOARD_0-GND      U13_1 -4          A01X+048337Y-026348X0610Y0157R000 S2      
+327BOARD_0-GND      U13_1 -20         A01X+050600Y-027628X0610Y0157R000 S2      
+327BOARD_0-GND      U13_1 -23         A01X+050600Y-026860X0610Y0157R000 S2      
+327BOARD_0-GND      U13_1 -29         A01X+049469Y-027244X1083Y2441R000 S2      
+327BOARD_0-GND      C31_1 -2          A01X+048031Y-023894X0181Y0157R270 S2      
+327BOARD_0-GND      C91_1 -2          A01X+051358Y-017528X0220Y0244R270 S2      
+327BOARD_0-GND      U15_1 -1          A01X+044715Y-026457X0335Y0098R000 S2      
+327BOARD_0-GND      U15_1 -2          A01X+044715Y-026654X0335Y0098R000 S2      
+327BOARD_0-GND      U15_1 -4          A01X+044715Y-027047X0335Y0098R000 S2      
+327BOARD_0-GND      U15_1 -11         A01X+046230Y-027244X0335Y0098R000 S2      
+327BOARD_0-GND      U15_1 -12         A01X+046230Y-027047X0335Y0098R000 S2      
+327BOARD_0-GND      U15_1 -14         A01X+046230Y-026654X0335Y0098R000 S2      
+327BOARD_0-GND      U15_1 -15         A01X+046230Y-026457X0335Y0098R000 S2      
+327BOARD_0-GND      U15_1 -16         A01X+045866Y-026093X0098Y0335R000 S2      
+327BOARD_0-GND      U15_1 -17         A01X+045669Y-026093X0098Y0335R000 S2      
+317BOARD_0-GND      U15_1 -21   D0118PA00X+045236Y-026614X0197Y0000R000 S3      
+317BOARD_0-GND      U15_1 -21   D0118PA00X+045236Y-027087X0197Y0000R000 S3      
+327BOARD_0-GND      U15_1 -21         A01X+045472Y-026850X1024Y1024R000 S2      
+317BOARD_0-GND      U15_1 -21   D0118PA00X+045709Y-026614X0197Y0000R000 S3      
+317BOARD_0-GND      U15_1 -21   D0118PA00X+045709Y-027087X0197Y0000R000 S3      
+327BOARD_0-GND      J3_1  -2          A01X+054331Y-017884X0866Y0413R000 S2      
+327BOARD_0-GND      J3_1  -2          A01X+054331Y-019045X0866Y0413R000 S2      
+327BOARD_0-GND      U5_1  -3          A01X+046914Y-025138X0148Y0157R000 S2      
+327BOARD_0-GND      U5_1  -7          A01X+047264Y-024882X0394Y0630R000 S2      
+327BOARD_0-GND      P19_1 -1          A01X+050295Y-030315X0394Y0394R000 S2      
+327BOARD_0-GND      P16_1 -1          A01X+048917Y-030315X0394Y0394R000 S2      
+327BOARD_0-GND      C80_1 -2          A01X+052008Y-019480X0181Y0157R270 S2      
+327BOARD_0-GND      U3_1  -3          A01X+045753Y-018524X0148Y0157R000 S2      
+327BOARD_0-GND      U3_1  -7          A01X+046102Y-018268X0394Y0630R000 S2      
+327BOARD_0-GND      C29_1 -2          A01X+045315Y-019559X0181Y0157R270 S2      
+327BOARD_0-GND      C54_1 -2          A01X+042150Y-021783X0181Y0157R270 S2      
+327BOARD_0-GND      C77_1 -2          A01X+050827Y-021429X0181Y0157R270 S2      
+327BOARD_0-GND      C33_1 -2          A01X+046006Y-017535X0181Y0157R000 S2      
+327BOARD_0-GND      J1_1  -A1         A01X+050295Y-016236X0236Y0571R180 S2      
+327BOARD_0-GND      J1_1  -A12        A01X+047736Y-016236X0236Y0571R180 S2      
+327BOARD_0-GND      J1_1  -B1         A01X+047736Y-016236X0236Y0571R180 S2      
+327BOARD_0-GND      J1_1  -B12        A01X+050295Y-016236X0236Y0571R180 S2      
+317BOARD_0-GND      J1_1  -SH   D0236PA00X+050717Y-015876X0394Y0827R180 S0      
+317BOARD_0-GND      J1_1  -SH   D0236PA00X+050717Y-014230X0394Y0630R180 S0      
+317BOARD_0-GND      J1_1  -SH   D0236PA00X+047315Y-015876X0394Y0827R180 S0      
+317BOARD_0-GND      J1_1  -SH   D0236PA00X+047315Y-014230X0394Y0630R180 S0      
+327BOARD_0-GND      Y1_1  -2          A01X+046713Y-019646X0551Y0472R270 S2      
+327BOARD_0-GND      Y1_1  -4          A01X+046043Y-020512X0551Y0472R270 S2      
+327BOARD_0-GND      R9_1  -2          A01X+048256Y-018430X0181Y0157R000 S2      
+327BOARD_0-GND      C53_1 -2          A01X+043536Y-023366X0181Y0157R000 S2      
+327BOARD_0-GND      U10_1 -6          A01X+049016Y-024021X0098Y0266R000 S2      
+327BOARD_0-GND      U10_1 -7          A01X+049213Y-024021X0098Y0266R000 S2      
+327BOARD_0-GND      Y2_1  -2          A01X+047569Y-026230X0354Y0315R270 S2      
+327BOARD_0-GND      Y2_1  -4          A01X+047136Y-026781X0354Y0315R270 S2      
+327BOARD_0-GND      U12_1 -3          A01X+049508Y-018336X0118Y0128R000 S2      
+327BOARD_0-GND      U12_1 -7          A01X+050005Y-017938X0128Y0118R000 S2      
+327BOARD_0-GND      U12_1 -8          A01X+049902Y-017736X0118Y0128R000 S2      
+327BOARD_0-GND      U12_1 -9          A01X+049705Y-017736X0118Y0128R000 S2      
+327BOARD_0-GND      R18_1 -2          A01X+048453Y-016925X0181Y0157R000 S2      
+327BOARD_0-GND      Y5_1  -2          A01X+052402Y-014808X0236Y0315R000 S2      
+327BOARD_0-GND      C86_1 -2          A01X+053079Y-014966X0181Y0157R000 S2      
+327BOARD_0-GND      C88_1 -2          A01X+051858Y-013844X0181Y0157R000 S2      
+327BOARD_0-GND      U2_1  -1          A01X+051415Y-028701X0610Y0236R270 S2      
+317BOARD_0-GND      U2_1  -9    D0118PA00X+051457Y-027874X0236Y0000R270 S3      
+317BOARD_0-GND      U2_1  -9    D0118PA00X+051929Y-027874X0236Y0000R270 S3      
+317BOARD_0-GND      U2_1  -9    D0118PA00X+052441Y-027874X0236Y0000R270 S3      
+317BOARD_0-GND      U2_1  -9    D0118PA00X+052874Y-027874X0236Y0000R270 S3      
+327BOARD_0-GND      U2_1  -9          A01X+052165Y-027638X1024Y1220R270 S2      
+327BOARD_0-GND      U2_1  -9          A01X+052165Y-027638X1161Y1772R270 S3      
+327BOARD_0-GND      U2_1  -9          A06X+052165Y-027638X1161Y1772R270 S3      
+317BOARD_0-GND      U2_1  -9    D0118PA00X+051457Y-027402X0236Y0000R270 S3      
+317BOARD_0-GND      U2_1  -9    D0118PA00X+051929Y-027402X0236Y0000R270 S3      
+317BOARD_0-GND      U2_1  -9    D0118PA00X+052441Y-027402X0236Y0000R270 S3      
+317BOARD_0-GND      U2_1  -9    D0118PA00X+052874Y-027402X0236Y0000R270 S3      
+327BOARD_0-GND      C39_1 -2          A01X+047459Y-027313X0181Y0157R000 S2      
+327BOARD_0-GND      C93_1 -2          A01X+053004Y-018012X0220Y0244R000 S2      
+327BOARD_0-GND      C6_1  -2          A01X+052104Y-029390X0220Y0244R000 S2      
+327BOARD_0-GND      C32_1 -2          A01X+048031Y-023206X0181Y0157R270 S2      
+327BOARD_0-GND      C79_1 -2          A01X+053425Y-020031X0181Y0157R270 S2      
+327BOARD_0-GND      U8_1  -49         A01X+048819Y-020276X2205Y2205R000 S2      
+327BOARD_0-GND      U16_1 -33         A01X+052283Y-022047X1457Y1457R000 S2      
+327BOARD_0-GND      C8_1  -2          A01X+052900Y-025886X0220Y0244R000 S2      
+327BOARD_0-GND      C30_1 -2          A01X+045315Y-020346X0181Y0157R270 S2      
+327BOARD_0-GND      C83_1 -2          A01X+053063Y-017500X0220Y0244R000 S2      
+327BOARD_0-GND      C82_1 -2          A01X+049142Y-022736X0181Y0157R000 S2      
+327BOARD_0-GND      R40_1 -2          A01X+045004Y-024783X0213Y0252R000 S2      
+327BOARD_0-GND      C12_1 -2          A01X+046949Y-017921X0220Y0244R270 S2      
+327BOARD_0-GND      R17_1 -2          A01X+049634Y-016925X0181Y0157R000 S2      
+327BOARD_0-GND      Y4_1  -2          A01X+052933Y-019606X0354Y0315R270 S2      
+327BOARD_0-GND      Y4_1  -4          A01X+052500Y-020157X0354Y0315R270 S2      
+327BOARD_0-GND      Q1_1  -2          A01X+048100Y-022476X0177Y0157R000 S2      
+327BOARD_0-GND      U11_1 -4          A01X+046380Y-017043X0295Y0197R270 S2      
+327BOARD_0-GND      U11_1 -9          A01X+045630Y-015980X1339Y1693R270 S2      
+327BOARD_0-GND      C78_1 -2          A01X+050827Y-022217X0181Y0157R270 S2      
+327BOARD_0-GND      C90_1 -2          A01X+051370Y-018524X0220Y0244R000 S2      
+327BOARD_0-GND      FL1_1 -2          A01X+046772Y-027618X0157Y0236R090 S2      
+327BOARD_0-GND      C38_1 -2          A01X+047695Y-025699X0181Y0157R000 S2      
+327BOARD_0-GND      D4_1  -1          A01X+049099Y-022244X0344Y0374R000 S2      
+327BOARD_0-GND      C58_1 -2          A01X+046429Y-024311X0220Y0244R000 S2      
+327BOARD_0-GND      U14_1 -28         A01X+044158Y-023130X0325Y0098R180 S2      
+327BOARD_0-GND      U14_1 -33         A01X+044823Y-023794X0098Y0325R180 S2      
+327BOARD_0-GND      U14_1 -38         A01X+045807Y-023794X0098Y0325R180 S2      
+327BOARD_0-GND      U14_1 -41         A01X+045315Y-022638X1811Y1811R180 S2      
+327BOARD_0-GND      C66_1 -2          A06X+045598Y-026132X0181Y0157R000 S1      
+327BOARD_0-GND      C36_1 -2          A06X+048069Y-025600X0181Y0157R000 S1      
+327BOARD_0-GND      C55_1 -2          A06X+044284Y-023327X0181Y0157R000 S1      
+327BOARD_0-GND      U9_1  -2          A06X+048469Y-017220X0522Y0236R000 S1      
+327BOARD_0-GND      D5_1  -4          A06X+052402Y-022402X0197Y0197R090 S1      
+327BOARD_0-GND      C64_1 -2          A06X+044811Y-026427X0181Y0157R000 S1      
+327BOARD_0-GND      C67_1 -2          A06X+044909Y-026033X0181Y0157R000 S1      
+327BOARD_0-GND      C68_1 -2          A06X+046287Y-026033X0181Y0157R000 S1      
+327BOARD_0-GND      C56_1 -2          A06X+049205Y-021555X0220Y0244R000 S1      
+327BOARD_0-GND      C4_1  -2          A06X+052496Y-028898X0453Y0709R000 S1      
+327BOARD_0-GND      C5_1  -2          A06X+052496Y-026339X0453Y0709R000 S1      
+327BOARD_0-GND      C19_1 -2          A06X+054090Y-020925X0354Y0374R000 S1      
+327BOARD_0-GND      C65_1 -2          A06X+046386Y-026427X0181Y0157R000 S1      
+327BOARD_0-GND      C25_1 -2          A06X+047654Y-019193X0220Y0244R000 S1      
+327BOARD_0-GND      J4_1  -2          A06X+041654Y-018976X0236Y0610R090 S1      
+327BOARD_0-GND      J4_1  -MP         A06X+043179Y-018071X0472Y0709R090 S1      
+327BOARD_0-GND      J4_1  -MP         A06X+043179Y-021850X0472Y0709R090 S1      
+327BOARD_0-GND      C61_1 -2          A06X+044587Y-027482X0181Y0157R270 S1      
+327BOARD_0-GND      C87_1 -2          A06X+052165Y-015233X0181Y0157R270 S1      
+327BOARD_0-GND      C34_1 -2          A06X+049530Y-018135X0181Y0157R000 S1      
+327BOARD_0-GND      R4_1  -2          A06X+048280Y-018701X0181Y0157R000 S1      
+327BOARD_0-GND      C20_1 -2          A06X+052943Y-023051X0354Y0374R000 S1      
+327BOARD_0-GND      C71_1 -2          A06X+046457Y-027303X0354Y0374R270 S1      
+327BOARD_0-GND      C63_1 -2          A06X+046386Y-026821X0181Y0157R000 S1      
+327BOARD_0-GND      C2_1  -2          A06X+047591Y-020571X0181Y0157R000 S1      
+327BOARD_0-GND      R25_1 -2          A06X+049142Y-022441X0181Y0157R000 S1      
+327BOARD_0-GND      C42_1 -2          A06X+046105Y-021752X0181Y0157R000 S1      
+327BOARD_0-GND      C3_1  -2          A06X+047591Y-020965X0181Y0157R000 S1      
+327BOARD_0-GND      C70_1 -2          A06X+045598Y-025738X0181Y0157R000 S1      
+327BOARD_0-GND      C73_1 -2          A06X+051917Y-022520X0181Y0157R000 S1      
+327BOARD_0-GND      C28_1 -2          A06X+047957Y-020445X0181Y0157R270 S1      
+327BOARD_0-GND      C11_1 -2          A06X+055837Y-024409X0453Y0709R000 S1      
+327BOARD_0-GND      C22_1 -2          A06X+047591Y-018799X0181Y0157R000 S1      
+327BOARD_0-GND      C74_1 -2          A06X+051201Y-022886X0181Y0157R270 S1      
+327BOARD_0-GND      C48_1 -2          A06X+045487Y-022709X0181Y0157R270 S1      
+327BOARD_0-GND      R27_1 -2          A06X+048425Y-021921X0181Y0157R270 S1      
+327BOARD_0-GND      C26_1 -2          A06X+047591Y-019980X0181Y0157R000 S1      
+327BOARD_0-GND      C46_1 -2          A06X+045487Y-022020X0181Y0157R270 S1      
+327BOARD_0-GND      C23_1 -2          A06X+047591Y-019587X0181Y0157R000 S1      
+327BOARD_0-GND      C18_1 -2          A06X+047219Y-024626X0354Y0374R000 S1      
+327BOARD_0-GND      C24_1 -2          A06X+048056Y-019067X0181Y0157R270 S1      
+327BOARD_0-GND      C84_1 -2          A06X+052464Y-015925X0181Y0157R000 S1      
+327BOARD_0-GND      R16_1 -2          A06X+049552Y-020406X0181Y0157R270 S1      
+327BOARD_0-GND      C52_1 -2          A06X+044284Y-022736X0181Y0157R000 S1      
+327BOARD_0-GND      R6_1  -2          A06X+053407Y-026547X0181Y0157R270 S1      
+327BOARD_0-GND      C75_1 -2          A06X+051917Y-022126X0181Y0157R000 S1      
+327BOARD_0-GND      C85_1 -2          A06X+052338Y-016327X0220Y0244R270 S1      
+327BOARD_0-GND      C45_1 -2          A06X+046105Y-022933X0181Y0157R000 S1      
+327BOARD_0-GND      Q2_1  -2          A06X+049946Y-020217X0177Y0157R000 S1      
+327BOARD_0-GND      C69_1 -2          A06X+044193Y-026203X0181Y0157R270 S1      
+327BOARD_0-GND      C9_1  -2          A06X+053780Y-024813X0453Y0709R270 S1      
+327BOARD_0-GND      C57_1 -2          A06X+045933Y-023794X0181Y0157R000 S1      
+327BOARD_0-GND      C44_1 -2          A06X+046105Y-021358X0181Y0157R000 S1      
+327BOARD_0-GND      C50_1 -2          A06X+045020Y-021355X0181Y0157R270 S1      
+327BOARD_0-GND      C43_1 -2          A06X+046105Y-022539X0181Y0157R000 S1      
+327BOARD_0-GND      C27_1 -2          A06X+047957Y-019756X0181Y0157R270 S1      
+327BOARD_0-GND      C76_1 -2          A06X+053177Y-021555X0181Y0157R000 S1      
+327BOARD_0-GND      C47_1 -2          A06X+045487Y-021331X0181Y0157R270 S1      
+327BOARD_0-GND      C37_1 -2          A06X+048069Y-026585X0181Y0157R000 S1      
+327BOARD_0-GND      C62_1 -2          A06X+044783Y-026793X0181Y0157R270 S1      
+327BOARD_0-GND      C41_1 -2          A06X+046105Y-022146X0181Y0157R000 S1      
+327BOARD_0-GND      C51_1 -2          A06X+044284Y-022146X0181Y0157R000 S1      
+327BOARD_0-GND      C10_1 -2          A06X+055837Y-025394X0453Y0709R000 S1      
+327BOARD_0-GND      C17_1 -2          A06X+047103Y-025217X0220Y0244R000 S1      
+327BOARD_0-GND      R34_1 -2          A06X+044700Y-022020X0181Y0157R270 S1      
+317BOARD_0-HSE_IN   VIA        MD0079PA00X+046607Y-020313X0138Y0000R000 S3      
+317BOARD_0-HSE_IN   VIA        MD0079PA00X+045580Y-019714X0138Y0000R000 S3      
+327BOARD_0-HSE_IN   C29_1 -1          A01X+045315Y-019811X0181Y0157R270 S2      
+327BOARD_0-HSE_IN   Y1_1  -1          A01X+046713Y-020512X0551Y0472R270 S2      
+327BOARD_0-HSE_IN   U8_1  -5          A01X+047466Y-019980X0344Y0098R000 S2      
+317BOARD_0-LDO_IN   VIA        MD0079PA00X+052008Y-018307X0138Y0000R000 S3      
+317BOARD_0-LDO_IN   VIA        MD0079PA00X+047283Y-017972X0138Y0000R000 S3      
+317BOARD_0-LDO_IN   VIA        MD0079PA00X+047776Y-017461X0138Y0000R000 S3      
+317BOARD_0-LDO_IN   VIA        MD0079PA00X+050098Y-016693X0138Y0000R000 S3      
+317BOARD_0-LDO_IN   VIA        MD0079PA00X+054488Y-020650X0138Y0000R000 S3      
+317BOARD_0-LDO_IN   VIA        MD0079PA00X+046319Y-018957X0138Y0000R000 S3      
+327BOARD_0-LDO_IN   U6_1  -4          A01X+054483Y-021437X0148Y0157R000 S2      
+327BOARD_0-LDO_IN   U6_1  -6          A01X+054483Y-020925X0148Y0157R000 S2      
+327BOARD_0-LDO_IN   U3_1  -4          A01X+046452Y-018524X0148Y0157R000 S2      
+327BOARD_0-LDO_IN   U3_1  -6          A01X+046452Y-018012X0148Y0157R000 S2      
+327BOARD_0-LDO_IN   C12_1 -1          A01X+046949Y-018299X0220Y0244R270 S2      
+327BOARD_0-LDO_IN   D2_1  -1          A06X+046038Y-018524X0236Y0177R000 S1      
+327BOARD_0-LDO_IN   D3_1  -1          A06X+047008Y-016925X0236Y0177R000 S1      
+317BOARD_0-LED0     VIA        MD0079PA00X+050453Y-020630X0138Y0000R000 S3      
+327BOARD_0-LED0     U8_1  -29         A01X+050172Y-020571X0344Y0098R000 S2      
+327BOARD_0-LED0     R15_1 -1          A06X+048401Y-020697X0181Y0157R270 S1      
+317BOARD_0-LED0_A   VIA        MD0079PA00X+049980Y-022205X0138Y0000R000 S3      
+327BOARD_0-LED0_A   D4_1  -2          A01X+049719Y-022244X0344Y0374R000 S2      
+327BOARD_0-LED0_A   R15_1 -2          A06X+048401Y-020445X0181Y0157R270 S1      
+317BOARD_0-LED_5V   VIA        MD0079PA00X+048504Y-024744X0138Y0000R000 S3      
+317BOARD_0-LED_5V   VIA        MD0079PA00X+048642Y-022992X0138Y0000R000 S3      
+317BOARD_0-LED_5V   VIA        MD0079PA00X+052913Y-023445X0138Y0000R000 S3      
+327BOARD_0-LED_5V   C82_1 -1          A01X+048890Y-022736X0181Y0157R000 S2      
+327BOARD_0-LED_5V   D5_1  -2          A06X+052756Y-022047X0197Y0197R090 S1      
+327BOARD_0-LED_5V   D6_1  -1          A06X+045059Y-027805X0236Y0177R000 S1      
+317BOARD_0-M1_FC    VIA        MD0079PA00X+042244Y-020650X0138Y0000R000 S3      
+317BOARD_0-M1_FC    VIA        MD0079PA00X+048563Y-022539X0138Y0000R000 S3      
+327BOARD_0-M1_FC    U8_1  -17         A01X+048524Y-021629X0098Y0344R000 S2      
+327BOARD_0-M1_FC    R10_1 -1          A06X+040866Y-020283X0181Y0157R270 S1      
+317BOARD_0-M2_FC    VIA        MD0079PA00X+041024Y-020984X0138Y0000R000 S3      
+317BOARD_0-M2_FC    VIA        MD0079PA00X+048583Y-022756X0138Y0000R000 S3      
+327BOARD_0-M2_FC    U8_1  -18         A01X+048720Y-021629X0098Y0344R000 S2      
+327BOARD_0-M2_FC    R11_1 -1          A06X+040866Y-020972X0181Y0157R270 S1      
+317BOARD_0-M3_FC    VIA        MD0079PA00X+045157Y-019193X0138Y0000R000 S3      
+317BOARD_0-M3_FC    VIA        MD0079PA00X+040709Y-021161X0138Y0000R000 S3      
+317BOARD_0-M3_FC    VIA        MD0079PA00X+048504Y-018307X0138Y0000R000 S3      
+327BOARD_0-M3_FC    U8_1  -44         A01X+048524Y-018922X0098Y0344R000 S2      
+327BOARD_0-M3_FC    R12_1 -1          A06X+040642Y-021339X0181Y0157R000 S1      
+317BOARD_0-M4_FC    VIA        MD0079PA00X+041240Y-021890X0138Y0000R000 S3      
+327BOARD_0-M4_FC    U8_1  -47         A01X+047933Y-018922X0098Y0344R000 S2      
+327BOARD_0-M4_FC    R13_1 -1          A06X+040866Y-021957X0181Y0157R270 S1      
+317BOARD_0-NRST     VIA        MD0079PA00X+043307Y-019232X0138Y0000R000 S3      
+317BOARD_0-NRST     VIA        MD0079PA00X+047106Y-020433X0138Y0000R000 S3      
+327BOARD_0-NRST     P30_1 -1          A01X+040591Y-019291X0394Y0394R000 S2      
+327BOARD_0-NRST     U8_1  -7          A01X+047466Y-020374X0344Y0098R000 S2      
+327BOARD_0-NRST     C28_1 -1          A06X+047957Y-020697X0181Y0157R270 S1      
+317BOARD_0-OSD_CS   VIA        MD0079PA00X+050138Y-021752X0138Y0000R000 S3      
+317BOARD_0-OSD_CS   VIA        MD0079PA00X+050138Y-022461X0138Y0000R000 S3      
+327BOARD_0-OSD_CS   U13_1 -8          A01X+048337Y-027372X0610Y0157R000 S2      
+327BOARD_0-OSD_CS   U8_1  -25         A01X+050172Y-021358X0344Y0098R000 S2      
+327BOARD_0-OSD_XI   U13_1 -5          A01X+048337Y-026604X0610Y0157R000 S2      
+327BOARD_0-OSD_XI   Y2_1  -1          A01X+047569Y-026781X0354Y0315R270 S2      
+327BOARD_0-OSD_XI   C38_1 -1          A01X+047443Y-025699X0181Y0157R000 S2      
+317BOARD_0-OSD_XO   VIA        MD0079PA00X+047323Y-027106X0138Y0000R000 S3      
+317BOARD_0-OSD_XO   VIA        MD0079PA00X+046988Y-026476X0138Y0000R000 S3      
+327BOARD_0-OSD_XO   U13_1 -6          A01X+048337Y-026860X0610Y0157R000 S2      
+327BOARD_0-OSD_XO   Y2_1  -3          A01X+047136Y-026230X0354Y0315R270 S2      
+327BOARD_0-OSD_XO   C39_1 -1          A01X+047207Y-027313X0181Y0157R000 S2      
+317BOARD_0-PA_DET   VIA        MD0079PA00X+045918Y-027557X0138Y0000R000 S3      
+317BOARD_0-PA_DET   VIA        MD0079PA00X+046823Y-025640X0138Y0000R000 S3      
+327BOARD_0-PA_DET   U15_1 -10         A01X+045866Y-027608X0098Y0335R000 S2      
+327BOARD_0-PA_DET   R43_1 -1          A01X+046823Y-025640X0181Y0157R000 S2      
+327BOARD_0-PA_IN    C60_1 -2          A01X+044134Y-026409X0220Y0244R090 S2      
+327BOARD_0-PA_IN    U15_1 -3          A01X+044715Y-026850X0335Y0098R000 S2      
+327BOARD_0-PA_OUT   U15_1 -13         A01X+046230Y-026850X0335Y0098R000 S2      
+327BOARD_0-PA_OUT   FL1_1 -1          A01X+046772Y-027400X0098Y0217R090 S2      
+317BOARD_0-SWCLK    VIA        MD0079PA00X+053071Y-019114X0138Y0000R000 S3      
+317BOARD_0-SWCLK    VIA        MD0079PA00X+054134Y-019409X0138Y0000R000 S3      
+327BOARD_0-SWCLK    P29_1 -1          A01X+057047Y-020571X0394Y0394R000 S2      
+327BOARD_0-SWCLK    U8_1  -37         A01X+049902Y-018922X0098Y0344R000 S2      
+317BOARD_0-SWDIO    VIA        MD0079PA00X+056299Y-019587X0138Y0000R000 S3      
+317BOARD_0-SWDIO    VIA        MD0079PA00X+053465Y-019587X0138Y0000R000 S3      
+327BOARD_0-SWDIO    P28_1 -1          A01X+057047Y-019882X0394Y0394R000 S2      
+327BOARD_0-SWDIO    U8_1  -36         A01X+050172Y-019193X0344Y0098R000 S2      
+327BOARD_0-SX_ANT   J3_1  -1          A01X+053730Y-018465X0413Y0394R000 S2      
+327BOARD_0-SX_ANT   C94_1 -2          A01X+053004Y-018524X0220Y0244R000 S2      
+317BOARD_0-SX_NSS   VIA        MD0079PA00X+051732Y-016929X0138Y0000R000 S3      
+317BOARD_0-SX_NSS   VIA        MD0079PA00X+052421Y-023543X0138Y0000R000 S3      
+327BOARD_0-SX_NSS   U17_1 -19         A01X+051870Y-016983X0098Y0325R180 S2      
+327BOARD_0-SX_NSS   U16_1 -13         A01X+052382Y-023012X0098Y0315R000 S2      
+327BOARD_0-SX_RF1   C91_1 -1          A01X+051358Y-017906X0220Y0244R270 S2      
+327BOARD_0-SX_RF1   C92_1 -1          A01X+051819Y-018524X0220Y0244R000 S2      
+327BOARD_0-SX_RF1   L6_1  -2          A01X+052258Y-017500X0232Y0252R000 S2      
+327BOARD_0-SX_RF1   L7_1  -1          A01X+051817Y-018012X0232Y0252R000 S2      
+327BOARD_0-SX_RF2   C92_1 -2          A01X+052197Y-018524X0220Y0244R000 S2      
+327BOARD_0-SX_RF2   C94_1 -1          A01X+052626Y-018524X0220Y0244R000 S2      
+327BOARD_0-SX_RF2   C93_1 -1          A01X+052626Y-018012X0220Y0244R000 S2      
+327BOARD_0-SX_RF2   L7_1  -2          A01X+052199Y-018012X0232Y0252R000 S2      
+317BOARD_0-SX_RST   VIA        MD0079PA00X+051043Y-022303X0138Y0000R000 S3      
+317BOARD_0-SX_RST   VIA        MD0079PA00X+053366Y-016358X0138Y0000R000 S3      
+327BOARD_0-SX_RST   U17_1 -3          A01X+053125Y-016319X0325Y0098R180 S2      
+327BOARD_0-SX_RST   U16_1 -6          A01X+051319Y-022343X0315Y0098R000 S2      
+327BOARD_0-SX_RST   R45_1 -1          A06X+050996Y-022146X0181Y0157R000 S1      
+317BOARD_0-SX_SCK   VIA        MD0079PA00X+052756Y-020768X0138Y0000R000 S3      
+317BOARD_0-SX_SCK   VIA        MD0079PA00X+051555Y-017047X0138Y0000R000 S3      
+317BOARD_0-SX_SCK   VIA        MD0079PA00X+052185Y-023524X0138Y0000R000 S3      
+327BOARD_0-SX_SCK   U17_1 -18         A01X+051599Y-016713X0325Y0098R180 S2      
+327BOARD_0-SX_SCK   U16_1 -12         A01X+052185Y-023012X0098Y0315R000 S2      
+317BOARD_0-SX_XTA   VIA        MD0079PA00X+053125Y-016122X0138Y0000R000 S3      
+317BOARD_0-SX_XTA   VIA        MD0079PA00X+052528Y-013844X0138Y0000R000 S3      
+327BOARD_0-SX_XTA   U17_1 -4          A01X+053125Y-016122X0325Y0098R180 S2      
+327BOARD_0-SX_XTA   C89_1 -2          A01X+052528Y-013844X0181Y0157R000 S2      
+317BOARD_0-USB_DM   VIA        MD0079PA00X+050401Y-019761X0138Y0000R000 S3      
+317BOARD_0-USB_DM   VIA        MD0079PA00X+048888Y-016675X0138Y0000R000 S3      
+327BOARD_0-USB_DM   J1_1  -A7         A01X+048917Y-016236X0118Y0571R180 S2      
+327BOARD_0-USB_DM   J1_1  -B7         A01X+049311Y-016236X0118Y0571R180 S2      
+327BOARD_0-USB_DM   U8_1  -33         A01X+050172Y-019783X0344Y0098R000 S2      
+327BOARD_0-USB_DM   U9_1  -3          A06X+048469Y-016846X0522Y0236R000 S1      
+327BOARD_0-USB_DM   U9_1  -4          A06X+049365Y-016846X0522Y0236R000 S1      
+317BOARD_0-USB_DP   VIA        MD0079PA00X+048469Y-017594X0138Y0000R000 S3      
+317BOARD_0-USB_DP   VIA        MD0079PA00X+050172Y-019587X0138Y0000R000 S3      
+327BOARD_0-USB_DP   J1_1  -A6         A01X+049114Y-016236X0118Y0571R180 S2      
+327BOARD_0-USB_DP   J1_1  -B6         A01X+048720Y-016236X0118Y0571R180 S2      
+327BOARD_0-USB_DP   U8_1  -34         A01X+050172Y-019587X0344Y0098R000 S2      
+327BOARD_0-USB_DP   U9_1  -1          A06X+048469Y-017594X0522Y0236R000 S1      
+327BOARD_0-USB_DP   U9_1  -6          A06X+049365Y-017594X0522Y0236R000 S1      
+317BOARD_0-V5       VIA        MD0079PA00X+055256Y-025394X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+045157Y-025827X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+044657Y-026033X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+045256Y-025551X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0118PA00X+053780Y-026378X0236Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+054675Y-024409X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+054675Y-025394X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+044409Y-026575X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0118PA00X+046865Y-018789X0236Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0118PA00X+045472Y-025413X0236Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+046457Y-027913X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+045669Y-027874X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+047613Y-024626X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0118PA00X+051102Y-026875X0236Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+044823Y-025807X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+046102Y-026240X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+044587Y-027734X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+045453Y-027874X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0118PA00X+046035Y-025561X0236Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+045346Y-025738X0138Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0118PA00X+045886Y-028130X0236Y0000R000 S3      
+317BOARD_0-V5       VIA        MD0079PA00X+043937Y-026614X0138Y0000R000 S3      
+327BOARD_0-V5       P18_1 -1          A01X+046260Y-025443X0394Y0394R000 S2      
+327BOARD_0-V5       U15_1 -8          A01X+045472Y-027608X0098Y0335R000 S2      
+327BOARD_0-V5       U15_1 -9          A01X+045669Y-027608X0098Y0335R000 S2      
+327BOARD_0-V5       U15_1 -18         A01X+045472Y-026093X0098Y0335R000 S2      
+327BOARD_0-V5       U15_1 -19         A01X+045276Y-026093X0098Y0335R000 S2      
+327BOARD_0-V5       U15_1 -20         A01X+045079Y-026093X0098Y0335R000 S2      
+327BOARD_0-V5       U5_1  -6          A01X+047613Y-024626X0148Y0157R000 S2      
+327BOARD_0-V5       L1_1  -2          A01X+055256Y-025394X0591Y0984R000 S2      
+327BOARD_0-V5       P15_1 -1          A01X+045571Y-025443X0394Y0394R000 S2      
+327BOARD_0-V5       C66_1 -1          A06X+045346Y-026132X0181Y0157R000 S1      
+327BOARD_0-V5       C64_1 -1          A06X+044559Y-026427X0181Y0157R000 S1      
+327BOARD_0-V5       C67_1 -1          A06X+044657Y-026033X0181Y0157R000 S1      
+327BOARD_0-V5       C68_1 -1          A06X+046035Y-026033X0181Y0157R000 S1      
+327BOARD_0-V5       C65_1 -1          A06X+046134Y-026427X0181Y0157R000 S1      
+327BOARD_0-V5       D2_1  -2          A06X+046865Y-018524X0236Y0177R000 S1      
+327BOARD_0-V5       D6_1  -2          A06X+045886Y-027805X0236Y0177R000 S1      
+327BOARD_0-V5       R5_1  -1          A06X+053014Y-026701X0181Y0157R270 S1      
+327BOARD_0-V5       C61_1 -1          A06X+044587Y-027734X0181Y0157R270 S1      
+327BOARD_0-V5       C71_1 -1          A06X+046457Y-027913X0354Y0374R270 S1      
+327BOARD_0-V5       C63_1 -1          A06X+046134Y-026821X0181Y0157R000 S1      
+327BOARD_0-V5       C70_1 -1          A06X+045346Y-025738X0181Y0157R000 S1      
+327BOARD_0-V5       C11_1 -1          A06X+054675Y-024409X0453Y0709R000 S1      
+327BOARD_0-V5       C69_1 -1          A06X+044193Y-026455X0181Y0157R270 S1      
+327BOARD_0-V5       C9_1  -1          A06X+053780Y-025974X0453Y0709R270 S1      
+327BOARD_0-V5       C62_1 -1          A06X+044783Y-027045X0181Y0157R270 S1      
+327BOARD_0-V5       C10_1 -1          A06X+054675Y-025394X0453Y0709R000 S1      
+317BOARD_0-VBAT     VIA        MD0118PA00X+051915Y-028701X0236Y0000R000 S3      
+317BOARD_0-VBAT     VIA        MD0079PA00X+042362Y-019646X0138Y0000R000 S3      
+327BOARD_0-VBAT     U2_1  -2          A01X+051915Y-028701X0610Y0236R270 S2      
+327BOARD_0-VBAT     U2_1  -3          A01X+052415Y-028701X0610Y0236R270 S2      
+327BOARD_0-VBAT     C6_1  -1          A01X+051726Y-029390X0220Y0244R000 S2      
+327BOARD_0-VBAT     P46_1 -1          A01X+042638Y-019528X0394Y0394R000 S2      
+327BOARD_0-VBAT     R3_1  -1          A06X+047265Y-021358X0213Y0252R000 S1      
+327BOARD_0-VBAT     C4_1  -1          A06X+051335Y-028898X0453Y0709R000 S1      
+327BOARD_0-VBAT     C5_1  -1          A06X+051335Y-026339X0453Y0709R000 S1      
+327BOARD_0-VBAT     J4_1  -1          A06X+041654Y-018583X0236Y0610R090 S1      
+317BOARD_0-VBUS     VIA        MD0118PA00X+048051Y-016236X0236Y0000R000 S3      
+317BOARD_0-VBUS     VIA        MD0118PA00X+049980Y-016236X0236Y0000R000 S3      
+317BOARD_0-VBUS     VIA        MD0118PA00X+049365Y-017220X0236Y0000R000 S3      
+327BOARD_0-VBUS     J1_1  -A4         A01X+049980Y-016236X0236Y0571R180 S2      
+327BOARD_0-VBUS     J1_1  -A9         A01X+048051Y-016236X0236Y0571R180 S2      
+327BOARD_0-VBUS     J1_1  -B4         A01X+048051Y-016236X0236Y0571R180 S2      
+327BOARD_0-VBUS     J1_1  -B9         A01X+049980Y-016236X0236Y0571R180 S2      
+327BOARD_0-VBUS     U9_1  -5          A06X+049365Y-017220X0522Y0236R000 S1      
+327BOARD_0-VBUS     D3_1  -2          A06X+047835Y-016925X0236Y0177R000 S1      
+317BOARD_0-VID_AC   VIA        MD0079PA00X+045846Y-024114X0138Y0000R000 S3      
+317BOARD_0-VID_AC   VIA        MD0079PA00X+048799Y-023563X0138Y0000R000 S3      
+327BOARD_0-VID_AC   R32_1 -1          A06X+045093Y-022272X0181Y0157R270 S1      
+327BOARD_0-VID_AC   C49_1 -2          A06X+049205Y-022047X0220Y0244R000 S1      
+317BOARD_0-VTX_CP   VIA        MD0079PA00X+043819Y-022950X0138Y0000R000 S3      
+317BOARD_0-VTX_CP   VIA        MD0079PA00X+043969Y-024091X0138Y0000R000 S3      
+327BOARD_0-VTX_CP   U14_1 -27         A01X+044158Y-022933X0325Y0098R180 S2      
+327BOARD_0-VTX_CP   R36_1 -1          A06X+044650Y-023256X0181Y0157R270 S1      
+317BOARD_0-VTX_EN   VIA        MD0079PA00X+045256Y-027992X0138Y0000R000 S3      
+317BOARD_0-VTX_EN   VIA        MD0079PA00X+046614Y-025472X0138Y0000R000 S3      
+327BOARD_0-VTX_EN   U7_1  -3          A01X+044982Y-028356X0058Y0058R000 S3      
+327BOARD_0-VTX_EN   R8_1  -1          A01X+047766Y-022444X0181Y0157R270 S2      
+327BOARD_0-VTX_EN   U5_1  -4          A01X+047613Y-025138X0148Y0157R000 S2      
+327BOARD_0-VTX_EN   Q1_1  -3          A01X+048553Y-022318X0177Y0157R000 S2      
+317BOARD_0-VTX_LE   VIA        MD0079PA00X+049193Y-023504X0138Y0000R000 S3      
+317BOARD_0-VTX_LE   VIA        MD0079PA00X+049961Y-023504X0138Y0000R000 S3      
+317BOARD_0-VTX_LE   VIA        MD0079PA00X+047559Y-023110X0138Y0000R000 S3      
+317BOARD_0-VTX_LE   VIA        MD0079PA00X+050295Y-018642X0138Y0000R000 S3      
+327BOARD_0-VTX_LE   U8_1  -39         A01X+049508Y-018922X0098Y0344R000 S2      
+327BOARD_0-VTX_LE   R30_1 -1          A06X+048031Y-021902X0181Y0157R270 S1      
+317BOARD_0-VTX_LF   VIA        MD0079PA00X+049882Y-023858X0138Y0000R000 S3      
+317BOARD_0-VTX_LF   VIA        MD0079PA00X+044232Y-023878X0138Y0000R000 S3      
+327BOARD_0-VTX_LF   C56_1 -1          A06X+048827Y-021555X0220Y0244R000 S1      
+327BOARD_0-VTX_LF   R37_1 -2          A06X+044284Y-023720X0181Y0157R000 S1      
+317BOARD_0-VTX_VT   VIA        MD0079PA00X+044032Y-023327X0138Y0000R000 S3      
+327BOARD_0-VTX_VT   U14_1 -29         A01X+044158Y-023327X0325Y0098R180 S2      
+327BOARD_0-VTX_VT   C55_1 -1          A06X+044032Y-023327X0181Y0157R000 S1      
+327BOARD_0-VTX_VT   R36_1 -2          A06X+044650Y-023004X0181Y0157R270 S1      
+327BOARD_0-VTX_VT   R37_1 -1          A06X+044032Y-023720X0181Y0157R000 S1      
+317BOARD_0-VTX_X1   VIA        MD0079PA00X+043410Y-022776X0138Y0000R000 S3      
+317BOARD_0-VTX_X1   VIA        MD0079PA00X+043884Y-022359X0138Y0000R000 S3      
+327BOARD_0-VTX_X1   Y3_1  -1          A01X+043410Y-022776X0551Y0472R270 S2      
+327BOARD_0-VTX_X1   C53_1 -1          A01X+043284Y-023366X0181Y0157R000 S2      
+327BOARD_0-VTX_X1   U14_1 -24         A01X+044158Y-022343X0325Y0098R180 S2      
+327BOARD_0-VTX_X2   Y3_1  -3          A01X+042741Y-021909X0551Y0472R270 S2      
+327BOARD_0-VTX_X2   C54_1 -1          A01X+042150Y-022035X0181Y0157R270 S2      
+327BOARD_0-VTX_X2   U14_1 -25         A01X+044158Y-022539X0325Y0098R180 S2      
+317BOARD_1-3V3      VIA        MD0079PA00X+064508Y-018819X0138Y0000R000 S3      
+317BOARD_1-3V3      VIA        MD0079PA00X+066476Y-022835X0138Y0000R000 S3      
+317BOARD_1-3V3      VIA        MD0079PA00X+066929Y-025157X0138Y0000R000 S3      
+317BOARD_1-3V3      VIA        MD0079PA00X+066772Y-024134X0138Y0000R000 S3      
+317BOARD_1-3V3      VIA        MD0079PA00X+069232Y-018150X0138Y0000R000 S3      
+317BOARD_1-3V3      VIA        MD0118PA00X+069557Y-019390X0236Y0000R000 S3      
+317BOARD_1-3V3      VIA        MD0079PA00X+067972Y-017972X0138Y0000R000 S3      
+317BOARD_1-3V3      VIA        MD0079PA00X+066772Y-023484X0138Y0000R000 S3      
+317BOARD_1-3V3      VIA        MD0079PA00X+066339Y-018996X0138Y0000R000 S3      
+317BOARD_1-3V3      VIA        MD0079PA00X+068366Y-025866X0138Y0000R000 S3      
+317BOARD_1-3V3      VIA        MD0079PA00X+068701Y-023661X0138Y0000R000 S3      
+327BOARD_1-3V3      C32_2 -1          A01X+066929Y-023457X0181Y0157R270 S2      
+327BOARD_1-3V3      U3_2  -1          A01X+064651Y-018012X0148Y0157R000 S2      
+327BOARD_1-3V3      R22_2 -2          A01X+067810Y-018009X0181Y0157R270 S2      
+327BOARD_1-3V3      U10_2 -5          A01X+067717Y-024021X0098Y0266R000 S2      
+327BOARD_1-3V3      U10_2 -8          A01X+068410Y-023917X0266Y0098R000 S2      
+327BOARD_1-3V3      U13_2 -3          A01X+067234Y-026093X0610Y0157R000 S2      
+327BOARD_1-3V3      U13_2 -21         A01X+069498Y-027372X0610Y0157R000 S2      
+327BOARD_1-3V3      U13_2 -24         A01X+069498Y-026604X0610Y0157R000 S2      
+327BOARD_1-3V3      R24_2 -2          A01X+068935Y-029459X0181Y0157R000 S2      
+327BOARD_1-3V3      U8_2  -1          A01X+066363Y-019193X0344Y0098R000 S2      
+327BOARD_1-3V3      U8_2  -20         A01X+068012Y-021629X0098Y0344R000 S2      
+327BOARD_1-3V3      U8_2  -21         A01X+068209Y-021629X0098Y0344R000 S2      
+327BOARD_1-3V3      U8_2  -23         A01X+068602Y-021629X0098Y0344R000 S2      
+327BOARD_1-3V3      U8_2  -35         A01X+069070Y-019390X0344Y0098R000 S2      
+327BOARD_1-3V3      U8_2  -48         A01X+066634Y-018922X0098Y0344R000 S2      
+327BOARD_1-3V3      U11_2 -3          A01X+064778Y-017043X0295Y0197R270 S2      
+327BOARD_1-3V3      U11_2 -7          A01X+064278Y-014917X0295Y0197R270 S2      
+327BOARD_1-3V3      U11_2 -8          A01X+063778Y-014917X0295Y0197R270 S2      
+327BOARD_1-3V3      R20_2 -2          A01X+063904Y-017535X0181Y0157R000 S2      
+327BOARD_1-3V3      C33_2 -1          A01X+064652Y-017535X0181Y0157R000 S2      
+327BOARD_1-3V3      C35_2 -1          A01X+067108Y-025010X0181Y0157R000 S2      
+327BOARD_1-3V3      R23_2 -2          A01X+069390Y-018112X0181Y0157R270 S2      
+327BOARD_1-3V3      R8_2  -2          A01X+066663Y-022192X0181Y0157R270 S2      
+327BOARD_1-3V3      C31_2 -1          A01X+066929Y-024146X0181Y0157R270 S2      
+327BOARD_1-3V3      R19_2 -2          A01X+068728Y-022731X0181Y0157R000 S2      
+327BOARD_1-3V3      C13_2 -1          A01X+064134Y-018457X0220Y0244R270 S2      
+327BOARD_1-3V3      C36_2 -1          A06X+066715Y-025600X0181Y0157R000 S1      
+327BOARD_1-3V3      C27_2 -1          A06X+066855Y-020008X0181Y0157R270 S1      
+327BOARD_1-3V3      C22_2 -1          A06X+066237Y-018799X0181Y0157R000 S1      
+327BOARD_1-3V3      R21_2 -1          A06X+068893Y-017965X0181Y0157R270 S1      
+327BOARD_1-3V3      C24_2 -1          A06X+066954Y-019319X0181Y0157R270 S1      
+327BOARD_1-3V3      C37_2 -1          A06X+066715Y-026585X0181Y0157R000 S1      
+327BOARD_1-3V3      P32_2 -1          A06X+066841Y-026093X0394Y0394R000 S1      
+327BOARD_1-3V3      R7_2  -2          A06X+067124Y-022554X0181Y0157R000 S1      
+327BOARD_1-3V3      C23_2 -1          A06X+066237Y-019587X0181Y0157R000 S1      
+327BOARD_1-3V3      C26_2 -1          A06X+066237Y-019980X0181Y0157R000 S1      
+327BOARD_1-3V3      C25_2 -1          A06X+066174Y-019193X0220Y0244R000 S1      
+317BOARD_1-3V3_RF   VIA        MD0079PA00X+072382Y-022697X0138Y0000R000 S3      
+317BOARD_1-3V3_RF   VIA        MD0079PA00X+069882Y-023071X0138Y0000R000 S3      
+317BOARD_1-3V3_RF   VIA        MD0079PA00X+070846Y-015157X0138Y0000R000 S3      
+317BOARD_1-3V3_RF   VIA        MD0079PA00X+072618Y-020748X0138Y0000R000 S3      
+317BOARD_1-3V3_RF   VIA        MD0079PA00X+070335Y-023524X0138Y0000R000 S3      
+317BOARD_1-3V3_RF   VIA        MD0079PA00X+070728Y-020846X0138Y0000R000 S3      
+317BOARD_1-3V3_RF   VIA        MD0079PA00X+070906Y-023406X0138Y0000R000 S3      
+317BOARD_1-3V3_RF   VIA        MD0079PA00X+070098Y-016161X0138Y0000R000 S3      
+327BOARD_1-3V3_RF   P47_2 -1          A01X+070591Y-023780X0394Y0394R000 S2      
+327BOARD_1-3V3_RF   U16_2 -11         A01X+070886Y-023012X0098Y0315R000 S2      
+327BOARD_1-3V3_RF   U16_2 -17         A01X+072146Y-022736X0315Y0098R000 S2      
+327BOARD_1-3V3_RF   U16_2 -31         A01X+070689Y-021083X0098Y0315R000 S2      
+327BOARD_1-3V3_RF   U16_2 -32         A01X+070492Y-021083X0098Y0315R000 S2      
+327BOARD_1-3V3_RF   C88_2 -1          A01X+070504Y-013844X0181Y0157R000 S2      
+327BOARD_1-3V3_RF   Y5_2  -4          A01X+070630Y-014336X0236Y0315R000 S2      
+327BOARD_1-3V3_RF   C72_2 -1          A01X+069705Y-023138X0181Y0157R270 S2      
+327BOARD_1-3V3_RF   U6_2  -1          A01X+072682Y-020925X0148Y0157R000 S2      
+327BOARD_1-3V3_RF   U17_2 -11         A01X+070965Y-015458X0098Y0325R180 S2      
+327BOARD_1-3V3_RF   U17_2 -15         A01X+070497Y-016122X0325Y0098R180 S2      
+327BOARD_1-3V3_RF   C86_2 -1          A01X+071724Y-014966X0181Y0157R000 S2      
+327BOARD_1-3V3_RF   R44_2 -2          A06X+070146Y-022539X0181Y0157R000 S1      
+327BOARD_1-3V3_RF   R47_2 -2          A06X+070787Y-021508X0181Y0157R270 S1      
+327BOARD_1-3V3_RF   C19_2 -1          A06X+072377Y-020925X0354Y0374R000 S1      
+327BOARD_1-3V3_RF   C73_2 -1          A06X+070563Y-022520X0181Y0157R000 S1      
+327BOARD_1-3V3_RF   C74_2 -1          A06X+070098Y-023138X0181Y0157R270 S1      
+327BOARD_1-3V3_RF   C87_2 -1          A06X+071063Y-015485X0181Y0157R270 S1      
+327BOARD_1-3V3_RF   L3_2  -1          A06X+070026Y-021555X0232Y0252R000 S1      
+327BOARD_1-3V3_RF   C20_2 -1          A06X+071230Y-023051X0354Y0374R000 S1      
+327BOARD_1-3V3_RF   R46_2 -2          A06X+071406Y-021634X0181Y0157R000 S1      
+327BOARD_1-3V3_RF   C75_2 -1          A06X+070563Y-022126X0181Y0157R000 S1      
+327BOARD_1-3V3_RF   R45_2 -2          A06X+070146Y-022146X0181Y0157R000 S1      
+317BOARD_1-BEEPER   VIA        MD0079PA00X+069042Y-020374X0138Y0000R000 S3      
+327BOARD_1-BEEPER   U8_2  -30         A01X+069070Y-020374X0344Y0098R000 S2      
+327BOARD_1-BEEPER   R16_2 -1          A06X+068450Y-020657X0181Y0157R270 S1      
+327BOARD_1-BEEPER   Q2_2  -1          A06X+068844Y-020531X0177Y0157R000 S1      
+317BOARD_1-BOOT0    VIA        MD0079PA00X+064508Y-017776X0138Y0000R000 S3      
+317BOARD_1-BOOT0    VIA        MD0079PA00X+064980Y-017776X0138Y0000R000 S3      
+327BOARD_1-BOOT0    U8_2  -46         A01X+067028Y-018922X0098Y0344R000 S2      
+327BOARD_1-BOOT0    P31_2 -1          A01X+059488Y-019980X0394Y0394R000 S2      
+327BOARD_1-BOOT0    R9_2  -1          A01X+066902Y-018430X0181Y0157R000 S2      
+317BOARD_1-BZ_N     VIA        MD0079PA00X+069381Y-020419X0138Y0000R000 S3      
+317BOARD_1-BZ_N     VIA        MD0079PA00X+075945Y-021260X0138Y0000R000 S3      
+327BOARD_1-BZ_N     P27_2 -1          A01X+075945Y-021260X0394Y0394R000 S2      
+327BOARD_1-BZ_N     Q2_2  -3          A06X+069296Y-020374X0177Y0157R000 S1      
+327BOARD_1-CC1      J1_2  -A5         A01X+068406Y-016236X0118Y0571R180 S2      
+327BOARD_1-CC1      R17_2 -1          A01X+068280Y-016925X0181Y0157R000 S2      
+327BOARD_1-CC2      J1_2  -B5         A01X+067224Y-016236X0118Y0571R180 S2      
+327BOARD_1-CC2      R18_2 -1          A01X+067098Y-016925X0181Y0157R000 S2      
+317BOARD_1-ESP_EN   VIA        MD0079PA00X+069894Y-022539X0138Y0000R000 S3      
+327BOARD_1-ESP_EN   U16_2 -7          A01X+070217Y-022539X0315Y0098R000 S2      
+327BOARD_1-ESP_EN   C78_2 -1          A01X+069724Y-022469X0181Y0157R270 S2      
+327BOARD_1-ESP_EN   R44_2 -1          A06X+069894Y-022539X0181Y0157R000 S1      
+327BOARD_1-ESP_XN   U16_2 -29         A01X+071083Y-021083X0098Y0315R000 S2      
+327BOARD_1-ESP_XN   C80_2 -1          A01X+070906Y-019732X0181Y0157R270 S2      
+327BOARD_1-ESP_XN   Y4_2  -3          A01X+071398Y-019606X0354Y0315R270 S2      
+327BOARD_1-ESP_XP   U16_2 -30         A01X+070886Y-021083X0098Y0315R000 S2      
+327BOARD_1-ESP_XP   L4_2  -1          A01X+070827Y-020585X0232Y0252R270 S2      
+317BOARD_1-GND      VIA        MD0079PA00X+066791Y-020957X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+067323Y-021928X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065089Y-029173X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+069699Y-016866X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+068799Y-016925X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+070118Y-027628X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+066033Y-026781X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+062077Y-018071X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+063902Y-025571X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+067178Y-018110X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+070965Y-016983X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+073228Y-019045X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+074734Y-024409X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+061048Y-021783X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+072682Y-021437X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+066467Y-026230X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071902Y-018012X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+064134Y-018079X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071797Y-025886X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+063104Y-023130X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065512Y-026634X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+063821Y-024472X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+066489Y-018406X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065846Y-017921X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+070906Y-019480X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+072323Y-020031X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+062697Y-026203X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071235Y-016327X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065776Y-026809X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065278Y-017043X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+072677Y-024409X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+064261Y-022063X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+060551Y-018976X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+074734Y-025394X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+063169Y-027482X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+066967Y-025363X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+066117Y-024626X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+063511Y-024102X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+064385Y-022709X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+066673Y-023894X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+069449Y-022886X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+069977Y-022886X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+073228Y-017884X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+064528Y-015980X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+071394Y-025472X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+064650Y-018524X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065327Y-024311X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+068039Y-022736X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+061639Y-022776X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+072244Y-014966X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071398Y-020157X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+066339Y-016236X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+070815Y-022398X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+067628Y-025010X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+069724Y-021429X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+063770Y-026457X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065354Y-027303X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+063720Y-023794X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+070268Y-018524X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+062434Y-023366X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071299Y-014808X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+067717Y-020276X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065610Y-019646X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+066001Y-025217X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+064329Y-028171X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065003Y-022539X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+068039Y-022441X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+068035Y-021265X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071555Y-016983X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+066929Y-022938X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+067815Y-030315X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+066458Y-025905X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+070000Y-019504X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071361Y-015925X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+070313Y-029518X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+064385Y-021004X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+070256Y-017528X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+063600Y-028459X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+067367Y-017220X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+068110Y-024020X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+063902Y-024783X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+063917Y-020950X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+069193Y-030058X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071961Y-017500X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071299Y-022402X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+071394Y-029429X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065886Y-027165X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+066250Y-029173X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+072530Y-023051X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065000Y-018268X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071002Y-029390X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+064705Y-023590X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+072987Y-020925X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+069490Y-016606X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+062990Y-026918X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+066356Y-027313X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+067234Y-026348X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+065171Y-017535X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+064941Y-020512X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065669Y-027618X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+064213Y-020346X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+066855Y-020445X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065886Y-027994X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+062077Y-021850X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+070029Y-015426X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+064213Y-019559X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+069498Y-026860X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+072305Y-026547X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+072500Y-015925X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+066337Y-016606X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065283Y-026427X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+068366Y-028642X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+068006Y-018466X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+065185Y-026033X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+069469Y-022217X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+066855Y-019756X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071063Y-027638X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+071831Y-019606X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0079PA00X+067154Y-018430X0138Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+065487Y-021358X0236Y0000R000 S3      
+317BOARD_1-GND      VIA        MD0118PA00X+070756Y-013588X0236Y0000R000 S3      
+327BOARD_1-GND      J3_2  -2          A01X+073228Y-017884X0866Y0413R000 S2      
+327BOARD_1-GND      J3_2  -2          A01X+073228Y-019045X0866Y0413R000 S2      
+327BOARD_1-GND      Y1_2  -2          A01X+065610Y-019646X0551Y0472R270 S2      
+327BOARD_1-GND      Y1_2  -4          A01X+064941Y-020512X0551Y0472R270 S2      
+327BOARD_1-GND      C38_2 -2          A01X+066593Y-025699X0181Y0157R000 S2      
+327BOARD_1-GND      U2_2  -1          A01X+070313Y-028701X0610Y0236R270 S2      
+317BOARD_1-GND      U2_2  -9    D0118PA00X+070354Y-027874X0236Y0000R270 S3      
+317BOARD_1-GND      U2_2  -9    D0118PA00X+070827Y-027874X0236Y0000R270 S3      
+317BOARD_1-GND      U2_2  -9    D0118PA00X+071339Y-027874X0236Y0000R270 S3      
+317BOARD_1-GND      U2_2  -9    D0118PA00X+071772Y-027874X0236Y0000R270 S3      
+327BOARD_1-GND      U2_2  -9          A01X+071063Y-027638X1024Y1220R270 S2      
+327BOARD_1-GND      U2_2  -9          A01X+071063Y-027638X1161Y1772R270 S3      
+327BOARD_1-GND      U2_2  -9          A06X+071063Y-027638X1161Y1772R270 S3      
+317BOARD_1-GND      U2_2  -9    D0118PA00X+070354Y-027402X0236Y0000R270 S3      
+317BOARD_1-GND      U2_2  -9    D0118PA00X+070827Y-027402X0236Y0000R270 S3      
+317BOARD_1-GND      U2_2  -9    D0118PA00X+071339Y-027402X0236Y0000R270 S3      
+317BOARD_1-GND      U2_2  -9    D0118PA00X+071772Y-027402X0236Y0000R270 S3      
+327BOARD_1-GND      U16_2 -33         A01X+071181Y-022047X1457Y1457R000 S2      
+327BOARD_1-GND      R40_2 -2          A01X+063902Y-024783X0213Y0252R000 S2      
+327BOARD_1-GND      U15_2 -1          A01X+063612Y-026457X0335Y0098R000 S2      
+327BOARD_1-GND      U15_2 -2          A01X+063612Y-026654X0335Y0098R000 S2      
+327BOARD_1-GND      U15_2 -4          A01X+063612Y-027047X0335Y0098R000 S2      
+327BOARD_1-GND      U15_2 -11         A01X+065128Y-027244X0335Y0098R000 S2      
+327BOARD_1-GND      U15_2 -12         A01X+065128Y-027047X0335Y0098R000 S2      
+327BOARD_1-GND      U15_2 -14         A01X+065128Y-026654X0335Y0098R000 S2      
+327BOARD_1-GND      U15_2 -15         A01X+065128Y-026457X0335Y0098R000 S2      
+327BOARD_1-GND      U15_2 -16         A01X+064764Y-026093X0098Y0335R000 S2      
+327BOARD_1-GND      U15_2 -17         A01X+064567Y-026093X0098Y0335R000 S2      
+317BOARD_1-GND      U15_2 -21   D0118PA00X+064134Y-026614X0197Y0000R000 S3      
+317BOARD_1-GND      U15_2 -21   D0118PA00X+064134Y-027087X0197Y0000R000 S3      
+327BOARD_1-GND      U15_2 -21         A01X+064370Y-026850X1024Y1024R000 S2      
+317BOARD_1-GND      U15_2 -21   D0118PA00X+064606Y-026614X0197Y0000R000 S3      
+317BOARD_1-GND      U15_2 -21   D0118PA00X+064606Y-027087X0197Y0000R000 S3      
+327BOARD_1-GND      C6_2  -2          A01X+071002Y-029390X0220Y0244R000 S2      
+327BOARD_1-GND      C12_2 -2          A01X+065846Y-017921X0220Y0244R270 S2      
+327BOARD_1-GND      C88_2 -2          A01X+070756Y-013844X0181Y0157R000 S2      
+327BOARD_1-GND      P16_2 -1          A01X+067815Y-030315X0394Y0394R000 S2      
+327BOARD_1-GND      C80_2 -2          A01X+070906Y-019480X0181Y0157R270 S2      
+327BOARD_1-GND      C39_2 -2          A01X+066356Y-027313X0181Y0157R000 S2      
+327BOARD_1-GND      P19_2 -1          A01X+069193Y-030315X0394Y0394R000 S2      
+327BOARD_1-GND      C93_2 -2          A01X+071902Y-018012X0220Y0244R000 S2      
+327BOARD_1-GND      C79_2 -2          A01X+072323Y-020031X0181Y0157R270 S2      
+327BOARD_1-GND      U7_2  -2          A01X+063541Y-028356X0058Y0058R000 S3      
+327BOARD_1-GND      C32_2 -2          A01X+066929Y-023206X0181Y0157R270 S2      
+327BOARD_1-GND      U3_2  -3          A01X+064651Y-018524X0148Y0157R000 S2      
+327BOARD_1-GND      U3_2  -7          A01X+065000Y-018268X0394Y0630R000 S2      
+327BOARD_1-GND      C82_2 -2          A01X+068039Y-022736X0181Y0157R000 S2      
+327BOARD_1-GND      U10_2 -6          A01X+067913Y-024021X0098Y0266R000 S2      
+327BOARD_1-GND      U10_2 -7          A01X+068110Y-024021X0098Y0266R000 S2      
+327BOARD_1-GND      C90_2 -2          A01X+070268Y-018524X0220Y0244R000 S2      
+327BOARD_1-GND      U13_2 -4          A01X+067234Y-026348X0610Y0157R000 S2      
+327BOARD_1-GND      U13_2 -20         A01X+069498Y-027628X0610Y0157R000 S2      
+327BOARD_1-GND      U13_2 -23         A01X+069498Y-026860X0610Y0157R000 S2      
+327BOARD_1-GND      U13_2 -29         A01X+068366Y-027244X1083Y2441R000 S2      
+327BOARD_1-GND      Y4_2  -2          A01X+071831Y-019606X0354Y0315R270 S2      
+327BOARD_1-GND      Y4_2  -4          A01X+071398Y-020157X0354Y0315R270 S2      
+327BOARD_1-GND      U5_2  -3          A01X+065812Y-025138X0148Y0157R000 S2      
+327BOARD_1-GND      U5_2  -7          A01X+066161Y-024882X0394Y0630R000 S2      
+327BOARD_1-GND      Y5_2  -2          A01X+071299Y-014808X0236Y0315R000 S2      
+327BOARD_1-GND      U8_2  -49         A01X+067717Y-020276X2205Y2205R000 S2      
+327BOARD_1-GND      C58_2 -2          A01X+065327Y-024311X0220Y0244R000 S2      
+327BOARD_1-GND      U11_2 -4          A01X+065278Y-017043X0295Y0197R270 S2      
+327BOARD_1-GND      U11_2 -9          A01X+064528Y-015980X1339Y1693R270 S2      
+327BOARD_1-GND      C72_2 -2          A01X+069705Y-022886X0181Y0157R270 S2      
+327BOARD_1-GND      C29_2 -2          A01X+064213Y-019559X0181Y0157R270 S2      
+327BOARD_1-GND      U6_2  -3          A01X+072682Y-021437X0148Y0157R000 S2      
+327BOARD_1-GND      U6_2  -7          A01X+073031Y-021181X0394Y0630R000 S2      
+327BOARD_1-GND      C91_2 -2          A01X+070256Y-017528X0220Y0244R270 S2      
+327BOARD_1-GND      FL1_2 -2          A01X+065669Y-027618X0157Y0236R090 S2      
+327BOARD_1-GND      U17_2 -5          A01X+072023Y-015925X0325Y0098R180 S2      
+327BOARD_1-GND      U17_2 -13         A01X+070497Y-015728X0325Y0098R180 S2      
+327BOARD_1-GND      U17_2 -20         A01X+070965Y-016983X0098Y0325R180 S2      
+327BOARD_1-GND      U17_2 -21         A01X+071161Y-016983X0098Y0325R180 S2      
+327BOARD_1-GND      U17_2 -23         A01X+071555Y-016983X0098Y0325R180 S2      
+327BOARD_1-GND      U17_2 -24         A01X+071752Y-016983X0098Y0325R180 S2      
+327BOARD_1-GND      U17_2 -25         A01X+071260Y-016220X1024Y1024R180 S2      
+327BOARD_1-GND      Y3_2  -2          A01X+062308Y-021909X0551Y0472R270 S2      
+327BOARD_1-GND      Y3_2  -4          A01X+061639Y-022776X0551Y0472R270 S2      
+327BOARD_1-GND      C30_2 -2          A01X+064213Y-020346X0181Y0157R270 S2      
+327BOARD_1-GND      U12_2 -3          A01X+068406Y-018336X0118Y0128R000 S2      
+327BOARD_1-GND      U12_2 -7          A01X+068903Y-017938X0128Y0118R000 S2      
+327BOARD_1-GND      U12_2 -8          A01X+068799Y-017736X0118Y0128R000 S2      
+327BOARD_1-GND      U12_2 -9          A01X+068602Y-017736X0118Y0128R000 S2      
+327BOARD_1-GND      C54_2 -2          A01X+061048Y-021783X0181Y0157R270 S2      
+327BOARD_1-GND      C21_2 -2          A01X+064329Y-028171X0181Y0157R270 S2      
+327BOARD_1-GND      U14_2 -28         A01X+063056Y-023130X0325Y0098R180 S2      
+327BOARD_1-GND      U14_2 -33         A01X+063720Y-023794X0098Y0325R180 S2      
+327BOARD_1-GND      U14_2 -38         A01X+064705Y-023794X0098Y0325R180 S2      
+327BOARD_1-GND      U14_2 -41         A01X+064213Y-022638X1811Y1811R180 S2      
+327BOARD_1-GND      R42_2 -2          A01X+063902Y-025571X0213Y0252R000 S2      
+327BOARD_1-GND      Q1_2  -2          A01X+066998Y-022476X0177Y0157R000 S2      
+327BOARD_1-GND      C33_2 -2          A01X+064904Y-017535X0181Y0157R000 S2      
+327BOARD_1-GND      C35_2 -2          A01X+067360Y-025010X0181Y0157R000 S2      
+327BOARD_1-GND      C53_2 -2          A01X+062434Y-023366X0181Y0157R000 S2      
+327BOARD_1-GND      J1_2  -A1         A01X+069193Y-016236X0236Y0571R180 S2      
+327BOARD_1-GND      J1_2  -A12        A01X+066634Y-016236X0236Y0571R180 S2      
+327BOARD_1-GND      J1_2  -B1         A01X+066634Y-016236X0236Y0571R180 S2      
+327BOARD_1-GND      J1_2  -B12        A01X+069193Y-016236X0236Y0571R180 S2      
+317BOARD_1-GND      J1_2  -SH   D0236PA00X+069614Y-015876X0394Y0827R180 S0      
+317BOARD_1-GND      J1_2  -SH   D0236PA00X+069614Y-014230X0394Y0630R180 S0      
+317BOARD_1-GND      J1_2  -SH   D0236PA00X+066213Y-015876X0394Y0827R180 S0      
+317BOARD_1-GND      J1_2  -SH   D0236PA00X+066213Y-014230X0394Y0630R180 S0      
+327BOARD_1-GND      C86_2 -2          A01X+071976Y-014966X0181Y0157R000 S2      
+327BOARD_1-GND      R18_2 -2          A01X+067350Y-016925X0181Y0157R000 S2      
+327BOARD_1-GND      J2_2  -2          A01X+066250Y-029173X0866Y0413R090 S2      
+327BOARD_1-GND      J2_2  -2          A01X+065089Y-029173X0866Y0413R090 S2      
+327BOARD_1-GND      C8_2  -2          A01X+071797Y-025886X0220Y0244R000 S2      
+327BOARD_1-GND      C31_2 -2          A01X+066929Y-023894X0181Y0157R270 S2      
+327BOARD_1-GND      C83_2 -2          A01X+071961Y-017500X0220Y0244R000 S2      
+327BOARD_1-GND      D4_2  -1          A01X+067997Y-022244X0344Y0374R000 S2      
+327BOARD_1-GND      R17_2 -2          A01X+068531Y-016925X0181Y0157R000 S2      
+327BOARD_1-GND      R48_2 -2          A01X+070000Y-019504X0213Y0252R270 S2      
+327BOARD_1-GND      R9_2  -2          A01X+067154Y-018430X0181Y0157R000 S2      
+327BOARD_1-GND      C78_2 -2          A01X+069724Y-022217X0181Y0157R270 S2      
+327BOARD_1-GND      Y2_2  -2          A01X+066467Y-026230X0354Y0315R270 S2      
+327BOARD_1-GND      Y2_2  -4          A01X+066033Y-026781X0354Y0315R270 S2      
+327BOARD_1-GND      C13_2 -2          A01X+064134Y-018079X0220Y0244R270 S2      
+327BOARD_1-GND      C77_2 -2          A01X+069724Y-021429X0181Y0157R270 S2      
+327BOARD_1-GND      C36_2 -2          A06X+066967Y-025600X0181Y0157R000 S1      
+327BOARD_1-GND      C27_2 -2          A06X+066855Y-019756X0181Y0157R270 S1      
+327BOARD_1-GND      C45_2 -2          A06X+065003Y-022933X0181Y0157R000 S1      
+327BOARD_1-GND      C61_2 -2          A06X+063484Y-027482X0181Y0157R270 S1      
+327BOARD_1-GND      R27_2 -2          A06X+067323Y-021921X0181Y0157R270 S1      
+327BOARD_1-GND      C76_2 -2          A06X+072075Y-021555X0181Y0157R000 S1      
+327BOARD_1-GND      C63_2 -2          A06X+065283Y-026821X0181Y0157R000 S1      
+327BOARD_1-GND      R34_2 -2          A06X+063597Y-022020X0181Y0157R270 S1      
+327BOARD_1-GND      C22_2 -2          A06X+066489Y-018799X0181Y0157R000 S1      
+327BOARD_1-GND      C24_2 -2          A06X+066954Y-019067X0181Y0157R270 S1      
+327BOARD_1-GND      C3_2  -2          A06X+066489Y-020965X0181Y0157R000 S1      
+327BOARD_1-GND      C48_2 -2          A06X+064385Y-022709X0181Y0157R270 S1      
+327BOARD_1-GND      C9_2  -2          A06X+072677Y-024813X0453Y0709R270 S1      
+327BOARD_1-GND      C71_2 -2          A06X+065354Y-027303X0354Y0374R270 S1      
+327BOARD_1-GND      R6_2  -2          A06X+072305Y-026547X0181Y0157R270 S1      
+327BOARD_1-GND      R16_2 -2          A06X+068450Y-020406X0181Y0157R270 S1      
+327BOARD_1-GND      C4_2  -2          A06X+071394Y-028898X0453Y0709R000 S1      
+327BOARD_1-GND      C64_2 -2          A06X+063709Y-026427X0181Y0157R000 S1      
+327BOARD_1-GND      C19_2 -2          A06X+072987Y-020925X0354Y0374R000 S1      
+327BOARD_1-GND      C73_2 -2          A06X+070815Y-022520X0181Y0157R000 S1      
+327BOARD_1-GND      C74_2 -2          A06X+070098Y-022886X0181Y0157R270 S1      
+327BOARD_1-GND      R25_2 -2          A06X+068039Y-022441X0181Y0157R000 S1      
+327BOARD_1-GND      C51_2 -2          A06X+063182Y-022146X0181Y0157R000 S1      
+327BOARD_1-GND      C68_2 -2          A06X+065185Y-026033X0181Y0157R000 S1      
+327BOARD_1-GND      C37_2 -2          A06X+066967Y-026585X0181Y0157R000 S1      
+327BOARD_1-GND      C87_2 -2          A06X+071063Y-015233X0181Y0157R270 S1      
+327BOARD_1-GND      C44_2 -2          A06X+065003Y-021358X0181Y0157R000 S1      
+327BOARD_1-GND      C5_2  -2          A06X+071394Y-026339X0453Y0709R000 S1      
+327BOARD_1-GND      C42_2 -2          A06X+065003Y-021752X0181Y0157R000 S1      
+327BOARD_1-GND      C11_2 -2          A06X+074734Y-024409X0453Y0709R000 S1      
+327BOARD_1-GND      C56_2 -2          A06X+068102Y-021555X0220Y0244R000 S1      
+327BOARD_1-GND      R4_2  -2          A06X+067178Y-018701X0181Y0157R000 S1      
+327BOARD_1-GND      C34_2 -2          A06X+068428Y-018135X0181Y0157R000 S1      
+327BOARD_1-GND      C10_2 -2          A06X+074734Y-025394X0453Y0709R000 S1      
+327BOARD_1-GND      C50_2 -2          A06X+063917Y-021355X0181Y0157R270 S1      
+327BOARD_1-GND      C70_2 -2          A06X+064496Y-025738X0181Y0157R000 S1      
+327BOARD_1-GND      C20_2 -2          A06X+071841Y-023051X0354Y0374R000 S1      
+327BOARD_1-GND      Q2_2  -2          A06X+068844Y-020217X0177Y0157R000 S1      
+327BOARD_1-GND      U9_2  -2          A06X+067367Y-017220X0522Y0236R000 S1      
+327BOARD_1-GND      C47_2 -2          A06X+064385Y-021331X0181Y0157R270 S1      
+327BOARD_1-GND      C43_2 -2          A06X+065003Y-022539X0181Y0157R000 S1      
+327BOARD_1-GND      C52_2 -2          A06X+063182Y-022736X0181Y0157R000 S1      
+327BOARD_1-GND      C23_2 -2          A06X+066489Y-019587X0181Y0157R000 S1      
+327BOARD_1-GND      C62_2 -2          A06X+063681Y-026793X0181Y0157R270 S1      
+327BOARD_1-GND      C41_2 -2          A06X+065003Y-022146X0181Y0157R000 S1      
+327BOARD_1-GND      D5_2  -4          A06X+071299Y-022402X0197Y0197R090 S1      
+327BOARD_1-GND      C84_2 -2          A06X+071361Y-015925X0181Y0157R000 S1      
+327BOARD_1-GND      C46_2 -2          A06X+064385Y-022020X0181Y0157R270 S1      
+327BOARD_1-GND      J4_2  -2          A06X+060551Y-018976X0236Y0610R090 S1      
+327BOARD_1-GND      J4_2  -MP         A06X+062077Y-018071X0472Y0709R090 S1      
+327BOARD_1-GND      J4_2  -MP         A06X+062077Y-021850X0472Y0709R090 S1      
+327BOARD_1-GND      C28_2 -2          A06X+066855Y-020445X0181Y0157R270 S1      
+327BOARD_1-GND      C55_2 -2          A06X+063182Y-023327X0181Y0157R000 S1      
+327BOARD_1-GND      C75_2 -2          A06X+070815Y-022126X0181Y0157R000 S1      
+327BOARD_1-GND      C57_2 -2          A06X+064831Y-023794X0181Y0157R000 S1      
+327BOARD_1-GND      C2_2  -2          A06X+066489Y-020571X0181Y0157R000 S1      
+327BOARD_1-GND      C18_2 -2          A06X+066117Y-024626X0354Y0374R000 S1      
+327BOARD_1-GND      C17_2 -2          A06X+066001Y-025217X0220Y0244R000 S1      
+327BOARD_1-GND      C67_2 -2          A06X+063807Y-026033X0181Y0157R000 S1      
+327BOARD_1-GND      C69_2 -2          A06X+063091Y-026203X0181Y0157R270 S1      
+327BOARD_1-GND      C66_2 -2          A06X+064496Y-026132X0181Y0157R000 S1      
+327BOARD_1-GND      C26_2 -2          A06X+066489Y-019980X0181Y0157R000 S1      
+327BOARD_1-GND      C25_2 -2          A06X+066552Y-019193X0220Y0244R000 S1      
+327BOARD_1-GND      C85_2 -2          A06X+071235Y-016327X0220Y0244R270 S1      
+327BOARD_1-GND      C65_2 -2          A06X+065283Y-026427X0181Y0157R000 S1      
+317BOARD_1-HSE_IN   VIA        MD0079PA00X+065505Y-020313X0138Y0000R000 S3      
+317BOARD_1-HSE_IN   VIA        MD0079PA00X+064478Y-019714X0138Y0000R000 S3      
+327BOARD_1-HSE_IN   Y1_2  -1          A01X+065610Y-020512X0551Y0472R270 S2      
+327BOARD_1-HSE_IN   U8_2  -5          A01X+066363Y-019980X0344Y0098R000 S2      
+327BOARD_1-HSE_IN   C29_2 -1          A01X+064213Y-019811X0181Y0157R270 S2      
+317BOARD_1-LDO_IN   VIA        MD0079PA00X+070906Y-018307X0138Y0000R000 S3      
+317BOARD_1-LDO_IN   VIA        MD0079PA00X+073386Y-020650X0138Y0000R000 S3      
+317BOARD_1-LDO_IN   VIA        MD0079PA00X+066181Y-017972X0138Y0000R000 S3      
+317BOARD_1-LDO_IN   VIA        MD0079PA00X+066673Y-017461X0138Y0000R000 S3      
+317BOARD_1-LDO_IN   VIA        MD0079PA00X+065217Y-018957X0138Y0000R000 S3      
+317BOARD_1-LDO_IN   VIA        MD0079PA00X+068996Y-016693X0138Y0000R000 S3      
+327BOARD_1-LDO_IN   C12_2 -1          A01X+065846Y-018299X0220Y0244R270 S2      
+327BOARD_1-LDO_IN   U3_2  -4          A01X+065349Y-018524X0148Y0157R000 S2      
+327BOARD_1-LDO_IN   U3_2  -6          A01X+065349Y-018012X0148Y0157R000 S2      
+327BOARD_1-LDO_IN   U6_2  -4          A01X+073381Y-021437X0148Y0157R000 S2      
+327BOARD_1-LDO_IN   U6_2  -6          A01X+073381Y-020925X0148Y0157R000 S2      
+327BOARD_1-LDO_IN   D3_2  -1          A06X+065906Y-016925X0236Y0177R000 S1      
+327BOARD_1-LDO_IN   D2_2  -1          A06X+064936Y-018524X0236Y0177R000 S1      
+317BOARD_1-LED0     VIA        MD0079PA00X+069350Y-020630X0138Y0000R000 S3      
+327BOARD_1-LED0     U8_2  -29         A01X+069070Y-020571X0344Y0098R000 S2      
+327BOARD_1-LED0     R15_2 -1          A06X+067298Y-020697X0181Y0157R270 S1      
+317BOARD_1-LED0_A   VIA        MD0079PA00X+068878Y-022205X0138Y0000R000 S3      
+327BOARD_1-LED0_A   D4_2  -2          A01X+068617Y-022244X0344Y0374R000 S2      
+327BOARD_1-LED0_A   R15_2 -2          A06X+067298Y-020445X0181Y0157R270 S1      
+317BOARD_1-LED_5V   VIA        MD0079PA00X+067539Y-022992X0138Y0000R000 S3      
+317BOARD_1-LED_5V   VIA        MD0079PA00X+071811Y-023445X0138Y0000R000 S3      
+317BOARD_1-LED_5V   VIA        MD0079PA00X+067402Y-024744X0138Y0000R000 S3      
+327BOARD_1-LED_5V   C82_2 -1          A01X+067787Y-022736X0181Y0157R000 S2      
+327BOARD_1-LED_5V   D6_2  -1          A06X+063957Y-027805X0236Y0177R000 S1      
+327BOARD_1-LED_5V   D5_2  -2          A06X+071654Y-022047X0197Y0197R090 S1      
+317BOARD_1-M1_FC    VIA        MD0079PA00X+067461Y-022539X0138Y0000R000 S3      
+317BOARD_1-M1_FC    VIA        MD0079PA00X+061142Y-020650X0138Y0000R000 S3      
+327BOARD_1-M1_FC    U8_2  -17         A01X+067421Y-021629X0098Y0344R000 S2      
+327BOARD_1-M1_FC    R10_2 -1          A06X+059764Y-020283X0181Y0157R270 S1      
+317BOARD_1-M2_FC    VIA        MD0079PA00X+059921Y-020984X0138Y0000R000 S3      
+317BOARD_1-M2_FC    VIA        MD0079PA00X+067480Y-022756X0138Y0000R000 S3      
+327BOARD_1-M2_FC    U8_2  -18         A01X+067618Y-021629X0098Y0344R000 S2      
+327BOARD_1-M2_FC    R11_2 -1          A06X+059764Y-020972X0181Y0157R270 S1      
+317BOARD_1-M3_FC    VIA        MD0079PA00X+067402Y-018307X0138Y0000R000 S3      
+317BOARD_1-M3_FC    VIA        MD0079PA00X+064055Y-019193X0138Y0000R000 S3      
+317BOARD_1-M3_FC    VIA        MD0079PA00X+059606Y-021161X0138Y0000R000 S3      
+327BOARD_1-M3_FC    U8_2  -44         A01X+067421Y-018922X0098Y0344R000 S2      
+327BOARD_1-M3_FC    R12_2 -1          A06X+059539Y-021339X0181Y0157R000 S1      
+317BOARD_1-M4_FC    VIA        MD0079PA00X+060138Y-021890X0138Y0000R000 S3      
+327BOARD_1-M4_FC    U8_2  -47         A01X+066831Y-018922X0098Y0344R000 S2      
+327BOARD_1-M4_FC    R13_2 -1          A06X+059764Y-021957X0181Y0157R270 S1      
+317BOARD_1-NRST     VIA        MD0079PA00X+062205Y-019232X0138Y0000R000 S3      
+317BOARD_1-NRST     VIA        MD0079PA00X+066004Y-020433X0138Y0000R000 S3      
+327BOARD_1-NRST     P30_2 -1          A01X+059488Y-019291X0394Y0394R000 S2      
+327BOARD_1-NRST     U8_2  -7          A01X+066363Y-020374X0344Y0098R000 S2      
+327BOARD_1-NRST     C28_2 -1          A06X+066855Y-020697X0181Y0157R270 S1      
+317BOARD_1-OSD_CS   VIA        MD0079PA00X+069035Y-022461X0138Y0000R000 S3      
+317BOARD_1-OSD_CS   VIA        MD0079PA00X+069035Y-021752X0138Y0000R000 S3      
+327BOARD_1-OSD_CS   U13_2 -8          A01X+067234Y-027372X0610Y0157R000 S2      
+327BOARD_1-OSD_CS   U8_2  -25         A01X+069070Y-021358X0344Y0098R000 S2      
+327BOARD_1-OSD_XI   C38_2 -1          A01X+066341Y-025699X0181Y0157R000 S2      
+327BOARD_1-OSD_XI   U13_2 -5          A01X+067234Y-026604X0610Y0157R000 S2      
+327BOARD_1-OSD_XI   Y2_2  -1          A01X+066467Y-026781X0354Y0315R270 S2      
+317BOARD_1-OSD_XO   VIA        MD0079PA00X+066220Y-027106X0138Y0000R000 S3      
+317BOARD_1-OSD_XO   VIA        MD0079PA00X+065886Y-026476X0138Y0000R000 S3      
+327BOARD_1-OSD_XO   C39_2 -1          A01X+066104Y-027313X0181Y0157R000 S2      
+327BOARD_1-OSD_XO   U13_2 -6          A01X+067234Y-026860X0610Y0157R000 S2      
+327BOARD_1-OSD_XO   Y2_2  -3          A01X+066033Y-026230X0354Y0315R270 S2      
+317BOARD_1-PA_DET   VIA        MD0079PA00X+064815Y-027557X0138Y0000R000 S3      
+317BOARD_1-PA_DET   VIA        MD0079PA00X+065720Y-025640X0138Y0000R000 S3      
+327BOARD_1-PA_DET   U15_2 -10         A01X+064764Y-027608X0098Y0335R000 S2      
+327BOARD_1-PA_DET   R43_2 -1          A01X+065720Y-025640X0181Y0157R000 S2      
+327BOARD_1-PA_IN    U15_2 -3          A01X+063612Y-026850X0335Y0098R000 S2      
+327BOARD_1-PA_IN    C60_2 -2          A01X+063031Y-026409X0220Y0244R090 S2      
+327BOARD_1-PA_OUT   U15_2 -13         A01X+065128Y-026850X0335Y0098R000 S2      
+327BOARD_1-PA_OUT   FL1_2 -1          A01X+065669Y-027400X0098Y0217R090 S2      
+317BOARD_1-SWCLK    VIA        MD0079PA00X+071969Y-019114X0138Y0000R000 S3      
+317BOARD_1-SWCLK    VIA        MD0079PA00X+073031Y-019409X0138Y0000R000 S3      
+327BOARD_1-SWCLK    P29_2 -1          A01X+075945Y-020571X0394Y0394R000 S2      
+327BOARD_1-SWCLK    U8_2  -37         A01X+068799Y-018922X0098Y0344R000 S2      
+317BOARD_1-SWDIO    VIA        MD0079PA00X+075197Y-019587X0138Y0000R000 S3      
+317BOARD_1-SWDIO    VIA        MD0079PA00X+072362Y-019587X0138Y0000R000 S3      
+327BOARD_1-SWDIO    P28_2 -1          A01X+075945Y-019882X0394Y0394R000 S2      
+327BOARD_1-SWDIO    U8_2  -36         A01X+069070Y-019193X0344Y0098R000 S2      
+327BOARD_1-SX_ANT   J3_2  -1          A01X+072628Y-018465X0413Y0394R000 S2      
+327BOARD_1-SX_ANT   C94_2 -2          A01X+071902Y-018524X0220Y0244R000 S2      
+317BOARD_1-SX_NSS   VIA        MD0079PA00X+070630Y-016929X0138Y0000R000 S3      
+317BOARD_1-SX_NSS   VIA        MD0079PA00X+071319Y-023543X0138Y0000R000 S3      
+327BOARD_1-SX_NSS   U16_2 -13         A01X+071280Y-023012X0098Y0315R000 S2      
+327BOARD_1-SX_NSS   U17_2 -19         A01X+070768Y-016983X0098Y0325R180 S2      
+327BOARD_1-SX_RF1   C91_2 -1          A01X+070256Y-017906X0220Y0244R270 S2      
+327BOARD_1-SX_RF1   C92_2 -1          A01X+070717Y-018524X0220Y0244R000 S2      
+327BOARD_1-SX_RF1   L7_2  -1          A01X+070715Y-018012X0232Y0252R000 S2      
+327BOARD_1-SX_RF1   L6_2  -2          A01X+071156Y-017500X0232Y0252R000 S2      
+327BOARD_1-SX_RF2   C94_2 -1          A01X+071524Y-018524X0220Y0244R000 S2      
+327BOARD_1-SX_RF2   C93_2 -1          A01X+071524Y-018012X0220Y0244R000 S2      
+327BOARD_1-SX_RF2   C92_2 -2          A01X+071094Y-018524X0220Y0244R000 S2      
+327BOARD_1-SX_RF2   L7_2  -2          A01X+071096Y-018012X0232Y0252R000 S2      
+317BOARD_1-SX_RST   VIA        MD0079PA00X+069941Y-022303X0138Y0000R000 S3      
+317BOARD_1-SX_RST   VIA        MD0079PA00X+072264Y-016358X0138Y0000R000 S3      
+327BOARD_1-SX_RST   U16_2 -6          A01X+070217Y-022343X0315Y0098R000 S2      
+327BOARD_1-SX_RST   U17_2 -3          A01X+072023Y-016319X0325Y0098R180 S2      
+327BOARD_1-SX_RST   R45_2 -1          A06X+069894Y-022146X0181Y0157R000 S1      
+317BOARD_1-SX_SCK   VIA        MD0079PA00X+070453Y-017047X0138Y0000R000 S3      
+317BOARD_1-SX_SCK   VIA        MD0079PA00X+071083Y-023524X0138Y0000R000 S3      
+317BOARD_1-SX_SCK   VIA        MD0079PA00X+071654Y-020768X0138Y0000R000 S3      
+327BOARD_1-SX_SCK   U16_2 -12         A01X+071083Y-023012X0098Y0315R000 S2      
+327BOARD_1-SX_SCK   U17_2 -18         A01X+070497Y-016713X0325Y0098R180 S2      
+317BOARD_1-SX_XTA   VIA        MD0079PA00X+072023Y-016122X0138Y0000R000 S3      
+317BOARD_1-SX_XTA   VIA        MD0079PA00X+071425Y-013844X0138Y0000R000 S3      
+327BOARD_1-SX_XTA   C89_2 -2          A01X+071425Y-013844X0181Y0157R000 S2      
+327BOARD_1-SX_XTA   U17_2 -4          A01X+072023Y-016122X0325Y0098R180 S2      
+317BOARD_1-USB_DM   VIA        MD0079PA00X+069298Y-019761X0138Y0000R000 S3      
+317BOARD_1-USB_DM   VIA        MD0079PA00X+067785Y-016675X0138Y0000R000 S3      
+327BOARD_1-USB_DM   U8_2  -33         A01X+069070Y-019783X0344Y0098R000 S2      
+327BOARD_1-USB_DM   J1_2  -A7         A01X+067815Y-016236X0118Y0571R180 S2      
+327BOARD_1-USB_DM   J1_2  -B7         A01X+068209Y-016236X0118Y0571R180 S2      
+327BOARD_1-USB_DM   U9_2  -3          A06X+067367Y-016846X0522Y0236R000 S1      
+327BOARD_1-USB_DM   U9_2  -4          A06X+068263Y-016846X0522Y0236R000 S1      
+317BOARD_1-USB_DP   VIA        MD0079PA00X+069070Y-019587X0138Y0000R000 S3      
+317BOARD_1-USB_DP   VIA        MD0079PA00X+067367Y-017594X0138Y0000R000 S3      
+327BOARD_1-USB_DP   U8_2  -34         A01X+069070Y-019587X0344Y0098R000 S2      
+327BOARD_1-USB_DP   J1_2  -A6         A01X+068012Y-016236X0118Y0571R180 S2      
+327BOARD_1-USB_DP   J1_2  -B6         A01X+067618Y-016236X0118Y0571R180 S2      
+327BOARD_1-USB_DP   U9_2  -1          A06X+067367Y-017594X0522Y0236R000 S1      
+327BOARD_1-USB_DP   U9_2  -6          A06X+068263Y-017594X0522Y0236R000 S1      
+317BOARD_1-V5       VIA        MD0079PA00X+063307Y-026575X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+064567Y-027874X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+066511Y-024626X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+065000Y-026240X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+063484Y-027734X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0118PA00X+064933Y-025561X0236Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0118PA00X+064783Y-028130X0236Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+073573Y-024409X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+073573Y-025394X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0118PA00X+069999Y-026875X0236Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0118PA00X+065763Y-018789X0236Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+063555Y-026033X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0118PA00X+064370Y-025413X0236Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0118PA00X+072677Y-026378X0236Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+064244Y-025738X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+063720Y-025807X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+064055Y-025827X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+064154Y-025551X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+074154Y-025394X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+065354Y-027913X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+062835Y-026614X0138Y0000R000 S3      
+317BOARD_1-V5       VIA        MD0079PA00X+064350Y-027874X0138Y0000R000 S3      
+327BOARD_1-V5       U15_2 -8          A01X+064370Y-027608X0098Y0335R000 S2      
+327BOARD_1-V5       U15_2 -9          A01X+064567Y-027608X0098Y0335R000 S2      
+327BOARD_1-V5       U15_2 -18         A01X+064370Y-026093X0098Y0335R000 S2      
+327BOARD_1-V5       U15_2 -19         A01X+064173Y-026093X0098Y0335R000 S2      
+327BOARD_1-V5       U15_2 -20         A01X+063976Y-026093X0098Y0335R000 S2      
+327BOARD_1-V5       P15_2 -1          A01X+064469Y-025443X0394Y0394R000 S2      
+327BOARD_1-V5       U5_2  -6          A01X+066511Y-024626X0148Y0157R000 S2      
+327BOARD_1-V5       P18_2 -1          A01X+065157Y-025443X0394Y0394R000 S2      
+327BOARD_1-V5       L1_2  -2          A01X+074154Y-025394X0591Y0984R000 S2      
+327BOARD_1-V5       C61_2 -1          A06X+063484Y-027734X0181Y0157R270 S1      
+327BOARD_1-V5       C63_2 -1          A06X+065031Y-026821X0181Y0157R000 S1      
+327BOARD_1-V5       D6_2  -2          A06X+064783Y-027805X0236Y0177R000 S1      
+327BOARD_1-V5       C9_2  -1          A06X+072677Y-025974X0453Y0709R270 S1      
+327BOARD_1-V5       C71_2 -1          A06X+065354Y-027913X0354Y0374R270 S1      
+327BOARD_1-V5       C64_2 -1          A06X+063457Y-026427X0181Y0157R000 S1      
+327BOARD_1-V5       C68_2 -1          A06X+064933Y-026033X0181Y0157R000 S1      
+327BOARD_1-V5       C11_2 -1          A06X+073573Y-024409X0453Y0709R000 S1      
+327BOARD_1-V5       C10_2 -1          A06X+073573Y-025394X0453Y0709R000 S1      
+327BOARD_1-V5       C70_2 -1          A06X+064244Y-025738X0181Y0157R000 S1      
+327BOARD_1-V5       R5_2  -1          A06X+071911Y-026701X0181Y0157R270 S1      
+327BOARD_1-V5       C62_2 -1          A06X+063681Y-027045X0181Y0157R270 S1      
+327BOARD_1-V5       D2_2  -2          A06X+065763Y-018524X0236Y0177R000 S1      
+327BOARD_1-V5       C67_2 -1          A06X+063555Y-026033X0181Y0157R000 S1      
+327BOARD_1-V5       C69_2 -1          A06X+063091Y-026455X0181Y0157R270 S1      
+327BOARD_1-V5       C66_2 -1          A06X+064244Y-026132X0181Y0157R000 S1      
+327BOARD_1-V5       C65_2 -1          A06X+065031Y-026427X0181Y0157R000 S1      
+317BOARD_1-VBAT     VIA        MD0118PA00X+070813Y-028701X0236Y0000R000 S3      
+317BOARD_1-VBAT     VIA        MD0079PA00X+061260Y-019646X0138Y0000R000 S3      
+327BOARD_1-VBAT     U2_2  -2          A01X+070813Y-028701X0610Y0236R270 S2      
+327BOARD_1-VBAT     U2_2  -3          A01X+071313Y-028701X0610Y0236R270 S2      
+327BOARD_1-VBAT     C6_2  -1          A01X+070624Y-029390X0220Y0244R000 S2      
+327BOARD_1-VBAT     P46_2 -1          A01X+061535Y-019528X0394Y0394R000 S2      
+327BOARD_1-VBAT     C4_2  -1          A06X+070232Y-028898X0453Y0709R000 S1      
+327BOARD_1-VBAT     C5_2  -1          A06X+070232Y-026339X0453Y0709R000 S1      
+327BOARD_1-VBAT     R3_2  -1          A06X+066162Y-021358X0213Y0252R000 S1      
+327BOARD_1-VBAT     J4_2  -1          A06X+060551Y-018583X0236Y0610R090 S1      
+317BOARD_1-VBUS     VIA        MD0118PA00X+068878Y-016236X0236Y0000R000 S3      
+317BOARD_1-VBUS     VIA        MD0118PA00X+068263Y-017220X0236Y0000R000 S3      
+317BOARD_1-VBUS     VIA        MD0118PA00X+066949Y-016236X0236Y0000R000 S3      
+327BOARD_1-VBUS     J1_2  -A4         A01X+068878Y-016236X0236Y0571R180 S2      
+327BOARD_1-VBUS     J1_2  -A9         A01X+066949Y-016236X0236Y0571R180 S2      
+327BOARD_1-VBUS     J1_2  -B4         A01X+066949Y-016236X0236Y0571R180 S2      
+327BOARD_1-VBUS     J1_2  -B9         A01X+068878Y-016236X0236Y0571R180 S2      
+327BOARD_1-VBUS     U9_2  -5          A06X+068263Y-017220X0522Y0236R000 S1      
+327BOARD_1-VBUS     D3_2  -2          A06X+066732Y-016925X0236Y0177R000 S1      
+317BOARD_1-VID_AC   VIA        MD0079PA00X+067697Y-023563X0138Y0000R000 S3      
+317BOARD_1-VID_AC   VIA        MD0079PA00X+064744Y-024114X0138Y0000R000 S3      
+327BOARD_1-VID_AC   R32_2 -1          A06X+063991Y-022272X0181Y0157R270 S1      
+327BOARD_1-VID_AC   C49_2 -2          A06X+068102Y-022047X0220Y0244R000 S1      
+317BOARD_1-VTX_CP   VIA        MD0079PA00X+062867Y-024091X0138Y0000R000 S3      
+317BOARD_1-VTX_CP   VIA        MD0079PA00X+062717Y-022950X0138Y0000R000 S3      
+327BOARD_1-VTX_CP   U14_2 -27         A01X+063056Y-022933X0325Y0098R180 S2      
+327BOARD_1-VTX_CP   R36_2 -1          A06X+063548Y-023256X0181Y0157R270 S1      
+317BOARD_1-VTX_EN   VIA        MD0079PA00X+064154Y-027992X0138Y0000R000 S3      
+317BOARD_1-VTX_EN   VIA        MD0079PA00X+065512Y-025472X0138Y0000R000 S3      
+327BOARD_1-VTX_EN   U7_2  -3          A01X+063880Y-028356X0058Y0058R000 S3      
+327BOARD_1-VTX_EN   U5_2  -4          A01X+066511Y-025138X0148Y0157R000 S2      
+327BOARD_1-VTX_EN   Q1_2  -3          A01X+067451Y-022318X0177Y0157R000 S2      
+327BOARD_1-VTX_EN   R8_2  -1          A01X+066663Y-022444X0181Y0157R270 S2      
+317BOARD_1-VTX_LE   VIA        MD0079PA00X+069193Y-018642X0138Y0000R000 S3      
+317BOARD_1-VTX_LE   VIA        MD0079PA00X+068091Y-023504X0138Y0000R000 S3      
+317BOARD_1-VTX_LE   VIA        MD0079PA00X+066457Y-023110X0138Y0000R000 S3      
+317BOARD_1-VTX_LE   VIA        MD0079PA00X+068858Y-023504X0138Y0000R000 S3      
+327BOARD_1-VTX_LE   U8_2  -39         A01X+068406Y-018922X0098Y0344R000 S2      
+327BOARD_1-VTX_LE   R30_2 -1          A06X+066929Y-021902X0181Y0157R270 S1      
+317BOARD_1-VTX_LF   VIA        MD0079PA00X+063130Y-023878X0138Y0000R000 S3      
+317BOARD_1-VTX_LF   VIA        MD0079PA00X+068780Y-023858X0138Y0000R000 S3      
+327BOARD_1-VTX_LF   R37_2 -2          A06X+063182Y-023720X0181Y0157R000 S1      
+327BOARD_1-VTX_LF   C56_2 -1          A06X+067724Y-021555X0220Y0244R000 S1      
+317BOARD_1-VTX_VT   VIA        MD0079PA00X+062930Y-023327X0138Y0000R000 S3      
+327BOARD_1-VTX_VT   U14_2 -29         A01X+063056Y-023327X0325Y0098R180 S2      
+327BOARD_1-VTX_VT   R37_2 -1          A06X+062930Y-023720X0181Y0157R000 S1      
+327BOARD_1-VTX_VT   R36_2 -2          A06X+063548Y-023004X0181Y0157R270 S1      
+327BOARD_1-VTX_VT   C55_2 -1          A06X+062930Y-023327X0181Y0157R000 S1      
+317BOARD_1-VTX_X1   VIA        MD0079PA00X+062782Y-022359X0138Y0000R000 S3      
+317BOARD_1-VTX_X1   VIA        MD0079PA00X+062308Y-022776X0138Y0000R000 S3      
+327BOARD_1-VTX_X1   Y3_2  -1          A01X+062308Y-022776X0551Y0472R270 S2      
+327BOARD_1-VTX_X1   U14_2 -24         A01X+063056Y-022343X0325Y0098R180 S2      
+327BOARD_1-VTX_X1   C53_2 -1          A01X+062182Y-023366X0181Y0157R000 S2      
+327BOARD_1-VTX_X2   Y3_2  -3          A01X+061639Y-021909X0551Y0472R270 S2      
+327BOARD_1-VTX_X2   C54_2 -1          A01X+061048Y-022035X0181Y0157R270 S2      
+327BOARD_1-VTX_X2   U14_2 -25         A01X+063056Y-022539X0325Y0098R180 S2      
+317M0000            VIA        MD0079PA00X+046850Y-024449X0138Y0000R000 S3      
+317M0000            VIA        MD0118PA00X+043720Y-023859X0236Y0000R000 S3      
+317M0000            VIA        MD0079PA00X+046772Y-023465X0138Y0000R000 S3      
+317M0000            VIA        MD0118PA00X+044626Y-020950X0236Y0000R000 S3      
+317M0000            VIA        MD0118PA00X+046917Y-021956X0236Y0000R000 S3      
+317M0000            VIA        MD0079PA00X+043799Y-022146X0138Y0000R000 S3      
+327M0000            U7_1  -4          A01X+044982Y-028100X0058Y0058R000 S3      
+327M0000            U5_1  -1          A01X+046914Y-024626X0148Y0157R000 S2      
+327M0000            R39_1 -2          A01X+046441Y-024803X0213Y0252R000 S2      
+327M0000            U14_1 -8          A01X+046471Y-022146X0325Y0098R180 S2      
+327M0000            U14_1 -9          A01X+046471Y-021949X0325Y0098R180 S2      
+327M0000            U14_1 -22         A01X+044158Y-021949X0325Y0098R180 S2      
+327M0000            U14_1 -30         A01X+044158Y-023524X0325Y0098R180 S2      
+327M0000            U14_1 -31         A01X+044429Y-023794X0098Y0325R180 S2      
+327M0000            U14_1 -32         A01X+044626Y-023794X0098Y0325R180 S2      
+327M0000            U14_1 -39         A01X+046004Y-023794X0098Y0325R180 S2      
+327M0000            R38_1 -2          A06X+045315Y-023669X0181Y0157R270 S1      
+327M0000            R35_1 -2          A06X+044626Y-021355X0181Y0157R270 S1      
+327M0000            R28_1 -2          A06X+046105Y-023327X0181Y0157R000 S1      
+327M0000            R33_1 -2          A06X+045121Y-022638X0181Y0157R000 S1      
+327M0000            C42_1 -1          A06X+045853Y-021752X0181Y0157R000 S1      
+327M0000            C48_1 -1          A06X+045487Y-022961X0181Y0157R270 S1      
+327M0000            C46_1 -1          A06X+045487Y-022272X0181Y0157R270 S1      
+327M0000            C18_1 -1          A06X+046609Y-024626X0354Y0374R000 S1      
+327M0000            C45_1 -1          A06X+045853Y-022933X0181Y0157R000 S1      
+327M0000            C44_1 -1          A06X+045853Y-021358X0181Y0157R000 S1      
+327M0000            C43_1 -1          A06X+045853Y-022539X0181Y0157R000 S1      
+327M0000            C47_1 -1          A06X+045487Y-021583X0181Y0157R270 S1      
+327M0000            C41_1 -1          A06X+045853Y-022146X0181Y0157R000 S1      
+327M0000            C17_1 -1          A06X+046725Y-025217X0220Y0244R000 S1      
+317M0001            VIA        MD0079PA00X+050236Y-017953X0138Y0000R000 S3      
+317M0001            VIA        MD0079PA00X+049764Y-017500X0138Y0000R000 S3      
+327M0001            U12_1 -1          A01X+049405Y-017938X0128Y0118R000 S2      
+327M0001            U12_1 -5          A01X+049902Y-018336X0118Y0128R000 S2      
+327M0001            U12_1 -6          A01X+050005Y-018135X0128Y0118R000 S2      
+327M0001            U12_1 -10         A01X+049508Y-017736X0118Y0128R000 S2      
+327M0001            C34_1 -1          A06X+049278Y-018135X0181Y0157R000 S1      
+327M0001            R21_1 -2          A06X+049995Y-017713X0181Y0157R270 S1      
+327M0002            C7_1  -1          A01X+051726Y-025886X0220Y0244R000 S2      
+327M0002            U2_1  -7          A01X+051915Y-026575X0610Y0236R270 S2      
+317M0003            VIA        MD0079PA00X+052974Y-026444X0138Y0000R000 S3      
+327M0003            U2_1  -5          A01X+052915Y-026575X0610Y0236R270 S2      
+327M0003            R5_1  -2          A06X+053014Y-026449X0181Y0157R270 S1      
+327M0003            R6_1  -1          A06X+053407Y-026799X0181Y0157R270 S1      
+327M0004            C7_1  -2          A01X+052104Y-025886X0220Y0244R000 S2      
+327M0004            U2_1  -8          A01X+051415Y-026575X0610Y0236R270 S2      
+327M0004            L1_1  -1          A01X+053799Y-025394X0591Y0984R000 S2      
+327M0005            U2_1  -6          A01X+052415Y-026575X0610Y0236R270 S2      
+327M0005            C8_1  -1          A01X+052522Y-025886X0220Y0244R000 S2      
+317M0006            VIA        MD0079PA00X+049567Y-024370X0138Y0000R000 S3      
+317M0006            VIA        MD0079PA00X+049823Y-028622X0138Y0000R000 S3      
+327M0006            P17_1 -1          A01X+048228Y-030315X0394Y0394R000 S2      
+327M0006            C40_1 -1          A01X+050474Y-029478X0181Y0157R000 S2      
+327M0006            R25_1 -1          A06X+048890Y-022441X0181Y0157R000 S1      
+317M0007            VIA        MD0079PA00X+042244Y-019469X0138Y0000R000 S3      
+317M0007            VIA        MD0079PA00X+047126Y-020650X0138Y0000R000 S3      
+327M0007            U8_1  -8          A01X+047466Y-020571X0344Y0098R000 S2      
+327M0007            C2_1  -1          A06X+047339Y-020571X0181Y0157R000 S1      
+327M0007            R2_1  -2          A06X+040866Y-019244X0181Y0157R270 S1      
+327M0008            J4_1  -3          A06X+041654Y-019370X0236Y0610R090 S1      
+327M0008            R2_1  -1          A06X+040866Y-019496X0181Y0157R270 S1      
+327M0009            R10_1 -2          A06X+040866Y-020031X0181Y0157R270 S1      
+327M0009            J4_1  -5          A06X+041654Y-020157X0236Y0610R090 S1      
+327M000A            R11_1 -2          A06X+040866Y-020720X0181Y0157R270 S1      
+327M000A            J4_1  -6          A06X+041654Y-020551X0236Y0610R090 S1      
+327M000B            J4_1  -7          A06X+041654Y-020945X0236Y0610R090 S1      
+327M000B            R12_1 -2          A06X+040894Y-021339X0181Y0157R000 S1      
+327M000C            J4_1  -8          A06X+041654Y-021339X0236Y0610R090 S1      
+327M000C            R13_1 -2          A06X+040866Y-021705X0181Y0157R270 S1      
+317M000D            VIA        MD0079PA00X+052067Y-023701X0138Y0000R000 S3      
+327M000D            U16_1 -15         A01X+052776Y-023012X0098Y0315R000 S2      
+327M000D            R47_1 -1          A06X+051890Y-021760X0181Y0157R270 S1      
+327M000D            P42_1 -1          A06X+051693Y-023012X0394Y0394R000 S1      
+317M000E            VIA        MD0079PA00X+052590Y-023421X0138Y0000R000 S3      
+327M000E            U16_1 -14         A01X+052579Y-023012X0098Y0315R000 S2      
+327M000E            D5_1  -1          A06X+052402Y-022047X0197Y0197R090 S1      
+327M000E            R46_1 -1          A06X+052256Y-021634X0181Y0157R000 S1      
+327M000F            C81_1 -1          A01X+051110Y-020413X0220Y0244R000 S2      
+327M000F            U16_1 -1          A01X+051319Y-021358X0315Y0098R000 S2      
+327M000G            R48_1 -1          A01X+051102Y-019906X0213Y0252R270 S2      
+327M000G            C81_1 -2          A01X+051488Y-020413X0220Y0244R000 S2      
+317M000H            VIA        MD0079PA00X+051402Y-021574X0138Y0000R000 S3      
+327M000H            C77_1 -1          A01X+050827Y-021681X0181Y0157R270 S2      
+327M000H            U16_1 -2          A01X+051319Y-021555X0315Y0098R000 S2      
+327M000H            U16_1 -3          A01X+051319Y-021752X0315Y0098R000 S2      
+327M000H            L3_1  -2          A06X+051510Y-021555X0232Y0252R000 S1      
+317M000I            VIA        MD0079PA00X+053543Y-022244X0138Y0000R000 S3      
+327M000I            U16_1 -18         A01X+053248Y-022539X0315Y0098R000 S2      
+327M000I            C76_1 -1          A06X+052925Y-021555X0181Y0157R000 S1      
+327M000J            L4_1  -2          A01X+051929Y-020203X0232Y0252R270 S2      
+327M000J            C79_1 -1          A01X+053425Y-020283X0181Y0157R270 S2      
+327M000J            Y4_1  -1          A01X+052933Y-020157X0354Y0315R270 S2      
+317M000K            VIA        MD0079PA00X+046890Y-019055X0138Y0000R000 S3      
+317M000K            VIA        MD0079PA00X+045039Y-017244X0138Y0000R000 S3      
+327M000K            R20_1 -1          A01X+044754Y-017535X0181Y0157R000 S2      
+327M000K            U8_1  -2          A01X+047466Y-019390X0344Y0098R000 S2      
+327M000K            U11_1 -1          A01X+044880Y-017043X0295Y0197R270 S2      
+327M000L            U8_1  -42         A01X+048917Y-018922X0098Y0344R000 S2      
+327M000L            U11_1 -2          A01X+045380Y-017043X0295Y0197R270 S2      
+317M000M            VIA        MD0079PA00X+046380Y-014917X0138Y0000R000 S3      
+317M000M            VIA        MD0079PA00X+048720Y-018922X0138Y0000R000 S3      
+327M000M            U8_1  -43         A01X+048720Y-018922X0098Y0344R000 S2      
+327M000M            U11_1 -5          A01X+046380Y-014917X0295Y0197R270 S2      
+327M000N            U8_1  -41         A01X+049114Y-018922X0098Y0344R000 S2      
+327M000N            U11_1 -6          A01X+045880Y-014917X0295Y0197R270 S2      
+317M000O            VIA        MD0079PA00X+047106Y-019567X0138Y0000R000 S3      
+317M000O            VIA        MD0079PA00X+049646Y-022992X0138Y0000R000 S3      
+327M000O            U10_1 -12         A01X+049213Y-023223X0098Y0266R000 S2      
+327M000O            U8_1  -3          A01X+047466Y-019587X0344Y0098R000 S2      
+327M000O            R19_1 -1          A01X+049579Y-022731X0181Y0157R000 S2      
+317M000P            VIA        MD0079PA00X+047165Y-019803X0138Y0000R000 S3      
+317M000P            VIA        MD0079PA00X+048996Y-023661X0138Y0000R000 S3      
+327M000P            U10_1 -4          A01X+048519Y-023917X0266Y0098R000 S2      
+327M000P            U8_1  -4          A01X+047466Y-019783X0344Y0098R000 S2      
+317M000Q            VIA        MD0079PA00X+047028Y-022441X0138Y0000R000 S3      
+317M000Q            VIA        MD0079PA00X+047106Y-023504X0138Y0000R000 S3      
+317M000Q            VIA        MD0079PA00X+048130Y-024764X0138Y0000R000 S3      
+327M000Q            U10_1 -1          A01X+048519Y-023327X0266Y0098R000 S2      
+327M000Q            U8_1  -14         A01X+047933Y-021629X0098Y0344R000 S2      
+317M000R            VIA        MD0079PA00X+047008Y-023169X0138Y0000R000 S3      
+317M000R            VIA        MD0079PA00X+048386Y-022992X0138Y0000R000 S3      
+327M000R            U10_1 -14         A01X+048819Y-023223X0098Y0266R000 S2      
+327M000R            U8_1  -15         A01X+048130Y-021629X0098Y0344R000 S2      
+317M000S            VIA        MD0079PA00X+048976Y-023445X0138Y0000R000 S3      
+317M000S            VIA        MD0079PA00X+047165Y-022283X0138Y0000R000 S3      
+327M000S            U10_1 -13         A01X+049016Y-023223X0098Y0266R000 S2      
+327M000S            U8_1  -13         A01X+047736Y-021629X0098Y0344R000 S2      
+317M000T            VIA        MD0079PA00X+045546Y-020520X0138Y0000R000 S3      
+317M000T            VIA        MD0079PA00X+046043Y-019646X0138Y0000R000 S3      
+317M000T            VIA        MD0079PA00X+047146Y-020217X0138Y0000R000 S3      
+327M000T            Y1_1  -3          A01X+046043Y-019646X0551Y0472R270 S2      
+327M000T            U8_1  -6          A01X+047466Y-020177X0344Y0098R000 S2      
+327M000T            C30_1 -1          A01X+045315Y-020598X0181Y0157R270 S2      
+317M000U            VIA        MD0079PA00X+049980Y-017343X0138Y0000R000 S3      
+317M000U            VIA        MD0079PA00X+050591Y-018839X0138Y0000R000 S3      
+327M000U            P24_1 -1          A01X+057047Y-021949X0394Y0394R000 S2      
+327M000U            R22_1 -1          A01X+048912Y-018261X0181Y0157R270 S2      
+327M000U            U12_1 -2          A01X+049405Y-018135X0128Y0118R000 S2      
+327M000U            U8_1  -38         A01X+049705Y-018922X0098Y0344R000 S2      
+317M000V            VIA        MD0079PA00X+054272Y-020315X0138Y0000R000 S3      
+317M000V            VIA        MD0079PA00X+050236Y-018425X0138Y0000R000 S3      
+317M000V            VIA        MD0079PA00X+048484Y-018563X0138Y0000R000 S3      
+317M000V            VIA        MD0079PA00X+052008Y-018799X0138Y0000R000 S3      
+327M000V            P25_1 -1          A01X+057047Y-022638X0394Y0394R000 S2      
+327M000V            U12_1 -4          A01X+049705Y-018336X0118Y0128R000 S2      
+327M000V            U8_1  -45         A01X+048327Y-018922X0098Y0344R000 S2      
+327M000V            R23_1 -1          A01X+050492Y-018364X0181Y0157R270 S2      
+317M000W            VIA        MD0079PA00X+047323Y-023091X0138Y0000R000 S3      
+327M000W            P26_1 -1          A01X+047146Y-024016X0394Y0394R000 S2      
+327M000W            R14_1 -2          A06X+048453Y-021235X0181Y0157R000 S1      
+317M000X            VIA        MD0079PA00X+049370Y-022559X0138Y0000R000 S3      
+327M000X            U8_1  -19         A01X+048917Y-021629X0098Y0344R000 S2      
+327M000X            R14_1 -1          A06X+048201Y-021235X0181Y0157R000 S1      
+317M000Y            VIA        MD0079PA00X+050433Y-021004X0138Y0000R000 S3      
+317M000Y            VIA        MD0079PA00X+048780Y-027953X0138Y0000R000 S3      
+317M000Y            VIA        MD0079PA00X+049646Y-024803X0138Y0000R000 S3      
+327M000Y            U13_1 -11         A01X+048337Y-028140X0610Y0157R000 S2      
+327M000Y            U8_1  -27         A01X+050172Y-020965X0344Y0098R000 S2      
+317M000Z            VIA        MD0079PA00X+050315Y-023150X0138Y0000R000 S3      
+317M000Z            VIA        MD0079PA00X+050571Y-020846X0138Y0000R000 S3      
+327M000Z            U13_1 -9          A01X+048337Y-027628X0610Y0157R000 S2      
+327M000Z            U8_1  -28         A01X+050172Y-020768X0344Y0098R000 S2      
+317M0010            VIA        MD0079PA00X+049776Y-029459X0138Y0000R000 S3      
+317M0010            VIA        MD0079PA00X+050512Y-027884X0138Y0000R000 S3      
+327M0010            U13_1 -19         A01X+050600Y-027884X0610Y0157R000 S2      
+327M0010            R24_1 -1          A01X+049785Y-029459X0181Y0157R000 S2      
+317M0011            VIA        MD0079PA00X+048780Y-027697X0138Y0000R000 S3      
+317M0011            VIA        MD0079PA00X+050354Y-021772X0138Y0000R000 S3      
+327M0011            U13_1 -10         A01X+048337Y-027884X0610Y0157R000 S2      
+327M0011            U8_1  -26         A01X+050172Y-021161X0344Y0098R000 S2      
+317M0012            VIA        MD0079PA00X+050726Y-029478X0138Y0000R000 S3      
+317M0012            VIA        MD0079PA00X+050632Y-027116X0138Y0000R000 S3      
+327M0012            U13_1 -22         A01X+050600Y-027116X0610Y0157R000 S2      
+327M0012            C40_1 -2          A01X+050726Y-029478X0181Y0157R000 S2      
+317M0013            VIA        MD0079PA00X+050600Y-026348X0138Y0000R000 S3      
+317M0013            VIA        MD0079PA00X+047648Y-027951X0138Y0000R000 S3      
+327M0013            U13_1 -25         A01X+050600Y-026348X0610Y0157R000 S2      
+327M0013            U13_1 -26         A01X+050600Y-026093X0610Y0157R000 S2      
+327M0013            R26_1 -1          A01X+047648Y-027951X0181Y0157R270 S2      
+317M0014            VIA        MD0079PA00X+047089Y-025654X0138Y0000R000 S3      
+317M0014            VIA        MD0079PA00X+050984Y-030315X0138Y0000R000 S3      
+317M0014            VIA        MD0079PA00X+051041Y-025654X0138Y0000R000 S3      
+327M0014            P43_1 -1          A01X+050984Y-030315X0394Y0394R000 S2      
+327M0014            R43_1 -2          A01X+047075Y-025640X0181Y0157R000 S2      
+317M0015            VIA        MD0079PA00X+053254Y-015387X0138Y0000R000 S3      
+317M0015            VIA        MD0079PA00X+051065Y-023356X0138Y0000R000 S3      
+327M0015            U17_1 -7          A01X+052854Y-015458X0098Y0325R180 S2      
+327M0015            U16_1 -8          A01X+051319Y-022736X0315Y0098R000 S2      
+317M0016            VIA        MD0079PA00X+053189Y-017224X0138Y0000R000 S3      
+317M0016            VIA        MD0079PA00X+051752Y-015256X0138Y0000R000 S3      
+327M0016            U17_1 -2          A01X+053125Y-016516X0325Y0098R180 S2      
+327M0016            U17_1 -12         A01X+051870Y-015458X0098Y0325R180 S2      
+327M0016            L5_1  -2          A06X+051599Y-015507X0344Y0472R270 S1      
+327M0016            C84_1 -1          A06X+052212Y-015925X0181Y0157R000 S1      
+327M0016            C85_1 -1          A06X+052338Y-016705X0220Y0244R270 S1      
+317M0017            VIA        MD0079PA00X+051599Y-015925X0138Y0000R000 S3      
+327M0017            U17_1 -14         A01X+051599Y-015925X0325Y0098R180 S2      
+327M0017            L5_1  -1          A06X+051599Y-016344X0344Y0472R270 S1      
+317M0018            VIA        MD0079PA00X+050965Y-020669X0138Y0000R000 S3      
+317M0018            VIA        MD0079PA00X+052638Y-015217X0138Y0000R000 S3      
+327M0018            U17_1 -8          A01X+052657Y-015458X0098Y0325R180 S2      
+327M0018            U16_1 -5          A01X+051319Y-022146X0315Y0098R000 S2      
+317M0019            VIA        MD0079PA00X+051652Y-023418X0138Y0000R000 S3      
+317M0019            VIA        MD0079PA00X+051224Y-016370X0138Y0000R000 S3      
+317M0019            VIA        MD0079PA00X+053955Y-016736X0138Y0000R000 S3      
+327M0019            U17_1 -16         A01X+051599Y-016319X0325Y0098R180 S2      
+327M0019            U16_1 -10         A01X+051791Y-023012X0098Y0315R000 S2      
+317M001A            VIA        MD0079PA00X+051181Y-016831X0138Y0000R000 S3      
+317M001A            VIA        MD0079PA00X+051201Y-023524X0138Y0000R000 S3      
+327M001A            U17_1 -17         A01X+051599Y-016516X0325Y0098R180 S2      
+327M001A            U16_1 -9          A01X+051594Y-023012X0098Y0315R000 S2      
+327M001B            U17_1 -22         A01X+052461Y-016983X0098Y0325R180 S2      
+327M001B            L6_1  -1          A01X+051876Y-017500X0232Y0252R000 S2      
+327M001B            C90_1 -1          A01X+050992Y-018524X0220Y0244R000 S2      
+327M001C            Y5_1  -3          A01X+052402Y-014336X0236Y0315R000 S2      
+327M001C            C89_1 -1          A01X+052276Y-013844X0181Y0157R000 S2      
+327M001D            U17_1 -1          A01X+053125Y-016713X0325Y0098R180 S2      
+327M001D            C83_1 -1          A01X+052685Y-017500X0220Y0244R000 S2      
+317M001E            VIA        MD0079PA00X+050879Y-018061X0138Y0000R000 S3      
+317M001E            VIA        MD0079PA00X+050172Y-019980X0138Y0000R000 S3      
+317M001E            VIA        MD0079PA00X+057304Y-019193X0138Y0000R000 S3      
+327M001E            P21_1 -1          A01X+057047Y-019193X0394Y0394R000 S2      
+327M001E            U8_1  -32         A01X+050172Y-019980X0344Y0098R000 S2      
+317M001F            VIA        MD0079PA00X+054862Y-018799X0138Y0000R000 S3      
+317M001F            VIA        MD0079PA00X+050492Y-020157X0138Y0000R000 S3      
+327M001F            P20_1 -1          A01X+057047Y-018504X0394Y0394R000 S2      
+327M001F            U8_1  -31         A01X+050172Y-020177X0344Y0098R000 S2      
+317M001G            VIA        MD0079PA00X+043543Y-018996X0138Y0000R000 S3      
+317M001G            VIA        MD0079PA00X+047185Y-021969X0138Y0000R000 S3      
+327M001G            P23_1 -1          A01X+040591Y-018602X0394Y0394R000 S2      
+327M001G            U8_1  -11         A01X+047466Y-021161X0344Y0098R000 S2      
+317M001H            VIA        MD0079PA00X+042638Y-018839X0138Y0000R000 S3      
+317M001H            VIA        MD0079PA00X+046752Y-021575X0138Y0000R000 S3      
+327M001H            U8_1  -10         A01X+047466Y-020965X0344Y0098R000 S2      
+327M001H            P22_1 -1          A01X+040591Y-017913X0394Y0394R000 S2      
+317M001I            VIA        MD0079PA00X+052343Y-020846X0138Y0000R000 S3      
+317M001I            VIA        MD0079PA00X+050059Y-021555X0138Y0000R000 S3      
+327M001I            P45_1 -1          A01X+053976Y-022677X0394Y0394R000 S2      
+327M001I            U8_1  -24         A01X+049902Y-021629X0098Y0344R000 S2      
+327M001I            U16_1 -28         A01X+052382Y-021083X0098Y0315R000 S2      
+317M001J            VIA        MD0079PA00X+050591Y-022480X0138Y0000R000 S3      
+317M001J            VIA        MD0079PA00X+052559Y-020846X0138Y0000R000 S3      
+327M001J            P44_1 -1          A01X+053976Y-021969X0394Y0394R000 S2      
+327M001J            U8_1  -22         A01X+049508Y-021629X0098Y0344R000 S2      
+327M001J            U16_1 -27         A01X+052579Y-021083X0098Y0315R000 S2      
+317M001K            VIA        MD0079PA00X+047500Y-021516X0138Y0000R000 S3      
+317M001K            VIA        MD0079PA00X+047126Y-018937X0138Y0000R000 S3      
+327M001K            U8_1  -12         A01X+047466Y-021358X0344Y0098R000 S2      
+327M001K            R3_1  -2          A06X+047666Y-021358X0213Y0252R000 S1      
+327M001K            R4_1  -1          A06X+048028Y-018701X0181Y0157R000 S1      
+327M001K            C3_1  -1          A06X+047339Y-020965X0181Y0157R000 S1      
+317M001L            VIA        MD0079PA00X+047894Y-027264X0138Y0000R000 S3      
+317M001L            VIA        MD0079PA00X+048307Y-024272X0138Y0000R000 S3      
+327M001L            R26_1 -2          A01X+047648Y-027699X0181Y0157R270 S2      
+327M001L            R27_1 -1          A06X+048425Y-022173X0181Y0157R270 S1      
+327M001L            C49_1 -1          A06X+048827Y-022047X0220Y0244R000 S1      
+317M001M            VIA        MD0079PA00X+044409Y-027146X0138Y0000R000 S3      
+317M001M            VIA        MD0079PA00X+044469Y-027953X0138Y0000R000 S3      
+327M001M            U7_1  -1          A01X+044644Y-028100X0058Y0058R000 S3      
+327M001M            C21_1 -1          A01X+045431Y-028423X0181Y0157R270 S2      
+327M001M            U15_1 -5          A01X+044715Y-027244X0335Y0098R000 S2      
+327M001N            J2_1  -1          A01X+046772Y-028573X0413Y0394R090 S2      
+327M001N            FL1_1 -3          A01X+046772Y-027837X0098Y0217R090 S2      
+327M001O            C59_1 -2          A01X+044134Y-024697X0220Y0244R090 S2      
+327M001O            R41_1 -1          A01X+044134Y-025094X0213Y0252R090 S2      
+327M001O            R40_1 -1          A01X+044602Y-024783X0213Y0252R000 S2      
+327M001P            R42_1 -1          A01X+044602Y-025571X0213Y0252R000 S2      
+327M001P            C60_1 -1          A01X+044134Y-026031X0220Y0244R090 S2      
+327M001P            R41_1 -2          A01X+044134Y-025496X0213Y0252R090 S2      
+317M001Q            VIA        MD0079PA00X+044350Y-020984X0138Y0000R000 S3      
+327M001Q            U14_1 -17         A01X+045020Y-021481X0098Y0325R180 S2      
+327M001Q            R35_1 -1          A06X+044626Y-021607X0181Y0157R270 S1      
+327M001Q            C50_1 -1          A06X+045020Y-021607X0181Y0157R270 S1      
+317M001R            VIA        MD0079PA00X+046949Y-021457X0138Y0000R000 S3      
+327M001R            U8_1  -9          A01X+047466Y-020768X0344Y0098R000 S2      
+327M001R            R31_1 -1          A06X+047339Y-021752X0181Y0157R000 S1      
+317M001S            VIA        MD0079PA00X+046831Y-022303X0138Y0000R000 S3      
+327M001S            U14_1 -7          A01X+046471Y-022343X0325Y0098R180 S2      
+327M001S            R31_1 -2          A06X+047591Y-021752X0181Y0157R000 S1      
+317M001T            VIA        MD0079PA00X+049272Y-018661X0138Y0000R000 S3      
+327M001T            U8_1  -40         A01X+049311Y-018922X0098Y0344R000 S2      
+327M001T            R29_1 -1          A06X+048327Y-019934X0181Y0157R270 S1      
+317M001U            VIA        MD0079PA00X+046870Y-022953X0138Y0000R000 S3      
+327M001U            U14_1 -5          A01X+046471Y-022736X0325Y0098R180 S2      
+327M001U            R29_1 -2          A06X+048327Y-019682X0181Y0157R270 S1      
+317M001V            VIA        MD0079PA00X+046201Y-023794X0138Y0000R000 S3      
+327M001V            U14_1 -40         A01X+046201Y-023794X0098Y0325R180 S2      
+327M001V            R38_1 -1          A06X+045315Y-023920X0181Y0157R270 S1      
+327M001V            C57_1 -1          A06X+045681Y-023794X0181Y0157R000 S1      
+317M001W            VIA        MD0079PA00X+047165Y-022776X0138Y0000R000 S3      
+327M001W            U14_1 -6          A01X+046471Y-022539X0325Y0098R180 S2      
+327M001W            R30_1 -2          A06X+048031Y-021650X0181Y0157R270 S1      
+317M001X            VIA        MD0079PA00X+045295Y-021181X0138Y0000R000 S3      
+327M001X            U14_1 -10         A01X+046471Y-021752X0325Y0098R180 S2      
+327M001X            R32_1 -2          A06X+045093Y-022020X0181Y0157R270 S1      
+327M001X            R33_1 -1          A06X+044869Y-022638X0181Y0157R000 S1      
+327M001X            R34_1 -1          A06X+044700Y-022272X0181Y0157R270 S1      
+327M001Y            R39_1 -1          A01X+046039Y-024803X0213Y0252R000 S2      
+327M001Y            L2_1  -2          A01X+045624Y-024311X0232Y0252R000 S2      
+327M001Y            C58_1 -1          A01X+046051Y-024311X0220Y0244R000 S2      
+327M001Z            C59_1 -1          A01X+044134Y-024319X0220Y0244R090 S2      
+327M001Z            L2_1  -1          A01X+045242Y-024311X0232Y0252R000 S2      
+327M001Z            U14_1 -34         A01X+045020Y-023794X0098Y0325R180 S2      
+327M001Z            U14_1 -35         A01X+045217Y-023794X0098Y0325R180 S2      
+317M0020            VIA        MD0079PA00X+047894Y-022717X0138Y0000R000 S3      
+327M0020            U8_1  -16         A01X+048327Y-021629X0098Y0344R000 S2      
+327M0020            Q1_1  -1          A01X+048100Y-022161X0177Y0157R000 S2      
+327M0020            R7_1  -1          A06X+047974Y-022554X0181Y0157R000 S1      
+317M0021            VIA        MD0079PA00X+044032Y-022146X0138Y0000R000 S3      
+327M0021            U14_1 -23         A01X+044158Y-022146X0325Y0098R180 S2      
+327M0021            C51_1 -1          A06X+044032Y-022146X0181Y0157R000 S1      
+317M0022            VIA        MD0079PA00X+043907Y-022703X0138Y0000R000 S3      
+327M0022            U14_1 -26         A01X+044158Y-022736X0325Y0098R180 S2      
+327M0022            C52_1 -1          A06X+044032Y-022736X0181Y0157R000 S1      
+317M0023            VIA        MD0079PA00X+046472Y-023524X0138Y0000R000 S3      
+327M0023            U14_1 -1          A01X+046471Y-023524X0325Y0098R180 S2      
+327M0023            R28_1 -1          A06X+045853Y-023327X0181Y0157R000 S1      
+327M0024            D5_1  -3          A06X+052756Y-022402X0197Y0197R090 S1      
+327M0025            J1_1  -A8         A01X+048524Y-016236X0118Y0571R180 S2      
+327M0026            J1_1  -B8         A01X+049705Y-016236X0118Y0571R180 S2      
+327M0027            J4_1  -4          A06X+041654Y-019764X0236Y0610R090 S1      
+327M0028            U10_1 -3          A01X+048519Y-023720X0266Y0098R000 S2      
+327M0029            U10_1 -2          A01X+048519Y-023524X0266Y0098R000 S2      
+327M002A            U10_1 -9          A01X+049513Y-023720X0266Y0098R000 S2      
+327M002B            U10_1 -10         A01X+049513Y-023524X0266Y0098R000 S2      
+327M002C            U10_1 -11         A01X+049513Y-023327X0266Y0098R000 S2      
+327M002D            U13_1 -7          A01X+048337Y-027116X0610Y0157R000 S2      
+327M002E            U13_1 -1          A01X+048337Y-025581X0610Y0157R000 S2      
+327M002F            U13_1 -13         A01X+048337Y-028652X0610Y0157R000 S2      
+327M002G            U13_1 -14         A01X+048337Y-028907X0610Y0157R000 S2      
+327M002H            U13_1 -15         A01X+050600Y-028907X0610Y0157R000 S2      
+327M002I            U13_1 -16         A01X+050600Y-028652X0610Y0157R000 S2      
+327M002J            U13_1 -2          A01X+048337Y-025837X0610Y0157R000 S2      
+327M002K            U13_1 -27         A01X+050600Y-025837X0610Y0157R000 S2      
+327M002L            U13_1 -28         A01X+050600Y-025581X0610Y0157R000 S2      
+327M002M            U13_1 -18         A01X+050600Y-028140X0610Y0157R000 S2      
+327M002N            U13_1 -12         A01X+048337Y-028396X0610Y0157R000 S2      
+327M002O            U13_1 -17         A01X+050600Y-028396X0610Y0157R000 S2      
+327M002P            U14_1 -4          A01X+046471Y-022933X0325Y0098R180 S2      
+327M002Q            U14_1 -12         A01X+046004Y-021481X0098Y0325R180 S2      
+327M002R            U14_1 -13         A01X+045807Y-021481X0098Y0325R180 S2      
+327M002S            U14_1 -14         A01X+045610Y-021481X0098Y0325R180 S2      
+327M002T            U14_1 -15         A01X+045413Y-021481X0098Y0325R180 S2      
+327M002U            U14_1 -16         A01X+045217Y-021481X0098Y0325R180 S2      
+327M002V            U14_1 -18         A01X+044823Y-021481X0098Y0325R180 S2      
+327M002W            U14_1 -19         A01X+044626Y-021481X0098Y0325R180 S2      
+327M002X            U14_1 -2          A01X+046471Y-023327X0325Y0098R180 S2      
+327M002Y            U14_1 -20         A01X+044429Y-021481X0098Y0325R180 S2      
+327M002Z            U14_1 -21         A01X+044158Y-021752X0325Y0098R180 S2      
+327M0030            U14_1 -36         A01X+045413Y-023794X0098Y0325R180 S2      
+327M0031            U14_1 -37         A01X+045610Y-023794X0098Y0325R180 S2      
+327M0032            U14_1 -11         A01X+046201Y-021481X0098Y0325R180 S2      
+327M0033            U14_1 -3          A01X+046471Y-023130X0325Y0098R180 S2      
+327M0034            U15_1 -6          A01X+045079Y-027608X0098Y0335R000 S2      
+327M0035            U15_1 -7          A01X+045276Y-027608X0098Y0335R000 S2      
+327M0036            U16_1 -16         A01X+052972Y-023012X0098Y0315R000 S2      
+327M0037            U16_1 -25         A01X+052972Y-021083X0098Y0315R000 S2      
+327M0038            U16_1 -26         A01X+052776Y-021083X0098Y0315R000 S2      
+327M0039            U16_1 -22         A01X+053248Y-021752X0315Y0098R000 S2      
+327M003A            U16_1 -21         A01X+053248Y-021949X0315Y0098R000 S2      
+327M003B            U16_1 -23         A01X+053248Y-021555X0315Y0098R000 S2      
+327M003C            U16_1 -19         A01X+053248Y-022343X0315Y0098R000 S2      
+327M003D            U16_1 -24         A01X+053248Y-021358X0315Y0098R000 S2      
+327M003E            U16_1 -20         A01X+053248Y-022146X0315Y0098R000 S2      
+327M003F            U16_1 -4          A01X+051319Y-021949X0315Y0098R000 S2      
+327M003G            U17_1 -9          A01X+052461Y-015458X0098Y0325R180 S2      
+327M003H            U17_1 -10         A01X+052264Y-015458X0098Y0325R180 S2      
+327M003I            U17_1 -6          A01X+053125Y-015728X0325Y0098R180 S2      
+327M003J            U2_1  -4          A01X+052915Y-028701X0610Y0236R270 S2      
+327M003K            U3_1  -2          A01X+045753Y-018268X0148Y0157R000 S2      
+327M003L            U3_1  -5          A01X+046452Y-018268X0148Y0157R000 S2      
+327M003M            U5_1  -2          A01X+046914Y-024882X0148Y0157R000 S2      
+327M003N            U5_1  -5          A01X+047613Y-024882X0148Y0157R000 S2      
+327M003O            U6_1  -2          A01X+053784Y-021181X0148Y0157R000 S2      
+327M003P            U6_1  -5          A01X+054483Y-021181X0148Y0157R000 S2      
+327M003Q            U7_1  -5          A01X+044813Y-028228X0189Y0189R315 S2      
+327M003R            Y5_1  -1          A01X+051732Y-014808X0236Y0315R000 S2      
+317M003S            VIA        MD0118PA00X+065814Y-021956X0236Y0000R000 S3      
+317M003S            VIA        MD0079PA00X+062697Y-022146X0138Y0000R000 S3      
+317M003S            VIA        MD0079PA00X+065748Y-024449X0138Y0000R000 S3      
+317M003S            VIA        MD0079PA00X+065669Y-023465X0138Y0000R000 S3      
+317M003S            VIA        MD0118PA00X+062617Y-023859X0236Y0000R000 S3      
+317M003S            VIA        MD0118PA00X+063524Y-020950X0236Y0000R000 S3      
+327M003S            U7_2  -4          A01X+063880Y-028100X0058Y0058R000 S3      
+327M003S            R39_2 -2          A01X+065339Y-024803X0213Y0252R000 S2      
+327M003S            U5_2  -1          A01X+065812Y-024626X0148Y0157R000 S2      
+327M003S            U14_2 -8          A01X+065369Y-022146X0325Y0098R180 S2      
+327M003S            U14_2 -9          A01X+065369Y-021949X0325Y0098R180 S2      
+327M003S            U14_2 -22         A01X+063056Y-021949X0325Y0098R180 S2      
+327M003S            U14_2 -30         A01X+063056Y-023524X0325Y0098R180 S2      
+327M003S            U14_2 -31         A01X+063327Y-023794X0098Y0325R180 S2      
+327M003S            U14_2 -32         A01X+063524Y-023794X0098Y0325R180 S2      
+327M003S            U14_2 -39         A01X+064902Y-023794X0098Y0325R180 S2      
+327M003S            C45_2 -1          A06X+064751Y-022933X0181Y0157R000 S1      
+327M003S            C48_2 -1          A06X+064385Y-022961X0181Y0157R270 S1      
+327M003S            R28_2 -2          A06X+065003Y-023327X0181Y0157R000 S1      
+327M003S            C44_2 -1          A06X+064751Y-021358X0181Y0157R000 S1      
+327M003S            C42_2 -1          A06X+064751Y-021752X0181Y0157R000 S1      
+327M003S            C47_2 -1          A06X+064385Y-021583X0181Y0157R270 S1      
+327M003S            C43_2 -1          A06X+064751Y-022539X0181Y0157R000 S1      
+327M003S            R38_2 -2          A06X+064213Y-023669X0181Y0157R270 S1      
+327M003S            C41_2 -1          A06X+064751Y-022146X0181Y0157R000 S1      
+327M003S            C46_2 -1          A06X+064385Y-022272X0181Y0157R270 S1      
+327M003S            R35_2 -2          A06X+063524Y-021355X0181Y0157R270 S1      
+327M003S            C18_2 -1          A06X+065507Y-024626X0354Y0374R000 S1      
+327M003S            C17_2 -1          A06X+065623Y-025217X0220Y0244R000 S1      
+327M003S            R33_2 -2          A06X+064019Y-022638X0181Y0157R000 S1      
+317M003T            VIA        MD0079PA00X+068661Y-017500X0138Y0000R000 S3      
+317M003T            VIA        MD0079PA00X+069134Y-017953X0138Y0000R000 S3      
+327M003T            U12_2 -1          A01X+068302Y-017938X0128Y0118R000 S2      
+327M003T            U12_2 -5          A01X+068799Y-018336X0118Y0128R000 S2      
+327M003T            U12_2 -6          A01X+068903Y-018135X0128Y0118R000 S2      
+327M003T            U12_2 -10         A01X+068406Y-017736X0118Y0128R000 S2      
+327M003T            R21_2 -2          A06X+068893Y-017713X0181Y0157R270 S1      
+327M003T            C34_2 -1          A06X+068176Y-018135X0181Y0157R000 S1      
+327M003U            U2_2  -7          A01X+070813Y-026575X0610Y0236R270 S2      
+327M003U            C7_2  -1          A01X+070624Y-025886X0220Y0244R000 S2      
+317M003V            VIA        MD0079PA00X+071872Y-026444X0138Y0000R000 S3      
+327M003V            U2_2  -5          A01X+071813Y-026575X0610Y0236R270 S2      
+327M003V            R6_2  -1          A06X+072305Y-026799X0181Y0157R270 S1      
+327M003V            R5_2  -2          A06X+071911Y-026449X0181Y0157R270 S1      
+327M003W            U2_2  -8          A01X+070313Y-026575X0610Y0236R270 S2      
+327M003W            C7_2  -2          A01X+071002Y-025886X0220Y0244R000 S2      
+327M003W            L1_2  -1          A01X+072697Y-025394X0591Y0984R000 S2      
+327M003X            U2_2  -6          A01X+071313Y-026575X0610Y0236R270 S2      
+327M003X            C8_2  -1          A01X+071419Y-025886X0220Y0244R000 S2      
+317M003Y            VIA        MD0079PA00X+068720Y-028622X0138Y0000R000 S3      
+317M003Y            VIA        MD0079PA00X+068465Y-024370X0138Y0000R000 S3      
+327M003Y            P17_2 -1          A01X+067126Y-030315X0394Y0394R000 S2      
+327M003Y            C40_2 -1          A01X+069372Y-029478X0181Y0157R000 S2      
+327M003Y            R25_2 -1          A06X+067787Y-022441X0181Y0157R000 S1      
+317M003Z            VIA        MD0079PA00X+066024Y-020650X0138Y0000R000 S3      
+317M003Z            VIA        MD0079PA00X+061142Y-019469X0138Y0000R000 S3      
+327M003Z            U8_2  -8          A01X+066363Y-020571X0344Y0098R000 S2      
+327M003Z            R2_2  -2          A06X+059764Y-019244X0181Y0157R270 S1      
+327M003Z            C2_2  -1          A06X+066237Y-020571X0181Y0157R000 S1      
+327M0040            R2_2  -1          A06X+059764Y-019496X0181Y0157R270 S1      
+327M0040            J4_2  -3          A06X+060551Y-019370X0236Y0610R090 S1      
+327M0041            R10_2 -2          A06X+059764Y-020031X0181Y0157R270 S1      
+327M0041            J4_2  -5          A06X+060551Y-020157X0236Y0610R090 S1      
+327M0042            R11_2 -2          A06X+059764Y-020720X0181Y0157R270 S1      
+327M0042            J4_2  -6          A06X+060551Y-020551X0236Y0610R090 S1      
+327M0043            J4_2  -7          A06X+060551Y-020945X0236Y0610R090 S1      
+327M0043            R12_2 -2          A06X+059791Y-021339X0181Y0157R000 S1      
+327M0044            R13_2 -2          A06X+059764Y-021705X0181Y0157R270 S1      
+327M0044            J4_2  -8          A06X+060551Y-021339X0236Y0610R090 S1      
+317M0045            VIA        MD0079PA00X+070965Y-023701X0138Y0000R000 S3      
+327M0045            U16_2 -15         A01X+071673Y-023012X0098Y0315R000 S2      
+327M0045            R47_2 -1          A06X+070787Y-021760X0181Y0157R270 S1      
+327M0045            P42_2 -1          A06X+070591Y-023012X0394Y0394R000 S1      
+317M0046            VIA        MD0079PA00X+071487Y-023421X0138Y0000R000 S3      
+327M0046            U16_2 -14         A01X+071476Y-023012X0098Y0315R000 S2      
+327M0046            R46_2 -1          A06X+071154Y-021634X0181Y0157R000 S1      
+327M0046            D5_2  -1          A06X+071299Y-022047X0197Y0197R090 S1      
+327M0047            U16_2 -1          A01X+070217Y-021358X0315Y0098R000 S2      
+327M0047            C81_2 -1          A01X+070008Y-020413X0220Y0244R000 S2      
+327M0048            C81_2 -2          A01X+070386Y-020413X0220Y0244R000 S2      
+327M0048            R48_2 -1          A01X+070000Y-019906X0213Y0252R270 S2      
+317M0049            VIA        MD0079PA00X+070300Y-021574X0138Y0000R000 S3      
+327M0049            U16_2 -2          A01X+070217Y-021555X0315Y0098R000 S2      
+327M0049            U16_2 -3          A01X+070217Y-021752X0315Y0098R000 S2      
+327M0049            C77_2 -1          A01X+069724Y-021681X0181Y0157R270 S2      
+327M0049            L3_2  -2          A06X+070407Y-021555X0232Y0252R000 S1      
+317M004A            VIA        MD0079PA00X+072441Y-022244X0138Y0000R000 S3      
+327M004A            U16_2 -18         A01X+072146Y-022539X0315Y0098R000 S2      
+327M004A            C76_2 -1          A06X+071823Y-021555X0181Y0157R000 S1      
+327M004B            C79_2 -1          A01X+072323Y-020283X0181Y0157R270 S2      
+327M004B            Y4_2  -1          A01X+071831Y-020157X0354Y0315R270 S2      
+327M004B            L4_2  -2          A01X+070827Y-020203X0232Y0252R270 S2      
+317M004C            VIA        MD0079PA00X+063937Y-017244X0138Y0000R000 S3      
+317M004C            VIA        MD0079PA00X+065787Y-019055X0138Y0000R000 S3      
+327M004C            U8_2  -2          A01X+066363Y-019390X0344Y0098R000 S2      
+327M004C            U11_2 -1          A01X+063778Y-017043X0295Y0197R270 S2      
+327M004C            R20_2 -1          A01X+063652Y-017535X0181Y0157R000 S2      
+327M004D            U8_2  -42         A01X+067815Y-018922X0098Y0344R000 S2      
+327M004D            U11_2 -2          A01X+064278Y-017043X0295Y0197R270 S2      
+317M004E            VIA        MD0079PA00X+067618Y-018922X0138Y0000R000 S3      
+317M004E            VIA        MD0079PA00X+065278Y-014917X0138Y0000R000 S3      
+327M004E            U8_2  -43         A01X+067618Y-018922X0098Y0344R000 S2      
+327M004E            U11_2 -5          A01X+065278Y-014917X0295Y0197R270 S2      
+327M004F            U8_2  -41         A01X+068012Y-018922X0098Y0344R000 S2      
+327M004F            U11_2 -6          A01X+064778Y-014917X0295Y0197R270 S2      
+317M004G            VIA        MD0079PA00X+066004Y-019567X0138Y0000R000 S3      
+317M004G            VIA        MD0079PA00X+068543Y-022992X0138Y0000R000 S3      
+327M004G            U10_2 -12         A01X+068110Y-023223X0098Y0266R000 S2      
+327M004G            U8_2  -3          A01X+066363Y-019587X0344Y0098R000 S2      
+327M004G            R19_2 -1          A01X+068476Y-022731X0181Y0157R000 S2      
+317M004H            VIA        MD0079PA00X+066063Y-019803X0138Y0000R000 S3      
+317M004H            VIA        MD0079PA00X+067894Y-023661X0138Y0000R000 S3      
+327M004H            U10_2 -4          A01X+067416Y-023917X0266Y0098R000 S2      
+327M004H            U8_2  -4          A01X+066363Y-019783X0344Y0098R000 S2      
+317M004I            VIA        MD0079PA00X+066004Y-023504X0138Y0000R000 S3      
+317M004I            VIA        MD0079PA00X+067028Y-024764X0138Y0000R000 S3      
+317M004I            VIA        MD0079PA00X+065925Y-022441X0138Y0000R000 S3      
+327M004I            U10_2 -1          A01X+067416Y-023327X0266Y0098R000 S2      
+327M004I            U8_2  -14         A01X+066831Y-021629X0098Y0344R000 S2      
+317M004J            VIA        MD0079PA00X+065906Y-023169X0138Y0000R000 S3      
+317M004J            VIA        MD0079PA00X+067283Y-022992X0138Y0000R000 S3      
+327M004J            U10_2 -14         A01X+067717Y-023223X0098Y0266R000 S2      
+327M004J            U8_2  -15         A01X+067028Y-021629X0098Y0344R000 S2      
+317M004K            VIA        MD0079PA00X+067874Y-023445X0138Y0000R000 S3      
+317M004K            VIA        MD0079PA00X+066063Y-022283X0138Y0000R000 S3      
+327M004K            U10_2 -13         A01X+067913Y-023223X0098Y0266R000 S2      
+327M004K            U8_2  -13         A01X+066634Y-021629X0098Y0344R000 S2      
+317M004L            VIA        MD0079PA00X+064941Y-019646X0138Y0000R000 S3      
+317M004L            VIA        MD0079PA00X+064444Y-020520X0138Y0000R000 S3      
+317M004L            VIA        MD0079PA00X+066043Y-020217X0138Y0000R000 S3      
+327M004L            Y1_2  -3          A01X+064941Y-019646X0551Y0472R270 S2      
+327M004L            U8_2  -6          A01X+066363Y-020177X0344Y0098R000 S2      
+327M004L            C30_2 -1          A01X+064213Y-020598X0181Y0157R270 S2      
+317M004M            VIA        MD0079PA00X+069488Y-018839X0138Y0000R000 S3      
+317M004M            VIA        MD0079PA00X+068878Y-017343X0138Y0000R000 S3      
+327M004M            R22_2 -1          A01X+067810Y-018261X0181Y0157R270 S2      
+327M004M            U8_2  -38         A01X+068602Y-018922X0098Y0344R000 S2      
+327M004M            P24_2 -1          A01X+075945Y-021949X0394Y0394R000 S2      
+327M004M            U12_2 -2          A01X+068302Y-018135X0128Y0118R000 S2      
+317M004N            VIA        MD0079PA00X+073169Y-020315X0138Y0000R000 S3      
+317M004N            VIA        MD0079PA00X+069134Y-018425X0138Y0000R000 S3      
+317M004N            VIA        MD0079PA00X+067382Y-018563X0138Y0000R000 S3      
+317M004N            VIA        MD0079PA00X+070906Y-018799X0138Y0000R000 S3      
+327M004N            U8_2  -45         A01X+067224Y-018922X0098Y0344R000 S2      
+327M004N            U12_2 -4          A01X+068602Y-018336X0118Y0128R000 S2      
+327M004N            P25_2 -1          A01X+075945Y-022638X0394Y0394R000 S2      
+327M004N            R23_2 -1          A01X+069390Y-018364X0181Y0157R270 S2      
+317M004O            VIA        MD0079PA00X+066220Y-023091X0138Y0000R000 S3      
+327M004O            P26_2 -1          A01X+066043Y-024016X0394Y0394R000 S2      
+327M004O            R14_2 -2          A06X+067350Y-021235X0181Y0157R000 S1      
+317M004P            VIA        MD0079PA00X+068268Y-022559X0138Y0000R000 S3      
+327M004P            U8_2  -19         A01X+067815Y-021629X0098Y0344R000 S2      
+327M004P            R14_2 -1          A06X+067098Y-021235X0181Y0157R000 S1      
+317M004Q            VIA        MD0079PA00X+068543Y-024803X0138Y0000R000 S3      
+317M004Q            VIA        MD0079PA00X+069331Y-021004X0138Y0000R000 S3      
+317M004Q            VIA        MD0079PA00X+067677Y-027953X0138Y0000R000 S3      
+327M004Q            U13_2 -11         A01X+067234Y-028140X0610Y0157R000 S2      
+327M004Q            U8_2  -27         A01X+069070Y-020965X0344Y0098R000 S2      
+317M004R            VIA        MD0079PA00X+069469Y-020846X0138Y0000R000 S3      
+317M004R            VIA        MD0079PA00X+069213Y-023150X0138Y0000R000 S3      
+327M004R            U13_2 -9          A01X+067234Y-027628X0610Y0157R000 S2      
+327M004R            U8_2  -28         A01X+069070Y-020768X0344Y0098R000 S2      
+317M004S            VIA        MD0079PA00X+069410Y-027884X0138Y0000R000 S3      
+317M004S            VIA        MD0079PA00X+068673Y-029459X0138Y0000R000 S3      
+327M004S            U13_2 -19         A01X+069498Y-027884X0610Y0157R000 S2      
+327M004S            R24_2 -1          A01X+068683Y-029459X0181Y0157R000 S2      
+317M004T            VIA        MD0079PA00X+069252Y-021772X0138Y0000R000 S3      
+317M004T            VIA        MD0079PA00X+067677Y-027697X0138Y0000R000 S3      
+327M004T            U13_2 -10         A01X+067234Y-027884X0610Y0157R000 S2      
+327M004T            U8_2  -26         A01X+069070Y-021161X0344Y0098R000 S2      
+317M004U            VIA        MD0079PA00X+069624Y-029478X0138Y0000R000 S3      
+317M004U            VIA        MD0079PA00X+069530Y-027116X0138Y0000R000 S3      
+327M004U            U13_2 -22         A01X+069498Y-027116X0610Y0157R000 S2      
+327M004U            C40_2 -2          A01X+069624Y-029478X0181Y0157R000 S2      
+317M004V            VIA        MD0079PA00X+066545Y-027951X0138Y0000R000 S3      
+317M004V            VIA        MD0079PA00X+069498Y-026348X0138Y0000R000 S3      
+327M004V            R26_2 -1          A01X+066545Y-027951X0181Y0157R270 S2      
+327M004V            U13_2 -25         A01X+069498Y-026348X0610Y0157R000 S2      
+327M004V            U13_2 -26         A01X+069498Y-026093X0610Y0157R000 S2      
+317M004W            VIA        MD0079PA00X+069882Y-030315X0138Y0000R000 S3      
+317M004W            VIA        MD0079PA00X+069939Y-025654X0138Y0000R000 S3      
+317M004W            VIA        MD0079PA00X+065986Y-025654X0138Y0000R000 S3      
+327M004W            R43_2 -2          A01X+065972Y-025640X0181Y0157R000 S2      
+327M004W            P43_2 -1          A01X+069882Y-030315X0394Y0394R000 S2      
+317M004X            VIA        MD0079PA00X+069963Y-023356X0138Y0000R000 S3      
+317M004X            VIA        MD0079PA00X+072152Y-015387X0138Y0000R000 S3      
+327M004X            U16_2 -8          A01X+070217Y-022736X0315Y0098R000 S2      
+327M004X            U17_2 -7          A01X+071752Y-015458X0098Y0325R180 S2      
+317M004Y            VIA        MD0079PA00X+072087Y-017224X0138Y0000R000 S3      
+317M004Y            VIA        MD0079PA00X+070650Y-015256X0138Y0000R000 S3      
+327M004Y            U17_2 -2          A01X+072023Y-016516X0325Y0098R180 S2      
+327M004Y            U17_2 -12         A01X+070768Y-015458X0098Y0325R180 S2      
+327M004Y            L5_2  -2          A06X+070497Y-015507X0344Y0472R270 S1      
+327M004Y            C84_2 -1          A06X+071109Y-015925X0181Y0157R000 S1      
+327M004Y            C85_2 -1          A06X+071235Y-016705X0220Y0244R270 S1      
+317M004Z            VIA        MD0079PA00X+070497Y-015925X0138Y0000R000 S3      
+327M004Z            U17_2 -14         A01X+070497Y-015925X0325Y0098R180 S2      
+327M004Z            L5_2  -1          A06X+070497Y-016344X0344Y0472R270 S1      
+317M0050            VIA        MD0079PA00X+071535Y-015217X0138Y0000R000 S3      
+317M0050            VIA        MD0079PA00X+069862Y-020669X0138Y0000R000 S3      
+327M0050            U16_2 -5          A01X+070217Y-022146X0315Y0098R000 S2      
+327M0050            U17_2 -8          A01X+071555Y-015458X0098Y0325R180 S2      
+317M0051            VIA        MD0079PA00X+070550Y-023418X0138Y0000R000 S3      
+317M0051            VIA        MD0079PA00X+070121Y-016370X0138Y0000R000 S3      
+317M0051            VIA        MD0079PA00X+072853Y-016736X0138Y0000R000 S3      
+327M0051            U16_2 -10         A01X+070689Y-023012X0098Y0315R000 S2      
+327M0051            U17_2 -16         A01X+070497Y-016319X0325Y0098R180 S2      
+317M0052            VIA        MD0079PA00X+070079Y-016831X0138Y0000R000 S3      
+317M0052            VIA        MD0079PA00X+070098Y-023524X0138Y0000R000 S3      
+327M0052            U16_2 -9          A01X+070492Y-023012X0098Y0315R000 S2      
+327M0052            U17_2 -17         A01X+070497Y-016516X0325Y0098R180 S2      
+327M0053            C90_2 -1          A01X+069890Y-018524X0220Y0244R000 S2      
+327M0053            U17_2 -22         A01X+071358Y-016983X0098Y0325R180 S2      
+327M0053            L6_2  -1          A01X+070774Y-017500X0232Y0252R000 S2      
+327M0054            Y5_2  -3          A01X+071299Y-014336X0236Y0315R000 S2      
+327M0054            C89_2 -1          A01X+071173Y-013844X0181Y0157R000 S2      
+327M0055            U17_2 -1          A01X+072023Y-016713X0325Y0098R180 S2      
+327M0055            C83_2 -1          A01X+071583Y-017500X0220Y0244R000 S2      
+317M0056            VIA        MD0079PA00X+076202Y-019193X0138Y0000R000 S3      
+317M0056            VIA        MD0079PA00X+069070Y-019980X0138Y0000R000 S3      
+317M0056            VIA        MD0079PA00X+069777Y-018061X0138Y0000R000 S3      
+327M0056            U8_2  -32         A01X+069070Y-019980X0344Y0098R000 S2      
+327M0056            P21_2 -1          A01X+075945Y-019193X0394Y0394R000 S2      
+317M0057            VIA        MD0079PA00X+073760Y-018799X0138Y0000R000 S3      
+317M0057            VIA        MD0079PA00X+069390Y-020157X0138Y0000R000 S3      
+327M0057            P20_2 -1          A01X+075945Y-018504X0394Y0394R000 S2      
+327M0057            U8_2  -31         A01X+069070Y-020177X0344Y0098R000 S2      
+317M0058            VIA        MD0079PA00X+066083Y-021969X0138Y0000R000 S3      
+317M0058            VIA        MD0079PA00X+062441Y-018996X0138Y0000R000 S3      
+327M0058            P23_2 -1          A01X+059488Y-018602X0394Y0394R000 S2      
+327M0058            U8_2  -11         A01X+066363Y-021161X0344Y0098R000 S2      
+317M0059            VIA        MD0079PA00X+061535Y-018839X0138Y0000R000 S3      
+317M0059            VIA        MD0079PA00X+065650Y-021575X0138Y0000R000 S3      
+327M0059            U8_2  -10         A01X+066363Y-020965X0344Y0098R000 S2      
+327M0059            P22_2 -1          A01X+059488Y-017913X0394Y0394R000 S2      
+317M005A            VIA        MD0079PA00X+071240Y-020846X0138Y0000R000 S3      
+317M005A            VIA        MD0079PA00X+068957Y-021555X0138Y0000R000 S3      
+327M005A            U16_2 -28         A01X+071280Y-021083X0098Y0315R000 S2      
+327M005A            U8_2  -24         A01X+068799Y-021629X0098Y0344R000 S2      
+327M005A            P45_2 -1          A01X+072874Y-022677X0394Y0394R000 S2      
+317M005B            VIA        MD0079PA00X+071457Y-020846X0138Y0000R000 S3      
+317M005B            VIA        MD0079PA00X+069488Y-022480X0138Y0000R000 S3      
+327M005B            U16_2 -27         A01X+071476Y-021083X0098Y0315R000 S2      
+327M005B            P44_2 -1          A01X+072874Y-021969X0394Y0394R000 S2      
+327M005B            U8_2  -22         A01X+068406Y-021629X0098Y0344R000 S2      
+317M005C            VIA        MD0079PA00X+066024Y-018937X0138Y0000R000 S3      
+317M005C            VIA        MD0079PA00X+066398Y-021516X0138Y0000R000 S3      
+327M005C            U8_2  -12         A01X+066363Y-021358X0344Y0098R000 S2      
+327M005C            C3_2  -1          A06X+066237Y-020965X0181Y0157R000 S1      
+327M005C            R4_2  -1          A06X+066926Y-018701X0181Y0157R000 S1      
+327M005C            R3_2  -2          A06X+066564Y-021358X0213Y0252R000 S1      
+317M005D            VIA        MD0079PA00X+066791Y-027264X0138Y0000R000 S3      
+317M005D            VIA        MD0079PA00X+067205Y-024272X0138Y0000R000 S3      
+327M005D            R26_2 -2          A01X+066545Y-027699X0181Y0157R270 S2      
+327M005D            R27_2 -1          A06X+067323Y-022173X0181Y0157R270 S1      
+327M005D            C49_2 -1          A06X+067724Y-022047X0220Y0244R000 S1      
+317M005E            VIA        MD0079PA00X+063307Y-027146X0138Y0000R000 S3      
+317M005E            VIA        MD0079PA00X+063366Y-027953X0138Y0000R000 S3      
+327M005E            U15_2 -5          A01X+063612Y-027244X0335Y0098R000 S2      
+327M005E            U7_2  -1          A01X+063541Y-028100X0058Y0058R000 S3      
+327M005E            C21_2 -1          A01X+064329Y-028423X0181Y0157R270 S2      
+327M005F            FL1_2 -3          A01X+065669Y-027837X0098Y0217R090 S2      
+327M005F            J2_2  -1          A01X+065669Y-028573X0413Y0394R090 S2      
+327M005G            R40_2 -1          A01X+063500Y-024783X0213Y0252R000 S2      
+327M005G            R41_2 -1          A01X+063031Y-025094X0213Y0252R090 S2      
+327M005G            C59_2 -2          A01X+063031Y-024697X0220Y0244R090 S2      
+327M005H            R41_2 -2          A01X+063031Y-025496X0213Y0252R090 S2      
+327M005H            C60_2 -1          A01X+063031Y-026031X0220Y0244R090 S2      
+327M005H            R42_2 -1          A01X+063500Y-025571X0213Y0252R000 S2      
+317M005I            VIA        MD0079PA00X+063248Y-020984X0138Y0000R000 S3      
+327M005I            U14_2 -17         A01X+063917Y-021481X0098Y0325R180 S2      
+327M005I            C50_2 -1          A06X+063917Y-021607X0181Y0157R270 S1      
+327M005I            R35_2 -1          A06X+063524Y-021607X0181Y0157R270 S1      
+317M005J            VIA        MD0079PA00X+065846Y-021457X0138Y0000R000 S3      
+327M005J            U8_2  -9          A01X+066363Y-020768X0344Y0098R000 S2      
+327M005J            R31_2 -1          A06X+066237Y-021752X0181Y0157R000 S1      
+317M005K            VIA        MD0079PA00X+065728Y-022303X0138Y0000R000 S3      
+327M005K            U14_2 -7          A01X+065369Y-022343X0325Y0098R180 S2      
+327M005K            R31_2 -2          A06X+066489Y-021752X0181Y0157R000 S1      
+317M005L            VIA        MD0079PA00X+068169Y-018661X0138Y0000R000 S3      
+327M005L            U8_2  -40         A01X+068209Y-018922X0098Y0344R000 S2      
+327M005L            R29_2 -1          A06X+067224Y-019934X0181Y0157R270 S1      
+317M005M            VIA        MD0079PA00X+065768Y-022953X0138Y0000R000 S3      
+327M005M            U14_2 -5          A01X+065369Y-022736X0325Y0098R180 S2      
+327M005M            R29_2 -2          A06X+067224Y-019682X0181Y0157R270 S1      
+317M005N            VIA        MD0079PA00X+065098Y-023794X0138Y0000R000 S3      
+327M005N            U14_2 -40         A01X+065098Y-023794X0098Y0325R180 S2      
+327M005N            R38_2 -1          A06X+064213Y-023920X0181Y0157R270 S1      
+327M005N            C57_2 -1          A06X+064579Y-023794X0181Y0157R000 S1      
+317M005O            VIA        MD0079PA00X+066063Y-022776X0138Y0000R000 S3      
+327M005O            U14_2 -6          A01X+065369Y-022539X0325Y0098R180 S2      
+327M005O            R30_2 -2          A06X+066929Y-021650X0181Y0157R270 S1      
+317M005P            VIA        MD0079PA00X+064193Y-021181X0138Y0000R000 S3      
+327M005P            U14_2 -10         A01X+065369Y-021752X0325Y0098R180 S2      
+327M005P            R34_2 -1          A06X+063597Y-022272X0181Y0157R270 S1      
+327M005P            R32_2 -2          A06X+063991Y-022020X0181Y0157R270 S1      
+327M005P            R33_2 -1          A06X+063767Y-022638X0181Y0157R000 S1      
+327M005Q            R39_2 -1          A01X+064937Y-024803X0213Y0252R000 S2      
+327M005Q            L2_2  -2          A01X+064522Y-024311X0232Y0252R000 S2      
+327M005Q            C58_2 -1          A01X+064949Y-024311X0220Y0244R000 S2      
+327M005R            L2_2  -1          A01X+064140Y-024311X0232Y0252R000 S2      
+327M005R            U14_2 -34         A01X+063917Y-023794X0098Y0325R180 S2      
+327M005R            U14_2 -35         A01X+064114Y-023794X0098Y0325R180 S2      
+327M005R            C59_2 -1          A01X+063031Y-024319X0220Y0244R090 S2      
+317M005S            VIA        MD0079PA00X+066791Y-022717X0138Y0000R000 S3      
+327M005S            U8_2  -16         A01X+067224Y-021629X0098Y0344R000 S2      
+327M005S            Q1_2  -1          A01X+066998Y-022161X0177Y0157R000 S2      
+327M005S            R7_2  -1          A06X+066872Y-022554X0181Y0157R000 S1      
+317M005T            VIA        MD0079PA00X+062930Y-022146X0138Y0000R000 S3      
+327M005T            U14_2 -23         A01X+063056Y-022146X0325Y0098R180 S2      
+327M005T            C51_2 -1          A06X+062930Y-022146X0181Y0157R000 S1      
+317M005U            VIA        MD0079PA00X+062805Y-022703X0138Y0000R000 S3      
+327M005U            U14_2 -26         A01X+063056Y-022736X0325Y0098R180 S2      
+327M005U            C52_2 -1          A06X+062930Y-022736X0181Y0157R000 S1      
+317M005V            VIA        MD0079PA00X+065369Y-023524X0138Y0000R000 S3      
+327M005V            U14_2 -1          A01X+065369Y-023524X0325Y0098R180 S2      
+327M005V            R28_2 -1          A06X+064751Y-023327X0181Y0157R000 S1      
+327M005W            D5_2  -3          A06X+071654Y-022402X0197Y0197R090 S1      
+327M005X            J1_2  -A8         A01X+067421Y-016236X0118Y0571R180 S2      
+327M005Y            J1_2  -B8         A01X+068602Y-016236X0118Y0571R180 S2      
+327M005Z            J4_2  -4          A06X+060551Y-019764X0236Y0610R090 S1      
+327M0060            U10_2 -3          A01X+067416Y-023720X0266Y0098R000 S2      
+327M0061            U10_2 -2          A01X+067416Y-023524X0266Y0098R000 S2      
+327M0062            U10_2 -9          A01X+068410Y-023720X0266Y0098R000 S2      
+327M0063            U10_2 -10         A01X+068410Y-023524X0266Y0098R000 S2      
+327M0064            U10_2 -11         A01X+068410Y-023327X0266Y0098R000 S2      
+327M0065            U13_2 -7          A01X+067234Y-027116X0610Y0157R000 S2      
+327M0066            U13_2 -1          A01X+067234Y-025581X0610Y0157R000 S2      
+327M0067            U13_2 -13         A01X+067234Y-028652X0610Y0157R000 S2      
+327M0068            U13_2 -14         A01X+067234Y-028907X0610Y0157R000 S2      
+327M0069            U13_2 -15         A01X+069498Y-028907X0610Y0157R000 S2      
+327M006A            U13_2 -16         A01X+069498Y-028652X0610Y0157R000 S2      
+327M006B            U13_2 -2          A01X+067234Y-025837X0610Y0157R000 S2      
+327M006C            U13_2 -27         A01X+069498Y-025837X0610Y0157R000 S2      
+327M006D            U13_2 -28         A01X+069498Y-025581X0610Y0157R000 S2      
+327M006E            U13_2 -18         A01X+069498Y-028140X0610Y0157R000 S2      
+327M006F            U13_2 -12         A01X+067234Y-028396X0610Y0157R000 S2      
+327M006G            U13_2 -17         A01X+069498Y-028396X0610Y0157R000 S2      
+327M006H            U14_2 -4          A01X+065369Y-022933X0325Y0098R180 S2      
+327M006I            U14_2 -12         A01X+064902Y-021481X0098Y0325R180 S2      
+327M006J            U14_2 -13         A01X+064705Y-021481X0098Y0325R180 S2      
+327M006K            U14_2 -14         A01X+064508Y-021481X0098Y0325R180 S2      
+327M006L            U14_2 -15         A01X+064311Y-021481X0098Y0325R180 S2      
+327M006M            U14_2 -16         A01X+064114Y-021481X0098Y0325R180 S2      
+327M006N            U14_2 -18         A01X+063720Y-021481X0098Y0325R180 S2      
+327M006O            U14_2 -19         A01X+063524Y-021481X0098Y0325R180 S2      
+327M006P            U14_2 -2          A01X+065369Y-023327X0325Y0098R180 S2      
+327M006Q            U14_2 -20         A01X+063327Y-021481X0098Y0325R180 S2      
+327M006R            U14_2 -21         A01X+063056Y-021752X0325Y0098R180 S2      
+327M006S            U14_2 -36         A01X+064311Y-023794X0098Y0325R180 S2      
+327M006T            U14_2 -37         A01X+064508Y-023794X0098Y0325R180 S2      
+327M006U            U14_2 -11         A01X+065098Y-021481X0098Y0325R180 S2      
+327M006V            U14_2 -3          A01X+065369Y-023130X0325Y0098R180 S2      
+327M006W            U15_2 -6          A01X+063976Y-027608X0098Y0335R000 S2      
+327M006X            U15_2 -7          A01X+064173Y-027608X0098Y0335R000 S2      
+327M006Y            U16_2 -16         A01X+071870Y-023012X0098Y0315R000 S2      
+327M006Z            U16_2 -25         A01X+071870Y-021083X0098Y0315R000 S2      
+327M0070            U16_2 -26         A01X+071673Y-021083X0098Y0315R000 S2      
+327M0071            U16_2 -22         A01X+072146Y-021752X0315Y0098R000 S2      
+327M0072            U16_2 -21         A01X+072146Y-021949X0315Y0098R000 S2      
+327M0073            U16_2 -23         A01X+072146Y-021555X0315Y0098R000 S2      
+327M0074            U16_2 -19         A01X+072146Y-022343X0315Y0098R000 S2      
+327M0075            U16_2 -24         A01X+072146Y-021358X0315Y0098R000 S2      
+327M0076            U16_2 -20         A01X+072146Y-022146X0315Y0098R000 S2      
+327M0077            U16_2 -4          A01X+070217Y-021949X0315Y0098R000 S2      
+327M0078            U17_2 -9          A01X+071358Y-015458X0098Y0325R180 S2      
+327M0079            U17_2 -10         A01X+071161Y-015458X0098Y0325R180 S2      
+327M007A            U17_2 -6          A01X+072023Y-015728X0325Y0098R180 S2      
+327M007B            U2_2  -4          A01X+071813Y-028701X0610Y0236R270 S2      
+327M007C            U3_2  -2          A01X+064651Y-018268X0148Y0157R000 S2      
+327M007D            U3_2  -5          A01X+065349Y-018268X0148Y0157R000 S2      
+327M007E            U5_2  -2          A01X+065812Y-024882X0148Y0157R000 S2      
+327M007F            U5_2  -5          A01X+066511Y-024882X0148Y0157R000 S2      
+327M007G            U6_2  -2          A01X+072682Y-021181X0148Y0157R000 S2      
+327M007H            U6_2  -5          A01X+073381Y-021181X0148Y0157R000 S2      
+327M007I            U7_2  -5          A01X+063711Y-028228X0189Y0189R315 S2      
+327M007J            Y5_2  -1          A01X+070630Y-014808X0236Y0315R000 S2      
+367N/C              KiKit_     MD0236UA00X+042156Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+055394Y-031201X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+057165Y-031201X0236Y0000R000 S0      
+327N/C              FID2_1     M      A01X+056870Y-014154X0394Y0000R000 S2      
+367N/C              KiKit_     MD0236UA00X+059724Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+075620Y-012894X0236Y0000R000 S0      
+327N/C              KiKit_     M      A01X+041929Y-009843X0394Y0000R000 S2      
+367N/C              KiKit_     MD0236UA00X+056280Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+057165Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+055394Y-012894X0236Y0000R000 S0      
+367N/C              H1_1       MD1260UA00X+043012Y-016043X1260Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+041270Y-031201X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+060167Y-031201X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+061053Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+041270Y-012894X0236Y0000R000 S0      
+367N/C              J1_1       MD0256UA00X+050154Y-015667X0256Y0000R180 S0      
+367N/C              J1_1       MD0256UA00X+047878Y-015667X0256Y0000R180 S0      
+367N/C              KiKit_     MD0236UA00X+055837Y-031201X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+056722Y-031201X0236Y0000R000 S0      
+367N/C              H3_2       MD1260UA00X+061909Y-028051X1260Y0000R000 S0      
+327N/C              FID3_1     M      A01X+041122Y-029902X0394Y0000R000 S2      
+367N/C              KiKit_     MD0236UA00X+061496Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+060610Y-031201X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+076063Y-031201X0236Y0000R000 S0      
+367N/C              H3_1       MD1260UA00X+043012Y-028051X1260Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+040827Y-031201X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+075177Y-012894X0236Y0000R000 S0      
+327N/C              FID3_2     M      A01X+060020Y-029902X0394Y0000R000 S2      
+367N/C              KiKit_     MD0236UA00X+056722Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+042156Y-031201X0236Y0000R000 S0      
+327N/C              KiKit_     M      A01X+041929Y-034252X0394Y0000R000 S2      
+327N/C              FID1_2     M      A01X+075768Y-029902X0394Y0000R000 S2      
+367N/C              KiKit_     MD0236UA00X+074734Y-031201X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+059724Y-031201X0236Y0000R000 S0      
+367N/C              H2_1       MD1260UA00X+055020Y-016043X1260Y0000R000 S0      
+367N/C              H4_2       MD1260UA00X+073917Y-028051X1260Y0000R000 S0      
+367N/C              KiKit_     MD0787UA00X+075984Y-008858X0787Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+055837Y-012894X0236Y0000R000 S0      
+367N/C              J1_2       MD0256UA00X+069051Y-015667X0256Y0000R180 S0      
+367N/C              J1_2       MD0256UA00X+066776Y-015667X0256Y0000R180 S0      
+367N/C              KiKit_     MD0236UA00X+061496Y-031201X0236Y0000R000 S0      
+367N/C              H1_2       MD1260UA00X+061909Y-016043X1260Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+040827Y-012894X0236Y0000R000 S0      
+327N/C              FID2_2     M      A01X+075768Y-014154X0394Y0000R000 S2      
+367N/C              H4_1       MD1260UA00X+055020Y-028051X1260Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+076063Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+074734Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+075177Y-031201X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+042598Y-012894X0236Y0000R000 S0      
+327N/C              FID1_1     M      A01X+056870Y-029902X0394Y0000R000 S2      
+367N/C              KiKit_     MD0236UA00X+075620Y-031201X0236Y0000R000 S0      
+327N/C              KiKit_     M      A01X+075000Y-009843X0394Y0000R000 S2      
+367N/C              KiKit_     MD0236UA00X+041713Y-031201X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+041713Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+056280Y-031201X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+060167Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0787UA00X+040945Y-035236X0787Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+060610Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+061053Y-031201X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+074291Y-012894X0236Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+042598Y-031201X0236Y0000R000 S0      
+367N/C              H2_2       MD1260UA00X+073917Y-016043X1260Y0000R000 S0      
+367N/C              KiKit_     MD0787UA00X+040945Y-008858X0787Y0000R000 S0      
+367N/C              KiKit_     MD0236UA00X+074291Y-031201X0236Y0000R000 S0      
+327N/C              FID6_2     M      A06X+060020Y-029902X0394Y0000R180 S1      
+327N/C              FID4_2     M      A06X+075768Y-029902X0394Y0000R180 S1      
+327N/C              FID5_1     M      A06X+056870Y-014154X0394Y0000R180 S1      
+327N/C              KiKit_     M      A06X+041929Y-009843X0394Y0000R180 S1      
+327N/C              FID5_2     M      A06X+075768Y-014154X0394Y0000R180 S1      
+327N/C              KiKit_     M      A06X+041929Y-034252X0394Y0000R180 S1      
+327N/C              FID4_1     M      A06X+056870Y-029902X0394Y0000R180 S1      
+327N/C              FID6_1     M      A06X+041122Y-029902X0394Y0000R180 S1      
+327N/C              KiKit_     M      A06X+075000Y-009843X0394Y0000R180 S1      
+999                                                                             

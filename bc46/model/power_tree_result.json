@@ -1,0 +1,215 @@
+{
+ "buck_load": {
+  "v5_worst_A": 1.937,
+  "rating_A": 3.0,
+  "inductor_peak_A": 2.38,
+  "isat_A": 3.5,
+  "verdict": "PASS"
+ },
+ "board_hot_C": 75.3,
+ "ldo": {
+  "U3 TLV75533PDRVR (3V3) battery": {
+   "vin_min": 4.6,
+   "dropout_max": 0.087,
+   "margin_V": 1.213,
+   "i_worst_A": 0.141,
+   "i_avg_A": 0.141,
+   "pd_W": 0.212,
+   "tj_C": 96.5,
+   "src": "TI TLV755P DS ZHCSI89A: 238 mV max at 500 mA (-40..125 C); DRV (WSON-6) 100.2 C/W",
+   "verdict": "PASS"
+  },
+  "U3 TLV75533PDRVR (3V3) usb_only": {
+   "vin_min": 3.95,
+   "dropout_max": 0.087,
+   "margin_V": 0.563,
+   "i_worst_A": 0.141,
+   "i_avg_A": 0.141,
+   "pd_W": 0.233,
+   "tj_C": 98.6,
+   "src": "TI TLV755P DS ZHCSI89A: 238 mV max at 500 mA (-40..125 C); DRV (WSON-6) 100.2 C/W",
+   "verdict": "PASS"
+  },
+  "U4 TLV75533PDRVR (3V3_ESC) battery": {
+   "vin_min": 4.9,
+   "dropout_max": 0.058,
+   "margin_V": 1.542,
+   "i_worst_A": 0.08,
+   "i_avg_A": 0.08,
+   "pd_W": 0.144,
+   "tj_C": 89.7,
+   "src": "TI TLV755P DS ZHCSI89A: 238 mV max at 500 mA (-40..125 C); DRV (WSON-6) 100.2 C/W",
+   "verdict": "PASS"
+  },
+  "U5 TLV75533PDRVR (3V3_VTX) battery": {
+   "vin_min": 4.9,
+   "dropout_max": 0.073,
+   "margin_V": 1.527,
+   "i_worst_A": 0.111,
+   "i_avg_A": 0.111,
+   "pd_W": 0.199,
+   "tj_C": 95.2,
+   "src": "TI TLV755P DS ZHCSI89A: 238 mV max at 500 mA (-40..125 C); DRV (WSON-6) 100.2 C/W",
+   "verdict": "PASS"
+  },
+  "U6 TLV75533PDRVR (3V3_RF) battery": {
+   "vin_min": 4.6,
+   "dropout_max": 0.063,
+   "margin_V": 1.237,
+   "i_worst_A": 0.09,
+   "i_avg_A": 0.09,
+   "pd_W": 0.135,
+   "tj_C": 88.8,
+   "src": "TI TLV755P DS ZHCSI89A: 238 mV max at 500 mA (-40..125 C); DRV (WSON-6) 100.2 C/W",
+   "verdict": "PASS"
+  },
+  "U6 TLV75533PDRVR (3V3_RF) usb_only": {
+   "vin_min": 3.95,
+   "dropout_max": 0.063,
+   "margin_V": 0.587,
+   "i_worst_A": 0.09,
+   "i_avg_A": 0.09,
+   "pd_W": 0.149,
+   "tj_C": 90.2,
+   "src": "TI TLV755P DS ZHCSI89A: 238 mV max at 500 mA (-40..125 C); DRV (WSON-6) 100.2 C/W",
+   "verdict": "PASS"
+  },
+  "U7 TPS7A20285PDQNR (VREF_PA) battery": {
+   "vin_min": 3.234,
+   "dropout_max": 0.026,
+   "margin_V": 0.358,
+   "i_worst_A": 0.011,
+   "i_avg_A": 0.011,
+   "pd_W": 0.006,
+   "tj_C": 76.3,
+   "src": "TI TPS7A20 DS ZHCSKY8G: 145 mV at 300 mA; DQN (X2SON-4) 166.1 C/W",
+   "verdict": "PASS"
+  }
+ },
+ "usb_budget": {
+  "usb_peak_A": 0.231,
+  "limit_A": 0.5,
+  "verdict": "PASS"
+ },
+ "bootstrap": {
+  "vbat_min": 6.0,
+  "vdrv": 5.878,
+  "cboot": "1uF",
+  "cboot_eff_nF": 600.0,
+  "droop_gate_V": 0.032,
+  "droop_leak_V": 0.18,
+  "t_on_ms": 0.4,
+  "vbs_min": 5.266,
+  "uvlo_max": 5.0,
+  "vbat_min_for_drive": 5.73,
+  "verdict": "PASS"
+ },
+ "gate_vgs": {
+  "vbat_max": 17.4,
+  "vgs_steady": 17.28,
+  "abs_max": 20.0,
+  "margin_V": 2.72,
+  "verdict": "PASS"
+ },
+ "zener_steady": {
+  "mpn": "MM5Z18VT1G",
+  "vbat": 17.4,
+  "i_mA": 6.5,
+  "p_W": 0.111,
+  "limit_W": 0.299,
+  "src": "onsemi MM5Z: VZ 16.8-19.1 V at 5 mA, ZZT 45 ohm; 500 mW (JLC listing; ASSUME linear derating to 150 C)",
+  "verdict": "PASS"
+ },
+ "ldo_vin": {
+  "vin_max": 5.1,
+  "limit": 5.5,
+  "verdict": "PASS"
+ },
+ "loads": [
+  {
+   "net": "3V3",
+   "worst_A": 0.06,
+   "typ_A": 0.04,
+   "src": "STM32G473 170 MHz, ASSUME 60 mA worst (ST: about 173 uA/MHz core + peripherals)"
+  },
+  {
+   "net": "3V3",
+   "worst_A": 0.05,
+   "typ_A": 0.035,
+   "src": "AT7456E incl. 9 mA video standing load into 150 ohm, ASSUME (MAX7456 class)"
+  },
+  {
+   "net": "3V3",
+   "worst_A": 0.025,
+   "typ_A": 0.001,
+   "src": "W25Q128 program/erase 25 mA max (Winbond)"
+  },
+  {
+   "net": "3V3",
+   "worst_A": 0.002,
+   "typ_A": 0.001,
+   "src": "BMI270 0.7 mA + BMP581 1 mA (Bosch)"
+  },
+  {
+   "net": "3V3",
+   "worst_A": 0.004,
+   "typ_A": 0.003,
+   "src": "INA186 0.09 mA, LED0 1.2 mA, pull-ups, VTX_EN 0.33 mA"
+  },
+  {
+   "net": "3V3_ESC",
+   "worst_A": 0.08,
+   "typ_A": 0.06,
+   "src": "4 x AT32F421 at 120 MHz, ASSUME 20 mA each worst"
+  },
+  {
+   "net": "3V3_VTX",
+   "worst_A": 0.1,
+   "typ_A": 0.1,
+   "src": "RTC6705 module at 13 dBm (RichWave datasheet, about 100 mA)"
+  },
+  {
+   "net": "3V3_VTX",
+   "worst_A": 0.0105,
+   "typ_A": 0.01,
+   "src": "TPS7A20285 feeding SE5004L VREF: 2.85 V / 2 kOhm = 1.4 mA + bias 10 mA (Skyworks IEN)"
+  },
+  {
+   "net": "3V3_RF",
+   "worst_A": 0.06,
+   "typ_A": 0.04,
+   "src": "ESP32-C3, radio off (no Wi-Fi antenna; ELRS built with auto Wi-Fi off): CPU 160 MHz + flash, ASSUME 60 mA"
+  },
+  {
+   "net": "3V3_RF",
+   "worst_A": 0.03,
+   "typ_A": 0.01,
+   "src": "SX1281 TX 12.5 dBm with DC-DC about 24 mA (Semtech), TCXO 3.5 mA max (YXC)"
+  },
+  {
+   "net": "V5",
+   "worst_A": 0.8,
+   "typ_A": 0.45,
+   "src": "SE5004L ICC max 800 mA at 26 dBm (Skyworks); 200 mW FM ASSUME 450 mA"
+  },
+  {
+   "net": "V5",
+   "worst_A": 0.2,
+   "typ_A": 0.15,
+   "src": "Analog camera, ASSUME 200 mA worst"
+  },
+  {
+   "net": "V5",
+   "worst_A": 0.015,
+   "typ_A": 0.005,
+   "src": "SK6805 status LED (3 x 5 mA)"
+  },
+  {
+   "net": "V5",
+   "worst_A": 0.5,
+   "typ_A": 0.0,
+   "src": "Allowance for user accessories on the 5V pads (LED strip, buzzer), ASSUME 0.5 A"
+  }
+ ],
+ "verdict": "PASS"
+}

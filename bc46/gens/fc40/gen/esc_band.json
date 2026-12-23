@@ -1,0 +1,149 @@
+{
+ "_doc": "BC46 ESC power-stage template (study/STAGE5.md section 14). ESC 1's parts by block offset (bc46.py _ESC_BLOCK): VDRV 47R and Zener, FD6288Q and its VDRV caps, gate resistors, bootstrap diodes and caps, the three SiZ340DT, their 100 nF 50 V caps and one 10 uF bulk cap; (x, y, rot, side) in 45 x 45 board mm. The core (offsets 24-31, 33-37, 39-43) is ESC_PATTERN; the 6 others were moved so all four copies clear the mounting holes, the power keepouts and pours, the fixed parts and each other (checked 13 Dec 2026). ESC 2 = ESC 1 moved 12.2 mm to the front; ESC 4 = ESC 1 turned 180 degrees about the board centre; ESC 3 = ESC 2 turned 180. Offsets 0-21 (MCU, its passives, NTC, back-EMF dividers) and 45 (second bulk cap) are placed per cell.",
+ "esc1": {
+  "22": [
+   29.22,
+   25.07,
+   90.0,
+   "B"
+  ],
+  "23": [
+   28.58,
+   32.34,
+   90.0,
+   "B"
+  ],
+  "24": [
+   28.6,
+   28.6,
+   90.0,
+   "B"
+  ],
+  "25": [
+   30.55,
+   28.35,
+   90.0,
+   "B"
+  ],
+  "26": [
+   33.8,
+   28.6,
+   0.0,
+   "B"
+  ],
+  "27": [
+   38.2,
+   31.1,
+   90.0,
+   "B"
+  ],
+  "28": [
+   35.4,
+   25.1,
+   90.0,
+   "B"
+  ],
+  "29": [
+   35.1,
+   32.1,
+   0.0,
+   "B"
+  ],
+  "30": [
+   37.05,
+   30.9,
+   90.0,
+   "B"
+  ],
+  "31": [
+   40.6,
+   32.3,
+   0.0,
+   "B"
+  ],
+  "32": [
+   37.775,
+   32.414,
+   0.0,
+   "B"
+  ],
+  "33": [
+   38.2,
+   27.5,
+   90.0,
+   "B"
+  ],
+  "34": [
+   34.5,
+   25.1,
+   90.0,
+   "B"
+  ],
+  "35": [
+   32.4,
+   32.1,
+   0.0,
+   "B"
+  ],
+  "36": [
+   37.05,
+   28.85,
+   90.0,
+   "B"
+  ],
+  "37": [
+   40.6,
+   28.6,
+   0.0,
+   "B"
+  ],
+  "38": [
+   40.525,
+   28.964,
+   0.0,
+   "F"
+  ],
+  "39": [
+   38.2,
+   23.9,
+   90.0,
+   "B"
+  ],
+  "40": [
+   33.6,
+   25.1,
+   90.0,
+   "B"
+  ],
+  "41": [
+   31.8,
+   25.1,
+   0.0,
+   "B"
+  ],
+  "42": [
+   37.05,
+   26.8,
+   90.0,
+   "B"
+  ],
+  "43": [
+   40.6,
+   24.9,
+   0.0,
+   "B"
+  ],
+  "44": [
+   42.27,
+   22.51,
+   0.0,
+   "B"
+  ],
+  "46": [
+   26.3,
+   28.42,
+   90.0,
+   "B"
+  ]
+ }
+}

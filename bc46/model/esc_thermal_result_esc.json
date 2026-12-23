@@ -1,0 +1,105 @@
+{
+ "assumptions": {
+  "F_SW": 24000.0,
+  "T_EDGE": 2.5e-08,
+  "T_DEAD": 3e-07,
+  "R_COPPER": 0.0043417771319433,
+  "T_AMB": 30.0,
+  "R_WIRES": 12.0,
+  "R_SPREAD": 16.5,
+  "C_BOARD_J_per_K": 10.95,
+  "R_board_flight": 4.74,
+  "R_board_bench": 8.68,
+  "FIXED_W": {
+   "pit": 0.6,
+   "vtx_25mW": 0.6,
+   "vtx_200mW": 0.6
+  }
+ },
+ "fets": {
+  "AON7934": {
+   "loss_per_motor_W_hover": 0.46,
+   "loss_per_motor_W_cruise": 1.69,
+   "loss_per_motor_W_punch": 10.44,
+   "loss_per_motor_W_burst": 16.19,
+   "steady_hover_board_C": 41.5,
+   "steady_hover_tj_C": 43.6,
+   "steady_cruise_board_C": 64.9,
+   "steady_cruise_tj_C": 72.6,
+   "punch_3s_from_cruise_tj_C": 122.1,
+   "punch_10s_from_cruise_tj_C": 141.8,
+   "burst_3s_from_cruise_tj_C": 154.4,
+   "burst_10s_from_cruise_tj_C": 187.2,
+   "max_continuous_A_all4_flight": 12.0,
+   "bench_idle_pit_board_C": 35.4,
+   "bench_idle_vtx_25mW_board_C": 35.4,
+   "bench_idle_vtx_200mW_board_C": 35.4,
+   "tau_flight_s": 51.9,
+   "price_12": 2.76,
+   "r_note": "Q1 8.3 mOhm typ / 10.2 max; Q2 7.7 max (typ not printed, ASSUME 6.0)"
+  },
+  "SiZ340DT": {
+   "loss_per_motor_W_hover": 0.39,
+   "loss_per_motor_W_cruise": 1.43,
+   "loss_per_motor_W_punch": 9.17,
+   "loss_per_motor_W_burst": 14.2,
+   "steady_hover_board_C": 40.2,
+   "steady_hover_tj_C": 41.9,
+   "steady_cruise_board_C": 60.0,
+   "steady_cruise_tj_C": 66.4,
+   "punch_3s_from_cruise_tj_C": 109.2,
+   "punch_10s_from_cruise_tj_C": 126.6,
+   "burst_3s_from_cruise_tj_C": 136.8,
+   "burst_10s_from_cruise_tj_C": 165.6,
+   "max_continuous_A_all4_flight": 12.75,
+   "bench_idle_pit_board_C": 35.5,
+   "bench_idle_vtx_25mW_board_C": 35.5,
+   "bench_idle_vtx_200mW_board_C": 35.5,
+   "tau_flight_s": 51.9,
+   "price_12": 9.96,
+   "r_note": "Ch1 7.9 typ / 9.5 max; Ch2 4.2 typ / 5.1 max"
+  }
+ },
+ "board": {
+  "source": "gens/esc4/fin, 23 Dec 2026",
+  "net_cover": {
+   "VBAT": {
+    "In3": 0.68,
+    "In4": 0.8
+   },
+   "GND": {
+    "In1": 0.8,
+    "In2": 0.69
+   }
+  },
+  "n_entry": {
+   "VBAT": 58,
+   "GND": 40
+  },
+  "R_parts_mOhm": {
+   "shunt R1 0.25 mOhm (BOM), 4 i": 1.0,
+   "battery entry vias: 58 x 0.3 VBAT, 40 x 0.2 GND (smallest GND drill), 4 i": 0.467,
+   "plane spreading, VBAT In3+In4 and GND In1+In2, r 2 -> 19.2 mm, 4 i": 1.437,
+   "FET terminal vias, 8 x 0.3 VBAT (high side) + 5 x 0.4 GND (low side)": 0.586,
+   "two phases, each 21 x 0.3 stitch vias + F||B pour 3.10 mm wide, 3.11 mm FET to pad": 0.851
+  },
+  "fixed_parts_W": {
+   "4 x AT32F421 on 3V3_ESC": 0.198,
+   "U4 LDO 5 V -> 3.3 V": 0.102,
+   "ESC buck loss": 0.129,
+   "4 gate supplies, VBAT x driver load": 0.175
+  },
+  "cover": {
+   "F": 0.73,
+   "In1": 0.8,
+   "In2": 0.74,
+   "In3": 0.72,
+   "In4": 0.8,
+   "B": 0.61
+  },
+  "A_board_m2": 0.00212521,
+  "R_SPREAD": 16.5,
+  "ESC_BUCK_EFF": 0.7,
+  "R_COPPER_mOhm": 4.342
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "assumptions": {
+  "F_SW": 24000.0,
+  "T_EDGE": 2.5e-08,
+  "T_DEAD": 3e-07,
+  "R_COPPER": 0.0015,
+  "T_AMB": 30.0,
+  "R_WIRES": 12.0,
+  "R_SPREAD": 12.0,
+  "C_BOARD_J_per_K": 6.23,
+  "R_board_flight": 4.85,
+  "R_board_bench": 8.77,
+  "FIXED_W": {
+   "pit": 1.41,
+   "vtx_25mW": 3.77,
+   "vtx_200mW": 4.33
+  }
+ },
+ "fets": {
+  "AON7934": {
+   "loss_per_motor_W_hover": 0.41,
+   "loss_per_motor_W_cruise": 1.51,
+   "loss_per_motor_W_punch": 9.31,
+   "loss_per_motor_W_burst": 14.41,
+   "steady_hover_board_C": 58.9,
+   "steady_hover_tj_C": 60.5,
+   "steady_cruise_board_C": 80.2,
+   "steady_cruise_tj_C": 85.8,
+   "punch_3s_from_cruise_tj_C": 129.3,
+   "punch_10s_from_cruise_tj_C": 157.7,
+   "burst_3s_from_cruise_tj_C": 157.8,
+   "burst_10s_from_cruise_tj_C": 204.7,
+   "max_continuous_A_all4_flight": 11.5,
+   "bench_idle_pit_board_C": 42.5,
+   "bench_idle_vtx_25mW_board_C": 63.2,
+   "bench_idle_vtx_200mW_board_C": 68.1,
+   "tau_flight_s": 30.2,
+   "price_12": 2.76,
+   "r_note": "Q1 8.3 mOhm typ / 10.2 max; Q2 7.7 max (typ not printed, ASSUME 6.0)"
+  },
+  "SiZ340DT": {
+   "loss_per_motor_W_hover": 0.34,
+   "loss_per_motor_W_cruise": 1.25,
+   "loss_per_motor_W_punch": 8.03,
+   "loss_per_motor_W_burst": 12.42,
+   "steady_hover_board_C": 57.6,
+   "steady_hover_tj_C": 58.9,
+   "steady_cruise_board_C": 75.3,
+   "steady_cruise_tj_C": 79.9,
+   "punch_3s_from_cruise_tj_C": 117.5,
+   "punch_10s_from_cruise_tj_C": 142.1,
+   "burst_3s_from_cruise_tj_C": 141.7,
+   "burst_10s_from_cruise_tj_C": 182.3,
+   "max_continuous_A_all4_flight": 12.25,
+   "bench_idle_pit_board_C": 42.6,
+   "bench_idle_vtx_25mW_board_C": 63.3,
+   "bench_idle_vtx_200mW_board_C": 68.2,
+   "tau_flight_s": 30.2,
+   "price_12": 9.96,
+   "r_note": "Ch1 7.9 typ / 9.5 max; Ch2 4.2 typ / 5.1 max"
+  }
+ }
+}

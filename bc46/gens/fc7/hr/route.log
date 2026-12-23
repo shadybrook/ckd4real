@@ -1,0 +1,9 @@
+protected (not targets, not victims): ['3V3', '3V3_RF', '3V3_VTX', 'BUCK_SW', 'GND', 'LDO_IN', 'V5', 'VBAT', 'VBUS']
+targets dropped as protected: ['3V3_RF']
+victims capped: 3 per blocked path, targets only
+repair: routing again ['3V3_RF']
+grid 921x921, 2313 items loaded in 3.6s
+first (parts with no-via areas ['J2', 'J3', 'U12']): ['SX_ANT', 'BARO_VDD', 'VTX_ANT', 'I2C_SCL', 'I2C_SDA']
+round 1: 0 nets with islands left [] (5s)
+routed in 5s: 68 tracks, 9 vias; rip-ups 0; unrouted islands: {'BOOT0': 1, 'CAM_VIDEO': 1, 'ESP_VDDPA': 1, 'FLASH_MOSI': 1, 'GND': 1, 'GYRO_MISO': 1, 'GYRO_MOSI': 1, 'GYRO_SCK': 1, 'HSE_IN': 1, 'LED_STRIP_FC': 1, 'UART2_RX': 1, 'UART2_TX': 1, 'VTX_LE': 1, 'VTX_LF': 1, 'VTX_MOD': 1}
+routed in 5s: 68 tracks, 9 vias; rip-ups 0; unrouted islands: {'BOOT0': 1, 'CAM_VIDEO': 1, 'ESP_VDDPA': 1, 'FLASH_MOSI': 1, 'GND': 1, 'GYRO_MISO': 1, 'GYRO_MOSI': 1, 'GYRO_SCK': 1, 'HSE_IN': 1, 'LED_STRIP_FC': 1, 'UART2_RX': 1, 'UART2_TX': 1, 'VTX_LE': 1, 'VTX_LF': 1, 'VTX_MOD': 1}

@@ -1,0 +1,9 @@
+[20:18:37] route fc7
+[20:20:46] done
+[20:20:46] finish fc7
+{"unconnected_before": 32, "unconnected_after": 16, "violations_before": {}, "violations_after": {}, "new_violations": {}}
+[20:22:01] shove fc7
+{"unconnected_before": 16, "unconnected_after": 23, "violations_before": {}, "violations_after": {}, "more_violations_by_type": {}, "accepted": false}
+[20:24:46] handroute fc7
+handroute fc7: 16 -> 15 unconnected, 1 of 29 tries kept, violations {}
+[20:33:45] fc7_run done

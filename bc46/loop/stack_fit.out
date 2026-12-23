@@ -1,0 +1,146 @@
+# loop/check_stack.py, 23 Dec 2026, 10 mm standoffs (owner): FC gens/fc10/fin over ESC gens/esc5/fin
+# --selftest
+selftest 1 STEP model mouth (0.0, -1.0) (model frame; tails on +y): PASS
+selftest 2 FC J4: pads give mouth (1.0, -0.0), STEP model gives (1.0, -0.0) (dot 1.00): PASS
+selftest 3 FC J4: reversed rule (-1.0, 0.0) is rejected: PASS
+selftest 2 ESC J4: pads give mouth (1.0, -0.0), STEP model gives (1.0, 0.0) (dot 1.00): PASS
+selftest 3 ESC J4: reversed rule (-1.0, 0.0) is rejected: PASS
+selftest PASS
+# exit 0
+
+# defaults (10 mm)
+stack_fit: FC gens/fc10/fin/BC46.kicad_pcb over ESC gens/esc5/fin/BC46.kicad_pcb
+assumed: M3 nylon hex, 10.0 mm long, 5.5 mm across flats (corner radius 3.17); clearance 0.69 mm (IPC-6012 bow/twist 0.75 % x 46.1 mm, both boards); SH wire O.D. 0.8, bend radius >= 2.4, lead 1.6, plug out 2.0; U.FL zones +2.0 over / +1.0 under, flex 0.69
+
+[outline] PASS
+  FC (99.95, 99.95, 146.05, 146.05), ESC (99.95, 99.95, 146.05, 146.05), thickness 1.60 / 1.60
+
+[holes] PASS
+  FC H1 (107.750, 107.750) d3.20  ESC H1 (107.750, 107.750) d3.20  offset 0.000
+  FC H3 (107.750, 138.250) d3.20  ESC H3 (107.750, 138.250) d3.20  offset 0.000
+  FC H4 (138.250, 138.250) d3.20  ESC H4 (138.250, 138.250) d3.20  offset 0.000
+  FC H2 (138.250, 107.750) d3.20  ESC H2 (138.250, 107.750) d3.20  offset 0.000
+  fc10 pitch x 30.500 y 30.500
+  esc5 pitch x 30.500 y 30.500
+
+[standoff] PASS
+  nearest bodies to a hole centre: ESC P35 Pad_1x1mm 3.57 mm from H2; ESC P41 Pad_1x1mm 3.57 mm from H1; ESC L1 L_Sunlord_MWSA0402S 3.60 mm from H4
+
+[heights] PASS
+  tallest on fc10 bottom face:
+      J4     2.96 mm  JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizon step 2.96 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal.step; table 2.95 JST SH side entry, 2.95 (KiCad model 2.96)
+      C5     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C4     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C9     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C11    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C10    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      U9     1.55 mm  SOT-23-6                                      step 1.55 SOT-23-6.step; table 1.45 SOT-23-6, 1.45 max
+      L5     1.25 mm  L_0805_2012Metric                             step 1.25 L_0805_2012Metric.step; table 1.25 TDK MLZ2012 series, 1.25 max
+  check: esc5 R1 STEP 0.60 vs table 1.50 (larger used)
+  tallest on esc5 top face:
+      P1     3.20 mm  Pad_3x4mm                                     table 3.20 battery lead, ASSUME 14 AWG silicone, O.D. 2.9 mm + 0.3 solder
+      P2     3.20 mm  Pad_3x4mm                                     table 3.20 battery lead, ASSUME 14 AWG silicone, O.D. 2.9 mm + 0.3 solder
+      J4     2.96 mm  JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizon step 2.96 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal.step; table 2.95 JST SH side entry, 2.95 (KiCad model 2.96)
+      L1     2.00 mm  L_Sunlord_MWSA0402S                           step 1.80 L_Sunlord_MWSA0402S.step; table 2.00 ENVELOPE Sunlord MWSA0402S-3R3MT (KiCad model 1.80)
+      C11    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C9     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C10    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C5     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+
+[gap] PASS
+  closest facing pairs (plan overlap):
+      4.08 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 7.04..10.00  over  ESC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 0.00..2.96
+      4.08 mm  FC J4 plug SHR-08V-S (mated, ASSUME) z 7.04..10.00  over  ESC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 0.00..2.96
+      5.44 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 7.04..10.00  over  ESC P14 Pad_1.6x2.4mm z 0.00..1.60
+      5.44 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 7.04..10.00  over  ESC P12 Pad_1.6x2.4mm z 0.00..1.60
+      5.44 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 7.04..10.00  over  ESC P13 Pad_1.6x2.4mm z 0.00..1.60
+      5.93 mm  FC D2 D_SOD-323 z 8.89..10.00  over  ESC J4 plug SHR-08V-S (mated, ASSUME) z 0.00..2.96
+  any-over-any (ignores plan position): FC J4 2.96 + ESC P1 3.20 + 0.69 = 6.85 vs gap 10.00
+
+[j4_cable] PASS
+  FC J4 at (106.30, 117.70) bottom, ESC J4 at (110.40, 117.70) top: 4.10 mm apart in plane; entry FC (1.0, -0.0), ESC (1.0, -0.0)
+  ESC leg 114.88..116.47: narrowest channel 8.12 mm at 114.88 (floor 0.00, ceiling 8.12; FC C44 C_0201_0603Metric, FC D2 D_SOD-323, FC SH cable leg 8 x 0.8 mm wire), needs 1.49
+  FC leg 110.77..116.47: narrowest channel 5.93 mm at 114.88 (floor 2.96, ceiling 8.89; FC C44 C_0201_0603Metric, FC D2 D_SOD-323, ESC J4 plug SHR-08V-S (mated, ASSUME), ESC SH cable leg 8 x 0.8 mm wire), needs 1.49
+  loop over the boards at (116.47, 113.8, 119.99, 121.6): free height 8.89 mm between the ESC surface (top z 0.00) and FC D2 D_SOD-323 (bottom z 8.89); a turn at r 2.4 needs 5.60 + 2 x 0.69 = 6.98
+  direction self-test FC J4: PASS: pads give mouth (1.0, -0.0), STEP model gives (1.0, -0.0) (dot 1.00)
+  direction self-test ESC J4: PASS: pads give mouth (1.0, -0.0), STEP model gives (1.0, 0.0) (dot 1.00)
+  cable: wire exits z 1.48 (ESC) and 8.52 (FC), 7.04 mm apart; bend radius 3.52 (min 2.40), alpha 0.0 deg; loop 11.06 + legs 1.60 (ESC) + 5.70 (FC) = 18.4 mm between housings
+  loop starts 29.58 mm inside the board edge and reaches -26.06 mm past it (frame side not checked)
+  pin 1: FC (104.30, 114.20), ESC (108.40, 121.20): order mirrored across the loop, as for a bottom-mounted copy: a pin-n-to-pin-n cable takes a half twist in the loop (no length added)
+
+[ufl] PASS
+  FC J3 (U.FL ELRS, F side, 1.25 mm): over zone +2.0 mm: 6 parts, tallest U17 1.00; under zone +1.0 mm: FC side lowest board z 10.00, ESC side highest ESC P36 Pad_1x1mm z 0.90: 9.10 mm free, needs 1.38
+  FC J2 (U.FL VTX, F side, 1.25 mm): over zone +2.0 mm: 8 parts, tallest U13 1.20; under zone +1.0 mm: FC side lowest FC D6 D_SOD-323 z 8.89, ESC side highest ESC P1 Pad_3x4mm z 3.20: 5.69 mm free, needs 1.38
+
+gap-dependent checks (standoff, gap, cable channel, U.FL) pass from a 8.09 mm gap; standard lengths that pass: [10.0]
+stack_fit PASS at a 10.0 mm gap
+# exit 0
+
+# --gap 8, for comparison
+stack_fit: FC gens/fc10/fin/BC46.kicad_pcb over ESC gens/esc5/fin/BC46.kicad_pcb
+assumed: M3 nylon hex, 8.0 mm long, 5.5 mm across flats (corner radius 3.17); clearance 0.69 mm (IPC-6012 bow/twist 0.75 % x 46.1 mm, both boards); SH wire O.D. 0.8, bend radius >= 2.4, lead 1.6, plug out 2.0; U.FL zones +2.0 over / +1.0 under, flex 0.69
+
+[outline] PASS
+  FC (99.95, 99.95, 146.05, 146.05), ESC (99.95, 99.95, 146.05, 146.05), thickness 1.60 / 1.60
+
+[holes] PASS
+  FC H1 (107.750, 107.750) d3.20  ESC H1 (107.750, 107.750) d3.20  offset 0.000
+  FC H3 (107.750, 138.250) d3.20  ESC H3 (107.750, 138.250) d3.20  offset 0.000
+  FC H4 (138.250, 138.250) d3.20  ESC H4 (138.250, 138.250) d3.20  offset 0.000
+  FC H2 (138.250, 107.750) d3.20  ESC H2 (138.250, 107.750) d3.20  offset 0.000
+  fc10 pitch x 30.500 y 30.500
+  esc5 pitch x 30.500 y 30.500
+
+[standoff] PASS
+  nearest bodies to a hole centre: ESC P35 Pad_1x1mm 3.57 mm from H2; ESC P41 Pad_1x1mm 3.57 mm from H1; ESC L1 L_Sunlord_MWSA0402S 3.60 mm from H4
+
+[heights] PASS
+  tallest on fc10 bottom face:
+      J4     2.96 mm  JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizon step 2.96 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal.step; table 2.95 JST SH side entry, 2.95 (KiCad model 2.96)
+      C5     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C4     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C9     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C11    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C10    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      U9     1.55 mm  SOT-23-6                                      step 1.55 SOT-23-6.step; table 1.45 SOT-23-6, 1.45 max
+      L5     1.25 mm  L_0805_2012Metric                             step 1.25 L_0805_2012Metric.step; table 1.25 TDK MLZ2012 series, 1.25 max
+  check: esc5 R1 STEP 0.60 vs table 1.50 (larger used)
+  tallest on esc5 top face:
+      P1     3.20 mm  Pad_3x4mm                                     table 3.20 battery lead, ASSUME 14 AWG silicone, O.D. 2.9 mm + 0.3 solder
+      P2     3.20 mm  Pad_3x4mm                                     table 3.20 battery lead, ASSUME 14 AWG silicone, O.D. 2.9 mm + 0.3 solder
+      J4     2.96 mm  JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizon step 2.96 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal.step; table 2.95 JST SH side entry, 2.95 (KiCad model 2.96)
+      L1     2.00 mm  L_Sunlord_MWSA0402S                           step 1.80 L_Sunlord_MWSA0402S.step; table 2.00 ENVELOPE Sunlord MWSA0402S-3R3MT (KiCad model 1.80)
+      C11    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C9     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C10    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+      C5     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20
+
+[gap] PASS
+  closest facing pairs (plan overlap):
+      2.08 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 5.04..8.00  over  ESC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 0.00..2.96
+      2.08 mm  FC J4 plug SHR-08V-S (mated, ASSUME) z 5.04..8.00  over  ESC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 0.00..2.96
+      3.44 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 5.04..8.00  over  ESC P14 Pad_1.6x2.4mm z 0.00..1.60
+      3.44 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 5.04..8.00  over  ESC P12 Pad_1.6x2.4mm z 0.00..1.60
+      3.44 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 5.04..8.00  over  ESC P13 Pad_1.6x2.4mm z 0.00..1.60
+      3.93 mm  FC D2 D_SOD-323 z 6.89..8.00  over  ESC J4 plug SHR-08V-S (mated, ASSUME) z 0.00..2.96
+  any-over-any (ignores plan position): FC J4 2.96 + ESC P1 3.20 + 0.69 = 6.85 vs gap 8.00
+
+[j4_cable] FAIL (1)
+  FC J4 at (106.30, 117.70) bottom, ESC J4 at (110.40, 117.70) top: 4.10 mm apart in plane; entry FC (1.0, -0.0), ESC (1.0, -0.0)
+  ESC leg 114.88..116.47: narrowest channel 6.12 mm at 114.88 (floor 0.00, ceiling 6.12; FC C44 C_0201_0603Metric, FC D2 D_SOD-323, FC SH cable leg 8 x 0.8 mm wire), needs 1.49
+  FC leg 110.77..116.47: narrowest channel 3.93 mm at 114.88 (floor 2.96, ceiling 6.89; FC C44 C_0201_0603Metric, FC D2 D_SOD-323, ESC J4 plug SHR-08V-S (mated, ASSUME), ESC SH cable leg 8 x 0.8 mm wire), needs 1.49
+  loop over the boards at (116.47, 113.8, 118.99, 121.6): free height 6.89 mm between the ESC surface (top z 0.00) and FC D2 D_SOD-323 (bottom z 6.89); a turn at r 2.4 needs 5.60 + 2 x 0.69 = 6.98
+  direction self-test FC J4: PASS: pads give mouth (1.0, -0.0), STEP model gives (1.0, -0.0) (dot 1.00)
+  direction self-test ESC J4: PASS: pads give mouth (1.0, -0.0), STEP model gives (1.0, 0.0) (dot 1.00)
+  cable: wire exits z 1.48 (ESC) and 6.52 (FC), 5.04 mm apart; bend radius 2.52 (min 2.40), alpha 0.0 deg; loop 7.92 + legs 1.60 (ESC) + 5.70 (FC) = 15.2 mm between housings
+  loop starts 29.58 mm inside the board edge and reaches -27.06 mm past it (frame side not checked)
+  pin 1: FC (104.30, 114.20), ESC (108.40, 121.20): order mirrored across the loop, as for a bottom-mounted copy: a pin-n-to-pin-n cable takes a half twist in the loop (no length added)
+  FAIL cable loop over the boards has 6.89 mm free height, needs 6.98
+
+[ufl] PASS
+  FC J3 (U.FL ELRS, F side, 1.25 mm): over zone +2.0 mm: 6 parts, tallest U17 1.00; under zone +1.0 mm: FC side lowest board z 8.00, ESC side highest ESC P36 Pad_1x1mm z 0.90: 7.10 mm free, needs 1.38
+  FC J2 (U.FL VTX, F side, 1.25 mm): over zone +2.0 mm: 8 parts, tallest U13 1.20; under zone +1.0 mm: FC side lowest FC D6 D_SOD-323 z 6.89, ESC side highest ESC P1 Pad_3x4mm z 3.20: 3.69 mm free, needs 1.38
+
+gap-dependent checks (standoff, gap, cable channel, U.FL) pass from a 8.09 mm gap; standard lengths that pass: [10.0]
+stack_fit FAIL at a 8.0 mm gap: 1 failures
+# exit 1

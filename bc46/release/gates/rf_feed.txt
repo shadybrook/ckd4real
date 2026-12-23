@@ -1,0 +1,15 @@
+info ESP_LNA      path  2.6 mm (copper  2.7) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.2], vias 0)
+info ESP_TERM     path  1.7 mm (copper  1.7) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.2], vias 0)
+info PA_IN        path  2.3 mm (copper  2.3) <= lambda/10 3.0 mm at 5.80 GHz: lumped (widths [0.2], vias 0)
+info PA_OUT       path  2.5 mm (copper  2.5) <= lambda/10 3.0 mm at 5.80 GHz: lumped (widths [0.2], vias 0)
+info SX_ANT       path  1.7 mm (copper  1.9) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.2], vias 0)
+info SX_RF1       path  3.0 mm (copper  4.3) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.2], vias 0)
+info SX_RF2       path  3.5 mm (copper  3.5) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.2], vias 0)
+info SX_RFIO      path  7.0 mm (copper  7.3) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.2], vias 0)
+info VTX_ANT      path  1.9 mm (copper  1.9) <= lambda/10 3.0 mm at 5.80 GHz: lumped (widths [0.2], vias 0)
+info VTX_ATT_IN   path  2.0 mm (copper  2.2) <= lambda/10 3.0 mm at 5.80 GHz: lumped (widths [0.2], vias 0)
+info VTX_ATT_OUT  path  2.4 mm (copper  2.6) <= lambda/10 3.0 mm at 5.80 GHz: lumped (widths [0.2], vias 0)
+info VTX_PAFEED   path  2.3 mm (copper  2.3) <= lambda/10 3.0 mm at 5.80 GHz: lumped (widths [0.2], vias 0)
+WAIVED VTX_PAOUT coplanar 30 % (floor 28 %, owner, 22 Dec 2026): RTC6705 output node: the tie between pins 34 / 35 forks to L2 (feed) and C59 (DC block), 4...
+PASS VTX_PAOUT    path  4.5 mm (copper  4.9) > lambda/10 3.0 mm at 5.80 GHz
+rf_feed: 1 transmission-line nets, PASS, 1 owner waiver(s) applied (gen/rf_waivers.json)

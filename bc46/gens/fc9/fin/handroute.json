@@ -1,0 +1,208 @@
+{
+ "start": "fin",
+ "start_unconnected": 18,
+ "now_unconnected": 14,
+ "violations": {},
+ "tries": [
+  {
+   "pass": 1,
+   "net": "I2C_SDA",
+   "before": 18,
+   "after": 19,
+   "kept": false,
+   "s": 18
+  },
+  {
+   "pass": 1,
+   "net": "LDO_IN",
+   "before": 18,
+   "after": 16,
+   "kept": true,
+   "s": 18
+  },
+  {
+   "pass": 1,
+   "net": "NRST",
+   "before": 16,
+   "after": 18,
+   "kept": false,
+   "s": 15
+  },
+  {
+   "pass": 1,
+   "net": "3V3_RF",
+   "before": 16,
+   "after": 15,
+   "kept": true,
+   "s": 15
+  },
+  {
+   "pass": 1,
+   "net": "GYRO_MISO",
+   "before": 15,
+   "after": 15,
+   "kept": false,
+   "s": 8
+  },
+  {
+   "pass": 1,
+   "net": "LED_5V",
+   "before": 15,
+   "after": 14,
+   "kept": true,
+   "s": 9
+  },
+  {
+   "pass": 1,
+   "net": "LED_STRIP_FC",
+   "before": 14,
+   "after": 16,
+   "kept": false,
+   "s": 11
+  },
+  {
+   "pass": 1,
+   "net": "M2_FC",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 12
+  },
+  {
+   "pass": 1,
+   "net": "OSD_SCK",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 12
+  },
+  {
+   "pass": 1,
+   "net": "SX_NSS",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 9
+  },
+  {
+   "pass": 1,
+   "net": "SX_SCK",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 10
+  },
+  {
+   "pass": 1,
+   "net": "UART2_RX",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 12
+  },
+  {
+   "pass": 1,
+   "net": "VTX_CLK",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 9
+  },
+  {
+   "pass": 1,
+   "net": "VTX_LE",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 7
+  },
+  {
+   "pass": 2,
+   "net": "I2C_SDA",
+   "before": 14,
+   "after": 15,
+   "kept": false,
+   "s": 18
+  },
+  {
+   "pass": 2,
+   "net": "NRST",
+   "before": 14,
+   "after": 16,
+   "kept": false,
+   "s": 16
+  },
+  {
+   "pass": 2,
+   "net": "GYRO_MISO",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 8
+  },
+  {
+   "pass": 2,
+   "net": "LED_STRIP_FC",
+   "before": 14,
+   "after": 16,
+   "kept": false,
+   "s": 11
+  },
+  {
+   "pass": 2,
+   "net": "M2_FC",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 12
+  },
+  {
+   "pass": 2,
+   "net": "OSD_SCK",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 12
+  },
+  {
+   "pass": 2,
+   "net": "SX_NSS",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 9
+  },
+  {
+   "pass": 2,
+   "net": "SX_SCK",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 9
+  },
+  {
+   "pass": 2,
+   "net": "UART2_RX",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 12
+  },
+  {
+   "pass": 2,
+   "net": "VTX_CLK",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 9
+  },
+  {
+   "pass": 2,
+   "net": "VTX_LE",
+   "before": 14,
+   "after": 14,
+   "kept": false,
+   "s": 7
+  }
+ ]
+}

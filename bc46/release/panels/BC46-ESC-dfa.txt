@@ -1,0 +1,40 @@
+heavy_bottom (owner list, not a gate): 30 parts
+      C108 C_1206_3216Metric 11 mm^2
+      C109 C_1206_3216Metric 11 mm^2
+      C123 C_1206_3216Metric 11 mm^2
+      C124 C_1206_3216Metric 11 mm^2
+      C138 C_1206_3216Metric 11 mm^2
+      C139 C_1206_3216Metric 11 mm^2
+      C153 C_1206_3216Metric 11 mm^2
+      C154 C_1206_3216Metric 11 mm^2
+      C4 C_1206_3216Metric 11 mm^2
+      D1 D_SMB 34 mm^2
+      Q10 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      Q11 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      Q12 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      Q13 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      Q14 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      Q3 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      Q4 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      Q5 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      Q6 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      Q7 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      Q8 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      Q9 Vishay_PowerPAIR-3x3_SiZ340D 13 mm^2
+      U18 QFN-32-1EP_5x5mm_P0.5mm_EP3. 40 mm^2
+      U19 QFN-24-1EP_4x4mm_P0.5mm_EP2. 29 mm^2
+      U20 QFN-32-1EP_5x5mm_P0.5mm_EP3. 40 mm^2
+      U21 QFN-24-1EP_4x4mm_P0.5mm_EP2. 29 mm^2
+      U22 QFN-32-1EP_5x5mm_P0.5mm_EP3. 40 mm^2
+      U23 QFN-24-1EP_4x4mm_P0.5mm_EP2. 29 mm^2
+      U24 QFN-32-1EP_5x5mm_P0.5mm_EP3. 40 mm^2
+      U25 QFN-24-1EP_4x4mm_P0.5mm_EP2. 29 mm^2
+PASS rules_alive  jlc rules in file: True; probe rule hits: 499
+PASS jlc_drc      violations {}, unconnected 0, lib_footprint_issues 199 (listed)
+PASS panel_match  2 copies of this board, each 248 footprints and 2880 tracks / vias
+PASS panel_rules  jlc rules in file: True; probe rule hits: 499
+PASS panel_drc    violations {}, unconnected 0, lib_footprint_issues 199 (listed)
+PASS panel_fids   rails F: 3 (KiKit_FID_T_1,KiKit_FID_T_2,KiKit_FID_T_3), largest triangle 2604 mm^2; rails B: 3 (KiKit_FID_B_2,KiKit_FID_B_1,KiKit_FID_B_3), largest triangle 2604 mm^2
+PASS fiducials    board F: 3 (FID3,FID2,FID1), largest triangle 800 mm^2; board B: 3 (FID4,FID5,FID6), largest triangle 800 mm^2
+PASS part_edge    courtyards under 0.5 mm from the edge: none; at the edge by design: none; bare wire pads (BC46:Pad_*) not counted
+dfa: 8 checks, PASS

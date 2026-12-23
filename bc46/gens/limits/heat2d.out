@@ -1,0 +1,9 @@
+10 A, 4S, max RDS(on). lumped Tj = model; 2-D Tj = local board under the hottest FET + pf/3 x (RthJC 7.5 + 1.5)
+ESC 46 mm: lumped board 85.3 Tj 98.2 | 2-D board mean 85.7 min 74.1 max 93.9, hottest Q6 local 93.5 Tj 100.5  (k*t 0.076 W/K)
+ESC 40 mm: lumped board 95.0 Tj 107.9 | 2-D board mean 95.8 min 81.6 max 104.2, hottest Q6 local 103.7 Tj 110.7  (k*t 0.065 W/K)
+ESC 36 mm: lumped board 102.7 Tj 115.5 | 2-D board mean 104.2 min 83.6 max 114.3, hottest Q14 local 113.8 Tj 120.8  (k*t 0.055 W/K)
+ESC 32 mm: lumped board 111.6 Tj 124.4 | 2-D board mean 114.5 min 87.9 max 126.0, hottest Q7 local 125.2 Tj 132.2  (k*t 0.043 W/K)
+AIO 8 L 46 mm, 2 face(s): lumped board 76.9 Tj 89.7 | 2-D board mean 76.7 min 68.2 max 87.1, hottest Q10 local 86.6 Tj 93.6; board under PA / RTC6705 / buck [np.float64(85.1), np.float64(78.4), np.float64(77.4)]
+   board average reaches 85 C at 11.2 A continuous; after 15 A for 4 s from cruise the board is 69.7 C
+AIO 8 L 46 mm, 1 face(s): lumped board 105.2 Tj 118.0 | 2-D board mean 106.1 min 92.2 max 115.5, hottest Q10 local 114.9 Tj 121.9; board under PA / RTC6705 / buck [np.float64(114.1), np.float64(106.4), np.float64(107.9)]
+   board average reaches 85 C at 7.8 A continuous; after 15 A for 4 s from cruise the board is 89.9 C

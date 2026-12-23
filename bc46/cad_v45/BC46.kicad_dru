@@ -1,0 +1,6 @@
+(version 1)
+# 2 oz inner copper: JLC multilayer minimum 0.15 / 0.15 mm (study/STAGE5.md section 9)
+(rule inner_2oz_clearance (layer inner) (condition "A.Type != 'Zone' && B.Type != 'Zone'")
+  (constraint clearance (min 0.15)))
+(rule inner_2oz_track (layer inner) (condition "A.Type == 'Track'")
+  (constraint track_width (min 0.15)))

@@ -1,0 +1,6 @@
+selftest 1 STEP model mouth (0.0, -1.0) (model frame; tails on +y): PASS
+selftest 2 FC J4: pads give mouth (1.0, -0.0), STEP model gives (1.0, -0.0) (dot 1.00): PASS
+selftest 3 FC J4: reversed rule (-1.0, 0.0) is rejected: PASS
+selftest 2 ESC J4: pads give mouth (1.0, -0.0), STEP model gives (1.0, 0.0) (dot 1.00): PASS
+selftest 3 ESC J4: reversed rule (-1.0, 0.0) is rejected: PASS
+selftest PASS

@@ -1,0 +1,163 @@
+{
+ "board": "gens/fc9/fin/BC46.kicad_pcb",
+ "w": 46.1,
+ "h": 46.1,
+ "thickness": 1.6,
+ "cover": {
+  "F.Cu": [
+   0.676,
+   0.764
+  ],
+  "In1.Cu": [
+   0.901,
+   0.904
+  ],
+  "In2.Cu": [
+   0.0,
+   0.03
+  ],
+  "In3.Cu": [
+   0.0,
+   0.027
+  ],
+  "In4.Cu": [
+   0.872,
+   0.877
+  ],
+  "B.Cu": [
+   0.745,
+   0.808
+  ]
+ },
+ "fets": {},
+ "wires": {},
+ "shunt": {},
+ "tallest": {
+  "F": [
+   [
+    3.5,
+    "J1",
+    "USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+   ],
+   [
+    2.0,
+    "L1",
+    "L_Sunlord_MWSA0402S"
+   ],
+   [
+    1.7,
+    "U2",
+    "TI_SO-PowerPAD-8_ThermalVias"
+   ],
+   [
+    1.25,
+    "J3",
+    "U.FL_Hirose_U.FL-R-SMT-1_Vertical"
+   ],
+   [
+    1.25,
+    "J2",
+    "U.FL_Hirose_U.FL-R-SMT-1_Vertical"
+   ],
+   [
+    1.2,
+    "U13",
+    "HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.75x6.2mm"
+   ],
+   [
+    1.1,
+    "D4",
+    "LED_0603_1608Metric"
+   ],
+   [
+    1.01,
+    "U14",
+    "QFN-40-1EP_6x6mm_P0.5mm_EP4.6x4.6mm"
+   ]
+  ],
+  "B": [
+   [
+    2.96,
+    "J4",
+    "JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal"
+   ],
+   [
+    1.8,
+    "C9",
+    "C_1206_3216Metric"
+   ],
+   [
+    1.8,
+    "C5",
+    "C_1206_3216Metric"
+   ],
+   [
+    1.8,
+    "C4",
+    "C_1206_3216Metric"
+   ],
+   [
+    1.8,
+    "C11",
+    "C_1206_3216Metric"
+   ],
+   [
+    1.8,
+    "C10",
+    "C_1206_3216Metric"
+   ],
+   [
+    1.55,
+    "U9",
+    "SOT-23-6"
+   ],
+   [
+    1.25,
+    "L5",
+    "L_0805_2012Metric"
+   ]
+  ]
+ },
+ "unknown_height": [],
+ "parts": {
+  "R_0402_1005Metric": 6,
+  "Crystal_SMD_3225-4Pin_3.2x2.5mm": 2,
+  "Pad_1x1mm": 24,
+  "C_0402_1005Metric": 20,
+  "SOT-723": 2,
+  "Texas_X2SON-4_1x1mm_P0.65mm_NoEP": 1,
+  "L_0402_1005Metric": 5,
+  "Bosch_LGA-10_2x2mm_P0.5mm_BMP581": 1,
+  "C_0201_0603Metric": 61,
+  "Crystal_SMD_2016-4Pin_2.0x1.6mm": 2,
+  "WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm": 3,
+  "R_0201_0603Metric": 41,
+  "QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm": 1,
+  "HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.75x6.2mm": 1,
+  "QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm": 1,
+  "MountingHole_3.2mm_M3": 4,
+  "U.FL_Hirose_U.FL-R-SMT-1_Vertical": 2,
+  "WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm": 1,
+  "Walsin_BPF_1608_3pad": 1,
+  "QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm": 1,
+  "QFN-40-1EP_6x6mm_P0.5mm_EP4.6x4.6mm": 1,
+  "TI_SO-PowerPAD-8_ThermalVias": 1,
+  "YXC_TCXO_2016": 1,
+  "L_Sunlord_MWSA0402S": 1,
+  "LED_0603_1608Metric": 1,
+  "Bosch_LGA-14_3x2.5mm_P0.5mm": 1,
+  "QFN-20-1EP_4x4mm_P0.5mm_EP2.6x2.6mm_Vias0.3": 1,
+  "USB_C_Receptacle_HRO_TYPE-C-31-M-12": 1,
+  "D_SOD-323": 3,
+  "C_0603_1608Metric": 4,
+  "L_0805_2012Metric": 1,
+  "C_1206_3216Metric": 5,
+  "JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal": 1,
+  "SOT-23-6": 1,
+  "LED_SK6812_EC15_1.5x1.5mm": 1
+ },
+ "vias": {
+  "0.35/0.20": 293,
+  "0.60/0.30": 43
+ }
+}

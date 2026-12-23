@@ -1,0 +1,34 @@
+# BC46 fab package BC46-ESC, made by tools/fab_package.sh
+kicad-cli 10.0.8
+gen-dir /Users/chintandedhia/100xDevs/flight-computer/ckd4real/.claude/worktrees/suspicious-goldwasser-1d3b01/bc46/gens/esc5/fin
+input 2ff912dd2d0bd224283cbc28e71079ca296c3f7b53f3081fb98d9b4b16cf08a8 bc46/gens/esc5/fin/BC46.kicad_pcb
+input ede66de811c6f1d1e522c68e0762405bcfd87ec789fcbd2bbc4e522a16af2a91 bc46/bom/parts_esc.csv
+input 755e30a4d777e066e9c6dbbbdfe424c16e3880c456b2e3c737937c1dc756424c bc46/gen/jlc_rotations.csv
+input aeba226de43520aaf6a86f1918c2239ec803c06ba59d50c9b79107724dd37cff bc46/tools/fab_package.sh
+file BC46-ESC-assembly-bottom.pdf
+file BC46-ESC-assembly-top.pdf
+file BC46-ESC-gerber.zip
+file BC46-ESC-pos.csv
+file BC46-ESC.d356
+file BC46-ESC.step
+file gerber/BC46-ESC-B_Cu.gbl
+file gerber/BC46-ESC-B_Mask.gbs
+file gerber/BC46-ESC-B_Paste.gbp
+file gerber/BC46-ESC-B_Silkscreen.gbo
+file gerber/BC46-ESC-Edge_Cuts.gm1
+file gerber/BC46-ESC-F_Cu.gtl
+file gerber/BC46-ESC-F_Mask.gts
+file gerber/BC46-ESC-F_Paste.gtp
+file gerber/BC46-ESC-F_Silkscreen.gto
+file gerber/BC46-ESC-In1_Cu.g1
+file gerber/BC46-ESC-In2_Cu.g2
+file gerber/BC46-ESC-In3_Cu.g3
+file gerber/BC46-ESC-In4_Cu.g4
+file gerber/BC46-ESC-NPTH-drl_map.gbr
+file gerber/BC46-ESC-NPTH.drl
+file gerber/BC46-ESC-PTH-drl_map.gbr
+file gerber/BC46-ESC-PTH.drl
+file gerber/BC46-ESC-drill-report.txt
+file gerber/BC46-ESC-job.gbrjob
+file jlc/BC46-ESC-BOM.csv
+file jlc/BC46-ESC-CPL.csv
