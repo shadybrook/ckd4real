@@ -1,4 +1,4 @@
-"""Tables from results/closed_loop/. Usage: python report.py exam|vertical|control|bias|bias_control|attack|shadow [...]"""
+"""Tables from results/closed_loop/. Usage: python report.py exam|vertical|control|bias|bias_control|attack|shadow|follow:<set> [...]"""
 import json
 import math
 import sys
@@ -38,6 +38,19 @@ def holds(name):
         print(f"| `{o['site']}` | {o['seed']} | {h['max_dist']:.1f} / {fmt(s and s['max_dist'])} | {np.median([x['pl_median'] for x in ph]):.1f} / {max(x['pl_max'] for x in ph):.1f} | "
               f"{np.median([x['err_median'] for x in ph]):.1f} / {max(x['err_max'] for x in ph):.1f} | {100 * h['healthy']:.0f}% / {fmt(s and 100 * s['healthy'], 0)}% | {hmi} | {mi} | {o['outcome']} |")
     print(f"\n{tot['within']} of {len(fl)} held within 15 m for 5 min; {tot['hmi']} hazardous and {tot['mi']} misleading outputs in {tot['frames']}")
+
+
+def follow(name):
+    """Does PX4 follow our healthy fixes? Gap between PX4's position and our filter's while healthy, and longest time without a fix."""
+    print("\n| Site | Seed | PX4 minus our filter, healthy frames: median / max (m) | PX4 error median / max (m) | Longest time not healthy (s) | Frames with a fix |\n|---|---|---|---|---|---|")
+    for p, o in flights(name):
+        z = np.load(p.with_suffix(".npz")); off = z["phase"] >= PHASES.index("hold"); ok = off & (z["pl"] < 15)
+        gap, err = np.hypot(z["px4_x"] - z["est_x"], z["px4_y"] - z["est_y"]), np.hypot(z["px4_x"] - z["true_x"], z["px4_y"] - z["true_y"])[off]
+        run = best = 0
+        for q in ok[off]:
+            run = 0 if q else run + 1; best = max(best, run)
+        g = f"{np.median(gap[ok]):.1f} / {gap[ok].max():.1f}" if ok.any() else "–"
+        print(f"| `{o['site']}` | {o['seed']} | {g} | {np.median(err):.1f} / {err.max():.1f} | {best / 2:.0f} | {100 * (z['source'][off] != '').mean():.0f}% |")
 
 
 def attacks(name="attack"):
@@ -85,4 +98,6 @@ def shadow():
 
 if __name__ == "__main__":
     for q in sys.argv[1:]:
-        {"attack": attacks, "shadow": shadow}.get(q, lambda: holds(q))()
+        if q.startswith("follow:"):
+            follow(q[7:]); continue
+        {"attack": attacks, "attack_lost": lambda: attacks("attack_lost"), "shadow": shadow}.get(q, lambda: holds(q))()
