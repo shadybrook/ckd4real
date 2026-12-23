@@ -1,0 +1,24 @@
+      U9 SOT-23-6 15 mm^2
+FAIL rules_alive  jlc rules in file: False; probe rule hits: 499
+FAIL jlc_drc      violations {'holes_co_located': 166, 'hole_to_hole': 61, 'text_thickness': 1, 'text_height': 1, 'silk_over_copper': 2}, unconnected 0, lib_footprint_issues 59 (listed)
+      holes_co_located: Drilled holes co-located | Micro via [M3_FC] on F.Cu - In1.Cu; Buried via [M3_FC] on In1.Cu - In6.Cu
+      holes_co_located: Drilled holes co-located | Micro via [E3_DSHOT] on In6.Cu - B.Cu; Buried via [E3_DSHOT] on In1.Cu - In6.Cu
+      hole_to_hole: Drilled hole too close to other hole (board setup constraints min 0.2500 mm; act | Buried via [GND] on In1.Cu - In6.Cu; Micro via [GND] on In6.Cu - B.Cu
+      holes_co_located: Drilled holes co-located | Buried via [GND] on In1.Cu - In6.Cu; Micro via [GND] on In6.Cu - B.Cu
+      holes_co_located: Drilled holes co-located | Buried via [GND] on In1.Cu - In6.Cu; Micro via [GND] on In6.Cu - B.Cu
+      holes_co_located: Drilled holes co-located | Micro via [GND] on F.Cu - In1.Cu; Buried via [GND] on In1.Cu - In6.Cu
+      holes_co_located: Drilled holes co-located | Buried via [GND] on In1.Cu - In6.Cu; Micro via [GND] on F.Cu - In1.Cu
+      holes_co_located: Drilled holes co-located | Micro via [GND] on In6.Cu - B.Cu; Buried via [GND] on In1.Cu - In6.Cu
+FAIL fiducials    board F: 0 (), largest triangle 0 mm^2; board B: 0 (), largest triangle 0 mm^2
+FAIL part_edge    courtyards under 0.5 mm from the edge: C95 0.31 mm, P1 0.15 mm, P10 0.15 mm, P11 0.15 mm, P12 0.15 mm, P13 0.15 mm, P14 0.15 mm, P2 0.15 mm, P3 0.15 mm, P4 0.15 mm, P5 0.15 mm, P6 0.15 mm, P7 
+dfa: 4 checks, FAIL (4)
+pcbnew dump failed for /Users/chintandedhia/100xDevs/flight-computer/ckd4real/.claude/worktrees/flight-computer-design-review-bc1351/bc46/gens/aio8/hdi/gens/fc7/hr/BC46.kicad_pcb:
+Traceback (most recent call last):
+  File "/Users/chintandedhia/100xDevs/flight-computer/ckd4real/.claude/worktrees/flight-computer-design-review-bc1351/bc46/gens/aio8/hdi/tools/kpy.py", line 18, in <module>
+    exec(compile(sys.stdin.read(), "<stdin>", "exec"), {"__name__": "__main__"})
+  File "<stdin>", line 4, in <module>
+AttributeError: 'NoneType' object has no attribute 'BuildConnectivity'
+
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to ../p5/parity.json

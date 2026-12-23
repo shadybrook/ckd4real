@@ -1,0 +1,151 @@
+{
+ "fc": "/Users/chintandedhia/100xDevs/flight-computer/ckd4real/.claude/worktrees/suspicious-goldwasser-1d3b01/bc46/gens/fc7/hr/BC46.kicad_pcb",
+ "esc": "/Users/chintandedhia/100xDevs/flight-computer/ckd4real/.claude/worktrees/suspicious-goldwasser-1d3b01/bc46/gens/esc2/hr/BC46.kicad_pcb",
+ "gap_mm": 5.0,
+ "checks": {
+  "outline": {
+   "fail": [],
+   "ev": [
+    "FC (99.95, 99.95, 146.05, 146.05), ESC (99.95, 99.95, 146.05, 146.05), thickness 1.60 / 1.60"
+   ]
+  },
+  "holes": {
+   "fail": [],
+   "ev": [
+    "FC H1 (107.750, 107.750) d3.20  ESC H1 (107.750, 107.750) d3.20  offset 0.000",
+    "FC H2 (138.250, 107.750) d3.20  ESC H2 (138.250, 107.750) d3.20  offset 0.000",
+    "FC H3 (107.750, 138.250) d3.20  ESC H3 (107.750, 138.250) d3.20  offset 0.000",
+    "FC H4 (138.250, 138.250) d3.20  ESC H4 (138.250, 138.250) d3.20  offset 0.000",
+    "fc7 pitch x 30.500 y 30.500",
+    "esc2 pitch x 30.500 y 30.500"
+   ]
+  },
+  "heights": {
+   "fail": [],
+   "ev": [
+    "tallest on fc7 bottom face:",
+    "    J4     2.96 mm  JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizon step 2.96 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal.step; table 2.95 JST SH side entry, 2.95 (KiCad model 2.96)",
+    "    C4     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20",
+    "    C10    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20",
+    "    C5     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20",
+    "    C9     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20",
+    "    C11    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20",
+    "    U9     1.55 mm  SOT-23-6                                      step 1.55 SOT-23-6.step; table 1.45 SOT-23-6, 1.45 max",
+    "    L5     1.25 mm  L_0805_2012Metric                             step 1.25 L_0805_2012Metric.step; table 1.25 TDK MLZ2012 series, 1.25 max",
+    "check: esc2 R1 STEP 0.60 vs table 1.50 (larger used)",
+    "tallest on esc2 top face:",
+    "    P1     3.20 mm  Pad_3x4mm                                     table 3.20 battery lead, ASSUME 14 AWG silicone, O.D. 2.9 mm + 0.3 solder",
+    "    P2     3.20 mm  Pad_3x4mm                                     table 3.20 battery lead, ASSUME 14 AWG silicone, O.D. 2.9 mm + 0.3 solder",
+    "    J4     2.96 mm  JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizon step 2.96 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal.step; table 2.95 JST SH side entry, 2.95 (KiCad model 2.96)",
+    "    L1     2.00 mm  L_Sunlord_MWSA0402S                           step 1.80 L_Sunlord_MWSA0402S.step; table 2.00 ENVELOPE Sunlord MWSA0402S-3R3MT (KiCad model 1.80)",
+    "    C11    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20",
+    "    C9     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20",
+    "    C10    1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20",
+    "    C5     1.80 mm  C_1206_3216Metric                             step 1.60 C_1206_3216Metric.step; table 1.80 Samsung CL31A106KBHNNNE / CL31A226KAHNNNE, thickness code H = 1.60 +-0.20"
+   ]
+  },
+  "gap": {
+   "fail": [
+    "FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 2.04..5.00) over ESC P14 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm",
+    "FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 2.04..5.00) over ESC P12 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm",
+    "FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 2.04..5.00) over ESC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 0.00..2.96): clearance -0.92 < 0.69 mm",
+    "FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 2.04..5.00) over ESC P13 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm",
+    "FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 2.04..5.00) over ESC J4 plug SHR-08V-S (mated, ASSUME) (z 0.00..2.96): clearance -0.92 < 0.69 mm",
+    "FC J4 plug SHR-08V-S (mated, ASSUME) (z 2.04..5.00) over ESC P14 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm",
+    "FC J4 plug SHR-08V-S (mated, ASSUME) (z 2.04..5.00) over ESC P12 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm",
+    "FC J4 plug SHR-08V-S (mated, ASSUME) (z 2.04..5.00) over ESC P13 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm"
+   ],
+   "ev": [
+    "closest facing pairs (plan overlap):",
+    "    -0.92 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 2.04..5.00  over  ESC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 0.00..2.96",
+    "    -0.92 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 2.04..5.00  over  ESC J4 plug SHR-08V-S (mated, ASSUME) z 0.00..2.96",
+    "    0.44 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 2.04..5.00  over  ESC P14 Pad_1.6x2.4mm z 0.00..1.60",
+    "    0.44 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 2.04..5.00  over  ESC P12 Pad_1.6x2.4mm z 0.00..1.60",
+    "    0.44 mm  FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal z 2.04..5.00  over  ESC P13 Pad_1.6x2.4mm z 0.00..1.60",
+    "    0.44 mm  FC J4 plug SHR-08V-S (mated, ASSUME) z 2.04..5.00  over  ESC P14 Pad_1.6x2.4mm z 0.00..1.60",
+    "any-over-any (ignores plan position): FC J4 2.96 + ESC P1 3.20 + 0.69 = 6.85 vs gap 5.00"
+   ]
+  },
+  "j4_cable": {
+   "fail": [
+    "ESC cable leg has 0.44 mm at 101.83, needs 1.49 (wire 0.8 + 0.69)"
+   ],
+   "ev": [
+    "FC J4 at (106.30, 117.70) bottom, ESC J4 at (110.40, 117.70) top: 4.10 mm apart in plane; entry FC (-1.0, 0.0), ESC (-1.0, 0.0)",
+    "ESC leg 100.23..105.93: narrowest channel 0.44 mm at 101.83 (floor 1.60, ceiling 2.04; ESC P14 Pad_1.6x2.4mm, ESC P12 Pad_1.6x2.4mm, ESC P13 Pad_1.6x2.4mm, FC R12 R_0201_0603Metric, FC J4 plug SHR-08V-S (mated, ASSUME), FC SH cable leg 8 x 0.8 mm wire), needs 1.49",
+    "FC leg 100.23..101.83: narrowest channel 2.89 mm at 101.31 (floor 1.88, ceiling 4.77; ESC P14 Pad_1.6x2.4mm, ESC P12 Pad_1.6x2.4mm, ESC P13 Pad_1.6x2.4mm, FC R12 R_0201_0603Metric, ESC SH cable leg 8 x 0.8 mm wire), needs 1.49",
+    "cable: wire exits z 1.48 (ESC) and 3.52 (FC), 2.04 mm apart; bend radius 2.40 (min 2.40), alpha 44.6 deg; loop 15.01 + legs 5.70 (ESC) + 1.60 (FC) = 22.3 mm between housings",
+    "loop starts 0.28 mm inside the board edge and reaches 5.49 mm past it (frame side not checked)",
+    "pin 1: FC (104.30, 114.20), ESC (108.40, 121.20): order mirrored across the loop, as for a bottom-mounted copy: a pin-n-to-pin-n cable takes a half twist in the loop (no length added)"
+   ],
+   "cable": {
+    "d_mm": 2.04,
+    "bend_r_mm": 2.4,
+    "alpha_deg": 44.6,
+    "loop_mm": 15.01,
+    "leg_esc_mm": 5.7,
+    "leg_fc_mm": 1.6,
+    "length_mm": 22.3,
+    "loop_past_edge_mm": 5.49,
+    "loop_start_inside_edge_mm": 0.28
+   }
+  },
+  "standoff": {
+   "fail": [],
+   "ev": [
+    "nearest bodies to a hole centre: ESC P35 Pad_1x1mm 3.57 mm from H2; ESC P41 Pad_1x1mm 3.57 mm from H1; ESC L1 L_Sunlord_MWSA0402S 3.60 mm from H4"
+   ]
+  },
+  "ufl": {
+   "fail": [
+    "under U.FL J2: 0.69 mm free between FC D6 D_SOD-323 and ESC P1 Pad_3x4mm, needs 1.38"
+   ],
+   "ev": [
+    "FC J2 (U.FL VTX, F side, 1.25 mm): over zone +2.0 mm: 7 parts, tallest U13 1.20; under zone +1.0 mm: FC side lowest FC D6 D_SOD-323 z 3.89, ESC side highest ESC P1 Pad_3x4mm z 3.20: 0.69 mm free, needs 1.38",
+    "FC J3 (U.FL ELRS, F side, 1.25 mm): over zone +2.0 mm: 6 parts, tallest U17 1.00; under zone +1.0 mm: FC side lowest board z 5.00, ESC side highest ESC P36 Pad_1x1mm z 0.90: 4.10 mm free, needs 1.38"
+   ]
+  }
+ },
+ "assume": {
+  "standoff": "M3 nylon hex, 5.0 mm long, 5.5 mm across flats (corner radius 3.17)",
+  "clear_min_mm": 0.69,
+  "clear_min_why": "IPC-6012 bow/twist 0.75 % x 46.1 mm, both boards",
+  "wire_od_mm": 0.8,
+  "bend_r_min_mm": 2.4000000000000004,
+  "lead_mm": 1.6,
+  "plug_out_mm": 2.0,
+  "ufl_over_mm": 2.0,
+  "ufl_under_mm": 1.0,
+  "ufl_flex_mm": 0.69
+ },
+ "cable": {
+  "d_mm": 2.04,
+  "bend_r_mm": 2.4,
+  "alpha_deg": 44.6,
+  "loop_mm": 15.01,
+  "leg_esc_mm": 5.7,
+  "leg_fc_mm": 1.6,
+  "length_mm": 22.3,
+  "loop_past_edge_mm": 5.49,
+  "loop_start_inside_edge_mm": 0.28
+ },
+ "fails": [
+  "FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 2.04..5.00) over ESC P14 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm",
+  "FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 2.04..5.00) over ESC P12 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm",
+  "FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 2.04..5.00) over ESC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 0.00..2.96): clearance -0.92 < 0.69 mm",
+  "FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 2.04..5.00) over ESC P13 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm",
+  "FC J4 JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal (z 2.04..5.00) over ESC J4 plug SHR-08V-S (mated, ASSUME) (z 0.00..2.96): clearance -0.92 < 0.69 mm",
+  "FC J4 plug SHR-08V-S (mated, ASSUME) (z 2.04..5.00) over ESC P14 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm",
+  "FC J4 plug SHR-08V-S (mated, ASSUME) (z 2.04..5.00) over ESC P12 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm",
+  "FC J4 plug SHR-08V-S (mated, ASSUME) (z 2.04..5.00) over ESC P13 Pad_1.6x2.4mm (z 0.00..1.60): clearance 0.44 < 0.69 mm",
+  "ESC cable leg has 0.44 mm at 101.83, needs 1.49 (wire 0.8 + 0.69)",
+  "under U.FL J2: 0.69 mm free between FC D6 D_SOD-323 and ESC P1 Pad_3x4mm, needs 1.38"
+ ],
+ "status": "FAIL",
+ "min_gap_mm": 6.61,
+ "standard_gaps_pass": [
+  7.0,
+  8.0,
+  10.0
+ ]
+}

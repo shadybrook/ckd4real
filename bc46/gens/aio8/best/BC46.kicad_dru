@@ -1,0 +1,9 @@
+(version 1)
+# 2 oz inner copper: JLC multilayer minimum 0.15 / 0.15 mm (study/STAGE5.md section 9)
+(rule inner_2oz_clearance (layer inner) (condition "A.Type != 'Zone' && B.Type != 'Zone'")
+  (constraint clearance (min 0.15mm)))
+(rule inner_2oz_track (layer inner) (condition "A.Type == 'Track'")
+  (constraint track_width (min 0.15mm)))
+# laser vias (HDI): the 0.25 mm drill-to-copper rule is for drilled holes; a laser via's own pad (0.075 mm ring) plus the copper clearance rules it
+(rule laser_via_hole (condition "A.Type == 'Via' && A.Via_Type == 'Micro'")
+  (constraint hole_clearance (min 0.15mm)))

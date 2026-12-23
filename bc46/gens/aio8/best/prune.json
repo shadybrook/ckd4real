@@ -1,0 +1,24 @@
+{
+ "trial": "candidates/routing/r3f",
+ "parent": "candidates/routing/r3ep",
+ "types": [
+  "clearance",
+  "hole_clearance",
+  "holes_co_located",
+  "shorting_items"
+ ],
+ "hit": 32,
+ "dropped_tracks": 60,
+ "dropped_vias": 7,
+ "kept_tracks": 78,
+ "kept_vias": 4,
+ "nets": [
+  "3V3",
+  "3V3_ESC",
+  "3V3_RF",
+  "GND",
+  "V5",
+  "VBAT",
+  "VBAT_IN"
+ ]
+}
