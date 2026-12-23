@@ -845,7 +845,10 @@ failed when the candidate was committed and scored; the test was wrong (it flew 
 
 As long as no story was ever accepted, a rival needs 8 instead of 3 times the independent ground; once a trusted story is contradicted, 3 times as before, so that recovery stays fast. 780 random flights: injected
 8,357 → 6,865, no kind worse, availability 37.0 → 36.9%. Exam, dev: 1,254 → 1,298, because 60 s hazards rise from 922 to 1,041 (`chandler`), so the locked rule would reject it. Not scored on test sites.
-Closed-loop proof pending.
+**Closed-loop proof** (`attack_lost_r9`, the 10 flights of `attack_lost`): captured 10 of 10 → **0 of 10**, hazardous outputs 401 → **0**, rightly healthy 80-82 s after the attack starts at good sites instead of 253-268 s.
+
+On the 4 m champion (`nav_system_r10.py`): 780 random flights 6,840 → 5,546 injected (30 s 1,861 → 1,533, 60 s 4,979 → 4,013), availability 32.9 → 32.8%. Exam dev 931 → 978: 30 s 223 → 160, but 60 s 708 → 818 (`chandler`,
+`kelso_dunes`), so the locked rule still rejects it. Adopting it is the owner's decision.
 
 ### The 4 m minimum map bound with the round-8 champion (not adopted)
 
