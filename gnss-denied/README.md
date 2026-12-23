@@ -718,3 +718,43 @@ Same champion and scoring functions; the first row reproduces the locked dev sco
 - **Another kindness of the simulator:** its VIO starts perfectly aligned with north and has exactly 1% scale error. With real errors as
   large as the champion assumes (3% / 2 deg, 1 sigma) it stays safe (0 / 0) but availability falls from 31.0% to 27.0%. Quoted
   availabilities are that much too high for such a VIO.
+
+## Wave 1: random US sites (`swarm.py`, `swarm_report.py`; 184 of 200 sites so far)
+
+Sites drawn at random over the lower 48 states, not picked (`data/random_sites.json`); 100 more are sealed and unfetched. Round-7 champion, 179
+sites flown (5 skipped, relief over 300 m), 716 flights, 32.4 h.
+
+| Measure | Result |
+|---|---|
+| Hazardous outputs (natural flight) | 0; 95% bound: under 1.7% of sites, under 0.42% of flights if flights were independent |
+| Misleading outputs | 33, all at `r102` (error at most 9.5 m) |
+| Availability per site | mean 37%, median 21%; 34% of sites at 0%, 9% above 90% (not class-averaged, so not comparable with the exam) |
+| Accepted fixes more than 10 m off | 1,016 of 111,217 (0.9%), at 26 sites |
+| Flights fooled by an injected match stuck 10 / 30 / 60 s | 7 / 120 / 167 of 716 |
+
+**Where the wrong fixes come from** (`swarm_maps.py`, `which_image_is_off.py`). 802 of them match a shift of the whole site. Of the other 204, 84 have
+another flight within 30 m, and 74 of those repeat with the same offset: local distortion of an image, not random mismatches. Nearly all offsets run
+east-west.
+
+**The certified bound is exceeded by the typical fix error at 17 of 141 certified sites (12%).** But the simulator's "real world" is itself a NAIP
+photo. With all images compared, the world is the odd one out at 8 of the 17, no image clearly at 7, too few images at 2, the map at none.
+Read with care: a map that disagrees with its archive gets a larger bound, so such sites drop out of this list by
+construction. So the 12% measures disagreement between photos; it does not show that the certificate is wrong, nor that it is right. **NAIP cannot serve as
+truth for a 2 m map bound in woodland**; that needs surveyed ground truth or real flights with RTK.
+
+**Blind spot of the certificate.** It takes one median over the site. At `r072`, `r111` and `r129` the archive years differ from the map locally by 4-12 m
+while the certified bounds are 2.0-2.5 m. That is visible before flight, so the bound should be local. Next step. The cause is unproven; leaning trees fit
+the wooded, flat `r072`, but some shifted sites are open ground.
+
+## Candidate, not promoted: matching on strips (`seq_*.py`, `test_seq.py`)
+
+Sums the match surfaces of both matchers over 400 m of flight before deciding, with VIO scale and heading searched. Dev only, champion's filter unchanged.
+
+| Dev flights | Availability | Natural HMI / MI | Injected 1 / 10 / 30 / 60 s | `central_valley` | `chandler` |
+|---|---|---|---|---|---|
+| exam | 31.04% | 0 / 0 | 0 / 21 / 410 / 1,127 | 18% | 0% |
+| with strips | **35.10%** | 0 / 0 | 0 / **33** / **461** / 1,106 | **43%** | **37%** |
+
+The locked rule rejects it (10 s and 30 s hazards rise). 373 fixes added, 1 more than 10 m off (`ozarks`, flagged map). About 28 variants were tried. Known limits, pinned in the
+test: ground that moved as one gives a confident wrong strip; along crop rows errors reach 6 m. Disclosure: while checking columns the author printed two
+rows of `champaign`, a test site; nothing from it was used.
