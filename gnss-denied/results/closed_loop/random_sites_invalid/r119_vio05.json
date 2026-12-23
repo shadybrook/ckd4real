@@ -1,0 +1,79 @@
+{
+ "site": "r119",
+ "seed": 1119,
+ "start": "approach",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.05,
+ "hold_s": 300.0,
+ "survey": true,
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": true,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 3.662905722850292,
+ "gps_error_m": 2.288803448579103,
+ "alt_amsl": 1532.4237060546875,
+ "centre": [
+  483.64970526117355,
+  483.66838674968346
+ ],
+ "outcome": "stopped: over 100 m from the commanded point",
+ "wall_s": 2208.49289894104,
+ "sim_s": 7908.336,
+ "fixes_sent": 0,
+ "fix_late_s_p99": null,
+ "events": [
+  [
+   2.0,
+   "mode 4"
+  ],
+  [
+   15.0,
+   "mode 6"
+  ],
+  [
+   15.0,
+   "phase climb"
+  ],
+  [
+   52.8,
+   "phase settle"
+  ],
+  [
+   57.8,
+   "phase approach"
+  ],
+  [
+   378.5,
+   "phase wait"
+  ],
+  [
+   7043.0,
+   "mode 4"
+  ],
+  [
+   7907.9,
+   "mode 6"
+  ],
+  [
+   7908.0,
+   "mode 4"
+  ],
+  [
+   7908.3,
+   "phase confirm"
+  ]
+ ],
+ "init_xy": [
+  341.2352011868384,
+  691.532965655615
+ ],
+ "init_sigma_m": 3.0,
+ "map_info": {
+  "map_bias_bound_m": 8.893043841014737,
+  "status": "certified"
+ },
+ "render_s": 0.6899603294999679,
+ "navigate_s": 0.1156534239999587
+}

@@ -1,0 +1,100 @@
+{
+ "site": "r032",
+ "seed": 1032,
+ "start": "approach",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.05,
+ "hold_s": 300.0,
+ "survey": true,
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": {
+  "seconds": 1391.304,
+  "max_dist": 524.8342276466457,
+  "end_dist": 405.1974105225956,
+  "over_15m_s": 1335.1680160499332,
+  "frames": 758,
+  "healthy": 0.0,
+  "hmi": 0,
+  "mi": 758,
+  "pl_median": 46.466828878359664,
+  "pl_max": 52.97304418885503,
+  "err_median": 379.21263385017403,
+  "err_max": 379.73438104750426,
+  "err_healthy_max": null,
+  "px4_err_max": 621.4803058246495,
+  "fixes_seen": 0.0,
+  "fixes_used": 0.0
+ },
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 3.4903409761690947,
+ "gps_error_m": 2.7028284036577293,
+ "alt_amsl": 869.0276489257812,
+ "centre": [
+  462.3757155209373,
+  505.4280585761594
+ ],
+ "outcome": "error: ValueError: camera is below the highest terrain; S0 assumes it flies above it",
+ "wall_s": 3574.925923347473,
+ "sim_s": 9326.932,
+ "fixes_sent": 2,
+ "fix_late_s_p99": 7480.647279999999,
+ "events": [
+  [
+   1.9,
+   "mode 4"
+  ],
+  [
+   14.8,
+   "mode 6"
+  ],
+  [
+   14.8,
+   "phase climb"
+  ],
+  [
+   295.2,
+   "phase settle"
+  ],
+  [
+   345.7,
+   "phase approach"
+  ],
+  [
+   668.9,
+   "mode 4"
+  ],
+  [
+   672.9,
+   "mode 6"
+  ],
+  [
+   7925.6,
+   "phase wait"
+  ],
+  [
+   7935.6,
+   "phase confirm"
+  ],
+  [
+   7991.9,
+   "mode 4"
+  ],
+  [
+   8375.9,
+   "mode 6"
+  ]
+ ],
+ "init_xy": [
+  216.4591578777611,
+  464.37004420552114
+ ],
+ "init_sigma_m": 3.0,
+ "map_info": {
+  "map_bias_bound_m": 2.0,
+  "status": "certified"
+ },
+ "render_s": 0.4844157859997722,
+ "navigate_s": 0.09783067799980927
+}

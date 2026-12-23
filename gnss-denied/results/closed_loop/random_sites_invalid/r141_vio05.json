@@ -1,0 +1,79 @@
+{
+ "site": "r141",
+ "seed": 1141,
+ "start": "approach",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.05,
+ "hold_s": 300.0,
+ "survey": true,
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": true,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 2.2444616679080545,
+ "gps_error_m": 2.3465558504264963,
+ "alt_amsl": 1952.1932373046875,
+ "centre": [
+  512.2721402222996,
+  456.96977257381246
+ ],
+ "outcome": "error: ValueError: camera is below the highest terrain; S0 assumes it flies above it",
+ "wall_s": 1446.4560310840607,
+ "sim_s": 5218.612,
+ "fixes_sent": 0,
+ "fix_late_s_p99": null,
+ "events": [
+  [
+   2.0,
+   "mode 4"
+  ],
+  [
+   14.9,
+   "mode 6"
+  ],
+  [
+   14.9,
+   "phase climb"
+  ],
+  [
+   39.3,
+   "phase settle"
+  ],
+  [
+   44.3,
+   "phase approach"
+  ],
+  [
+   130.9,
+   "mode 4"
+  ],
+  [
+   140.9,
+   "mode 6"
+  ],
+  [
+   538.8,
+   "phase wait"
+  ],
+  [
+   2152.0,
+   "mode 4"
+  ],
+  [
+   5218.1,
+   "mode 6"
+  ]
+ ],
+ "init_xy": [
+  574.3687214890604,
+  698.5483402342735
+ ],
+ "init_sigma_m": 3.0,
+ "map_info": {
+  "map_bias_bound_m": 2.130947893021789,
+  "status": "certified"
+ },
+ "render_s": 1.2513819645000694,
+ "navigate_s": 0.31447557000001325
+}
