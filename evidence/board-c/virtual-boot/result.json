@@ -1,0 +1,34 @@
+{
+  "elf_sha256": "e8614e38863807f9be4adc1792d0e0f8920c9ba0a1d9a2dd3056e015dac4a52d",
+  "renode_exit": 0,
+  "emulated_s": 2.0,
+  "flash_words_match": true,
+  "hits": [
+    "main",
+    "tasksInit",
+    "scheduler"
+  ],
+  "detected_gyro": "ICM-42688-P",
+  "detected_baro": "BMP581",
+  "flash_jedec_in_flashDevice": false,
+  "model_log": {
+    "gyro_whoami": true,
+    "flash_jedec": false,
+    "flash_rdid_on_spi2": true,
+    "baro_chipid_read": true
+  },
+  "pc_end": "0x1d80",
+  "tool_limited": {
+    "flash_identified": false,
+    "reason": "Renode STM32SPI ignores F7 CR2 DS/FRXTH (16-bit packing); multi-byte reads lose bytes"
+  },
+  "checks": {
+    "flash_words_match": true,
+    "boot_reaches_scheduler": true,
+    "no_hardfault": true,
+    "gyro_detected": true,
+    "baro_detected": true,
+    "flash_probe_on_spi2": true
+  },
+  "pass": true
+}

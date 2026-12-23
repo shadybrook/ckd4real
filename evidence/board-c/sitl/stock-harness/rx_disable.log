@@ -1,0 +1,10 @@
+[harness] === scenario: rx_disable
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] killing RC stream (policy=DISABLE)
+[harness] ok: failsafe active with mission disengaged
+[harness] === PASS: rx_disable
+[harness] --- summary
+[harness] PASS  rx_disable

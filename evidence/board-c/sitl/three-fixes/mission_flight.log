@@ -1,0 +1,14 @@
+[fixed-harness] fixes applied: rz,yaw,acc
+[harness] === scenario: mission_flight
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] ok: vehicle departs toward the waypoint (>15 m from home)
+[harness] ok: waypoint reached (within 8 m, ground truth)
+[harness] cruise avg 4.98 m/s, peak 5.01 m/s over 30 samples
+[harness] ok: settled near the waypoint
+[harness] parked 4.4 m from the waypoint
+[harness] === PASS: mission_flight
+[harness] --- summary
+[harness] PASS  mission_flight

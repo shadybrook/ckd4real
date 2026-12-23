@@ -1,0 +1,16 @@
+[fixed-harness] fixes applied: rz,yaw,acc
+[harness] === scenario: rescue_near_home
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] ok: vehicle 3 m out
+[harness] ok: pilot hold (AUTOPILOT off, POSHOLD on)
+[harness] ok: settled in the hold
+[harness] [B] killing RC 6.0 m from home at 9.4 m
+[harness] ok: rescue mission engaged (FAILSAFE + AUTOPILOT)
+[harness] ok: touchdown disarms
+[harness] [B] climbed 3.1 m, landed 0.0 m from where RC was lost
+[harness] === FAIL: rescue_near_home: climbed 3.1 m before landing near home
+[harness] --- summary
+[harness] FAIL  rescue_near_home

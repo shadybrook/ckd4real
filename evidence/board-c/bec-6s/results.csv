@@ -1,0 +1,8 @@
+case,pack,spike_v,vin_max,v5_min,v5_max,vdd_min,vdd_max,verdict
+2S_empty-spike0,2S_empty,0,6.567,4.794,5.0915,3.285,3.285,PASS
+4S_full-spike0,4S_full,0,17.788,4.794,5.0915,3.285,3.285,PASS
+4S_full-spike35,4S_full,35,33.632,4.794,5.0915,3.285,3.285,PASS
+4S_full-spike40,4S_full,40,36.963,4.794,5.0915,3.285,3.285,PASS (beyond requirement; info)
+6S_full-spike0,6S_full,0,26.693,4.794,5.0915,3.285,3.285,PASS
+6S_full-spike35,6S_full,35,33.632,4.794,5.0915,3.285,3.285,PASS
+6S_full-spike40,6S_full,40,36.963,4.794,5.0915,3.285,3.285,PASS (beyond requirement; info)

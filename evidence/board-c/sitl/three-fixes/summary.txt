@@ -1,0 +1,12 @@
+baseline rc=0 [harness] === PASS: baseline
+rx_disable rc=0 [harness] === PASS: rx_disable
+rx_land rc=0 [harness] === PASS: rx_land
+rx_continue rc=0 [harness] === PASS: rx_continue
+rescue rc=1 [harness] === FAIL: rescue: timeout waiting for: returns within 20 m of home
+rescue_gps_loss rc=1 [harness] === FAIL: rescue_gps_loss: timeout waiting for: return underway (30 m closer)
+rescue_near_home rc=1 [harness] === FAIL: rescue_near_home: climbed 3.1 m before landing near home
+geofence_land rc=0 [harness] === PASS: geofence_land
+geofence_rth rc=1 [harness] === FAIL: geofence_rth: timeout waiting for: vehicle returns inside the fence
+mission_takeoff rc=0 [harness] === PASS: mission_takeoff
+mission_land rc=0 [harness] === PASS: mission_land
+mission_flight rc=0 [harness] === PASS: mission_flight

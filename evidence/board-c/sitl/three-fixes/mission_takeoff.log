@@ -1,0 +1,12 @@
+[fixed-harness] fixes applied: rz,yaw,acc
+[harness] === scenario: mission_takeoff
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] ok: climb through 12 m (TAKEOFF target 15 m)
+[harness] climbed to 12.3 m with 0.0 m drift
+[harness] ok: leg to the north waypoint after the climb
+[harness] === PASS: mission_takeoff
+[harness] --- summary
+[harness] PASS  mission_takeoff

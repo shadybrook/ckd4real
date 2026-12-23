@@ -1,0 +1,12 @@
+{
+  "note": "What the locked ngspice models assume, checked against the copper netlist. Added by LESSONS.md L2.",
+  "net_capacitance_min_uF": {
+    "V5_CORE": [264, "accessory_power.py / bec_rating.py / qualify.py model a 264 uF (330 uF -20%) reservoir on the LM66100 output that feeds the AP7361C"],
+    "VDD": [10, "LDO output capacitance"]
+  },
+  "part_on_net": [
+    ["AP7361C-33FGE-7", "V5_CORE", "LDO input is the reservoir node"],
+    ["LM66100DCKR", "V5_CORE", "ideal-diode isolator output"]
+  ],
+  "ref_values": {"R1": "470R", "R2": "470R", "R3": "470R", "R4": "470R"}
+}

@@ -1,0 +1,57 @@
+Makefile:180: GNU make 3.81 detected, falling back to linking without an arguments file. Support for GNU make older than 4.0 may be dropped in a future release. macOS ships an old system make: install a current one with 'brew install make' and build with gmake.
+cd src/test && /Library/Developer/CommandLineTools/usr/bin/make --no-print-directory test_arming_prevention_unittest
+Falling back to 'clang'
+CC version: Apple clang version 16.0.0 (clang-1600.0.23.1) Target: arm64-apple-darwin24.0.0 Thread model: posix InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+CXX version: Apple clang version 16.0.0 (clang-1600.0.23.1) Target: arm64-apple-darwin24.0.0 Thread model: posix InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+compiling unit/arming_prevention_unittest.cc 
+linking ../../obj/test/arming_prevention_unittest/arming_prevention_unittest 
+Running main() from ../../lib/test/gtest/src/gtest_main.cc
+[==========] Running 20 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 20 tests from ArmingPreventionTest
+[ RUN      ] ArmingPreventionTest.CalibrationPowerOnGraceAngleThrottleArmSwitch
+[       OK ] ArmingPreventionTest.CalibrationPowerOnGraceAngleThrottleArmSwitch (0 ms)
+[ RUN      ] ArmingPreventionTest.ArmingGuardRadioLeftOnAndArmed
+[       OK ] ArmingPreventionTest.ArmingGuardRadioLeftOnAndArmed (0 ms)
+[ RUN      ] ArmingPreventionTest.Prearm
+[       OK ] ArmingPreventionTest.Prearm (0 ms)
+[ RUN      ] ArmingPreventionTest.RadioTurnedOnAtAnyTimeArmed
+[       OK ] ArmingPreventionTest.RadioTurnedOnAtAnyTimeArmed (0 ms)
+[ RUN      ] ArmingPreventionTest.In3DModeAllowArmingWhenEnteringThrottleDeadband
+[       OK ] ArmingPreventionTest.In3DModeAllowArmingWhenEnteringThrottleDeadband (0 ms)
+[ RUN      ] ArmingPreventionTest.When3DModeDisabledThenNormalThrottleArmingConditionApplies
+[       OK ] ArmingPreventionTest.When3DModeDisabledThenNormalThrottleArmingConditionApplies (0 ms)
+[ RUN      ] ArmingPreventionTest.WhenUsingSwitched3DModeThenNormalThrottleArmingConditionApplies
+[       OK ] ArmingPreventionTest.WhenUsingSwitched3DModeThenNormalThrottleArmingConditionApplies (0 ms)
+[ RUN      ] ArmingPreventionTest.GPSRescueWithoutFixPreventsArm
+[       OK ] ArmingPreventionTest.GPSRescueWithoutFixPreventsArm (0 ms)
+[ RUN      ] ArmingPreventionTest.GPSRescueSwitchPreventsArm
+[       OK ] ArmingPreventionTest.GPSRescueSwitchPreventsArm (0 ms)
+[ RUN      ] ArmingPreventionTest.SwitchArmAndDisarmUnchanged
+[       OK ] ArmingPreventionTest.SwitchArmAndDisarmUnchanged (0 ms)
+[ RUN      ] ArmingPreventionTest.RemoteArmSurvivesArmSwitchThatStaysOff
+[       OK ] ArmingPreventionTest.RemoteArmSurvivesArmSwitchThatStaysOff (0 ms)
+[ RUN      ] ArmingPreventionTest.ArmSwitchOnThenOffDisarmsRemoteArm
+[       OK ] ArmingPreventionTest.ArmSwitchOnThenOffDisarmsRemoteArm (0 ms)
+[ RUN      ] ArmingPreventionTest.RemoteArmRightAfterSwitchDisarmSurvives
+[       OK ] ArmingPreventionTest.RemoteArmRightAfterSwitchDisarmSurvives (0 ms)
+[ RUN      ] ArmingPreventionTest.ArmSwitchOffWhileDisarmedClearsLatch
+[       OK ] ArmingPreventionTest.ArmSwitchOffWhileDisarmedClearsLatch (0 ms)
+[ RUN      ] ArmingPreventionTest.In3DModeRemoteArmSurvivesArmSwitchThatStaysOff
+[       OK ] ArmingPreventionTest.In3DModeRemoteArmSurvivesArmSwitchThatStaysOff (0 ms)
+[ RUN      ] ArmingPreventionTest.SetThrottleRaisedLatchesOnlyWhileArmed
+[       OK ] ArmingPreventionTest.SetThrottleRaisedLatchesOnlyWhileArmed (0 ms)
+[ RUN      ] ArmingPreventionTest.ThrottleTimeoutDoesNotDisarmWhileAltitudeHoldFlies
+[       OK ] ArmingPreventionTest.ThrottleTimeoutDoesNotDisarmWhileAltitudeHoldFlies (0 ms)
+[ RUN      ] ArmingPreventionTest.AltitudeHoldKeepsTheItermWithTheThrottleLow
+[       OK ] ArmingPreventionTest.AltitudeHoldKeepsTheItermWithTheThrottleLow (0 ms)
+[ RUN      ] ArmingPreventionTest.ParalyzeOnAtBoot
+[       OK ] ArmingPreventionTest.ParalyzeOnAtBoot (0 ms)
+[ RUN      ] ArmingPreventionTest.Paralyze
+[       OK ] ArmingPreventionTest.Paralyze (0 ms)
+[----------] 20 tests from ArmingPreventionTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 20 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 20 tests.
+running test_arming_prevention_unittest: PASS

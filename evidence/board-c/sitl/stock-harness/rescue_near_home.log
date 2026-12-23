@@ -1,0 +1,11 @@
+[harness] === scenario: rescue_near_home
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] ok: vehicle 3 m out
+[harness] ok: pilot hold (AUTOPILOT off, POSHOLD on)
+[harness] ok: settled in the hold
+[harness] === FAIL: rescue_near_home: held 15.6 m from home, outside the close-range case
+[harness] --- summary
+[harness] FAIL  rescue_near_home

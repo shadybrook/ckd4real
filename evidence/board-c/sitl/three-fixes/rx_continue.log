@@ -1,0 +1,12 @@
+[fixed-harness] fixes applied: rz,yaw,acc
+[harness] === scenario: rx_continue
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] killing RC stream (policy=CONTINUE)
+[harness] ok: failsafe active with mission continuing
+[harness] mission still flying 3 s into failsafe
+[harness] === PASS: rx_continue
+[harness] --- summary
+[harness] PASS  rx_continue

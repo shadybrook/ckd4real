@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Board C explainer</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #191919; --ink2: #555; --ink3: #888; --line: #e2e2e2; --soft: #f5f6f8;
+    --blue: #257de0; --blue-soft: #eaf2fc; --orange: #f47230;
+    --good: #0a7d2c; --good-soft: #e8f5ec; --wait: #8a5a00; --wait-soft: #fdf3e0;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 13.5px; line-height: 1.45; }
+  .page { width: 794px; height: 1122px; padding: 52px 56px 40px; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+  .foot { position: absolute; left: 56px; right: 56px; bottom: 22px; font-size: 10.5px; color: var(--ink3); display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 6px; }
+  .kicker { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); font-weight: 700; margin-bottom: 4px; }
+  h1 { font-size: 26px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+  h2 { font-size: 15.5px; margin: 18px 0 6px; }
+  h3 { font-size: 13.5px; margin: 12px 0 4px; }
+  p { margin: 0 0 8px; }
+  .lead { font-size: 15px; color: var(--ink2); margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 12.5px; }
+  th { text-align: left; font-weight: 600; color: var(--ink2); border-bottom: 1.5px solid var(--ink); padding: 5px 8px 5px 0; font-size: 11.5px; }
+  td { border-bottom: 1px solid var(--line); padding: 5px 8px 5px 0; vertical-align: top; }
+  td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .note { background: var(--soft); border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 12.5px; }
+  .warn { background: var(--wait-soft); border-left: 3px solid var(--wait); border-radius: 4px; padding: 9px 14px; margin: 10px 0; font-size: 12.5px; }
+  .ok { background: var(--good-soft); border-left: 3px solid var(--good); border-radius: 4px; padding: 9px 14px; margin: 10px 0; font-size: 12.5px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+  .tag.good { background: var(--good-soft); color: var(--good); }
+  .tag.wait { background: var(--wait-soft); color: var(--wait); }
+  .tag.info { background: var(--blue-soft); color: #1b5fb0; }
+  .grid2 { display: flex; gap: 22px; }
+  .grid2 > div { flex: 1; min-width: 0; }
+  ul { margin: 4px 0 8px; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .cap { font-size: 11.5px; color: var(--ink2); margin-top: 4px; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 11.5px; background: var(--soft); padding: 0 3px; border-radius: 3px; }
+  .num { display: inline-block; width: 19px; height: 19px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 19px; }
+  .mk { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 11.5px; font-weight: 700; text-align: center; line-height: 22px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  .layer { border: 1px solid var(--line); border-radius: 6px; padding: 8px; background: #fff; }
+  .layer img { width: 100%; display: block; }
+  .layers .layer img { width: 290px; margin: 0 auto; }
+  .step { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .step .s { width: 92px; flex: none; }
+  .bigstat { display: flex; gap: 12px; margin: 14px 0; }
+  .bigstat div { flex: 1; background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+  .bigstat b { display: block; font-size: 22px; letter-spacing: -.01em; }
+  .bigstat span { font-size: 11.5px; color: var(--ink2); }
+</style>
+</head>
+<body>
+
+<!-- ============================ 1. COVER ============================ -->
+<div class="page">
+  <div class="kicker">QFC-C · revision 1 · 11 December 2026</div>
+  <h1 style="font-size:34px">Board C: a 4-inch flight controller,<br>explained</h1>
+  <p class="lead">What the board is, why it looks the way it does, every layer of the circuit board, how to build a quad around it, and what is still left before it flies.</p>
+  <img src="img/3d_iso.png" style="width:100%; border-radius:10px; margin:6px 0 14px">
+  <div class="bigstat">
+    <div><b>36 × 36 mm</b><span>30.5 mm mounting holes, the standard 4-inch FC stack</span></div>
+    <div><b>2–6S</b><span>runs straight off the battery; on-board 5 V and 3.3 V supplies</span></div>
+    <div><b>4 layers</b><span>69 parts, all fitted by the factory (JLCPCB)</span></div>
+    <div><b>Every check passes</b><span>except your sign-off. Design commit <code>f40e93c</code></span></div>
+  </div>
+  <div class="note"><b>How to read this.</b> Pages 2–6 explain the design and the decisions. Pages 7–9 show the physical board: parts, the four copper layers and the solder pads. Pages 10–11 are the build: what to buy and how to wire it. Pages 12–14 cover whether it will fly, how it was checked and whether Board C is finished.</div>
+  <div class="foot"><span>Board C explainer</span><span>1</span></div>
+</div>
+
+<!-- ============================ 2. THE BOARD IN ONE PAGE ============================ -->
+<div class="page">
+  <div class="kicker">The board in one page</div>
+  <h1>What is on Board C</h1>
+  <p>A flight controller is the drone's brain. It reads the motion sensor thousands of times a second, takes stick commands from the radio receiver and tells the four motor controllers (the ESC) how fast to spin. Board C does that and also powers itself from the flight battery.</p>
+  <svg viewBox="0 0 700 372" width="682" style="display:block;margin:8px 0 6px" font-family="-apple-system,Helvetica Neue,Helvetica,Arial" font-size="12">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+    <!-- power chain -->
+    <text x="0" y="12" font-size="11" font-weight="700" fill="#257de0" letter-spacing="1">POWER</text>
+    <rect x="0" y="22" width="112" height="50" rx="6" fill="#fdf3e0" stroke="#d9b36b"/><text x="56" y="43" text-anchor="middle" font-weight="600">Battery 2–6S</text><text x="56" y="60" text-anchor="middle" fill="#555" font-size="11">6–25 V via ESC cable</text>
+    <rect x="140" y="22" width="120" height="50" rx="6" fill="#f5f6f8" stroke="#ccc"/><text x="200" y="43" text-anchor="middle" font-weight="600">Spike protection</text><text x="200" y="60" text-anchor="middle" fill="#555" font-size="11">TVS diode + 2 × 10 µF</text>
+    <rect x="288" y="22" width="120" height="50" rx="6" fill="#eaf2fc" stroke="#9dc8f7"/><text x="348" y="43" text-anchor="middle" font-weight="600">Buck → 5 V, 2 A</text><text x="348" y="60" text-anchor="middle" fill="#555" font-size="11">LMR33630 + 5 × 22 µF</text>
+    <rect x="436" y="22" width="120" height="50" rx="6" fill="#eaf2fc" stroke="#9dc8f7"/><text x="496" y="43" text-anchor="middle" font-weight="600">LDO → 3.3 V</text><text x="496" y="60" text-anchor="middle" fill="#555" font-size="11">AP2112, 600 mA</text>
+    <rect x="590" y="22" width="108" height="50" rx="6" fill="#f5f6f8" stroke="#ccc"/><text x="644" y="43" text-anchor="middle" font-weight="600">USB-C</text><text x="644" y="60" text-anchor="middle" fill="#555" font-size="11">powers 3.3 V only</text>
+    <line x1="112" y1="47" x2="138" y2="47" stroke="#555" marker-end="url(#a)"/>
+    <line x1="260" y1="47" x2="286" y2="47" stroke="#555" marker-end="url(#a)"/>
+    <line x1="408" y1="47" x2="434" y2="47" stroke="#555" marker-end="url(#a)"/><text x="421" y="40" text-anchor="middle" font-size="10" fill="#555">diode</text>
+    <line x1="590" y1="47" x2="558" y2="47" stroke="#555" marker-end="url(#a)"/><text x="574" y="40" text-anchor="middle" font-size="10" fill="#555">diode</text>
+    <line x1="56" y1="72" x2="56" y2="100" stroke="#555" marker-end="url(#a)"/><text x="56" y="114" text-anchor="middle" fill="#555" font-size="11">battery voltage → VTX</text><text x="56" y="128" text-anchor="middle" fill="#555" font-size="11">and voltage sensing</text>
+    <line x1="348" y1="72" x2="348" y2="100" stroke="#555" marker-end="url(#a)"/><text x="348" y="114" text-anchor="middle" fill="#555" font-size="11">5 V pads:</text><text x="348" y="128" text-anchor="middle" fill="#555" font-size="11">receiver, GPS, buzzer</text>
+    <line x1="496" y1="72" x2="496" y2="100" stroke="#555" marker-end="url(#a)"/><text x="496" y="114" text-anchor="middle" fill="#555" font-size="11">3.3 V:</text><text x="496" y="128" text-anchor="middle" fill="#555" font-size="11">processor and sensors</text>
+    <!-- MCU -->
+    <text x="0" y="160" font-size="11" font-weight="700" fill="#257de0" letter-spacing="1">BRAIN AND SIGNALS</text>
+    <rect x="262" y="178" width="176" height="170" rx="8" fill="#191919"/><text x="350" y="248" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">STM32F722</text><text x="350" y="266" text-anchor="middle" fill="#bbb" font-size="11">216 MHz processor</text><text x="350" y="282" text-anchor="middle" fill="#bbb" font-size="11">runs Betaflight</text>
+    <g font-size="11.5">
+      <rect x="0" y="180" width="190" height="44" rx="6" fill="#eaf2fc" stroke="#9dc8f7"/><text x="10" y="198" font-weight="600">Gyro ICM-42688-P</text><text x="10" y="214" fill="#555">motion sensor · SPI1</text>
+      <rect x="0" y="232" width="190" height="44" rx="6" fill="#eaf2fc" stroke="#9dc8f7"/><text x="10" y="250" font-weight="600">Barometer BMP581</text><text x="10" y="266" fill="#555">altitude · I²C1</text>
+      <rect x="0" y="284" width="190" height="44" rx="6" fill="#eaf2fc" stroke="#9dc8f7"/><text x="10" y="302" font-weight="600">Flash 16 MB</text><text x="10" y="318" fill="#555">blackbox flight log · SPI2</text>
+      <line x1="190" y1="202" x2="260" y2="202" stroke="#555"/><line x1="190" y1="254" x2="260" y2="254" stroke="#555"/><line x1="190" y1="306" x2="260" y2="306" stroke="#555"/>
+      <rect x="510" y="168" width="190" height="34" rx="6" fill="#f5f6f8" stroke="#ccc"/><text x="520" y="189"><tspan font-weight="600">VTX plug J3</tspan><tspan fill="#555"> · UART1 (OSD)</tspan></text>
+      <rect x="510" y="208" width="190" height="34" rx="6" fill="#f5f6f8" stroke="#ccc"/><text x="520" y="229"><tspan font-weight="600">Receiver pads</tspan><tspan fill="#555"> · UART2</tspan></text>
+      <rect x="510" y="248" width="190" height="34" rx="6" fill="#f5f6f8" stroke="#ccc"/><text x="520" y="269"><tspan font-weight="600">GPS pads</tspan><tspan fill="#555"> · UART3 + I²C</tspan></text>
+      <rect x="510" y="288" width="190" height="34" rx="6" fill="#f5f6f8" stroke="#ccc"/><text x="520" y="309"><tspan font-weight="600">ESC plug J2</tspan><tspan fill="#555"> · 4 motors, telemetry</tspan></text>
+      <rect x="510" y="328" width="190" height="34" rx="6" fill="#f5f6f8" stroke="#ccc"/><text x="520" y="349"><tspan font-weight="600">Spare pads</tspan><tspan fill="#555"> · UART6, UART4 TX</tspan></text>
+      <line x1="438" y1="185" x2="508" y2="185" stroke="#555"/><line x1="438" y1="225" x2="508" y2="225" stroke="#555"/><line x1="438" y1="265" x2="508" y2="265" stroke="#555"/><line x1="438" y1="305" x2="508" y2="305" stroke="#555"/><line x1="438" y1="341" x2="508" y2="345" stroke="#555"/>
+    </g>
+  </svg>
+  <table>
+    <tr><th style="width:28%">Feature</th><th>Board C</th></tr>
+    <tr><td>Processor</td><td>STM32F722RET6, 216 MHz. Pin map and motor timers copied from Betaflight's flown <i>Kakute F7 Mini</i> target, so they are proven in the air.</td></tr>
+    <tr><td>Sensors</td><td>ICM-42688-P gyro and accelerometer; Bosch BMP581 barometer for altitude hold and GPS rescue</td></tr>
+    <tr><td>Battery</td><td>2S to 6S LiPo (6–25.2 V), survives 35 V spikes from motor braking (simulated)</td></tr>
+    <tr><td>Power out</td><td>5 V, 2 A for receiver, GPS and buzzer. Battery voltage straight to the HD video transmitter</td></tr>
+    <tr><td>Connections</td><td>8-pin ESC plug, 6-pin HD video plug, USB-C, 22 solder pads (receiver, GPS, buzzer, spare serial port, debug)</td></tr>
+    <tr><td>Logging</td><td>16 MB flash for Betaflight's blackbox</td></tr>
+    <tr><td>Size</td><td>36 × 36 mm, 30.5 mm M3 holes, 4-layer board, 1.6 mm thick</td></tr>
+  </table>
+  <div class="foot"><span>Board C explainer</span><span>2</span></div>
+</div>
+
+<!-- ============================ 3. HOW WE GOT HERE ============================ -->
+<div class="page">
+  <div class="kicker">How we got here</div>
+  <h1>Why Board C exists, and the big decisions</h1>
+  <p class="lead">Board C replaced an older design (Rev C, now "Board A") that could not be fixed in place. Everything on this page was decided between 9 and 11 December.</p>
+  <h2>The short history</h2>
+  <div class="step"><div class="s"><span class="tag info">9 Dec</span></div><div><b>Rev B and Rev C audited.</b> Imported the earlier boards, locked the measured motor, ESC and power ratings, and set up simulations of the power supply.</div></div>
+  <div class="step"><div class="s"><span class="tag info">11 Dec, midday</span></div><div><b>Rev C hit a wall.</b> Its power wires were drawn at signal thickness (0.15 mm) on a board meant to carry amps. Widening them needed a reroute, and the auto-router ran 121 passes without finishing. The layout had been built around thin wires and could not take thick ones (lesson L13).</div></div>
+  <div class="step"><div class="s"><span class="tag info">11 Dec, 13:44</span></div><div><b>Clean sheet: Board C.</b> You chose a new board: 2–6S with its own 5 V supply, STM32F722, commercial-style protection. The whole board is <i>generated from a Python file</i>, so every fix lives in source code and can be regenerated.</div></div>
+  <div class="step"><div class="s"><span class="tag info">11 Dec, p.m.</span></div><div><b>Generated, checked, then reviewed.</b> Firmware built, power simulated, virtual boot, flight-software simulation (12 of 12), barometer added, then a layout review that found four real problems. All were fixed (page 6).</div></div>
+  <h2>The decisions and the reasons</h2>
+  <table>
+    <tr><th style="width:30%">Decision</th><th>Why</th></tr>
+    <tr><td><b>STM32F722</b> (not the H743 on Rev C)</td><td>Betaflight's <i>Kakute F7 Mini</i> uses the same chip and package, so the motor timer and DMA setup is copied from a board that already flies rather than worked out from scratch. It is cheaper and in stock at JLC.</td></tr>
+    <tr><td><b>Own 2–6S → 5 V supply</b></td><td>Rev C needed a separate 5 V supply board. A buck regulator rated to 36 V, behind a 28 V TVS diode, lets one board run on anything from 2S to 6S.</td></tr>
+    <tr><td><b>HD video only</b> (no analog OSD chip)</td><td>HD systems draw the on-screen display themselves (MSP DisplayPort). Dropping the MAX7456 chip saves space, parts and pins.</td></tr>
+    <tr><td><b>36 × 36 mm, 30.5 mm holes</b></td><td>The standard stack size for 4-inch frames and 4-in-1 ESCs, so it fits off-the-shelf frames and ESCs.</td></tr>
+    <tr><td><b>Four copper layers</b></td><td>One layer is a solid ground plane. It shields the gyro and gives every signal a clean return path, which is the main reason commercial FCs are 4-layer.</td></tr>
+    <tr><td><b>JLC places every part</b></td><td>The processor, gyro and barometer have 0.5 mm pitch or hidden pads that are very hard to solder by hand.</td></tr>
+    <tr><td><b>BMP581 barometer</b></td><td>The only common flight-controller barometer JLC had in stock (18,609 on 11 Dec); BMP390, BMP280, SPL06 and DPS310 had none. Firmware also auto-detects a breakout barometer on the GPS pads as a fallback.</td></tr>
+    <tr><td><b>Board made by software, judged by KiCad</b></td><td>Parts placement and routing are scripted; KiCad's design-rule check and 11 automated gates decide pass or fail. Nothing ships on a person's say-so.</td></tr>
+  </table>
+  <div class="foot"><span>Board C explainer</span><span>3</span></div>
+</div>
+
+<!-- ============================ 4. POWER ============================ -->
+<div class="page">
+  <div class="kicker">Power design</div>
+  <h1>From a 6S battery to a quiet 3.3 V</h1>
+  <p>Battery voltage swings a lot: 6 V on a flat 2S pack, 25.2 V on a full 6S pack, and short spikes above 35 V when the motors brake. The board steps it down in two stages.</p>
+  <table>
+    <tr><th style="width:24%">Stage</th><th>What it does</th></tr>
+    <tr><td><b>TVS diode</b> SMBJ28A</td><td>Clamps the braking spikes so they never reach the regulator.</td></tr>
+    <tr><td><b>Buck</b> TI LMR33630</td><td>Switches at high frequency to turn 6–25 V into 5 V at up to 2 A, with little heat. Feeds the receiver, GPS and buzzer pads.</td></tr>
+    <tr><td><b>LDO</b> AP2112</td><td>Makes a clean 3.3 V from the 5 V for the processor and sensors. Linear regulators filter the buck's ripple, which matters for the gyro.</td></tr>
+    <tr><td><b>Two Schottky diodes</b></td><td>Let USB power the 3.3 V side on the bench without back-feeding 5 V into the ESC or receiver.</td></tr>
+  </table>
+  <h2>Simulated across every pack and spike <span class="tag good">✓ PASS</span></h2>
+  <table>
+    <tr><th>Case</th><th>Peak input</th><th>5 V rail range</th><th>3.3 V rail</th><th>Result</th></tr>
+    <tr><td>2S empty</td><td class="n">6.6 V</td><td class="n">4.79–5.09 V</td><td class="n">3.285 V</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>4S full</td><td class="n">17.8 V</td><td class="n">4.79–5.09 V</td><td class="n">3.285 V</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>4S / 6S full + 35 V braking spike</td><td class="n">33.6 V</td><td class="n">4.79–5.09 V</td><td class="n">3.285 V</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>6S full + 40 V spike (beyond the requirement)</td><td class="n">37.0 V</td><td class="n">4.79–5.09 V</td><td class="n">3.285 V</td><td><span class="tag good">✓ PASS</span></td></tr>
+  </table>
+  <p class="cap">ngspice circuit simulation, <code>model/bec_6s.py</code>. These figures are ESTIMATED from models; bring-up step 5b measures the real board under a 2 A load.</p>
+  <h2>Two ways for battery power to come in</h2>
+  <table>
+    <tr><th style="width:30%">Path</th><th>When to use it</th></tr>
+    <tr><td><b>ESC plug, pin 2</b> (normal)</td><td>Every normal build. The ESC cable brings battery voltage up to the FC. JST-SH pins are rated about 1 A each, which is plenty for the FC's own supply.</td></tr>
+    <tr><td><b>BAT+ / GND pads</b></td><td>Only on 2S with a heavy 5 V load. At low battery voltage the same power means more current, and the plug pin could pass 1 A.</td></tr>
+  </table>
+  <h2>How much the 5 V supply has to spare</h2>
+  <p>A receiver, GPS and buzzer together normally draw well under 0.5 A, so the 2 A supply has a lot of headroom. The HD video unit does not use it: J3 pin 1 passes battery voltage straight through. On 4S–6S that is a modest current. On 2S, an HD air unit drawing several watts can approach the 1 A pin rating, so <b>prefer 4S or 6S for an HD build</b>.</p>
+  <div class="note"><b>Why the 3.3 V rail reads a flat 3.285 V in every case:</b> the LDO only needs about 0.25 V of headroom above its output. The 5 V rail never dips below 4.79 V, so the 3.3 V side never notices the battery at all. That is the point of the two-stage design.</div>
+  <div class="foot"><span>Board C explainer</span><span>4</span></div>
+</div>
+
+<!-- ============================ 5. CAPACITORS ============================ -->
+<div class="page">
+  <div class="kicker">Power design, continued</div>
+  <h1>The capacitor that is smaller than its label</h1>
+  <p>The 5 V rail needs a store of charge next to the regulator. When the load jumps (a receiver transmitting, a GPS fix, a buzzer), the capacitors supply the current for the microseconds before the regulator reacts. Too little capacitance and the 5 V rail dips, or the regulator's control loop rings.</p>
+  <p>Ceramic capacitors lose capacitance when a voltage is across them (DC bias). The 22 µF parts on the 5 V rail measure about 13.5 µF at our voltage, per Samsung's own curve for this part:</p>
+  <img src="img/dcbias.svg" style="width:90%">
+  <p class="cap">Samsung CL31A226KAHNNNE, 25 °C. Capacitance in µF against DC voltage across the part.</p>
+  <h2>How much is enough</h2>
+  <p>TI's design equation for this regulator needs 47.8 µF that is still there at the worst case. After the bias loss, 10 % part tolerance and an assumed 10 % for heat, four parts give 43.7 µF, which is short. A fifth part fixes it:</p>
+  <img src="img/capbar.svg" style="width:90%">
+  <table style="margin-top:10px">
+    <tr><th>Step</th><th>Per capacitor</th></tr>
+    <tr><td>Printed value</td><td class="n">22 µF</td></tr>
+    <tr><td>At 5.17 V, from Samsung's curve</td><td class="n">13.5 µF</td></tr>
+    <tr><td>× 0.9 for part tolerance (±10 %)</td><td class="n">12.2 µF</td></tr>
+    <tr><td>× 0.9 for temperature (ASSUMED)</td><td class="n">10.9 µF</td></tr>
+    <tr><td><b>Five capacitors</b></td><td class="n"><b>54.7 µF</b>, above the 47.8 µF needed</td></tr>
+  </table>
+  <div class="note">The earlier board assumed a 37 % loss and fitted four. Reading the maker's real data was the only way to catch this: no rule check or simulation would have flagged it, because both used the assumed number. The simulation now uses Samsung's curve.</div>
+  <div class="foot"><span>Board C explainer</span><span>5</span></div>
+</div>
+
+<!-- ============================ 6. LAYOUT REVIEW ============================ -->
+<div class="page">
+  <div class="kicker">The layout review</div>
+  <h1>Passing the rule check is not the same as a good board</h1>
+  <p class="lead">KiCad's design-rule check confirms nothing is shorted, too close or unconnected. It cannot tell whether noisy and quiet parts are well placed. Before ordering, I measured the routed board for what the rule check misses, and found four problems on the version that had passed every gate.</p>
+  <table>
+    <tr><th style="width:28%">Measured</th><th style="width:24%">Earlier board (<code>a2bae3d</code>)</th><th style="width:24%">Board now (<code>f40e93c</code>)</th><th>Why it matters</th></tr>
+    <tr><td>Signal wires on the ground plane</td><td class="n">about 150</td><td class="n"><b>0</b></td><td>Each wire cuts the shield under the gyro and the signals</td></tr>
+    <tr><td>Buck switching-node copper</td><td class="n">21 mm, 2 vias</td><td class="n"><b>4 mm, 1 layer</b></td><td>This node is the board's noisiest; length makes it an antenna</td></tr>
+    <tr><td>Input capacitor to regulator</td><td class="n">3.3–5 mm</td><td class="n"><b>2.0 mm</b></td><td>Short loop = smaller voltage spikes and less noise</td></tr>
+    <tr><td>Pads on their planned spots</td><td class="n">12 of 22</td><td class="n"><b>22 of 22</b></td><td>Two pads had been pushed 1.75 mm inward</td></tr>
+    <tr><td>Real 5 V capacitance</td><td class="n">43.7 µF (short)</td><td class="n"><b>54.7 µF</b></td><td>See page 5</td></tr>
+    <tr><td>Barometer placement</td><td>crowded by the processor</td><td><b>own corner</b>, 23 mm from the buck</td><td>Heat and airflow change pressure readings</td></tr>
+  </table>
+  <h2>What was fixed, in plain words</h2>
+  <h3><span class="num">1</span>&nbsp; The ground plane is solid again</h3>
+  <p>The auto-router (Freerouting) had treated the inner ground layer as free space and run about 150 wire pieces across it. The router is now told it may only use the other three layers. Inner layer 1 is now one unbroken sheet of copper, apart from the holes for vias.</p>
+  <h3><span class="num">2</span>&nbsp; The power supply's "hot loop" is tiny</h3>
+  <p>A buck regulator switches amps on and off very fast. The loop that current runs through (input capacitor → regulator → inductor) must be as small as possible. The regulator was rotated 180° and the inductor placed right at its switch pin. The placement program learned to aim a part at the midpoint between two pins and try all four rotations.</p>
+  <h3><span class="num">3</span>&nbsp; Every solder pad is where it should be</h3>
+  <p>Each 1.0 mm pad carries a 1.49 mm keep-out zone, but the pads were 1.5 mm apart, so the placement program nudged ten of them out of line. Pads are now 1.6 mm apart (1.55 mm in one tight spot, with the ESC plug moved 0.6 mm), and every pad is labelled on the silkscreen.</p>
+  <h3><span class="num">4</span>&nbsp; Enough 5 V capacitance, by the maker's real data</h3>
+  <p>The earlier figure guessed a 37 % loss. Samsung's measured curve showed more, so a fifth 22 µF capacitor (C29) was added on the back.</p>
+  <h3><span class="num">5</span>&nbsp; The barometer got its own corner</h3>
+  <p>Wedged beside the processor, the barometer's clock line (SCL) could not be routed: the router failed five times. Pinned in the top-left corner, the whole board routed on the first attempt, with zero rule errors at every severity.</p>
+  <div class="foot"><span>Board C explainer</span><span>6</span></div>
+</div>
+
+<!-- ============================ 7. WHERE EVERYTHING IS ============================ -->
+<div class="page">
+  <div class="kicker">The physical board</div>
+  <h1>Where everything is</h1>
+  <p>Top side, as rendered by KiCad from the final design. The VTX plug edge (J3, top of the picture) is the <b>front</b> of the drone; an arrow on the back silkscreen marks it.</p>
+  <div class="grid2" style="align-items:flex-start">
+    <div style="flex:1.45">
+      <div style="position:relative">
+        <img src="img/3d_top.png" style="width:100%; display:block; border-radius:6px">
+        <!-- markers: left% = (55+40.56*x)/1568, top% = (55+40.56*y)/1568 -->
+        <div class="mk" style="left:47.0%;top:46.5%">1</div>
+        <div class="mk" style="left:47.5%;top:74.2%">2</div>
+        <div class="mk" style="left:33.4%;top:11.6%">3</div>
+        <div class="mk" style="left:16.7%;top:70.8%">4</div>
+        <div class="mk" style="left:77.9%;top:52.6%">5</div>
+        <div class="mk" style="left:71.8%;top:67.8%">6</div>
+        <div class="mk" style="left:81.1%;top:34.5%">7</div>
+        <div class="mk" style="left:69.5%;top:22.9%">8</div>
+        <div class="mk" style="left:14.3%;top:47.5%">9</div>
+        <div class="mk" style="left:51.6%;top:91.0%">10</div>
+        <div class="mk" style="left:50.1%;top:12.1%">11</div>
+        <div class="mk" style="left:90.0%;top:56.0%">12</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px">
+      <table style="margin-top:0">
+        <tr><td><span class="num">1</span></td><td><b>U1</b> STM32F722 processor</td></tr>
+        <tr><td><span class="num">2</span></td><td><b>U2</b> gyro and accelerometer, below the processor</td></tr>
+        <tr><td><span class="num">3</span></td><td><b>U7</b> barometer in its own corner (cover it with foam in the build)</td></tr>
+        <tr><td><span class="num">4</span></td><td><b>U3</b> 16 MB blackbox flash</td></tr>
+        <tr><td><span class="num">5</span></td><td><b>U4</b> 5 V buck regulator (shown as bare pads: no 3D model for its footprint; the factory is unaffected)</td></tr>
+        <tr><td><span class="num">6</span></td><td><b>L1</b> buck inductor, right at the switch pin</td></tr>
+        <tr><td><span class="num">7</span></td><td><b>D1</b> TVS spike clamp</td></tr>
+        <tr><td><span class="num">8</span></td><td><b>U5</b> 3.3 V regulator</td></tr>
+        <tr><td><span class="num">9</span></td><td><b>J1</b> USB-C</td></tr>
+        <tr><td><span class="num">10</span></td><td><b>J2</b> 8-pin ESC plug (rear)</td></tr>
+        <tr><td><span class="num">11</span></td><td><b>J3</b> 6-pin HD video plug (front)</td></tr>
+        <tr><td><span class="num">12</span></td><td><b>C17</b> input capacitor, 2 mm from the regulator</td></tr>
+      </table>
+    </div>
+  </div>
+  <h2>Back side</h2>
+  <div class="grid2" style="align-items:flex-start">
+    <div style="flex:0.8"><img src="img/3d_bottom.png" style="width:100%; border-radius:6px"></div>
+    <div style="flex:1.2">
+      <p>24 parts sit on the back, so JLC must assemble both sides ("Standard PCBA"). The main ones:</p>
+      <ul>
+        <li><b>Y1</b> 8 MHz crystal (the processor's clock), close under the processor</li>
+        <li><b>U6</b> USB surge protection</li>
+        <li><b>C15, C16</b> 10 µF battery-input capacitors; <b>C27, C28, C29</b> three of the five 5 V capacitors, directly under the inductor</li>
+        <li><b>D3</b> USB diode, <b>Q1</b> buzzer switch</li>
+        <li>Labels for 11 pads, the front arrow and "QFC-C r1 2-6S"</li>
+      </ul>
+      <p class="cap">The back view is mirrored, as if you flipped the board over left-to-right.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Board C explainer</span><span>7</span></div>
+</div>
+
+<!-- ============================ 8. FOUR LAYERS ============================ -->
+<div class="page">
+  <div class="kicker">The copper layers</div>
+  <h1>All four layers</h1>
+  <p>The board is a sandwich of four copper sheets separated by fibreglass, 1.6 mm thick in total. Small plated holes (204 vias) connect the layers. Each picture shows one layer from above, at the same scale; white gaps are where copper was removed. (A "4-layer" board has four copper layers: two outside that hold the parts and two hidden inside.)</p>
+  <svg viewBox="0 0 682 96" width="682" height="96" style="display:block;margin:6px 0 10px" font-family="-apple-system,Helvetica Neue,Helvetica,Arial" font-size="12">
+    <rect x="0" y="4" width="300" height="12" fill="#c83434"/><text x="312" y="14"><tspan font-weight="600">Top (F.Cu)</tspan><tspan fill="#555"> · parts, signals, 5 V and battery wires, ground fill</tspan></text>
+    <rect x="0" y="18" width="300" height="10" fill="#e8e2c8"/>
+    <rect x="0" y="30" width="300" height="12" fill="#4aa564"/><text x="312" y="40"><tspan font-weight="600">Inner 1 (In1)</tspan><tspan fill="#555"> · solid ground plane, no wires at all</tspan></text>
+    <rect x="0" y="44" width="300" height="10" fill="#e8e2c8"/>
+    <rect x="0" y="56" width="300" height="12" fill="#c0691b"/><text x="312" y="66"><tspan font-weight="600">Inner 2 (In2)</tspan><tspan fill="#555"> · signals plus a 3.3 V fill</tspan></text>
+    <rect x="0" y="70" width="300" height="10" fill="#e8e2c8"/>
+    <rect x="0" y="82" width="300" height="10" fill="#3b6fc4"/><text x="312" y="91"><tspan font-weight="600">Bottom (B.Cu)</tspan><tspan fill="#555"> · back-side parts, signals, ground fill</tspan></text>
+  </svg>
+  <div class="grid2 layers">
+    <div class="layer"><img src="img/layer_top.svg"><div class="cap"><b>Top.</b> Thick (0.5 mm) battery and 5 V wires on the right; the short buck loop right of centre; the processor's fan-out in the middle.</div></div>
+    <div class="layer"><img src="img/layer_in1.svg"><div class="cap"><b>Inner 1, ground.</b> One unbroken sheet. The dots are clearance rings around vias that pass through. This is the layer that had 150 wires before the review.</div></div>
+  </div>
+  <div class="grid2 layers" style="margin-top:12px">
+    <div class="layer"><img src="img/layer_in2.svg"><div class="cap"><b>Inner 2.</b> Signal wires plus a 3.3 V fill poured into the free space, so the processor's supply has low resistance everywhere.</div></div>
+    <div class="layer"><img src="img/layer_bottom.svg"><div class="cap"><b>Bottom</b> (mirrored, seen from below). Wires that could not fit on top, and the "QFC-C r1 2-6S" title.</div></div>
+  </div>
+  <div class="foot"><span>Board C explainer</span><span>8</span></div>
+</div>
+
+<!-- ============================ 9. PADS AND PLUGS ============================ -->
+<div class="page">
+  <div class="kicker">Solder pads and plugs</div>
+  <h1>What connects where</h1>
+  <p>Labels are written from the flight controller's side: <b>T2</b> means "UART2 transmit from the FC", so it goes to the <i>receive</i> pin of the receiver.</p>
+  <div class="grid2">
+    <div class="layer"><img src="img/pads_top.svg"><div class="cap">Top-side pads and labels</div></div>
+    <div class="layer"><img src="img/pads_bottom.svg"><div class="cap">Back-side labels (mirrored, seen from below)</div></div>
+  </div>
+  <div class="grid2" style="margin-top:6px">
+    <div>
+      <h2>Solder pads</h2>
+      <table style="font-size:12px">
+        <tr><th>Label</th><th>Use</th></tr>
+        <tr><td>BAT+, GND</td><td>Direct battery input (only if not powering through the ESC plug)</td></tr>
+        <tr><td>5V G T2 R2</td><td>Receiver (ELRS, CRSF protocol), bottom-left edge</td></tr>
+        <tr><td>5V G T3 R3 SCL SDA</td><td>GPS with optional compass, right edge</td></tr>
+        <tr><td>5V, BZ-</td><td>Buzzer (top right)</td></tr>
+        <tr><td>T6 R6, T4</td><td>Spare serial ports (top left, 1 mm from the barometer: fine iron tip, no hot air)</td></tr>
+        <tr><td>DIO CLK RST</td><td>SWD debug (not needed for normal use)</td></tr>
+        <tr><td>BT0 + 3V3</td><td>Bridge both while plugging in USB to force firmware-update mode</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>J2: ESC plug, 8-pin JST-SH</h2>
+      <table style="font-size:12px">
+        <tr><th>Pin</th><th>Signal</th><th>Pin</th><th>Signal</th></tr>
+        <tr><td>1</td><td>GND</td><td>5</td><td>Motor 1</td></tr>
+        <tr><td>2</td><td>Battery +</td><td>6</td><td>Motor 2</td></tr>
+        <tr><td>3</td><td>Current sense</td><td>7</td><td>Motor 3</td></tr>
+        <tr><td>4</td><td>ESC telemetry</td><td>8</td><td>Motor 4</td></tr>
+      </table>
+      <h2>J3: HD video plug, 6-pin JST-SH</h2>
+      <table style="font-size:12px">
+        <tr><th>Pin</th><th>Signal</th><th>Pin</th><th>Signal</th></tr>
+        <tr><td>1</td><td>Battery +</td><td>4</td><td>FC RX (UART1)</td></tr>
+        <tr><td>2</td><td>GND</td><td>5</td><td>GND</td></tr>
+        <tr><td>3</td><td>FC TX (UART1)</td><td>6</td><td>not connected</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="warn"><b>Check every cable with a multimeter before first power.</b> ESC makers do not agree on the 8-pin order. If your ESC cable differs from the J2 table, swap pins in the plug (JST-SH pins can be lifted out with a needle) or use a cable made for it. A wrong battery pin destroys the board.</div>
+  <div class="foot"><span>Board C explainer</span><span>9</span></div>
+</div>
+
+<!-- ============================ 10. PARTS TO BUY ============================ -->
+<div class="page">
+  <div class="kicker">The build</div>
+  <h1>Parts to buy for a 4-inch quad</h1>
+  <p>Board C is only the brain. These are the categories and the specs each part must meet to work with it. Exact motor and prop choices depend on the frame and your flying style; check the motor maker's prop chart.</p>
+  <table style="font-size:12.2px">
+    <tr><th style="width:17%">Part</th><th style="width:43%">What to look for</th><th>Must match Board C</th></tr>
+    <tr><td><b>Frame</b></td><td>4-inch freestyle or long-range frame</td><td>30.5 × 30.5 mm M3 stack mount; room for an HD camera</td></tr>
+    <tr><td><b>4-in-1 ESC</b></td><td>35–45 A per motor, AM32 or Bluejay firmware (for bidirectional DShot and RPM filtering), current sensor</td><td>30.5 mm mount. Rated for your cell count. 8-pin JST-SH cable in the J2 order, or re-pinned</td></tr>
+    <tr><td><b>Motors × 4</b></td><td>1404–2004 size. Roughly 2500–3000 KV on 4S or 1700–2000 KV on 6S</td><td>Nothing on the FC; the KV must suit the battery</td></tr>
+    <tr><td><b>Props</b></td><td>4-inch, two or three blades, several spare sets</td><td>Shaft fit to the motors</td></tr>
+    <tr><td><b>Battery</b></td><td>4S 850–1100 mAh, or 6S 650–850 mAh LiPo; XT30 or XT60</td><td>2S–6S is fine for the FC. Connector to match the ESC lead</td></tr>
+    <tr><td><b>Capacitor</b></td><td>Low-ESR electrolytic, 470–1000 µF; 35 V for 4S, 50 V for 6S</td><td>Solder on the ESC's battery pads. Cuts the braking spikes the TVS has to absorb</td></tr>
+    <tr><td><b>Receiver</b></td><td>ExpressLRS 2.4 GHz, small, with antenna</td><td>CRSF over serial, runs on 5 V → pads 5V G T2 R2</td></tr>
+    <tr><td><b>Video</b></td><td>HD digital air unit with camera: DJI, Walksnail or HDZero</td><td>Must run on battery voltage and support MSP DisplayPort OSD. 6-pin JST-SH cable in J3's order. <b>Analog video gets no OSD</b>: this board has no OSD chip</td></tr>
+    <tr><td><b>GPS</b> (optional)</td><td>M10 module, ideally with a compass</td><td>5 V, serial → pads 5V G T3 R3 (+ SCL SDA for the compass). Enables GPS Rescue, which the flight simulation tested</td></tr>
+    <tr><td><b>Buzzer</b> (optional)</td><td>5 V active buzzer</td><td>Pads 5V and BZ-. Finds a crashed quad</td></tr>
+    <tr><td><b>Hardware</b></td><td>M3 nylon standoffs, soft-mount grommets, foam for the barometer, zip ties, heat-shrink</td><td>Grommets damp vibration that reaches the gyro</td></tr>
+  </table>
+  <h2>If you don't already have them</h2>
+  <p>Radio transmitter with ExpressLRS · goggles for your video system · balance LiPo charger · smoke stopper (fused first-power lead) · multimeter · temperature-controlled soldering iron with a fine tip · flux.</p>
+  <div class="foot"><span>Board C explainer</span><span>10</span></div>
+</div>
+
+<!-- ============================ 11. WIRING ============================ -->
+<div class="page">
+  <div class="kicker">The build</div>
+  <h1>Wiring it up</h1>
+  <p>Board C stacks on top of the 4-in-1 ESC on the same four screws. The ESC takes the battery and drives the motors; one 8-pin cable carries power up to the FC and motor commands down.</p>
+  <svg viewBox="0 0 700 640" width="682" style="display:block;margin:4px 0" font-family="-apple-system,Helvetica Neue,Helvetica,Arial" font-size="12">
+    <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#191919"/></marker></defs>
+    <!-- front arrow -->
+    <line x1="350" y1="30" x2="350" y2="6" stroke="#191919" stroke-width="2" marker-end="url(#b)"/><text x="362" y="20" font-weight="700" font-size="12">FRONT</text>
+    <!-- VTX + camera -->
+    <rect x="285" y="40" width="130" height="54" rx="6" fill="#eaf2fc" stroke="#9dc8f7"/><text x="350" y="62" text-anchor="middle" font-weight="600">HD air unit (VTX)</text><text x="350" y="80" text-anchor="middle" fill="#555" font-size="11">DJI / Walksnail / HDZero</text>
+    <rect x="130" y="47" width="100" height="40" rx="6" fill="#eaf2fc" stroke="#9dc8f7"/><text x="180" y="72" text-anchor="middle" font-weight="600">Camera</text>
+    <line x1="230" y1="67" x2="285" y2="67" stroke="#257de0" stroke-width="3"/>
+    <line x1="350" y1="94" x2="350" y2="168" stroke="#257de0" stroke-width="3"/>
+    <text x="358" y="122" font-size="11">6-pin cable to J3:</text><text x="358" y="137" font-size="11" fill="#555">battery, GND, TX, RX, GND</text>
+    <!-- FC board 36mm = 200px, origin (250,170), 5.556 px/mm -->
+    <rect x="250" y="170" width="200" height="200" rx="6" fill="#2f3b2f"/>
+    <circle cx="269" cy="189" r="9" fill="#fff"/><circle cx="431" cy="189" r="9" fill="#fff"/><circle cx="269" cy="351" r="9" fill="#fff"/><circle cx="431" cy="351" r="9" fill="#fff"/>
+    <text x="350" y="262" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Board C</text><text x="350" y="280" text-anchor="middle" fill="#cfd8cf" font-size="11">top side up</text>
+    <rect x="328" y="170" width="44" height="14" fill="#f2f2f2"/><text x="350" y="181" text-anchor="middle" font-size="9.5">J3</text>
+    <rect x="325" y="356" width="56" height="14" fill="#f2f2f2"/><text x="353" y="367" text-anchor="middle" font-size="9.5">J2</text>
+    <rect x="250" y="246" width="22" height="48" fill="#bfbfbf"/><text x="261" y="274" text-anchor="middle" font-size="9" transform="rotate(-90 261 271)">USB-C</text>
+    <!-- pads -->
+    <g fill="#f2c94c"><rect x="286" y="361" width="6" height="6"/><rect x="295" y="361" width="6" height="6"/><rect x="303" y="361" width="6" height="6"/><rect x="312" y="361" width="6" height="6"/>
+      <rect x="442" y="270" width="6" height="6"/><rect x="442" y="279" width="6" height="6"/><rect x="442" y="288" width="6" height="6"/><rect x="442" y="297" width="6" height="6"/><rect x="442" y="305" width="6" height="6"/><rect x="442" y="314" width="6" height="6"/>
+      <rect x="394" y="172" width="6" height="6"/><rect x="403" y="172" width="6" height="6"/>
+      <rect x="289" y="172" width="6" height="6"/><rect x="298" y="172" width="6" height="6"/><rect x="306" y="172" width="6" height="6"/>
+      <rect x="439" y="209" width="10" height="10"/><rect x="439" y="224" width="10" height="10"/></g>
+    <!-- buzzer -->
+    <rect x="500" y="96" width="120" height="40" rx="6" fill="#f5f6f8" stroke="#ccc"/><text x="560" y="121" text-anchor="middle" font-weight="600">Buzzer</text>
+    <path d="M397 172 L397 150 L520 150 L520 136" fill="none" stroke="#c83434" stroke-width="1.5"/><path d="M406 172 L406 158 L540 158 L540 136" fill="none" stroke="#191919" stroke-width="1.5"/>
+    <text x="556" y="152" font-size="10.5" fill="#555">5V, BZ-</text>
+    <!-- spare -->
+    <text x="140" y="150" font-size="11" fill="#555">T6 R6 T4: spare serial pads</text><line x1="290" y1="155" x2="298" y2="171" stroke="#888"/>
+    <!-- battery pads -->
+    <text x="462" y="206" font-size="11" fill="#555">BAT+ / GND pads:</text><text x="462" y="220" font-size="11" fill="#555">leave empty when the</text><text x="462" y="234" font-size="11" fill="#555">ESC cable powers the FC</text>
+    <!-- GPS -->
+    <rect x="540" y="262" width="150" height="64" rx="6" fill="#eaf2fc" stroke="#9dc8f7"/><text x="615" y="286" text-anchor="middle" font-weight="600">GPS (optional)</text><text x="615" y="304" text-anchor="middle" fill="#555" font-size="11">M10 + compass</text>
+    <g stroke-width="1.5" fill="none"><path d="M448 273 L540 273" stroke="#c83434"/><path d="M448 282 L540 282" stroke="#191919"/><path d="M448 291 L540 291" stroke="#257de0"/><path d="M448 300 L540 300" stroke="#0a7d2c"/><path d="M448 308 L540 308" stroke="#f47230"/><path d="M448 317 L540 317" stroke="#8a5a00"/></g>
+    <text x="462" y="342" font-size="10.5" fill="#555">5V G T3 R3 SCL SDA</text><text x="462" y="356" font-size="10.5" fill="#555">T3 → GPS RX, R3 ← GPS TX</text>
+    <!-- USB label -->
+    <text x="70" y="266" font-size="11" fill="#555">USB-C: setup and firmware</text><text x="70" y="280" font-size="11" fill="#555">(Betaflight Configurator)</text><line x1="210" y1="270" x2="248" y2="270" stroke="#888"/>
+    <!-- receiver -->
+    <rect x="10" y="410" width="130" height="52" rx="6" fill="#eaf2fc" stroke="#9dc8f7"/><text x="75" y="432" text-anchor="middle" font-weight="600">ELRS receiver</text><text x="75" y="450" text-anchor="middle" fill="#555" font-size="11">CRSF, 5 V</text>
+    <g stroke-width="1.5" fill="none"><path d="M289 367 L289 382 L40 382 L40 410" stroke="#c83434"/><path d="M298 367 L298 388 L60 388 L60 410" stroke="#191919"/><path d="M306 367 L306 394 L80 394 L80 410" stroke="#257de0"/><path d="M315 367 L315 400 L100 400 L100 410" stroke="#0a7d2c"/></g>
+    <text x="10" y="480" font-size="10.5" fill="#555">5V G T2 R2</text><text x="10" y="494" font-size="10.5" fill="#555">T2 → receiver RX</text><text x="10" y="508" font-size="10.5" fill="#555">R2 ← receiver TX</text>
+    <!-- ESC -->
+    <line x1="353" y1="370" x2="353" y2="440" stroke="#257de0" stroke-width="3"/>
+    <text x="362" y="398" font-size="11">8-pin cable to J2:</text><text x="362" y="413" font-size="11" fill="#555">GND, BAT, CUR, TLM, M1–M4</text>
+    <rect x="250" y="440" width="200" height="110" rx="6" fill="#3a3a3a"/><text x="350" y="490" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">4-in-1 ESC</text><text x="350" y="508" text-anchor="middle" fill="#ccc" font-size="11">stacked under Board C</text>
+    <!-- motors -->
+    <g font-size="11"><circle cx="205" cy="452" r="22" fill="#f5f6f8" stroke="#888"/><text x="205" y="456" text-anchor="middle" font-weight="700">M4</text><text x="205" y="490" text-anchor="middle" fill="#555">front-left</text>
+    <circle cx="495" cy="452" r="22" fill="#f5f6f8" stroke="#888"/><text x="495" y="456" text-anchor="middle" font-weight="700">M2</text><text x="495" y="490" text-anchor="middle" fill="#555">front-right</text>
+    <circle cx="205" cy="540" r="22" fill="#f5f6f8" stroke="#888"/><text x="205" y="544" text-anchor="middle" font-weight="700">M3</text><text x="205" y="578" text-anchor="middle" fill="#555">rear-left</text>
+    <circle cx="495" cy="540" r="22" fill="#f5f6f8" stroke="#888"/><text x="495" y="544" text-anchor="middle" font-weight="700">M1</text><text x="495" y="578" text-anchor="middle" fill="#555">rear-right</text></g>
+    <g stroke="#555" stroke-width="2"><line x1="227" y1="455" x2="250" y2="460"/><line x1="473" y1="455" x2="450" y2="460"/><line x1="227" y1="537" x2="250" y2="530"/><line x1="473" y1="537" x2="450" y2="530"/></g>
+    <!-- battery -->
+    <rect x="290" y="590" width="120" height="44" rx="6" fill="#fdf3e0" stroke="#d9b36b"/><text x="350" y="610" text-anchor="middle" font-weight="600">LiPo 4S or 6S</text><text x="350" y="626" text-anchor="middle" fill="#555" font-size="11">XT30 / XT60</text>
+    <line x1="330" y1="590" x2="330" y2="550" stroke="#c83434" stroke-width="3"/><line x1="370" y1="590" x2="370" y2="550" stroke="#191919" stroke-width="3"/>
+    <rect x="196" y="596" width="64" height="22" rx="4" fill="#fff" stroke="#888"/><text x="228" y="611" text-anchor="middle" font-size="10.5">capacitor</text><line x1="260" y1="604" x2="328" y2="572" stroke="#888"/>
+  </svg>
+  <div class="note">Motor numbers follow Betaflight's default layout (M1 rear-right, M2 front-right, M3 rear-left, M4 front-left, props in). If your ESC's outputs land differently, fix it in the Motors tab with <i>Motor remap</i>, not with a soldering iron. Bring-up step 6 sets the gyro direction against the front arrow.</div>
+  <div class="foot"><span>Board C explainer</span><span>11</span></div>
+</div>
+
+<!-- ============================ 12. WILL IT FLY ============================ -->
+<div class="page">
+  <div class="kicker">The honest answer</div>
+  <h1>Will it fly like a high-end 4-inch?</h1>
+  <p class="lead">Very likely yes, once it has been through bring-up. It is not proven until a real board has flown.</p>
+  <h2>Why it should fly well</h2>
+  <ul>
+    <li>Its parts are the same class as a good commercial F7 board: an F722 processor, an ICM-42688-P gyro, a barometer, a 16 MB blackbox, 2–6S input.</li>
+    <li>It runs standard Betaflight. The pin map and motor timers come from a target that already flies (Kakute F7 Mini).</li>
+    <li>The flight software passed 12 of 12 simulated scenarios (arming, failsafe, GPS rescue, geofence) and 171 unit tests.</li>
+    <li>The real firmware booted on a simulated copy of this exact board and found the gyro, barometer and flash.</li>
+    <li>Above all, how a quad <i>flies</i> depends mostly on motors, props, frame stiffness and tuning, not on the FC. A working FC with a clean gyro signal flies as well as any other.</li>
+  </ul>
+  <h2>Why it is not proven yet</h2>
+  <ul>
+    <li><b>It has never existed physically.</b> First runs of any new board often need a fix: a reversed part, a pin mistake, a noisy rail. The bring-up checklist (<code>hw/board-c/BRINGUP.md</code>) is designed to find these safely, one step at a time.</li>
+    <li><b>Simulation cannot cover some things:</b> DShot timing to a real ESC, bidirectional RPM telemetry, USB signal quality, heat, and real gyro noise next to the power supply (the gyro is 9.7 mm from the inductor).</li>
+    <li><b>Gyro direction</b> is set in firmware at bring-up (step 6). It is a setting, not a hardware risk.</li>
+  </ul>
+  <h2>Where it differs from premium FCs</h2>
+  <table style="font-size:12.5px">
+    <tr><th style="width:36%">Feature</th><th>Board C</th></tr>
+    <tr><td>Analog video OSD</td><td>None; HD video only (MSP DisplayPort)</td></tr>
+    <tr><td>Processor</td><td>F7 (top-end boards now use H7; Betaflight runs well on both for 4-inch)</td></tr>
+    <tr><td>Gyros</td><td>One (some premium boards carry two)</td></tr>
+    <tr><td>Separate 9–12 V video supply</td><td>No; the HD unit takes battery voltage directly, as DJI, Walksnail and HDZero air units are built to (check its input range covers your pack)</td></tr>
+    <tr><td>Motor outputs, LED strip</td><td>Four motors; no LED-strip pad</td></tr>
+    <tr><td>5 V supply</td><td>2 A: plenty for a receiver, GPS and buzzer</td></tr>
+  </table>
+  <div class="ok"><b>Bottom line:</b> with good motors, props, an AM32 or Bluejay ESC and an HD video system, a working Board C should fly like a normal well-built 4-inch. The word that matters is <i>working</i>: that is what bring-up proves.</div>
+  <div class="foot"><span>Board C explainer</span><span>12</span></div>
+</div>
+
+<!-- ============================ 13. HOW IT WAS CHECKED ============================ -->
+<div class="page">
+  <div class="kicker">Verification</div>
+  <h1>How Board C was checked</h1>
+  <p>Every change goes through the same loop: regenerate the board, then run 11 automated gates plus your sign-off. The board is only ready when all of them pass. These are the results for commit <code>f40e93c</code>:</p>
+  <table style="font-size:12.2px">
+    <tr><th style="width:26%">Gate</th><th>What it proves</th><th style="width:15%">Result</th></tr>
+    <tr><td>KiCad ERC / DRC / parity</td><td>No electrical-rule errors, no spacing violations, nothing unconnected, board matches schematic</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>Courtyards</td><td>All 95 footprints have keep-out outlines, so no parts overlap</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>JLC manufacturing limits</td><td>Every track, gap, hole and ring is inside JLC's 4-layer limits</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>Power wire width</td><td>Battery, 5 V and 3.3 V wires are thick enough for their current</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>Outline and holes</td><td>36 × 36 mm, 30.5 mm M3 pattern</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>Parts orderable</td><td>All 34 BOM lines have a JLC stock part</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>Power simulation + firmware build</td><td>2–6S sweep with spikes; Betaflight builds for this board</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>Pin map</td><td>55 firmware pins reach the right copper, parts and plugs</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>Virtual boot (Renode)</td><td>Real firmware boots on a simulated board and finds gyro, barometer and flash</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>Model matches board</td><td>The simulated circuit is the circuit on the board (e.g. five 5 V caps)</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>Fab package</td><td>Gerbers, BOM and placement rebuild byte-for-byte from a fresh copy</td><td><span class="tag good">✓ PASS</span></td></tr>
+    <tr><td>Owner sign-off</td><td>You confirm the frame fits</td><td><span class="tag wait">◷ Waiting on you</span></td></tr>
+  </table>
+  <h2>Also run, outside the gates</h2>
+  <ul>
+    <li><b>171 Betaflight unit tests</b>: PID, failsafe, arming, CRSF, scheduler, gyro, DShot frames, OSD. All pass.</li>
+    <li><b>12 closed-loop flight simulations</b> (SITL): arming, receiver loss, GPS rescue, geofence, missions. 12 of 12 pass.</li>
+    <li><b>Layout review</b> by measurement (page 6), and the rule check at every severity: 0 findings.</li>
+  </ul>
+  <h2>Only the bench can prove</h2>
+  <p>Real 5 V under load and heat, DShot to a real ESC, bidirectional RPM, USB, gyro noise near the inductor, and flight. These are steps 1–9 of <code>hw/board-c/BRINGUP.md</code>.</p>
+  <div class="foot"><span>Board C explainer</span><span>13</span></div>
+</div>
+
+<!-- ============================ 14. ARE WE DONE ============================ -->
+<div class="page">
+  <div class="kicker">Status</div>
+  <h1>Is Board C done?</h1>
+  <p class="lead"><b>The design is done. The board is not.</b> Everything a computer can check has passed. What remains needs your hands, a factory and a few weeks.</p>
+  <table>
+    <tr><th style="width:5%"></th><th style="width:34%">Stage</th><th style="width:22%">Status</th><th>Who</th></tr>
+    <tr><td>1</td><td>Requirements and architecture</td><td><span class="tag good">✓ Done</span></td><td>You decided, Claude wrote it up</td></tr>
+    <tr><td>2</td><td>Schematic, layout, routing</td><td><span class="tag good">✓ Done</span></td><td>Generated and committed</td></tr>
+    <tr><td>3</td><td>Simulation and automated gates</td><td><span class="tag good">✓ Done</span></td><td>All 11 pass</td></tr>
+    <tr><td>4</td><td>Pre-fab layout review</td><td><span class="tag good">✓ Done</span></td><td>Four problems found and fixed</td></tr>
+    <tr><td>5</td><td>Fab package (Gerbers, BOM, placement)</td><td><span class="tag good">✓ Done</span></td><td>In <code>hw/board-c/fab/</code></td></tr>
+    <tr><td>6</td><td>Frame-fit sign-off</td><td><span class="tag wait">◷ Next</span></td><td>You</td></tr>
+    <tr><td>7</td><td>JLC preview check and order</td><td><span class="tag wait">◷ Next</span></td><td>You, using <code>hw/board-c/JLC_REVIEW.md</code></td></tr>
+    <tr><td>8</td><td>Factory build and shipping</td><td><span class="tag info">Waiting</span></td><td>JLC; usually a couple of weeks to India, depending on shipping</td></tr>
+    <tr><td>9</td><td>Bring-up on the bench</td><td><span class="tag info">Later</span></td><td>You, with Claude reading your measurements and photos</td></tr>
+    <tr><td>10</td><td>First flight</td><td><span class="tag info">Later</span></td><td>You; failsafe test first, then a tethered hover</td></tr>
+  </table>
+  <h2>What could still change</h2>
+  <p>If bring-up finds a hardware fault, the fix goes into the generator and comes out as revision 2. Most first-run faults can be worked around on the bench (a bodge wire or a swapped part), so revision 1 should still fly while revision 2 is made. Firmware problems are fixed by reflashing, without a new board.</p>
+  <h2>Board B</h2>
+  <p>Board B was a 1S "whoop": a tiny indoor drone with a different battery, size and power system. It has nothing to do with flying a 4-inch, so parking it costs Board C nothing. Its plan stays in <code>docs/FAB_PLAN.md</code> if you want a whoop later.</p>
+  <h2>After Board C flies</h2>
+  <p>The GNSS-denied autonomy board you proposed is next in line. It waits until Board C is signed off as flight-ready, and it will be built in its own folder without touching Board C.</p>
+  <div class="ok"><b>Your next three actions:</b> 1. sign <code>C_frame_fit</code> in <code>docs/OWNER_SIGNOFFS.md</code> · 2. upload <code>hw/board-c/fab/</code> to JLC and work through <code>JLC_REVIEW.md</code> · 3. order the board and the parts on page 10 while it is made.</div>
+  <div class="foot"><span>Board C explainer</span><span>14</span></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+[harness] === scenario: rescue_gps_loss
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] === FAIL: rescue_gps_loss: timeout waiting for: vehicle 120 m out
+[harness] --- summary
+[harness] FAIL  rescue_gps_loss

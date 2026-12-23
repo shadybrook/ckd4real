@@ -1,0 +1,157 @@
+{
+  "version": "4.0",
+  "date": "2026-12-11",
+  "status": "LOCKED. v4 owner decisions 11 Dec 2026 (chat): clean-sheet Board C, on-board 2-6S BEC, STM32F722 on both boards, commercial-style protection. Edits need an owner line in docs/OWNER_SIGNOFFS.md.",
+  "boards": {
+    "a": {
+      "name": "Board A: Rev C 4-inch (REFERENCE ONLY, retired 11 Dec 2026, see LESSONS L13)",
+      "source": "hw/board-a/cad/Quad-FC-RevC.kicad_pcb",
+      "schematic": "hw/board-a/cad/Quad-FC-RevC.kicad_sch",
+      "mcu": "STM32H743VIT6",
+      "outline_max_mm": [
+        47.2,
+        46.0
+      ],
+      "mount_pitch_mm": 30.5,
+      "mount_hole_min_dia_mm": 3.0,
+      "layers": 4,
+      "power_input": "regulated 4.90-5.10 V from external BEC (LOCKED_RATINGS.md)",
+      "mass_max_g": 9.0,
+      "owner_signoffs_required": [
+        "F3_frame_fit",
+        "F4_accessory_step",
+        "F5_usb_edge",
+        "ORDER"
+      ],
+      "power_nets_min_width_mm": {
+        "outer": 0.3,
+        "inner": 0.6,
+        "nets": [
+          "V5_IN",
+          "V5_FUSED",
+          "V5_LIM",
+          "V5_CORE",
+          "V5_ACC",
+          "V5_AUX",
+          "V5_RX",
+          "V5_GNSS",
+          "VDD"
+        ],
+        "basis": "ESTIMATED: IPC-2221 ~1 A at 10 C rise, 1 oz outer / 0.5 oz inner. Neck-down allowed within 1.0 mm of a pad."
+      },
+      "retired": true
+    },
+    "b": {
+      "name": "Board B: 1S whoop FC",
+      "source": "hw/board-b/cad/QFC-Whoop.kicad_pcb",
+      "schematic": "hw/board-b/cad/QFC-Whoop.kicad_sch",
+      "mcu": "STM32F722RET6",
+      "outline_max_mm": [
+        32.0,
+        32.0
+      ],
+      "outline_target_mm": [
+        29.0,
+        29.0
+      ],
+      "mount_pitch_mm": 25.5,
+      "mount_hole_min_dia_mm": 1.6,
+      "layers": 4,
+      "power_input": "1S Li-ion/LiHV direct, 3.0-4.35 V",
+      "core_rail_min_v_at_cell_3v3": 3.0,
+      "mass_max_g": 3.5,
+      "owner_signoffs_required": [
+        "B_frame_fit",
+        "B_ride_through",
+        "ORDER"
+      ],
+      "power_path": "LM66100 -> reservoir -> 3.3 V buck-boost (TPS63802 class); LDO rejected by model/one_s_power.py (hover 2.92 V < 3.00 V)"
+    },
+    "c": {
+      "name": "Board C: 4-inch FC, clean sheet",
+      "source": "hw/board-c/cad/QFC-C.kicad_pcb",
+      "schematic": "hw/board-c/cad/QFC-C.kicad_sch",
+      "mcu": "STM32F722RET6",
+      "outline_max_mm": [
+        36.0,
+        36.0
+      ],
+      "mount_pitch_mm": 30.5,
+      "mount_hole_min_dia_mm": 3.0,
+      "layers": 4,
+      "power_input": "2-6S LiPo/Li-ion direct, 5.0-25.2 V operating, survive 35 V transient",
+      "bec_5v": {
+        "min_v": 4.75,
+        "max_v": 5.25,
+        "continuous_a": 2.0,
+        "loads": [
+          "ELRS receiver",
+          "GNSS",
+          "VTX logic/accessories"
+        ]
+      },
+      "rail_3v3": {
+        "nominal": 3.3,
+        "tol_pct": 3.0,
+        "source": "LDO from 5 V"
+      },
+      "vtx_power": "VBAT pad to VTX (HD air units take battery directly)",
+      "mass_max_g": 8.0,
+      "power_nets_min_width_mm": {
+        "outer": 0.3,
+        "inner": 0.6,
+        "nets": [
+          "VBAT",
+          "VBAT_F",
+          "V5",
+          "VDD"
+        ],
+        "basis": "ESTIMATED: IPC-2221 ~1 A at 10 C rise. VBAT carries FC+VTX only (ESC takes battery directly). Neck-down allowed within 1.0 mm of a pad."
+      },
+      "owner_signoffs_required": [
+        "C_frame_fit",
+        "ORDER"
+      ]
+    }
+  },
+  "shared_core": {
+    "imu": "ICM-42688-P on SPI + INT",
+    "flash": "W25Q128JV (blackbox)",
+    "dshot_outputs": 4,
+    "dshot_series_ohm": 470,
+    "dshot_series_note": "valid for ESC lead <= 150 pF; 180/220 ohm for 150-330 pF (LOCKED_RATINGS.md)",
+    "uarts": [
+      "CRSF receiver",
+      "MSP DisplayPort VTX"
+    ],
+    "usb": "USB-C with ESD",
+    "debug": "SWD pads",
+    "adc": [
+      "battery voltage",
+      "ESC current"
+    ],
+    "misc": [
+      "status LED",
+      "buzzer driver"
+    ],
+    "mcu": "STM32F722RET6 (LQFP64), pin map in fw/QUADFC_F722/PINMAP.md",
+    "protection": "commercial-style: divider + clamp on sense, 470 ohm series on DShot (locked); no ADG7421F / TMUX1511"
+  },
+  "fab": {
+    "house": "JLCPCB (capability values in loop/fab_capabilities.json, check against the live page before order)",
+    "assembly": "factory PCBA for SMT; owner hand-solders wires, motors and modules",
+    "files": [
+      "gerbers",
+      "drill",
+      "cpl",
+      "bom",
+      "assembly_drawing",
+      "sha256 manifest"
+    ]
+  },
+  "rules": [
+    "Never loosen a threshold, disable a DRC/ERC rule, delete a net, or shrink clearance to pass a gate.",
+    "Label every claim VERIFIED, ESTIMATED or ASSUMED.",
+    "Claude never places an order or sends files to a fab."
+  ]
+}

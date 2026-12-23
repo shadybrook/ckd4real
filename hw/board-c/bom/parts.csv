@@ -1,0 +1,35 @@
+value,footprint,qty,refs,mpn,manufacturer,lcsc,jlc_class,stock_seen,stock_checked,critical,second_source,alt_note,note
+100nF,C_0402_1005Metric,12,C1 C2 C3 C4 C5 C9 C12 C14 C18 C24 C25 C26,CL05B104KO5NNNC,Samsung,C1525,Basic,36792134,2026-12-11 jlcpcb.com,no,,,
+15pF,C_0402_1005Metric,2,C10 C11,0402CG150J500NT,FH,C1548,Basic,1148721,2026-12-11 jlcpcb.com,no,,,
+10uF 50V,C_1206_3216Metric,2,C15 C16,CL31A106KBHNNNE,Samsung,C13585,Basic,3996947,2026-12-11 jlcpcb.com,no,,,
+100nF 50V,C_0603_1608Metric,1,C17,CC0603KRX7R9BB104,Yageo,C14663,Basic,36864120,2026-12-11 jlcpcb.com,no,,,
+22uF 25V,C_1206_3216Metric,5,C20 C21 C27 C28 C29,CL31A226KAHNNNE,Samsung,C12891,Basic,2821271,2026-12-11 jlcpcb.com,no,,,
+1uF,C_0402_1005Metric,4,C6 C13 C19 C22,CL05A105KA5NQNC,Samsung,C52923,Basic,12893502,2026-12-11 jlcpcb.com,no,,,
+2.2uF,C_0402_1005Metric,1,C7,CL05A225MQ5NSNC,Samsung,C12530,Basic,3081040,2026-12-11 jlcpcb.com,no,,,
+4.7uF,C_0603_1608Metric,2,C8 C23,CL10A475KO8NNNC,Samsung,C19666,Basic,3955870,2026-12-11 jlcpcb.com,no,,,
+SMBJ28A,D_SMB,1,D1,SMBJ28A,Littelfuse,C178227,Extended,30146,2026-12-11 jlcpcb.com,no,C113997 MDD SMBJ28A (74596),C113997 MDD SMBJ28A (74596),"Model: BV 31.1 V min, 45.4 V at 13.3 A"
+B5819W,D_SOD-123,2,D2 D3,B5819W SL,CJ,C8598,Basic,1723103,2026-12-11 jlcpcb.com,no,C64885 MDD B5819W,C64885 MDD B5819W,
+BAT54S,SOT-23,2,D4 D5,BAT54S,CJ,C8592,Extended,241085,2026-12-11 jlcpcb.com,no,C12765 LRC LBAT54SLT1G,C12765 LRC LBAT54SLT1G,
+Green,LED_0603_1608Metric,1,D6,KT-0603G,Hubei KENTO,C12624,Extended,454376,2026-12-11 jlcpcb.com,no,"any 0603 green, 3.1 V","any 0603 green, 3.1 V",
+USB-C,USB_C_Receptacle_HRO_TYPE-C-31-M-12,1,J1,TYPE-C-31-M-12,HRO,C165948,Extended,200736,2026-12-11 jlcpcb.com,no,C5337088 TYPE-C-31-M-12A,C5337088 TYPE-C-31-M-12A,
+ESC,JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal,1,J2,SM08B-SRSS-TB(LF)(SN),JST,C160407,Extended,85162,2026-12-11 jlcpcb.com,no,,,Pin order GND VBAT CUR TLM M1-M4: check the ESC cable
+VTX,JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal,1,J3,SM06B-SRSS-TB(LF)(SN),JST,C160405,Extended,59089,2026-12-11 jlcpcb.com,no,,,VBAT straight to the VTX (HD units take battery)
+3.3uH,L_Sunlord_MWSA0402S,1,L1,MWSA0402S-3R3MT,Sunlord,C408336,Extended,8276,2026-12-11 jlcpcb.com,no,"C39676071 FTC404020S3R3MGCA (Isat 6.3 A, different footprint)","C39676071 FTC404020S3R3MGCA (Isat 6.3 A, different footprint)",Isat 3.5 A against a 2 A design load (peak ~2.5 A at 6S)
+2N7002,SOT-23,1,Q1,2N7002,CJ,C8545,Basic,4987469,2026-12-11 jlcpcb.com,no,C12779 LRC L2N7002LT1G,C12779 LRC L2N7002LT1G,
+10k,R_0402_1005Metric,5,R1 R2 R3 R8 R14,0402WGF1002TCE,UNI-ROYAL,C25744,Basic,31966672,2026-12-11 jlcpcb.com,no,,,
+470R,R_0402_1005Metric,4,R10 R11 R12 R13,0402WGF4700TCE,UNI-ROYAL,C25117,Basic,2269977,2026-12-11 jlcpcb.com,no,,,
+1k,R_0402_1005Metric,3,R15 R16 R17,0402WGF1001TCE,UNI-ROYAL,C11702,Basic,24204430,2026-12-11 jlcpcb.com,no,,,
+2.2k,R_0402_1005Metric,2,R19 R20,0402WGF2201TCE,UNI-ROYAL,C25879,Basic,3091192,2026-12-11 jlcpcb.com,no,,,
+10R,R_0402_1005Metric,1,R21,0402WGF100JTCE,UNI-ROYAL,C25077,Basic,2370067,2026-12-11 jlcpcb.com,no,,,
+100k,R_0402_1005Metric,2,R4 R18,0402WGF1003TCE,UNI-ROYAL,C25741,Basic,14505751,2026-12-11 jlcpcb.com,no,,,
+24.9k,R_0402_1005Metric,1,R5,0402WGF2492TCE,UNI-ROYAL,C25874,Extended,393388,2026-12-11 jlcpcb.com,no,,,
+5.1k,R_0402_1005Metric,2,R6 R7,0402WGF5101TCE,UNI-ROYAL,C25905,Basic,5634794,2026-12-11 jlcpcb.com,no,,,
+22k,R_0402_1005Metric,1,R9,0402WGF2202TCE,UNI-ROYAL,C25768,Basic,2041912,2026-12-11 jlcpcb.com,no,,,
+STM32F722RET6,LQFP-64_10x10mm_P0.5mm,1,U1,STM32F722RET6,STMicroelectronics,C118207,Extended,79,2026-12-11 jlcpcb.com,yes,"consign same MPN: element14 APAC 376, Verical 384 (authorized, findchips 2026-12-11); Mouser 0; DigiKey not checked (bot wall)","consign same MPN: element14 APAC 376, Verical 384 (authorized, findchips 2026-12-11); Mouser 0; DigiKey not checked (bot wall)",JLC stock 79: enough for a 5-10 board run only
+ICM-42688-P,LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,1,U2,ICM-42688-P,TDK InvenSense,C1850418,Extended,1631,2026-12-11 jlcpcb.com,yes,"ICM-42605 TDK C2655099 (JLC 4725): same LGA-14 pads, same Betaflight driver, auto-detected; 14 Betaflight targets fit either","ICM-42605 TDK C2655099 (JLC 4725): same LGA-14 pads, same Betaflight driver, auto-detected; 14 Betaflight targets fit either",
+W25Q128JVSIQ,SOIC-8_5.3x5.3mm_P1.27mm,1,U3,W25Q128JVSIQ,Winbond,C97521,Basic,0,2026-12-11 jlcpcb.com,no,"C113767 W25Q128JVSIQ (Extended, 48)","C113767 W25Q128JVSIQ (Extended, 48)",JLC Basic part; stock count not shown on the search page
+LMR33630BDDAR,TI_SO-PowerPAD-8_ThermalVias,1,U4,LMR33630BDDAR,Texas Instruments,C544370,Extended,6590,2026-12-11 jlcpcb.com,yes,"consign LMR33630BDDA (same die, tube): Mouser 2552 (findchips 2026-12-11)","consign LMR33630BDDA (same die, tube): Mouser 2552 (findchips 2026-12-11)","3.8-36 V in, 3 A, 1.4 MHz; EN tied to VIN"
+AP2112K-3.3TRG1,SOT-23-5,1,U5,AP2112K-3.3TRG1,Diodes Inc,C51118,Extended,13079,2026-12-11 jlcpcb.com,yes,C23380830 TECH PUBLIC AP2112K-3.3TRG1 (97263),C23380830 TECH PUBLIC AP2112K-3.3TRG1 (97263),
+USBLC6-2SC6,SOT-23-6,1,U6,USBLC6-2SC6,UMW,C2687116,Extended,142874,2026-12-11 jlcpcb.com,no,C2827654 TECH PUBLIC USBLC6-2SC6 (170639),C2827654 TECH PUBLIC USBLC6-2SC6 (170639),
+BMP581,Bosch_LGA-10_2x2mm_P0.5mm_BMP581,1,U7,BMP581,Bosch Sensortec,C5362283,Extended,18609,2026-12-11 jlcpcb.com,no,same MPN from DigiKey/Mouser for an Indian assembler or home reflow (hot air / hotplate); or leave it off and wire any BMP280/BMP388/DPS310/SPL06 breakout to P7/P8/P11/P12,same MPN from DigiKey/Mouser for an Indian assembler or home reflow (hot air / hotplate); or leave it off and wire any BMP280/BMP388/DPS310/SPL06 breakout to P7/P8/P11/P12,"LGA: reflow only (hot air or hotplate), not an iron"
+8MHz 12pF,Crystal_SMD_3225-4Pin_3.2x2.5mm,1,Y1,1C208000BC0R,KDS,C57131,Extended,13516,2026-12-11 jlcpcb.com,no,"C403948 Yajingxin TAXM8M4RFDCET2T (12 pF, 18298)","C403948 Yajingxin TAXM8M4RFDCET2T (12 pF, 18298)",

@@ -1,0 +1,104 @@
+Makefile:180: GNU make 3.81 detected, falling back to linking without an arguments file. Support for GNU make older than 4.0 may be dropped in a future release. macOS ships an old system make: install a current one with 'brew install make' and build with gmake.
+cd src/test && /Library/Developer/CommandLineTools/usr/bin/make --no-print-directory test_flight_failsafe_unittest
+Falling back to 'clang'
+CC version: Apple clang version 16.0.0 (clang-1600.0.23.1) Target: arm64-apple-darwin24.0.0 Thread model: posix InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+CXX version: Apple clang version 16.0.0 (clang-1600.0.23.1) Target: arm64-apple-darwin24.0.0 Thread model: posix InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+compiling unit/flight_failsafe_unittest.cc 
+linking ../../obj/test/flight_failsafe_unittest/flight_failsafe_unittest 
+Running main() from ../../lib/test/gtest/src/gtest_main.cc
+[==========] Running 39 tests from 4 test suites.
+[----------] Global test environment set-up.
+[----------] 14 tests from FlightFailsafeTest
+[ RUN      ] FlightFailsafeTest.TestFailsafeInitialState
+[       OK ] FlightFailsafeTest.TestFailsafeInitialState (0 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeStartMonitoring
+[       OK ] FlightFailsafeTest.TestFailsafeStartMonitoring (0 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeFirstArmedCycle
+[       OK ] FlightFailsafeTest.TestFailsafeFirstArmedCycle (0 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeNotActivatedWhenReceivingData
+[       OK ] FlightFailsafeTest.TestFailsafeNotActivatedWhenReceivingData (1 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeDetectsRxLossAndStartsLanding
+[       OK ] FlightFailsafeTest.TestFailsafeDetectsRxLossAndStartsLanding (0 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeCausesLanding
+[       OK ] FlightFailsafeTest.TestFailsafeCausesLanding (0 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeDetectsRxLossAndJustDisarms
+[       OK ] FlightFailsafeTest.TestFailsafeDetectsRxLossAndJustDisarms (0 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeSwitchModeKill
+[       OK ] FlightFailsafeTest.TestFailsafeSwitchModeKill (0 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeSwitchModeStage1OrStage2Drop
+[       OK ] FlightFailsafeTest.TestFailsafeSwitchModeStage1OrStage2Drop (0 ms)
+[ RUN      ] FlightFailsafeTest.AHeldStage2SwitchStopsRecovery
+[       OK ] FlightFailsafeTest.AHeldStage2SwitchStopsRecovery (0 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeSwitchModeStage2Land
+[       OK ] FlightFailsafeTest.TestFailsafeSwitchModeStage2Land (0 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeNotActivatedWhenDisarmedAndRXLossIsDetected
+[       OK ] FlightFailsafeTest.TestFailsafeNotActivatedWhenDisarmedAndRXLossIsDetected (0 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeGpsRescueProcedureEntersRescueWhenConfigured
+[       OK ] FlightFailsafeTest.TestFailsafeGpsRescueProcedureEntersRescueWhenConfigured (0 ms)
+[ RUN      ] FlightFailsafeTest.TestFailsafeGpsRescueProcedureLandsWhenUnconfigured
+[       OK ] FlightFailsafeTest.TestFailsafeGpsRescueProcedureLandsWhenUnconfigured (0 ms)
+[----------] 14 tests from FlightFailsafeTest (1 ms total)
+
+[----------] 11 tests from FlightFailsafeAutopilotTest
+[ RUN      ] FlightFailsafeAutopilotTest.ContinuePolicyEntersAutopilotPhase
+[       OK ] FlightFailsafeAutopilotTest.ContinuePolicyEntersAutopilotPhase (0 ms)
+[ RUN      ] FlightFailsafeAutopilotTest.LandPolicyForcesAutoLandingOverConfiguredProcedure
+[       OK ] FlightFailsafeAutopilotTest.LandPolicyForcesAutoLandingOverConfiguredProcedure (0 ms)
+[ RUN      ] FlightFailsafeAutopilotTest.LowThrottleDoesNotBypassContinuePolicy
+[       OK ] FlightFailsafeAutopilotTest.LowThrottleDoesNotBypassContinuePolicy (0 ms)
+[ RUN      ] FlightFailsafeAutopilotTest.LowThrottleDoesNotBypassLandPolicy
+[       OK ] FlightFailsafeAutopilotTest.LowThrottleDoesNotBypassLandPolicy (0 ms)
+[ RUN      ] FlightFailsafeAutopilotTest.LowThrottleStillDisarmsWithoutActiveFlightPlan
+[       OK ] FlightFailsafeAutopilotTest.LowThrottleStillDisarmsWithoutActiveFlightPlan (0 ms)
+[ RUN      ] FlightFailsafeAutopilotTest.DisablePolicyRunsConfiguredProcedure
+[       OK ] FlightFailsafeAutopilotTest.DisablePolicyRunsConfiguredProcedure (0 ms)
+[ RUN      ] FlightFailsafeAutopilotTest.ContinuePolicyWithCompletedMissionFallsThrough
+[       OK ] FlightFailsafeAutopilotTest.ContinuePolicyWithCompletedMissionFallsThrough (0 ms)
+[ RUN      ] FlightFailsafeAutopilotTest.AutopilotPhaseFallsBackWhenMissionAborts
+[       OK ] FlightFailsafeAutopilotTest.AutopilotPhaseFallsBackWhenMissionAborts (0 ms)
+[ RUN      ] FlightFailsafeAutopilotTest.AutopilotPhaseFallsBackWhenModeDisengages
+[       OK ] FlightFailsafeAutopilotTest.AutopilotPhaseFallsBackWhenModeDisengages (0 ms)
+[ RUN      ] FlightFailsafeAutopilotTest.AutopilotPhaseGoesToLandedOnDisarm
+[       OK ] FlightFailsafeAutopilotTest.AutopilotPhaseGoesToLandedOnDisarm (0 ms)
+[ RUN      ] FlightFailsafeAutopilotTest.AutopilotPhaseRecoversWithRxAndSticks
+[       OK ] FlightFailsafeAutopilotTest.AutopilotPhaseRecoversWithRxAndSticks (0 ms)
+[----------] 11 tests from FlightFailsafeAutopilotTest (0 ms total)
+
+[----------] 10 tests from FlightFailsafeGcsTest
+[ RUN      ] FlightFailsafeGcsTest.GcsLossStartsConfiguredActionWhileRcIsUp
+[       OK ] FlightFailsafeGcsTest.GcsLossStartsConfiguredActionWhileRcIsUp (0 ms)
+[ RUN      ] FlightFailsafeGcsTest.GcsLossGpsRescueAction
+[       OK ] FlightFailsafeGcsTest.GcsLossGpsRescueAction (0 ms)
+[ RUN      ] FlightFailsafeGcsTest.GcsLossAutoLandOverridesRescueProcedure
+[       OK ] FlightFailsafeGcsTest.GcsLossAutoLandOverridesRescueProcedure (0 ms)
+[ RUN      ] FlightFailsafeGcsTest.GcsGpsRescueActionUsesGpsRescue
+[       OK ] FlightFailsafeGcsTest.GcsGpsRescueActionUsesGpsRescue (0 ms)
+[ RUN      ] FlightFailsafeGcsTest.GcsLossOffDoesNothing
+[       OK ] FlightFailsafeGcsTest.GcsLossOffDoesNothing (0 ms)
+[ RUN      ] FlightFailsafeGcsTest.GcsLossWithThrottleLowDoesNotJustDisarm
+[       OK ] FlightFailsafeGcsTest.GcsLossWithThrottleLowDoesNotJustDisarm (0 ms)
+[ RUN      ] FlightFailsafeGcsTest.GcsReturnAloneDoesNotEndGcsLossLanding
+[       OK ] FlightFailsafeGcsTest.GcsReturnAloneDoesNotEndGcsLossLanding (0 ms)
+[ RUN      ] FlightFailsafeGcsTest.SticksEndGcsLossFailsafeAndItStartsOncePerLoss
+[       OK ] FlightFailsafeGcsTest.SticksEndGcsLossFailsafeAndItStartsOncePerLoss (0 ms)
+[ RUN      ] FlightFailsafeGcsTest.RecoveryRequestEndsRxLossRescueOnceLinkIsBack
+[       OK ] FlightFailsafeGcsTest.RecoveryRequestEndsRxLossRescueOnceLinkIsBack (0 ms)
+[ RUN      ] FlightFailsafeGcsTest.GcsLossMissionFallsBackWhenItAbortsWhileRcIsUp
+[       OK ] FlightFailsafeGcsTest.GcsLossMissionFallsBackWhenItAbortsWhileRcIsUp (0 ms)
+[----------] 10 tests from FlightFailsafeGcsTest (0 ms total)
+
+[----------] 4 tests from FlightFailsafeAltHoldLandingTest
+[ RUN      ] FlightFailsafeAltHoldLandingTest.KeepsLandingPastTheLandingTimeWhileItComesDown
+[       OK ] FlightFailsafeAltHoldLandingTest.KeepsLandingPastTheLandingTimeWhileItComesDown (0 ms)
+[ RUN      ] FlightFailsafeAltHoldLandingTest.DisarmsWhenItStopsComingDownForTheLandingTime
+[       OK ] FlightFailsafeAltHoldLandingTest.DisarmsWhenItStopsComingDownForTheLandingTime (0 ms)
+[ RUN      ] FlightFailsafeAltHoldLandingTest.SlowDriftOnTheGroundDoesNotStartTheTimeAgain
+[       OK ] FlightFailsafeAltHoldLandingTest.SlowDriftOnTheGroundDoesNotStartTheTimeAgain (0 ms)
+[ RUN      ] FlightFailsafeAltHoldLandingTest.WithoutAltHoldTheLandingTimeIsFixed
+[       OK ] FlightFailsafeAltHoldLandingTest.WithoutAltHoldTheLandingTimeIsFixed (0 ms)
+[----------] 4 tests from FlightFailsafeAltHoldLandingTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 39 tests from 4 test suites ran. (2 ms total)
+[  PASSED  ] 39 tests.
+running test_flight_failsafe_unittest: PASS
