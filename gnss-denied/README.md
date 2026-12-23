@@ -793,3 +793,7 @@ Sums the match surfaces of both matchers over 400 m of flight before deciding, w
 The locked rule rejects it (10 s and 30 s hazards rise). 373 fixes added, 1 more than 10 m off (`ozarks`, flagged map). About 28 variants were tried. Known limits, pinned in the
 test: ground that moved as one gives a confident wrong strip; along crop rows errors reach 6 m. Disclosure: while checking columns the author printed two
 rows of `champaign`, a test site; nothing from it was used.
+
+## On hold: multi-hypothesis filter (`estimator_mht.py`, `nav_system_mht.py`, `dev_mht.py`)
+
+Unfinished work of a method agent stopped by the usage limit, kept here only so that it is not lost. Unreviewed, untested, not scored; do not use.
