@@ -25,7 +25,12 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "data"))
 WORK = ROOT / "data" / "swarm_work"
 
+# One OpenCV thread, set before OpenCV loads: this process certifies maps with OpenCV and then forks workers, and a
+# forked copy of OpenCV's thread pool can hang for ever (seen on several machines in wave 1).
+os.environ["OPENCV_FOR_THREADS_NUM"] = "1"
 import cv2                                                                      # noqa: E402
+
+cv2.setNumThreads(1)
 import numpy as np                                                              # noqa: E402
 
 import certify_maps                                                             # noqa: E402
