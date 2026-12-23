@@ -21,7 +21,7 @@ import numpy as np
 import chain                                                                    # first: sets the path to sim/s0
 import geo
 import evaluate_gauntlet as eg                                                  # read only: map_info
-from online import OnlineFilter
+from online import NAME, OnlineFilter
 from sih import M, Sih
 from sites import GauntletSite
 
@@ -72,7 +72,7 @@ def confirm_lap(home, heading, lap):
 
 class Flight(Sih):
     def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=False):
-        self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm)
+        self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm, navigator=NAME)
         self.vio_sigma, self.ulog, self.confirm = vio_sigma, ulog, confirm
         self.site, self.f, self.nav, self.start, self.attack, self.hold_s, self.survey = GauntletSite(site), geo.SiteFrame(site), nav, start, attack, hold_s, survey
         r = [np.random.default_rng([4242, seed, len(site), k]) for k in range(6)]                                   # separate streams

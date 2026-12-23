@@ -879,7 +879,7 @@ Random sites: availability 37.0 → 32.9%, misleading 46 → 0, injected 8,357 �
    Natural hazardous and misleading outputs stay 0; exam availability does not change. **New limit** (pinned in `test_estimator.py`): after a hover, a wrong match still wins once it covers 8 separate patches, 560 m.
    To do: re-fly the 10 closed-loop flights with this exact champion. The S1 moving flights of 2026-12-23 used the previous one (`nav_system_v13map4.py`).
 
-   **Champion now:** `nav_system.py` = `fused+relevel+attitude+conflict+memory+unproven8+skeptic+mapcert4+refuse+confirm80`.
+   **Champion until round 11:** `fused+relevel+attitude+conflict+memory+unproven8+skeptic+mapcert4+refuse+confirm80`, now `nav_system_v14hover.py`.
    **Biggest open hole:** a wrong fix that creeps away slowly is followed while healthy (51 of 60 dev flights at 0.3 m/s for 2 min); see `../research/LOG.md`.
 
 ## Exam: slow creeps added (owner's decision 2026-12-23, re-locked `fb386b272852`)
@@ -931,3 +931,39 @@ champion on the exam with creeps, after the creep hole is closed.
 **Why 37 of 49 strip fixes at `r194` are over 10 m "wrong":** the simulator's own ground photo is the odd one out there, 11.5 m from three archive photos that agree within 2.2 m. The same shift is in every ordinary
 fix. At 11 of 155 random sites all flights share a shift above our allowance (max of 4 m and the certified bound), mostly over woods; at `r198` it is the **map** that is off (7 m). No hazardous output came of it, partly
 because the filter is rarely healthy there. Queue: a stricter certificate over woods.
+
+## Round 11: anchors against creeping wrong matches (`estimator.Anchors`, 2026-12-23) — promoted by the locked rule (4b)
+
+A wrong match that creeps away looks right one frame at a time: each step is small, and position, heading and scale give way. So the filter keeps
+copies of itself that stopped listening to fixes 10-60 s ago and fly on by odometry alone. If the filter has moved away from a copy by more than both
+covariances and a 0.05 m/s VIO velocity error (S1's spec) allow, the fixes since then are disowned: back to the copy, "not healthy", and the
+disowned story needs 15 independent patches (1.2 km) to come back.
+
+| Injected hazardous outputs | Former champion | Round 11 | Available, before -> after |
+|---|---|---|---|
+| Exam dev, 12 sites | 8,008 | **3,057** | 29.48 -> 29.48% |
+| Exam test, 13 sites, scored once | 7,726 | **2,080** | 34.9 -> 34.9% |
+| 780 random development flights | 78,514 | **18,127** | 32.8 -> 32.0% |
+| `stress_ramp.py`, 60 dev flights, every frame wrong | 9,227 | 1,827 | |
+| `stress_ramp.py`, only frames that had a fix | 5,207 | 282 | |
+| `stress_lost.py`, hover then wrong match | 6,801 | 6,801 | |
+
+Natural hazardous and misleading outputs: 0 before and after, everywhere. The fast creep (30 m in 30 s) is gone on the exam (824 and 1,124 -> 0).
+
+**How it was chosen.** 14 variants on dev and the random flights, none on test sites; taken was the one with the fewest hazards for at most 1 point
+of availability. On the random flights 16 of 652 raise a false alarm, which is where the 0.8 points go. Putting the distance to the copies into the
+protection level (solution separation) removes more, but costs 7 points at the least.
+
+**What it does not solve.**
+- **A creep that starts before anything is trusted** is most of what is left. It looks like the 2 degree heading error the VIO may have, until the vehicle
+  has turned. A start with VIO already aligned to GNSS would shrink this.
+- **Hover, then a wrong match** is unchanged: nothing is trusted yet there either.
+- 10-12 m creeps stay misleading (error above the protection level, below 15 m), as before.
+
+**Found on the way: the filter has no state for a VIO velocity error.** With correct fixes only, synthetic flights with a 5 min hover: fine at the 0.05 m/s of our
+spec, misleading from 0.12 m/s, hazardous at 0.2 m/s, because it trusts the VIO too much and lags behind the fixes. The anchors turn that into
+"not healthy" (from 0.07-0.1 m/s on). Safe, but unavailable; a proper fix is a velocity state. In the queue.
+
+**Closed loop: not proven yet.** Marks, set before the first of these flights: `creep` (this champion) gives no hazardous output in the 12 flights where the creep
+starts in the hold or the survey; `creep_v14` (former champion, same flights) must give some, or the attack is harmless and proves nothing. The 4 flights where
+the creep starts with the confirming loop show the known limit; they are reported, not judged.

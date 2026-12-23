@@ -1,8 +1,14 @@
-"""CHAMPION (adopted by the owner 2026-12-23, against the locked rule) "...+conflict+memory+unproven8+skeptic+mapcert4+...".
-nav_system_v13map4, plus: as long as no story was ever accepted, a rival needs 8 instead of 3 times the independent ground (estimator.Conflict.proven).
-For it: closed loop, hover then wrong match, 10 of 10 captured -> 0 of 10 (flown as nav_system_r9, i.e. without the 4 m minimum); 780 random flights,
-injected 6,840 -> 5,546. Against it: exam dev 60 s hazards 708 -> 818, so the rule says REJECT. See README, "Owner's decisions 2026-12-23".
-KNOWN HOLE: a wrong fix that creeps away slowly is followed while healthy (stress_ramp.py on branch realism/wave2, 51 of 60 dev flights).
+"""CHAMPION (promoted 2026-12-23 by the locked rule, 4b) = nav_system_v14hover plus Anchors (estimator.py), against wrong matches that creep away.
+Exam with creeps, injected hazards: dev 8,008 -> 3,057, test (scored once) 7,726 -> 2,080, availability unchanged on both. Not yet proven in the closed loop.
+Copies of the filter that stopped listening to fixes 10-60 s ago fly on by
+odometry alone; if the main filter has moved away from one by more than their covariances and a 0.05 m/s VIO velocity error (S1's own spec) allow, the
+fixes since then are disowned. After an alarm the disowned story needs 15 independent patches (1.2 km) to come back.
+Chosen on dev and on the 780 random development flights, no test site: the fewest injected hazards for at most 1 point of availability. 14 filter variants were
+tried (gates 13.8 / 9.21 / 9 / 6, with and without the VIO term, copies every 5 or 10 s and up to 60 or 120 s old, 3 / 5 / 8 / 20 patches, the distance to the
+copies in the protection level: too expensive). Gate 6 is chi-square 95 % for 2 degrees of freedom. 780 random flights: injected hazards 78,514 -> 18,127, availability 32.8 -> 32.0 %.
+KNOWN LIMITS: (1) a creep that starts before the filter trusts anything looks like the 2 deg heading error the VIO is allowed to have, until the vehicle has
+turned; most of what is left is this. (2) A VIO worse than the 0.05 m/s spec raises the alarm too: "not healthy" from about 0.07-0.1 m/s on. The filter
+alone would go on and be misleading from 0.12 m/s, hazardous at 0.2 m/s, with correct fixes. (3) At 0.3 m/s the alarm comes after about 52 s, just before 15 m.
 """
 
 import math
@@ -11,13 +17,14 @@ from dataclasses import replace
 from estimator import FilterConfig, run_filter
 from gates import GateConfig
 
-NAME = "fused+relevel+attitude+conflict+memory+unproven8+skeptic+mapcert4+refuse+confirm80"
+NAME = "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80"
 MAP_BOUND_MIN_M = 4.0      # owner's decision 2026-12-23; the certificate alone promised too little at 4 of 49 sites with lidar
 GATES = GateConfig(ncc_best_min=0.2, ncc_margin_min=0.15, agree_max_m=math.inf)
 FILTER = FilterConfig(adapt_window=20, sigma_fix_max_m=5.0, theta_rw_deg_per_sqrt_s=0.11,
                       confirm_step_m=80.0, confirm_steps=1,
                       attitude=True, attitude_tau_s=180.0, sigma_fix_m=1.0,
-                      conflict=True, skeptic=0.5, remember=True, unproven_ratio=8.0)
+                      conflict=True, skeptic=0.5, remember=True, unproven_ratio=8.0,
+                      anchor_gate=6.0, anchor_vio_mps=0.05, anchor_patches=5)         # see above
 
 
 def map_bound(map_info):

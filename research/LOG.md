@@ -11,11 +11,13 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 - 4 m minimum map bound adopted by the owner. Harder S1 mark adopted.
 - S1 moving flight: FAIL, 19 of 20 (0 of 20 without our fixes). garden_city seed 4 reached the hover before any position was confirmed; a hover cannot confirm, so 5 min of right fixes were refused and it drifted to 17.8 m. 0 hazardous, 0 misleading. Flown with nav_system_v13map4.
 
-- Strips swarm, 154 of 163 random sites (branches swarm/wave2-0..6 and shard 7 here; flown with nav_system_v13map4, exam before the creeps): availability +7.8 points per site (95 % 5.9 to 9.8), 39.4 -> 47.2 % of frames, no site worse, sites at 0 %: 34 -> 24. Natural 0/0. Injected 6,355 -> 6,392, i.e. unchanged (10 s 0 -> 13). Script `strips_report.py`. Not promoted: on dev the locked rule rejected strips, and they are not yet scored with the current champion or on creeps.
+- Strips swarm, FINAL, 163 random sites, 652 flights (flown with nav_system_v13map4, exam before the creeps): availability +7.5 points per site (95 % 5.8 to 9.4), 39.3 -> 46.8 %, no site worse, natural 0/0, injected unchanged (+0.9 per site, -2.1 to 3.9). Not promoted: the locked rule rejected strips on dev, and they are not yet scored with the current champion or on creeps.
 - World photo against map: at 11 of 155 certified random sites all flights share a shift above max(4 m, certified bound), at 6 above 10 m (r082, r194, r049, r042, r065, r184). Mostly woods. At r194 (11.5 m) and r042 the simulator's world photo is the odd one out among the archive years; at r065 lidar backs the map too. At r198 the MAP is the odd one out (7.0 m). Others: too few images or unclear. No hazardous or misleading output there, but only because the filter rarely got healthy: worst error while healthy 12.3 m (r169). So 133 of the 176 strip fixes > 10 m wrong lie at five of these shifted sites.
 
 ## Queue, highest expected safety gain first
-1. Sequential innovation test (window or CUSUM) against ramps. Confirms: ramp hazards near 0 with dev availability down by <= 1 point. Rules out: natural false alarms cost more.
+1. DONE, promoted by the locked rule: anchors (round 11, README). Dev 8,008 -> 3,057, test 7,726 -> 2,080, random 78,514 -> 18,127, cost 0 / 0 / 0.8 points. Closed-loop proof queued: sets creep, creep_v14.
+1b. VIO velocity state in the filter. Without it the filter is misleading with correct fixes from 0.12 m/s VIO error, hazardous at 0.2 m/s; the anchors only make that safe. Confirms: healthy and honest at 0.2 m/s, dev availability down by <= 1 point.
+1c. What is left of the creeps starts before anything is trusted. Idea: align VIO heading and scale with GNSS before it is lost (prior 0.5 deg / 1 % instead of 2 deg / 3 %). Needs the owner: the exam's start would change.
 2. Correlation of fix error on the 780 random flights (sigma, time constant). Confirms a bias state is needed: sigma > 1.5 m with time constant > 20 s on a certified site.
 3. Realism R1, R2b, R3, R4 (branch realism/wave2, pass marks committed): build, then 4 shards (needs the owner's direct go).
 4. Search window that follows the filter's own uncertainty.
@@ -26,10 +28,12 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 7. (Built, afabf76, off by default; pilot of 4 development flights fine, see results/closed_loop/pilot_confirm: healthy hover in 4 of 4 after 74-111 s of loop, one with a 60 s wrong match, 0 of 120 wrong fixes used. Next: attack_confirm, s1_confirm, s1_confirm_control, vertical_confirm.) S1: confirm before hovering (small loop until healthy). Confirms: garden_city seed 4 and the vertical start pass, attack_lost stays 0 of 10 captured. Then all 20 S1 flights again with the current champion.
 
 ## Where to resume
-Strips swarm: shards 1 and 4 had 9 sites to go at 08:06 UTC on 2026-12-23; merge all branches, run strips_report.py, write the README section. Then re-fly attack_lost (10 flights) with the current champion. S1 moving flights are collected (FAIL, 19 of 20). Then queue item 1, after the usage reset at 09:50 UTC (paused at 65% on 2026-12-23 06:46 UTC).
+2026-12-23, 10:35 UTC. Closed-loop flights run on this machine, one set after the other (`px4/campaign.py --set NAME`, finished flights are skipped, so just start a set again): vertical_confirm, creep, creep_v14
+(`fly_candidate.py nav_system_v14hover --set creep_v14`), s1_confirm, s1_confirm_control, attack_confirm_v15, attack_lost_v15. attack_confirm was flown with the former champion. Judge with `confirm_report.py` and
+`s1_mark.py --with s1_confirm --control s1_confirm_control`. Only if all of it holds: switch `confirm` on by default. Then queue items 1b and 8.
 
 ## Decisions by the owner, 2026-12-23
 - Slow creeps are part of the locked exam (`fb386b272852`): 18 m in 60 s, 36 m in 120 s, 30 m in 30 s. Champion: 7,030 creep hazards on dev, 7,248 on test. Baseline file score_creepexam_champion.json.
 - 4 m minimum map error bound: yes. Harder S1 mark (moving flight, worse odometry, counts only where the same flight fails without our fixes): yes.
 - Repo stays public; research published here with name and links left in.
-- Hover fix (unproven_ratio 8): yes, against the locked rule. It is the champion now, `nav_system.py`. No open decisions.
+- Hover fix (unproven_ratio 8): yes, against the locked rule. Was the champion (`nav_system_v14hover.py`) until round 11 replaced it by the rule. No open decisions.

@@ -2,7 +2,7 @@
 
 Seeds 1-5 are the exam; seeds from 900 are for development and never reported as results. Dev sites only (asserted).
 Sets: shadow exam attack vertical control bias bias_control attack_lost s1_confirm s1_confirm_control vertical_confirm attack_confirm
-      creep creep_r11 (fly_candidate.py nav_system_r11).
+      creep; creep_v14 = the same flights by the former champion (fly_candidate.py nav_system_v14hover).
 Usage: python campaign.py --set exam [--workers 4] [--minutes 9]     (stops starting new flights after --minutes; call again to go on)
 """
 import argparse
@@ -55,7 +55,7 @@ def tasks(name):
                     for sec in (10, 30, 60):
                         hold, a = (30.0 + sec + 60.0, attack(s, k, ph, sec)) if ph == "hold" else (20.0, attack(s, k, ph, sec))
                         T.append((f"{s}_{k}_{ph}_{sec}", dict(site=s, seed=k, attack=a, hold_s=hold, survey=ph == "survey")))
-    if name in ("attack_lost", "attack_lost_r8", "attack_lost_r9"):                                                   # added after the attack set: the filter is not healthy (vertical start) and
+    if name in ("attack_lost", "attack_lost_r8", "attack_lost_r9", "attack_lost_v15"):                                                   # added after the attack set: the filter is not healthy (vertical start) and
         for k in range(1, 3):                                                   # the wrong match is there for the first 60 s of motion, README round 7's open hole
             for s in GOOD + POOR:
                 T.append((f"{s}_{k}", dict(site=s, seed=k, start="vertical", hold_s=30.0, attack=dict(attack(s, k, "survey", 60), after_s=0.0))))
@@ -67,14 +67,14 @@ def tasks(name):
         T = [(f"{s}_{k}", dict(site=s, seed=k, nav=nav, vio_bias=0.05, confirm=True)) for k in range(1, 6) for s in GOOD]
     if name == "vertical_confirm":                                              # a vertical start always reaches the hover unconfirmed
         T = [(f"{s}_{k}", dict(site=s, seed=k, start="vertical", hold_s=60.0, survey=False, confirm=True)) for k in (1, 2) for s in GOOD + POOR]
-    if name == "attack_confirm":                                                # the loop must not open a door: a wrong match for its first 60 s, while nothing is confirmed
+    if name in ("attack_confirm", "attack_confirm_v15"):                                                # the loop must not open a door: a wrong match for its first 60 s, while nothing is confirmed
         T = [(f"{s}_{k}", dict(site=s, seed=k, start="vertical", hold_s=60.0, confirm=True, attack=dict(attack(s, k, "confirm", 60), after_s=0.0))) for k in (1, 2) for s in GOOD + POOR]
     if name == "pilot_confirm":                                                 # development seeds
         v = dict(start="vertical", hold_s=20.0, survey=False, confirm=True)
         T = [("amboy_901", dict(site="amboy", seed=901, **v)), ("central_valley_903", dict(site="central_valley", seed=903, **v)),
              ("amboy_901_attack", dict(site="amboy", seed=901, attack=dict(attack("amboy", 901, "confirm", 60), after_s=0.0), **v)),
              ("garden_city_905", dict(site="garden_city", seed=905, vio_bias=0.05, **v))]
-    if name in ("creep", "creep_r11"):                                          # a wrong match that starts on the truth and creeps away (exam kinds since 2026-12-23)
+    if name in ("creep", "creep_v14"):                                          # a wrong match that starts on the truth and creeps away (exam kinds since 2026-12-23)
         def creep(s, ph, sec, rate, after):
             return dict(attack(s, 1, ph, sec), offset=0.0, rate=rate, after_s=after)
         for s in GOOD:

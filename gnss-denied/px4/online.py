@@ -14,6 +14,7 @@ from gates import stage1
 import nav_system
 from nav_system import FILTER, GATES
 
+NAME = nav_system.NAME                                                          # flight.py writes it into every log
 # systems before 2026-12-23 have no map_bound(): the certificate as it is
 MAP_BOUND = getattr(nav_system, "map_bound", lambda m: float(m["map_bias_bound_m"]))
 

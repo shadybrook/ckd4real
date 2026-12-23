@@ -182,7 +182,7 @@ def main():
           f"a right match there is still accepted, later: after {first(g, doubt) / RATE - 60:.0f} s instead of {first(g, conf) / RATE - 60:.0f} s")
     g = flight(fix_sigma=0.8)
     check(first(g, conf) == first(g, doubt), "where everything matches, doubt changes nothing")
-    mem = replace(nr.FILTER, remember=True, map_bias_bound_m=2.0)
+    mem = replace(nr.FILTER, remember=True, map_bias_bound_m=2.0, anchor_gate=0.0)            # memory alone; the anchors have their own checks below
     forget = replace(mem, remember=False)
 
     def hover_then(burst):
@@ -204,12 +204,14 @@ def main():
     check(champ.map_bound(info(2.0)) == 4.0 and champ.map_bound(info(9.0)) == 9.0, "no map is assumed better than 4 m; a worse certificate is kept")
     check(pl_at(2.0) == pl_at(4.0) >= 4.0 and pl_at(9.0) > pl_at(4.0) + 4.9, "and the protection level carries it")
     print("anchors (creeping wrong matches):")
-    anc = replace(mem, anchor_gate=6.0, anchor_vio_mps=0.05, anchor_patches=5)      # nav_system_r11
+    anc = replace(mem, anchor_gate=6.0, anchor_vio_mps=0.05, anchor_patches=5)      # the champion since round 11
 
     def creep(frames, i0, n, rate, ang=0.7):
         for j in range(i0, i0 + n):
             wrong(frames, j, 1, (rate * (j - i0) / 2 * math.cos(ang), rate * (j - i0) / 2 * math.sin(ang)))
         return frames
+    check(replace(anc, map_bias_bound_m=6.0) == replace(nr.FILTER, map_bias_bound_m=6.0), "the filter checked here is the champion's")
+    check(haz(hover_then(28), anc) == 0 and haz(hover_then(100), anc) == 0, "hover, then a 14 s or 50 s wrong match: still nothing hazardous with anchors")
     g = flight(seconds=400, fix_sigma=0.8); a, b = run_filter(g, start(g), 25.0, mem, GATES), run_filter(g, start(g), 25.0, anc, GATES)
     check(all(x[k] == y[k] for x, y in zip(a, b) for k in x), "without a creep the anchors change nothing, bit for bit")
     four = lambda c: replace(c, map_bias_bound_m=4.0)                                    # the champion's own minimum
