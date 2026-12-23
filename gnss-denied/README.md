@@ -914,3 +914,20 @@ camera sees one. The filter therefore refused five minutes of fixes that were ri
 survey began. The hover fix is not aimed at this: it makes a rival story harder to accept, not a first position easier. Two ways out, neither built:
 1. Fly a small loop until the position is confirmed, before any hover. The filter stays as strict as it is.
 2. Let a hover count one fix as limited evidence. This weakens the guard that stops a wrong match in a hover, so it needs the `attack_lost` flights again.
+
+## Strips on random terrain (swarm wave 2, 2026-12-23): +7.5 points, not promoted yet
+
+163 random development sites with a certified map, 652 flights, each scored with and without strips on the same images (`swarm_strips.py`, `strips_report.py`). Flown with `nav_system_v13map4`; the attacks are the
+jumps only, not the creeps. All 652 flights reproduce wave 1 exactly.
+
+| | Available | Sites at 0% | Natural hazardous / misleading | Worst error while healthy | Injected 1 / 10 / 30 / 60 s |
+|---|---|---|---|---|---|
+| Without strips | 39.3% | 36 | 0 / 0 | 12.3 m | 0 / 0 / 1,861 / 4,979 |
+| With strips | **46.8%** | 26 | 0 / 0 | 11.3 m | 0 / 13 / 2,076 / 4,892 |
+
+Per site: +7.5 points of availability (95% +5.8 to +9.4), no site worse; injected hazards unchanged (+0.9 per site, 95% -2.1 to +3.9). On the dev sites the locked rule had rejected strips. Next: score them with the current
+champion on the exam with creeps, after the creep hole is closed.
+
+**Why 37 of 49 strip fixes at `r194` are over 10 m "wrong":** the simulator's own ground photo is the odd one out there, 11.5 m from three archive photos that agree within 2.2 m. The same shift is in every ordinary
+fix. At 11 of 155 random sites all flights share a shift above our allowance (max of 4 m and the certified bound), mostly over woods; at `r198` it is the **map** that is off (7 m). No hazardous output came of it, partly
+because the filter is rarely healthy there. Queue: a stricter certificate over woods.
