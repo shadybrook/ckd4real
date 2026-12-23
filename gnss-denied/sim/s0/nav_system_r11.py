@@ -1,10 +1,12 @@
 """CANDIDATE round 11, against creeps: the champion plus Anchors (estimator.py). Copies of the filter that stopped listening to fixes 10-60 s ago fly on by
-odometry alone; if the main filter has moved away from one by more than their covariances allow, the fixes since then are disowned. After an alarm the
-disowned story needs 15 independent patches (1.2 km) to come back.
-Gate 9.21 is chi-square 99 % for 2 degrees of freedom. It was picked AFTER seeing gates 13.8, 9 and 6 on dev and on the random flights; 12 filter variants were
-tried in all, none on test sites. Also tried: solution separation in the protection level (anchor_pl_k 1-3), too expensive (dev 29.5 % -> 22.3 % or less).
+odometry alone; if the main filter has moved away from one by more than their covariances and a 0.05 m/s VIO velocity error (S1's own spec) allow, the
+fixes since then are disowned. After an alarm the disowned story needs 15 independent patches (1.2 km) to come back.
+Chosen on dev and on the 780 random development flights, no test site: the fewest injected hazards for at most 1 point of availability. 14 filter variants were
+tried (gates 13.8 / 9.21 / 9 / 6, with and without the VIO term, copies every 5 or 10 s and up to 60 or 120 s old, 3 / 5 / 8 / 20 patches, the distance to the
+copies in the protection level: too expensive). Gate 6 is chi-square 95 % for 2 degrees of freedom. 780 random flights: injected hazards 78,514 -> 18,127, availability 32.8 -> 32.0 %.
 KNOWN LIMITS: (1) a creep that starts before the filter trusts anything looks like the 2 deg heading error the VIO is allowed to have, until the vehicle has
-turned; most of what is left is this. (2) At 0.3 m/s the alarm comes after about 53 s, when the error is already 15 m.
+turned; most of what is left is this. (2) A VIO worse than the 0.05 m/s spec raises the alarm too: "not healthy" from about 0.07-0.1 m/s on. The filter
+alone would go on and be misleading from 0.12 m/s, hazardous at 0.2 m/s, with correct fixes. (3) At 0.3 m/s the alarm comes after about 52 s, just before 15 m.
 """
 
 import math
@@ -20,7 +22,7 @@ FILTER = FilterConfig(adapt_window=20, sigma_fix_max_m=5.0, theta_rw_deg_per_sqr
                       confirm_step_m=80.0, confirm_steps=1,
                       attitude=True, attitude_tau_s=180.0, sigma_fix_m=1.0,
                       conflict=True, skeptic=0.5, remember=True, unproven_ratio=8.0,
-                      anchor_gate=9.21, anchor_patches=5)         # see above
+                      anchor_gate=6.0, anchor_vio_mps=0.05, anchor_patches=5)         # see above
 
 
 def map_bound(map_info):

@@ -78,6 +78,7 @@ class FilterConfig:
     anchor_every_s: float = 10.0
     anchor_max_s: float = 60.0
     anchor_floor_m: float = 1.5        # fix errors are correlated (the map bends), the filter's covariance does not know: added to the test
+    anchor_vio_mps: float = 0.0        # constant VIO velocity error the test allows for; it adds up over a copy's age, the covariance does not know
     anchor_pl_k: float = 0.0           # > 0: the protection level reaches from every copy, see Anchors.reach
     anchor_patches: int = 3            # after an alarm the disowned story needs conflict_ratio times this many patches to come back
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
@@ -236,7 +237,8 @@ class Anchors:
             return None
         D = s[0:2] - self.s[:, 0:2]
         C = self.P[:, 0:2, 0:2] - P[0:2, 0:2]
-        C = 0.5 * (C + C.transpose(0, 2, 1)) + np.eye(2) * self.cfg.anchor_floor_m ** 2
+        extra = self.cfg.anchor_floor_m ** 2 + (self.cfg.anchor_vio_mps * (t - np.array(self.t))) ** 2
+        C = 0.5 * (C + C.transpose(0, 2, 1)) + np.eye(2) * extra[:, None, None]
         a, b, c = C[:, 0, 0], C[:, 0, 1], C[:, 1, 1]
         q = (c * D[:, 0] ** 2 - 2 * b * D[:, 0] * D[:, 1] + a * D[:, 1] ** 2) / (a * c - b * b)
         i = int(np.argmax(q)); self.stat, self.age = float(q[i]), t - self.t[i]

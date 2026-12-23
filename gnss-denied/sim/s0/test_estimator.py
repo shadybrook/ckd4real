@@ -204,7 +204,7 @@ def main():
     check(champ.map_bound(info(2.0)) == 4.0 and champ.map_bound(info(9.0)) == 9.0, "no map is assumed better than 4 m; a worse certificate is kept")
     check(pl_at(2.0) == pl_at(4.0) >= 4.0 and pl_at(9.0) > pl_at(4.0) + 4.9, "and the protection level carries it")
     print("anchors (creeping wrong matches):")
-    anc = replace(mem, anchor_gate=9.21, anchor_patches=5)
+    anc = replace(mem, anchor_gate=6.0, anchor_vio_mps=0.05, anchor_patches=5)      # nav_system_r11
 
     def creep(frames, i0, n, rate, ang=0.7):
         for j in range(i0, i0 + n):
@@ -213,12 +213,26 @@ def main():
     g = flight(seconds=400, fix_sigma=0.8); a, b = run_filter(g, start(g), 25.0, mem, GATES), run_filter(g, start(g), 25.0, anc, GATES)
     check(all(x[k] == y[k] for x, y in zip(a, b) for k in x), "without a creep the anchors change nothing, bit for bit")
     four = lambda c: replace(c, map_bias_bound_m=4.0)                                    # the champion's own minimum
-    for rate, n, late in ((0.3, 120, 2), (0.3, 240, 2), (1.0, 60, 0)):
+    for rate, n in ((0.3, 120), (0.3, 240), (1.0, 60)):
         g = creep(flight(seconds=400, fix_sigma=0.8), 160, n, rate); o = run_filter(g, start(g), 25.0, four(anc), GATES)
         al = [i for i, x in enumerate(o) if x["reason"] == "anchor_alarm"]
-        check(al and haz(g, four(mem)) > 7 * late and hazards(g, o) <= late and o[-1]["pl"] < 15 and err(g, o, -1) < 3,
-              f"creep {rate} m/s for {n // 2} s: hazardous outputs {haz(g, four(mem))} -> {hazards(g, o)}; alarm after {(al[0] - 160) / 2:.0f} s, healthy on the right place at the end"
-              + (" (KNOWN LIMIT: at this rate the alarm is up to 1 s late)" if late else ""))
+        check(al and haz(g, four(mem)) > 0 and hazards(g, o) == 0 and o[-1]["pl"] < 15 and err(g, o, -1) < 3,
+              f"creep {rate} m/s for {n // 2} s: hazardous outputs {haz(g, four(mem))} -> {hazards(g, o)}; alarm after {(al[0] - 160) / 2:.0f} s, healthy on the right place at the end")
+
+    def drifting(v, hover=600):
+        """Correct fixes throughout; the VIO has a constant velocity error v (m/s). 100 s of motion, a 5 min hover, motion again."""
+        g = flight(seconds=400, fix_sigma=0.8); a, b = g[:200], g[200:]
+        still = [dict(a[-1], t=a[-1]["t"] + (i + 1) / 2, v2_est_x=a[-1]["true_x"] + 0.8 * math.sin(7 * i), v2_est_y=a[-1]["true_y"] + 0.8 * math.cos(5 * i)) for i in range(hover)]
+        g = a + still + [dict(f, t=f["t"] + hover / 2) for f in b]
+        return [dict(f, odo_x=f["odo_x"] + v * f["t"]) for f in g]
+
+    def count(g, c):
+        o = run_filter(g, start(g), 25.0, four(c), GATES); e = [err(g, o, i) for i in range(len(g))]
+        return sum(x > y["pl"] for x, y in zip(e, o)), hazards(g, o), sum(y["pl"] < 15 for y in o) / len(g), sum(y["reason"] == "anchor_alarm" for y in o)
+    m, h, share, al = count(drifting(0.05), anc)
+    check(al == 0 and m == 0, f"a VIO velocity error of 0.05 m/s (S1's spec): no false alarm, healthy {share:.0%}")
+    m, h, share, al = count(drifting(0.2), mem); m2, h2, share2, al2 = count(drifting(0.2), anc)
+    check(m > 0 and al2 > 0 and m2 == 0 and h2 == 0, f"0.2 m/s, four times the spec, correct fixes: KNOWN LIMIT of the filter, {m} misleading and {h} hazardous outputs; with anchors 0 and 0, but healthy only {share2:.0%}")
     g = creep(flight(seconds=400, fix_sigma=0.8), 0, 240, 0.3); o = run_filter(g, start(g), 25.0, anc, GATES)
     print(f"  note: a creep from the very first frame gives {hazards(g, o)} hazardous outputs with anchors, {haz(g, mem)} without (nothing trusted to compare with)")
     print("ALL ESTIMATOR CHECKS PASSED")

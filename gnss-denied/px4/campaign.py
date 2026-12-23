@@ -1,7 +1,8 @@
 """Fly named sets of closed-loop flights, 4 at a time, into results/closed_loop/<set>/. Finished flights are skipped.
 
 Seeds 1-5 are the exam; seeds from 900 are for development and never reported as results. Dev sites only (asserted).
-Sets: shadow exam attack vertical control bias bias_control attack_lost s1_confirm s1_confirm_control vertical_confirm attack_confirm.
+Sets: shadow exam attack vertical control bias bias_control attack_lost s1_confirm s1_confirm_control vertical_confirm attack_confirm
+      creep creep_r11 (fly_candidate.py nav_system_r11).
 Usage: python campaign.py --set exam [--workers 4] [--minutes 9]     (stops starting new flights after --minutes; call again to go on)
 """
 import argparse
@@ -73,6 +74,15 @@ def tasks(name):
         T = [("amboy_901", dict(site="amboy", seed=901, **v)), ("central_valley_903", dict(site="central_valley", seed=903, **v)),
              ("amboy_901_attack", dict(site="amboy", seed=901, attack=dict(attack("amboy", 901, "confirm", 60), after_s=0.0), **v)),
              ("garden_city_905", dict(site="garden_city", seed=905, vio_bias=0.05, **v))]
+    if name in ("creep", "creep_r11"):                                          # a wrong match that starts on the truth and creeps away (exam kinds since 2026-12-23)
+        def creep(s, ph, sec, rate, after):
+            return dict(attack(s, 1, ph, sec), offset=0.0, rate=rate, after_s=after)
+        for s in GOOD:
+            T.append((f"{s}_hold_36m_120s", dict(site=s, seed=1, hold_s=210.0, survey=False, attack=creep(s, "hold", 120, 0.3, 30.0))))
+            T.append((f"{s}_survey_36m_120s", dict(site=s, seed=1, hold_s=20.0, attack=creep(s, "survey", 120, 0.3, 30.0))))
+            T.append((f"{s}_survey_30m_30s", dict(site=s, seed=1, hold_s=20.0, attack=creep(s, "survey", 30, 1.0, 30.0))))
+            # known limit: it starts with the confirming loop, before anything is trusted
+            T.append((f"{s}_confirm_36m_120s", dict(site=s, seed=1, start="vertical", hold_s=60.0, survey=False, confirm=True, attack=creep(s, "confirm", 120, 0.3, 0.0))))
     if name == "vertical_r9":                                                   # does the stricter rule delay a normal start?
         T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=60.0)) for s in GOOD + POOR]
     split = json.loads(eg.LOCK.read_text())["sites"]

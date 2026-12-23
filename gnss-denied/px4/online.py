@@ -132,4 +132,5 @@ class OnlineFilter:
         if self.anchors and cfg.anchor_pl_k > 0:
             pl = max(pl, self.anchors.reach(s) + cfg.map_bias_bound_m)
         return dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(), used=used, reason=reason,
-                    theta_deg=math.degrees(s[2]), scale=float(s[3]), sigma_fix=self.sigma_fix)
+                    theta_deg=math.degrees(s[2]), scale=float(s[3]), sigma_fix=self.sigma_fix,
+                    **(dict(anchor_stat=self.anchors.stat, anchor_age=self.anchors.age) if self.anchors else {}))

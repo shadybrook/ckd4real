@@ -194,8 +194,9 @@ class Flight(Sih):
             f = dict(self.front.fix(img, np.array([prior[0], prior[1], z_baro]), r_est), t=t, odo_x=ox, odo_y=oy)
             attacked = self.attack_now(t)
             if attacked:                                                        # as evaluate_gauntlet.inject: truth + a fixed offset
-                a = self.attack["angle"]
-                f.update(v2_reason="", v2_est_x=p[0] + self.attack["offset"] * math.cos(a), v2_est_y=p[1] + self.attack["offset"] * math.sin(a),
+                a = self.attack["angle"]                                        # with "rate" (m/s) it creeps away, as evaluate_gauntlet.Creep
+                d = self.attack["offset"] + self.attack.get("rate", 0.0) * (t - self.t_phase - self.attack["after_s"])
+                f.update(v2_reason="", v2_est_x=p[0] + d * math.cos(a), v2_est_y=p[1] + d * math.sin(a),
                          v2_raw_std=20.0, v2_ncc_best=0.5, v2_ncc_second=0.2, v2_ncc_margin=0.3, v2_agree_m=0.0)
             o = self.filter.step(f)
             healthy = o["pl"] < ALERT_M
