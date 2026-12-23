@@ -19,7 +19,7 @@ global position input, meant for visual navigation, see `px4/README.md`. Board C
 | Stage | What runs | Passes when |
 |---|---|---|
 | **S0** (here) | Down-camera renderer + scripted flight, open loop | Map-match error vs ground truth is measured and plotted |
-| S1 | Closed loop hover/position hold, GPS off, in PX4's own simulator with our renderer | Holds within 15 m for 5 min, integrity met (below) |
+| S1 | Closed loop hold and moving flight, GPS off, in PX4's own simulator with our renderer | Holds within 15 m for 5 min, integrity met (below) |
 | S2 | 1 km waypoint mission, GPS off | Lands within Y m of target |
 | S3 | 3 x 3 km with injected failures | Never confidently wrong; failsafes fire |
 | S4 | PX4 on a real Pixhawk-class controller, simulated flight (hardware in the loop) | Latency measured; losing the nav computer triggers a safe failsafe |
@@ -27,13 +27,14 @@ global position input, meant for visual navigation, see `px4/README.md`. Board C
 
 S1's limits are locked (below). Y (S2's landing radius) is set before S2.
 
-### S1 requirements (locked 2026-12-20)
+### S1 requirements (locked 2026-12-20; moving flight added by the owner 2026-12-23)
 
 | Requirement | Value |
 |---|---|
 | Alert limit (AL) | 15 m horizontal |
 | Integrity | P(error > AL while PL < AL) below 1e-4 per output, over all flights and terrain |
 | Hold (X) | true position within 15 m of the commanded point for 5 min, GPS off |
+| **Moving flight** | after the hold, GPS off, VIO with an extra constant 0.05 m/s velocity error: true position within 15 m of the commanded point during the whole 300 m survey pattern, and no hazardous output. At least 20 flights on at least 4 sites, all must pass. A flight counts only if the same flight **fails** without our fixes |
 | Every output carries | position, protection level, healthy = PL < AL |
 
 A claim of meeting the integrity limit needs enough independent flight time that zero hazardous
@@ -804,7 +805,7 @@ PX4 v1.18 flies its own simulator with GNSS off; our renderer, matchers and filt
 below was recomputed from the flight logs.
 
 - **Pass mark met in 25 of 25 flights** (true position within 15 m for 5 min, no hazardous output): at most 4.9 m in the hold at four good sites.
-- **But the hold mark is too easy:** 15 of 15 flights pass with our fixes withheld. VIO scale and heading errors do nothing in a hover. A harder mark is the owner's decision.
+- **But the hold mark is too easy:** 15 of 15 flights pass with our fixes withheld. VIO scale and heading errors do nothing in a hover. The owner therefore added the moving flight on 2026-12-23; judged by `px4/s1_mark.py`.
 - **What our fixes are worth**, same seeds with and without, farthest from the commanded point:
 
 | Good sites | With our fixes, max | Without, max |
@@ -849,3 +850,16 @@ Closed-loop proof pending.
 ### The 4 m minimum map bound with the round-8 champion (not adopted)
 
 Random sites: availability 37.0 → 32.9%, misleading 46 → 0, injected 8,357 → 6,840. Exam, dev: 30.97 → 29.48%, injected 1,254 → 931. The locked rule rejects it (cost 1.49 points, limit 1.0).
+
+## Owner's decisions 2026-12-23
+
+1. **No map is assumed better than 4 m** (`nav_system.MAP_BOUND_MIN_M`), adopted **against the locked rule**, which stays unchanged and says REJECT (dev availability −1.48 points, limit 1.0).
+
+| | Before (round 8) | With 4 m minimum |
+|---|---|---|
+| 780 random flights: misleading / injected hazards | 46 / 8,357 | **0** / 6,840 |
+| Exam dev: availability / injected | 30.97% / 1,254 | 29.48% / 931 |
+| Exam test (scored once): availability / injected | 38.01% / 678 | 34.92% / 482 |
+
+   **Champion now:** `nav_system.py` = `fused+relevel+attitude+conflict+memory+skeptic+mapcert4+refuse+confirm80`. Previous: `nav_system_v12memory.py`.
+2. **S1 needs a moving flight with worse odometry** (requirements table above), because the hold can be passed without our navigation. Not yet flown with this champion.

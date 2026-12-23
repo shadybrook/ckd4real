@@ -58,6 +58,9 @@ def tasks(name):
         for k in range(1, 3):                                                   # the wrong match is there for the first 60 s of motion, README round 7's open hole
             for s in GOOD + POOR:
                 T.append((f"{s}_{k}", dict(site=s, seed=k, start="vertical", hold_s=30.0, attack=dict(attack(s, k, "survey", 60), after_s=0.0))))
+    if name in ("s1_moving", "s1_moving_control"):                              # S1's moving flight (owner, 2026-12-23) and the same flights without our fixes
+        nav = "full" if name == "s1_moving" else "vio_only"
+        T = [(f"{s}_{k}", dict(site=s, seed=k, nav=nav, vio_bias=0.05)) for k in range(1, 6) for s in GOOD]
     if name == "vertical_r9":                                                   # does the stricter rule delay a normal start?
         T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=60.0)) for s in GOOD + POOR]
     split = json.loads(eg.LOCK.read_text())["sites"]

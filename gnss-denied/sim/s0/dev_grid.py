@@ -25,7 +25,7 @@ def job(a):
         def navigate(frames, init, sig, map_info=None):
             if map_info["status"] != "certified":
                 frames = [dict(f, v2_reason="map_uncertified") for f in frames]
-            cfg = replace(champ.FILTER, map_bias_bound_m=float(map_info["map_bias_bound_m"]), **over)
+            cfg = replace(champ.FILTER, map_bias_bound_m=champ.map_bound(map_info), **over)
             return run_filter(frames, init, sig, cfg, champ.GATES)
         sysm = SimpleNamespace(navigate=navigate)
         r, rng = eg.score_loop(sysm, rows, site), np.random.default_rng([eg.INJ_SEED, int(path[-3:]), len(site)])

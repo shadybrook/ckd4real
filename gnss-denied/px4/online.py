@@ -11,12 +11,16 @@ import numpy as np
 
 from estimator import FIX_FIELDS, J, Conflict, Skeptic, confirmed
 from gates import stage1
+import nav_system
 from nav_system import FILTER, GATES
+
+# systems before 2026-12-23 have no map_bound(): the certificate as it is
+MAP_BOUND = getattr(nav_system, "map_bound", lambda m: float(m["map_bias_bound_m"]))
 
 
 class OnlineFilter:
     def __init__(self, init_xy, init_sigma_m, map_info):
-        self.cfg = cfg = replace(FILTER, map_bias_bound_m=float(map_info["map_bias_bound_m"]))       # as nav_system.navigate
+        self.cfg = cfg = replace(FILTER, map_bias_bound_m=MAP_BOUND(map_info))       # as nav_system.navigate
         self.certified = map_info["status"] == "certified"
         assert cfg.attitude and cfg.conflict and cfg.skeptic > 0
         s = np.array([init_xy[0], init_xy[1], 0.0, 0.0])

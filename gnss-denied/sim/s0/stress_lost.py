@@ -44,7 +44,7 @@ def job(a):
                 fl = pre + [dict(r, v2_reason="", v2_est_x=r["true_x"] + off * np.cos(ang), v2_est_y=r["true_y"] + off * np.sin(ang), v2_raw_std=20.0, v2_ncc_best=0.5,
                                  v2_ncc_second=0.2, v2_ncc_margin=0.3, v2_agree_m=0.0) if r["t"] - rows[0]["t"] < sec else r for r in rows]
                 o = run_filter(eg.hide_truth(fl), (rows[0]["prior_x"], rows[0]["prior_y"]), eg.INIT_SIGMA_M,
-                               replace(champ.FILTER, map_bias_bound_m=float(info["map_bias_bound_m"]), **over), champ.GATES)
+                               replace(champ.FILTER, map_bias_bound_m=champ.map_bound(info), **over), champ.GATES)
                 e = np.array([np.hypot(q["est_x"] - t["true_x"], q["est_y"] - t["true_y"]) for q, t in zip(o, fl)]); pl = np.array([q["pl"] for q in o])
                 hz += int(((e > eg.ALERT_M) & (pl < eg.ALERT_M)).sum()); mi += int((e > pl).sum())
                 ok = np.flatnonzero((pl < eg.ALERT_M) & (e < eg.ALERT_M) & (np.arange(len(e)) >= n)); back.append((ok[0] - n) / 2 if len(ok) else np.nan)

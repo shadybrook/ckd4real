@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sim" / "s0"))
 import evaluate_gauntlet as eg                                                   # noqa: E402  (read only: injection and map_info)
 from estimator import run_filter                                                 # noqa: E402
 from evaluate_v2 import load                                                     # noqa: E402
+import nav_system
 from nav_system import FILTER, GATES, navigate                                   # noqa: E402
 from online import OnlineFilter                                                  # noqa: E402
 
@@ -27,7 +28,7 @@ def job(a):
         rows = eg.inject(rows, eg.INJECT[kind], np.random.default_rng([1, int(loop[4:]), len(site)]))
     rows, init = eg.hide_truth(rows), (rows[0]["prior_x"], rows[0]["prior_y"])
     frames = rows if info["status"] == "certified" else [dict(f, v2_reason="map_uncertified") for f in rows]
-    ref = run_filter(frames, init, 25.0, replace(FILTER, map_bias_bound_m=float(info["map_bias_bound_m"])), GATES)
+    ref = run_filter(frames, init, 25.0, replace(FILTER, map_bias_bound_m=nav_system.map_bound(info)), GATES)
     sub = navigate(rows, init, 25.0, map_info=info)
     f = OnlineFilter(init, 25.0, info)
     for r, want, nav in zip(rows, ref, sub):

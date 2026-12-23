@@ -1,7 +1,7 @@
 """Replay filter settings on the random-site flights (results/swarm/<wave>/*.npz), no imagery needed. Development only.
 
 Variants change the map term of the protection level: bound = max(floor, factor x certified bound).
-Usage: python swarm_replay.py floor/factor[/overrides] ...     e.g. 0/1 4/1 '0/1/{"remember": true}'     (0/1 = the champion)
+Usage: python swarm_replay.py floor/factor[/overrides] ...     e.g. 0/1 4/1 '0/1/{"remember": true}'     (4/1 = the champion since 2026-12-23)
 """
 import json
 import sys

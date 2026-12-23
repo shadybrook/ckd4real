@@ -196,6 +196,11 @@ def main():
     check(haz(hover_then(40), mem) > 0, "KNOWN LIMIT: one hover spot is outvoted once the wrong match covers 3 separate patches (160 m)")
     g = hover_then(0)
     check(first(g, mem) == first(g, forget), "without a wrong match, memory changes nothing")
+    import nav_system as champ
+    g = flight(fix_sigma=0.8); info = lambda b: dict(map_bias_bound_m=b, status="certified")
+    pl_at = lambda b: min(o["pl"] for o in champ.navigate(g, start(g), 25.0, map_info=info(b)))
+    check(champ.map_bound(info(2.0)) == 4.0 and champ.map_bound(info(9.0)) == 9.0, "no map is assumed better than 4 m; a worse certificate is kept")
+    check(pl_at(2.0) == pl_at(4.0) >= 4.0 and pl_at(9.0) > pl_at(4.0) + 4.9, "and the protection level carries it")
     print("ALL ESTIMATOR CHECKS PASSED")
 
 

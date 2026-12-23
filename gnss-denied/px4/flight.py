@@ -190,7 +190,7 @@ class Flight(Sih):
             o = self.filter.step(f)
             healthy = o["pl"] < ALERT_M
             if healthy and (self.nav == "full"):
-                eph = math.sqrt(o["sigma"] ** 2 + (self.map_info["map_bias_bound_m"] / 3) ** 2)                     # map bound read as 3 sigma
+                eph = math.sqrt(o["sigma"] ** 2 + (self.filter.cfg.map_bias_bound_m / 3) ** 2)                     # map bound read as 3 sigma
                 self.queue.append((t + LATENCY_S, *self.f.to_latlon(o["est_x"], o["est_y"]), eph))
             t2 = time.perf_counter()
             self.proc_s.append((t1 - t0, t2 - t1))

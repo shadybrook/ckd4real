@@ -26,7 +26,7 @@ def system(over):
     def navigate(frames, init, sig, map_info=None):
         if map_info["status"] != "certified":
             frames = [dict(f, v2_reason="map_uncertified") for f in frames]
-        cfg = replace(champ.FILTER, map_bias_bound_m=float(map_info["map_bias_bound_m"]),
+        cfg = replace(champ.FILTER, map_bias_bound_m=champ.map_bound(map_info),
                       scale0_sigma=over.get("scale", champ.FILTER.scale0_sigma),
                       theta0_sigma_deg=over.get("heading", champ.FILTER.theta0_sigma_deg))
         return run_filter(frames, init, over.get("told", eg.INIT_SIGMA_M), cfg, champ.GATES)

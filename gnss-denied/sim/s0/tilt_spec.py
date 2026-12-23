@@ -32,7 +32,7 @@ def system(tilt, yaw):
     def navigate(frames, init, sig, map_info=None):
         if map_info["status"] != "certified":
             frames = [dict(f, v2_reason="map_uncertified") for f in frames]
-        return run_filter(frames, init, sig, replace(flt, map_bias_bound_m=float(map_info["map_bias_bound_m"])), champ.GATES)
+        return run_filter(frames, init, sig, replace(flt, map_bias_bound_m=getattr(champ, "map_bound", lambda m: float(m["map_bias_bound_m"]))(map_info)), champ.GATES)
     return SimpleNamespace(navigate=navigate)
 
 
