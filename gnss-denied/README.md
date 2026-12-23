@@ -1050,3 +1050,20 @@ B8 (lens) proved too weak, it is also met without undistortion, so a test with d
 
 **What height alone does** (`results/ext/height_ceiling.md`): with S1's attitude error (0.5 deg) a perfect match in every frame gives 91 % availability at 100 m, 32 % at 200 m, 4 % at 300 m and none at 466 m, because the tilt error moves a match by 4.1 m there and the protection level is 6 sigma. So UAV-VisLoc's flight 03 (466 m) can test the matcher,
 not whether outputs are safe: zero hazardous outputs would count as "not shown". Under 15 m at that height needs the tilt known to about 0.2 deg. The filter's 6 m within which two matches agree does not scale with height either; scaling it is a replay setting, off by default.
+
+## Matching at changing heights, first offline step (2026-12-23, `sim/s0/height*.py`, marks in `results/height/PASS_MARKS.md`, all tables in `results/height/h1.md`)
+
+3 dev sites, 2 loops, 50 to 400 m above ground, filter `nav_system_r12`. Today's front end (80 m patch, falls back to 70, 60, 50 m) against a patch that follows the camera's footprint (30 to 160 m, coarser map levels from 274 m). Five footprint rules tried, all named beforehand; the choice was made on loop 0.
+
+| Height | Frames with a fix, today -> footprint | Median fix error, footprint (limit) | A perfect match | Available, today -> footprint |
+|---|---|---|---|---|
+| 50 m | 3 -> 88 % | 1.1 m (1.5) | 1.1 m | 0 -> 88 % |
+| 75 m | 93 -> 93 % | 1.5 m (1.75) | 1.5 m | 89 -> 89 % |
+| 100 m | 95 -> 94 % | 1.9 m (2.0) | 1.9 m | 85 -> 84 % |
+| 150 m | 95 -> 98 % | **2.7 m** (2.5) | 2.7 m | 71 -> 71 % |
+| 250 m | 96 -> 90 % | **4.2 m** (3.5) | 4.2 m | 29 -> 23 % |
+| 400 m | 95 -> 93 % | **6.8 m** (5.0) | 6.8 m | 0 -> 0 % |
+
+0 hazardous and 0 misleading in every band, no fix on the wrong place with the footprint patch. **The mark on the median error is missed from 150 m up**, and no matcher can meet it: a perfect match with the same attitude error is just as far off. Higher flight needs a better known attitude, not a bigger patch.
+**Not adopted as it is.** It gains only at 50 m, and with a wrong match held for 60 s it gives 13 hazardous outputs at 250 m and 3 at 400 m where today's gives none (perhaps because the filter counts ground 80 m apart as independent, which is false for bigger patches; not tested).
+Next: only add patches of 30 to 50 m below today's, keep 80 m above; and the height faults (H4: a baro step and a baro drift), not flown yet. Limits: 6 draws of the attitude error, loops shrunk to 0.7 and ground mirrored beyond the 1 km window, no trees or buildings.
