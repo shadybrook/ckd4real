@@ -1,0 +1,109 @@
+{
+ "site": "r177",
+ "seed": 1177,
+ "start": "approach",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.05,
+ "hold_s": 300.0,
+ "survey": {
+  "seconds": 396.96,
+  "max_dist": 18.320549300701835,
+  "end_dist": 18.320549300701835,
+  "over_15m_s": 45.475417632241815,
+  "frames": 794,
+  "healthy": 0.2594458438287154,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 32.63027980720123,
+  "pl_max": 50.75937796257388,
+  "err_median": 12.896050093402947,
+  "err_max": 28.951423881403443,
+  "err_healthy_max": 4.6262366268934665,
+  "px4_err_max": 17.963507476097508,
+  "fixes_seen": 1.0,
+  "fixes_used": 0.2594458438287154
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": true,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+mapcert4+refuse+confirm80",
+ "wind_mps": 2.205545419287738,
+ "gps_error_m": 0.5154515157845005,
+ "alt_amsl": 1651.218994140625,
+ "centre": [
+  479.3330393060713,
+  524.2120893504707
+ ],
+ "outcome": "flown",
+ "confirm_loop": {
+  "needed": false
+ },
+ "wall_s": 798.8602950572968,
+ "sim_s": 818.456,
+ "fixes_sent": 921,
+ "fix_late_s_p99": 0.012000000000000455,
+ "events": [
+  [
+   1.7,
+   "mode 4"
+  ],
+  [
+   14.7,
+   "mode 6"
+  ],
+  [
+   14.7,
+   "phase climb"
+  ],
+  [
+   36.9,
+   "phase settle"
+  ],
+  [
+   41.9,
+   "phase approach"
+  ],
+  [
+   111.4,
+   "phase wait"
+  ],
+  [
+   121.4,
+   "phase hold"
+  ],
+  [
+   421.5,
+   "phase survey"
+  ]
+ ],
+ "init_xy": [
+  369.1598233759619,
+  300.0208739111617
+ ],
+ "init_sigma_m": 3.0,
+ "map_info": {
+  "map_bias_bound_m": 2.0,
+  "status": "certified"
+ },
+ "render_s": 0.32498468199992203,
+ "navigate_s": 0.04380066950034234,
+ "hold": {
+  "seconds": 299.964,
+  "max_dist": 6.5557093063393115,
+  "end_dist": 5.887833236457784,
+  "over_15m_s": 0.0,
+  "frames": 600,
+  "healthy": 1.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 9.888752102553422,
+  "pl_max": 10.468644991730848,
+  "err_median": 3.188309930278998,
+  "err_max": 4.796252335070533,
+  "err_healthy_max": 4.796252335070533,
+  "px4_err_max": 5.432680453394103,
+  "fixes_seen": 1.0,
+  "fixes_used": 1.0
+ }
+}
