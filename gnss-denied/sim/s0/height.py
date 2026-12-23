@@ -32,6 +32,7 @@ class Patch:
 
 TODAY = Patch(sizes_m=(80.0, 70.0, 60.0, 50.0))
 VARIANTS = dict(today=TODAY, plan=Patch(), low30=Patch(lo_m=30.0), wide30=Patch(share=0.95, lo_m=30.0))
+VARIANTS |= {f"{v}_{q}": replace(VARIANTS[v], **o) for v in ("plan", "low30", "wide30") for q, o in dict(flat=dict(levels=False), max160=dict(hi_m=160.0)).items()}
 
 
 def shrink(p: LoopParams, f):

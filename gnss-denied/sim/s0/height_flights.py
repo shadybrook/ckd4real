@@ -204,7 +204,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=("render", "match", "score"))
     ap.add_argument("--loops", type=int, nargs="+", default=[0]); ap.add_argument("--heights", type=int, nargs="+", default=HEIGHTS)
-    ap.add_argument("--variants", nargs="+", default=list(height.VARIANTS)); ap.add_argument("--fault", default="none", choices=FAULTS)
+    ap.add_argument("--variants", nargs="+", default=["today", "plan", "low30", "wide30"]); ap.add_argument("--fault", default="none", choices=FAULTS)
     ap.add_argument("--budget", type=float, default=60.0)
     ap.add_argument("--work", required=True, help="work folder for pictures and matches, outside the repository")
     a = ap.parse_args()
