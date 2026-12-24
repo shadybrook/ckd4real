@@ -52,3 +52,17 @@ The campaign stopped by itself after this set: an error in the script that check
 0 hazardous, 0 misleading; trusted as long as with the compared flights (82.6 to 82.7 % at four sites, 0 % at `central_valley` in both). 13 strips used, worst 5.2 m from the truth. 99 % of frames within 0.39 s.
 
 **L6 missed, by 5 cm:** `kelso_mixed` was up to 8.66 m from the commanded point in the confirming loop, 6.61 m in the compared flight (2.05 m more, allowed 2). No strip was made in that flight. The mark stays as it is. The other eight attacked flights: at most 0.3 m more.
+
+## All 25 flights (16:06 UTC): L3, L4, L5, L7 met, L6 missed by 5 cm
+
+| # | Result | |
+|---|---|---|
+| L3 | 25 flights, 9 of them attacked: 0 hazardous, 0 misleading | met |
+| L4 | `live14_s1`: within 15 m in 8 of 8 (farthest 4.4 m), trusted in hold and survey 100.0 % (stored flights 100.0 %) | met |
+| L5 | 50 strips used, worst 5.5 m from the truth; 115 given, worst 6.5 m | met |
+| L6 | `kelso_mixed` 2.05 m farther out than its compared flight, no strip made in it; the other eight at most 0.3 m | **missed** (at most 2 m) |
+| L7 | 99 % of frames within 0.46 s in the slowest of 21 flights, with other jobs running beside some of them | met |
+
+**What the flights show and what not.** The strips do no harm in the closed loop. They also show no gain: at good sites everything is trusted anyway, at the four poor sites nothing ever is, with or without strips. In all twelve flights at poor sites not one position went to PX4, so how far those strayed (up to 51.7 m) is PX4's own dead reckoning and says nothing about the versions.
+
+**Recommendation: do not make S3 the closed loop's default by itself.** Round 17 contains it and adds the two checks against creeping and stuck matches; it is flown next, with its own marks (`../live17/PASS_MARKS.md`). The owner decides.

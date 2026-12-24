@@ -5,6 +5,7 @@ Sets: shadow exam attack vertical control bias bias_control attack_lost s1_confi
       lock_bias20 lock_bias20_off lock_creep lock_s1 (marks: results/ground_lock/PASS_MARKS.md)
       creep; creep_v14 = the same flights by the former champion (fly_candidate.py nav_system_v14hover).
       live14_s1 live14_creep live14_poor live14_poor_r12 live14_attack: round 14 live (marks: results/live14/PASS_MARKS.md)
+      live17_s1 live17_fooled live17_fooled_r12: round 17 live (marks: results/live17/PASS_MARKS.md)
 Usage: python campaign.py --set exam [--workers 4] [--minutes 9]     (stops starting new flights after --minutes; call again to go on)
 """
 import argparse
@@ -107,6 +108,10 @@ def tasks(name):
         T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=60.0, vio_bias=0.05, confirm=True, lock=True, r14=name != "live14_poor_r12")) for s in ("central_valley", "badlands", "chandler", "kelso_dunes")]
     if name == "live14_attack":
         T = [(n, dict(a, r14=True)) for n, a in tasks("attack_confirm_v15") if a["seed"] == 1]
+    if name == "live17_s1":                                                     # round 17 live (results/live17/PASS_MARKS.md)
+        T = [(n, dict(a, r17=True)) for n, a in tasks("drift_s1") if a["seed"] <= 2]
+    if name in ("live17_fooled", "live17_fooled_r12"):                          # vertical start, no confirming loop: nothing is trusted when the match starts to creep
+        T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=30.0, vio_bias=0.05, lock=True, r17=name == "live17_fooled", attack=dict(attack(s, 1, "survey", 120), offset=0.0, rate=0.3, after_s=0.0))) for s in GOOD + POOR + ["badlands", "chandler", "kelso_dunes"]]
     T = [(n, dict({"lock": False}, **a)) for n, a in T]                         # sets that do not name the lock were flown without it (default on since 2026-12-23): new sets must name it
     split = json.loads(eg.LOCK.read_text())["sites"]
     assert T and all(split[a["site"]]["split"] == "dev" for _, a in T), "dev sites only"
