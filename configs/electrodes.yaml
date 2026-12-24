@@ -1,0 +1,87 @@
+# Device numbers are copied only from the cited source.
+# null means that source does not state the number.
+# The hypothetical hippocampal array is not a copy of either motor-cortex device.
+
+neuralink_research_2019:
+  source: "Musk and Neuralink, J Med Internet Res 2019;21(10):e16194. doi:10.2196/16194"
+  threads_max: 96
+  electrodes_per_thread: 32
+  electrodes_max: 3072
+  also_fabricated_thread_counts: [48, 96]
+  spacing_linear_edge_um: 50
+  spacing_tree_um: 75
+  thread_width_um: [5, 50]
+  thread_thickness_um: [4, 6]
+  thread_length_mm: 20
+  thread_length_meaning: "Typical fabricated thread length, approximately 20 mm. This is not insertion depth."
+  insertion_depth_mm: null
+  minimum_thread_spacing_um: 300
+  spacing_context: "In the reported surgeries, threads were inserted with more than 300 µm between them, in a 4 by 7 mm craniotomy."
+  can_stimulate: false
+  stimulation_note: "The 2019 paper describes a recording system. It does not specify a stimulation protocol."
+
+neuralink_n1:
+  source: "Neuralink PRIME Study brochure (N1 Implant: 1024 electrodes distributed across 64 threads) and the Neuralink PRIME Study Progress Update, 12 April 2024 (1024 electrodes across 64 flexible threads)."
+  electrodes: 1024
+  threads: 64
+  electrodes_per_thread: 16
+  electrodes_per_thread_status: "inferred"
+  electrodes_per_thread_note: "1024 divided by 64 is 16. The brochure states the two totals and does not state 16 per thread."
+  spacing_um: null
+  insertion_depth_mm: null
+  thread_length_mm: null
+  can_stimulate: false
+  stimulation_note: "The cited N1 descriptions are of a recording implant for cursor control. They do not specify stimulation."
+
+utah_braingate_hochberg2006:
+  source: "Hochberg et al., Nature 2006;442:164-171. doi:10.1038/nature04970"
+  electrodes_on_array: 100
+  recording_channels: 96
+  grid: "10x10"
+  length_mm: 1
+  platform_mm: [4, 4]
+  spacing_um: 400
+  spacing_note: "Figure 1 caption gives the pitch. PDF text extraction renders the micrometre glyph as mm ('spaced 400 mm apart'). 400 mm cannot fit the 4 by 4 mm platform stated in the methods, so the recorded pitch is 400 micrometres. Methods sentence: a 10 by 10 array of silicon microelectrodes that protrude 1 mm from a 4 by 4 mm platform."
+  impedance_kohm_mean: 322
+  impedance_kohm_sd: 138
+  impedance_note: "At manufacture, mean ± s.d., from the methods."
+  can_stimulate: false
+  stimulation_note: "This paper uses the array for recording. It does not describe stimulation through these electrodes."
+
+utah_uiea_maynard1997:
+  source: "Maynard, Nordhausen, and Normann, Electroencephalography and Clinical Neurophysiology 1997;102:228-239. doi:10.1016/S0013-4694(96)95176-0"
+  electrodes: 100
+  grid: "10x10"
+  substrate_side_mm: 4.2
+  substrate_thickness_mm: 0.2
+  needle_length_mm: 1.2
+  spacing_um: null
+  spacing_note: "The paper text used here states the substrate size and needle length. It does not state center-to-center spacing, so spacing is left empty rather than copied from the 1990 fabrication paper or from Hochberg 2006."
+  exposed_tip_um: 50
+  exposed_tip_note: "Approximately 50 micrometres of exposed tip in these experiments. The extracted PDF text shows '50 txm'."
+  impedance_kohm: [80, 150]
+  can_stimulate: false
+  stimulation_note: "The paper evaluates the array as a recording structure."
+
+hypothetical_hippocampal_array:
+  model_only: true
+  note: "Hypothetical placement on a curved CA3 sheet. Not an existing device, and not a copy of a motor-cortex array. The hippocampus is deeper and curved. Counts follow the N1 totals. Spacing and depth are modeling choices because the N1 sources do not state them."
+  threads: 64
+  electrodes_per_thread: 16
+  electrodes: 1024
+  spacing_along_thread_um: 50
+  spacing_source: "2019 linear-edge example, used only because N1 spacing is unstated."
+  thread_spacing_um: 300
+  thread_spacing_source: "2019 surgical lower bound of more than 300 µm between threads, used as a modeling choice."
+  curvature_radius_mm: 8
+  recording_radius_um: 80
+  neuron_anchor_sigma_um: 30
+  stim_capable_every_nth: 4
+  stim_capable_fraction: 0.25
+  spike_miss_probability: 0.5
+  count_noise_std: 0.15
+  insertion_depth_mm: null
+  can_stimulate: false
+  stim_capable_in_model: true
+  current_unit: "nanoampere in the Brian2 neuron equation"
+  current_note: "Model currents are not clinical charge, pulse width, or amplitude settings."
