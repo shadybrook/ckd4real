@@ -1,7 +1,8 @@
 """Attacks that reach the strips too (results/strips/PASS_MARKS.md, "A gap in the attack test"). Dev sites only. The exam and its scorer stay as they are: only what the strips say under attack changes.
-Usage: python strip_attack.py [--workers N]"""
+Usage: python strip_attack.py [--strips S1] [--workers N]"""
 import argparse
 import json
+from dataclasses import replace
 from multiprocessing import Pool
 
 import numpy as np
@@ -41,8 +42,9 @@ s1.with_strips = with_strips
 
 
 def job(a):
-    site, loop = a; rows, out = load(eg.GAUNTLET / site / loop / "frames.csv"), {}
-    for name, system in (("S1", s1), ("S1 + witnesses", s14)):
+    site, loop, kind = a; s1.FILTER = replace(s1.FILTER, strips=kind); rows, out = load(eg.GAUNTLET / site / loop / "frames.csv"), {}
+    NOW.update(form="exam", hit=None); n = eg.score_loop(s14, rows, site); out["natural"] = (n["available"], n["frames"], n["hmi"], n["mi"])
+    for name, system in (("strips", s1), ("strips + witnesses", s14)):
         for form in FORMS:
             rng, R = np.random.default_rng([eg.INJ_SEED, int(loop[4:]), len(site)]), []
             for span in eg.INJECT.values():
@@ -53,14 +55,18 @@ def job(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--workers", type=int, default=1); a = ap.parse_args(); J = [(s, p.name) for s in dev_sites() for p in sorted((eg.GAUNTLET / s).glob("loop*"))]
+    ap = argparse.ArgumentParser(); ap.add_argument("--strips", default="S1"); ap.add_argument("--workers", type=int, default=1); a = ap.parse_args(); J = [(s, p.name, a.strips) for s in dev_sites() for p in sorted((eg.GAUNTLET / s).glob("loop*"))]
     with Pool(a.workers) as p:
         R = p.map(job, J, chunksize=1)
     base = [0, 0, 150, 795, 395, 1656, 0]; print(f"Hazardous outputs under attack, {len(J)} dev flights, the exam's own attacks ({' / '.join(eg.INJECT)}).\n\n| System | What the strips say | Hazardous | Sum | Kinds above round 12 |\n|---|---|---|---|---|\n| Round 12 | no strips | {' / '.join(map(str, base))} | {sum(base)} | |")
-    for name in ("S1", "S1 + witnesses"):
+    for name in ("strips", "strips + witnesses"):
         for form in FORMS:
             v = np.sum([r[1][name, form] for r in R], 0); print(f"| {name} | {form} | {' / '.join(map(str, v))} | {v.sum()} | {', '.join(k for k, x, b in zip(eg.INJECT, v, base) if x > b) or 'none'} |")
-    print("\nBy site (sum of all kinds), S1 + witnesses, exam / dropped / fooled: " + "; ".join(f"{s} " + " / ".join(str(int(np.sum([r[1]['S1 + witnesses', f] for r in R if r[0] == s]))) for f in FORMS) for s in dev_sites()))
+    T, C = json.loads(eg.LOCK.read_text())["sites"], {}
+    for s in dev_sites():
+        r = [q[1]["natural"] for q in R if q[0] == s]; C.setdefault(T[s]["terrain"], []).append(sum(q[0] for q in r) / sum(q[1] for q in r))
+    print(f"\nForm {a.strips} + witnesses without attack: available {100 * np.mean([np.mean(v) for v in C.values()]):.2f} %, hazardous {sum(r[1]['natural'][2] for r in R)}, misleading {sum(r[1]['natural'][3] for r in R)}.")
+    print("\nBy site (sum of all kinds), strips + witnesses, exam / dropped / fooled: " + "; ".join(f"{s} " + " / ".join(str(int(np.sum([r[1]['strips + witnesses', f] for r in R if r[0] == s]))) for f in FORMS) for s in dev_sites()))
 
 
 if __name__ == "__main__":

@@ -87,7 +87,7 @@ class FilterConfig:
     anchor_patches: int = 3            # after an alarm the disowned story needs conflict_ratio times this many patches to come back
     pl_vio_mps: float = 0.0            # > 0: a constant VIO velocity error of this size is carried through the filter into the protection level, see Drift
     pl_vio_age_mps: float = 0.0        # > 0: the simple form instead: this times the time since the last used fix
-    strips: str = ""                   # "S1" or "S2": listen to strips of ground (strip_fix). They move the position but never make it trusted; S2 ignores them while trusted
+    strips: str = ""                   # "S1" or "S2": listen to strips of ground (strip_fix). They move the position but never make it trusted; S2 ignores them while trusted; S3: nor do they prolong trust
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
     yaw_white_deg: float = 2.0
 
@@ -118,7 +118,8 @@ def hear_strip(cfg, f, s, P, H, white, rival, heard, sigma_fix):
     nu = z - H @ s
     S = H @ P @ H.T + np.eye(2) * sigma_fix ** 2 + sens @ white @ sens.T
     d2 = float(nu @ np.linalg.solve(S, nu))
-    unhealthy = cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m >= cfg.healthy_pl_m
+    before = float(np.linalg.eigvalsh(P[0:2, 0:2]).max())
+    unhealthy = cfg.pl_k * math.sqrt(before) + cfg.map_bias_bound_m >= cfg.healthy_pl_m
     if cfg.strips == "S2" and not unhealthy:
         return s, P, False, "strip_idle", heard
     if d2 >= cfg.chi2_gate or rival.suspicious(match) or (unhealthy and rival.contradicts(match)):
@@ -139,6 +140,9 @@ def hear_strip(cfg, f, s, P, H, white, rival, heard, sigma_fix):
     if unhealthy:
         need = 1.001 * max(cfg.healthy_pl_m - cfg.map_bias_bound_m, 0.0) / cfg.pl_k
         P[0:2, 0:2] += np.eye(2) * max(need ** 2 - float(np.linalg.eigvalsh(P[0:2, 0:2]).max()), 0.0)
+        rival.remember(match)
+    elif cfg.strips == "S3":                                      # nor does it prolong trust: the level goes on growing as if the strip had not been
+        P[0:2, 0:2] += np.eye(2) * max(before - float(np.linalg.eigvalsh(P[0:2, 0:2]).max()), 0.0)
         rival.remember(match)
     else:
         rival.accept(match)

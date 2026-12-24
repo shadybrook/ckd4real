@@ -93,3 +93,16 @@ Reading, fixed before the run: if with **fooled** strips any kind of attack is a
 
 By the reading above: **strips (rounds 13, 14) are not put into use anywhere until this is repaired.** The exam's verdict stands as the rule gave it, but its attack numbers for the two rounds are quoted only together with these. Even with fooled strips round 14 lies 32 % below round 12 in sum. The extra hazards are at `chandler` (502 -> 751). Trusted time without attack is not affected.
 The closed-loop flights of `results/live14` go on: they are a test, round 14 stays off by default.
+
+## S3, the repair: strips do not prolong trust either (marks 14:04 UTC, before its first run)
+
+**Cause.** While the system is trusted, a strip lowers the uncertainty like a single match and counts as an accepted match for the rival check. After an attack that made the system trusted at a false place, a fooled strip keeps it trusted there.
+**S3.** S1, but a strip heard while the system is trusted does not lower the level: it goes on growing as if the strip had not been, and the strip is remembered, not accepted. Everything else is S1. First of at most two tries for this cause.
+
+| # | Dev, S3 + witnesses | Mark |
+|---|---|---|
+| F1 | Attacks with **fooled** strips | no kind above round 12 (0 / 0 / 150 / 795 / 395 / 1,656 / 0) |
+| F2 | Attacks as in the exam, and **dropped** | no kind above round 12 |
+| F3 | Without attack | 0 / 0, available at least 30.0 % (round 12: 29.44, round 14: 30.80) |
+
+If all are met: the 652 random flights once, available at least 3 points above round 12 (S1: +4.9), 0 / 0. Then the locked exam once, and only then may strips be put into use.
