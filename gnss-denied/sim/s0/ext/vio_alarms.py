@@ -35,7 +35,7 @@ def fly(a):
         f.update(zip(attitude.FIELDS, attitude.sensitivity(r_est, AGL + dz).ravel().tolist())); o = flt.step(f)
         out.append((o["pl"], math.hypot(o["est_x"] - xy[i][0], o["est_y"] - xy[i][1]), o["reason"] == "anchor_alarm", o["anchor_stat"]))
     pl, e, al, st = np.array(out, float).T
-    return Path(path).stem, kind, t[-1] / 3600, int(al.sum()), 100 * (pl < 15).mean(), e.max(), int(((e > 15) & (pl < 15)).sum()), int((e > pl).sum()), 100 * (st > 6).mean(), np.hypot(*np.diff(xy, axis=0).T).mean() / DT
+    return Path(path).stem, kind, t[-1] / 3600, int(al.sum()), 100 * (pl < 15).mean(), e.max(), int(((e > 15) & (pl < 15)).sum()), int((e > pl).sum()), 100 * (st > 6).mean(), np.hypot(*np.diff(xy, axis=0).T).mean() / DT, t[al > 0].round().astype(int).tolist()
 
 
 def main():
@@ -47,6 +47,11 @@ def main():
         for k in KINDS:
             q = [r for r in R if r[1] == k and p in (r[0], "all")]
             print(f"| {p} ({np.mean([r[9] for r in q]):.0f} m/s) | {k} | {sum(r[3] for r in q) / sum(r[2] for r in q):.1f} ({sum(r[3] for r in q)} in {sum(r[2] for r in q):.1f} h) | {np.mean([r[4] for r in q]):.1f} % | {max(r[5] for r in q):.1f} m | {sum(r[6] for r in q)} / {sum(r[7] for r in q)} |")
+
+    print("\nWhen the alarms came (s into the stretch, all seeds; the seeds share one VIO run, so alarms at one time are one event):")
+    for p in [Path(q).stem for q in P]:
+        for k in KINDS[:2]:
+            print(f"- {p}, {k}: {sorted(x for r in R if r[0] == p and r[1] == k for x in r[10])}")
 
 
 if __name__ == "__main__":

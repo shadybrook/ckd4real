@@ -32,6 +32,8 @@ switched off, good fixes for 15 s, then a wrong match stuck 40 m away for 40 s. 
 | 1 Dead-reckoning | off | 3.7 / 20.0 m | jumps onto it after 1 s |
 | **1 Dead-reckoning** | **on** | 0.1 / 0.2 m | **never followed** in 40 s |
 
+**Required for a real VIO:** feed `odo_x`, `odo_y` with VIO's velocity summed up over time, never with its position output, which jumps when the VIO corrects itself (four times the false alarms on a recorded flight, `results/ext/VIO_STUDY.md`). The simulated VIO does not jump, so no test here would notice.
+
 **Required set-up:** `EKF2_AGP0_MODE=1`, VIO velocity always fused (`EKF2_EV_CTRL=4`), and our software withholds every fix while it is not
 healthy. If VIO stops, PX4's protection is gone too, so VIO loss must stop our fixes and trigger the failsafe.
 The VIO velocity here is ideal (0.1 m/s white noise, no bias), so the 0.1 m errors say nothing about accuracy; only the jumping does.

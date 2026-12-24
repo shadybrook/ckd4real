@@ -1077,6 +1077,11 @@ B8 (lens) proved too weak, it is also met without undistortion, so a test with d
 **What height alone does** (`results/ext/height_ceiling.md`): with S1's attitude error (0.5 deg) a perfect match in every frame gives 91 % availability at 100 m, 32 % at 200 m, 4 % at 300 m and none at 466 m, because the tilt error moves a match by 4.1 m there and the protection level is 6 sigma. So UAV-VisLoc's flight 03 (466 m) can test the matcher,
 not whether outputs are safe: zero hazardous outputs would count as "not shown". Under 15 m at that height needs the tilt known to about 0.2 deg. The filter's 6 m within which two matches agree does not scale with height either; scaling it is a replay setting, off by default.
 
+## A real VIO on a recorded flight (2026-12-24, plan and all runs in `results/ext/VIO_STUDY.md`)
+
+OpenVINS (separate program) on three six-minute stretches of the Leaving the City development flight (Schleiss et al., ECCV 2026, CC BY 4.0), 48.5 km. With its real errors the champion raises 2.7 false alarms per hour (87.9 % available), with our simulated VIO 2.5 (91.2 %), without VIO error 0 (97.5 %); 0 hazardous. So the false alarms on long fast legs are real, and our simulated VIO is about right in size: real 0.45 deg and 1.20 % over 60 s, simulated 0.94 and 0.94, the filter assumes 0.85 and 0.77.
+Use VIO's velocity, not its position output (10.3 alarms per hour). Limits: one flight, three alarm events, matches simulated, a better IMU than a small drone's.
+
 ## Matching at changing heights, first offline step (2026-12-23, `sim/s0/height*.py`, marks in `results/height/PASS_MARKS.md`, all tables in `results/height/h1.md`)
 
 3 dev sites, 2 loops, 50 to 400 m above ground, filter `nav_system_r12`. Today's front end (80 m patch, falls back to 70, 60, 50 m) against a patch that follows the camera's footprint (30 to 160 m, coarser map levels from 274 m). Five footprint rules tried, all named beforehand; the choice was made on loop 0.
