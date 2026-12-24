@@ -2,7 +2,7 @@
 position, never vouches for a single match and never makes the system trusted (estimator.hear_strip).
 
 The strips come from the flight's own pictures, like the single matches, but the exam's flights do not hold them. So they are read from a table made beforehand (strip_exam.py), found by the
-flight's time and odometry. A flight that is not in the table is an error, not a flight without strips. On a map without a passed map check neither strips nor single matches are used."""
+flight's time, odometry and sensitivities. A flight that is not in the table is an error, not a flight without strips. On a map without a passed map check neither strips nor single matches are used."""
 import hashlib
 from dataclasses import replace
 from pathlib import Path
@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 import nav_system as nav
-from estimator import run_filter
+from estimator import FIX_FIELDS, run_filter
 
 NAME = nav.NAME + "+strips1"
 FILTER, GATES = replace(nav.FILTER, strips="S1"), nav.GATES
@@ -19,7 +19,8 @@ _table = {}
 
 
 def key(frames):
-    return hashlib.sha256(np.array([[f["t"], f["odo_x"], f["odo_y"]] for f in frames], float).tobytes()).hexdigest()[:24]
+    """Time, odometry and the onboard sensitivities (all sites of the exam fly the same six loops, so odometry alone does not tell flights apart). No attack changes these."""
+    return hashlib.sha256(np.array([[f[c] for c in ("t", "odo_x", "odo_y", *FIX_FIELDS)] for f in frames], float).tobytes()).hexdigest()[:24]
 
 
 def with_strips(frames):
