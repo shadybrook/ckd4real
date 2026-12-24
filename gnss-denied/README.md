@@ -1099,6 +1099,20 @@ Use VIO's velocity, not its position output (10.3 alarms per hour). Limits: one 
 **Not adopted as it is.** It gains only at 50 m, and with a wrong match held for 60 s it gives 13 hazardous outputs at 250 m and 3 at 400 m where today's gives none (perhaps because the filter counts ground 80 m apart as independent, which is false for bigger patches; not tested).
 Next: only add patches of 30 to 50 m below today's, keep 80 m above; and the height faults (H4: a baro step and a baro drift), not flown yet. Limits: 6 draws of the attitude error, loops shrunk to 0.7 and ground mirrored beyond the 1 km window, no trees or buildings.
 
+## Rounds 13 and 14: strips and witnesses (2026-12-24, marks and results in `results/strips/PASS_MARKS.md`, `results/witness/PASS_MARKS.md`), promoted by the locked rule (4a, 4b)
+
+**Round 13, strips in their own channel** (`nav_system_s1strips.py`). The matchers' evidence is added up over 400 m of ground. Such a strip moves the position, never vouches for a single match and never makes the system trusted. It missed the author's own dev mark (+1.4 points where 2 were asked); the owner let it take the exam.
+**Round 14, weak matches as witnesses** (`nav_system_s1witness.py`, `witness.py`). Matches the gate throws away are right in 48 % of cases and agree with a given wrong place in 0.4 %. When they agree among themselves on another place than the filter's, the protection level reaches there. It can only take trust away.
+
+| | Round 12 | 13 | 14 |
+|---|---|---|---|
+| Test, available | 34.6 % | 38.7 % | **38.7 %** |
+| Test, hazardous outputs under the seven attacks | 2,051 | 1,467 | **1,230** |
+| Dev, available | 29.4 % | 30.8 % | 30.8 % |
+| Dev, hazardous outputs under attack | 2,996 | 2,383 | 1,690 |
+
+0 hazardous, 0 misleading without attacks on both splits; no kind of attack rose. Each scored once. **Not in use elsewhere yet:** `nav_system.py` (round 12) stays what the Indian test, the iDEX entry and the closed loop run; the exam reads strips from a table made beforehand (`strip_exam.py`), a live front end for them is not built. Creeping false matches are 1,119 of the 1,230 hazards left.
+
 ## Test on Indian ground (2026-12-24, `results/india/`, marks frozen before the final photos were opened)
 
 Simulated flights at 100 m over Satellogic EarthView photos (1 m), camera and map from different days. Development on Veraval, then Porbandar (farmland) and Visakhapatnam (town, forested hills), each flown and scored once: **208 flights, 0 wrong places in 37,020 fixes (95 % upper limit 0.11 % per place), 0 hazardous, 0 misleading, available 24.8 %**, median error 1.8 m while available. A photo of Porbandar that is 11 m off as a whole gives 158 hazardous and 885 misleading outputs with the fixed 4 m bound; the map check (`india_maps.py`, the procedure of `data/certify_maps.py`) flags it. So the map check is a required step before a flight. Summary: `results/india/SUMMARY.md`; marks, choices and results: `results/india/PASS_MARKS.md`. Contains Satellogic EarthView data, CC BY 4.0.

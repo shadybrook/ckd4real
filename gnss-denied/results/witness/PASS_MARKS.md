@@ -38,3 +38,13 @@ S1 beat round 12 on the exam at 13:44 UTC. Candidate: `nav_system_s1witness.py` 
 | Test, read after the one run | 0 / 0 without attack; no kind of attack above S1 (0 / 0 / 73 / 136 / 232 / 1,026 / 0); available at most 1.0 point under S1's (38.7 %) |
 
 **Dev on top of S1: both marks met (13:45 UTC, `v1_on_s1_dev.md`).** Available 30.80 % (unchanged), attacks 0 / 0 / 93 / 237 / 291 / 1,069 / 0 = **1,690** (S1: 2,383), 0 / 0. Next: the locked exam, once: `python evaluate_gauntlet.py --system nav_system_s1witness --out results/gauntlet/score_s1witness.json`.
+
+## V1 passes the locked exam on top of S1, all test marks met (13:47 UTC, `results/gauntlet/score_s1witness.md`, scored once at 6d7002b)
+
+| Test split | Round 12 | + strips (13) | + witnesses (14) |
+|---|---|---|---|
+| Available | 34.6 % | 38.7 % | 38.7 % |
+| Hazardous / misleading without attack | 0 / 0 | 0 / 0 | 0 / 0 |
+| Attacks: single, stuck 10 / 30 / 60 s, creeps | 0 / 0 / 134 / 321 / 300 / 1,296 / 0 = 2,051 | 0 / 0 / 73 / 136 / 232 / 1,026 / 0 = 1,467 | 0 / 0 / 53 / 58 / 184 / 935 / 0 = **1,230** |
+
+Rule 4b (safety fix): PROMOTE. **Round 14, `nav_system_s1witness.py`, is the exam's champion.** 1,119 of the 1,230 left are creeping false matches (`white_sands`, `wichita`, `outer_banks`).
