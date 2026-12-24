@@ -254,11 +254,16 @@ def main():
         return fly_all(a.site, a.height, a.workers, a.limit)
     if a.what == "freeze":
         (OUT / "FREEZE.json").write_text(json.dumps(dict(height_m=a.height, map_bound_m=a.bound, system=nav_system.NAME, made_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), code=code_sums()), indent=1)); return
+    labels = json.loads((OUT / "labels.json").read_text()); fz = json.loads((OUT / "FREEZE.json").read_text()) if (OUT / "FREEZE.json").exists() else None
+    if SITES[a.site]["split"] == "final" and (set(SITES[a.site]["blocks"]) - set(labels) or not fz):
+        sys.exit("final site: freeze first, and label every block in labels.json from the map photo alone")
     with Pool(a.workers) as pool:
         R = pool.map(score_one, [(*f, a.bounds, a.attacks) for f in flights(a.site, a.height)], chunksize=1)
     bad = [r for r in R if (a.site, r[0].split("_")[2]) in BAD_MAP]; good = [r for r in R if r not in bad] if not bad else [r for r in R if (a.site, r[0].split("_")[2]) not in BAD_MAP]
-    print(f"# {a.site}, {a.height} m, {nav_system.NAME}")
-    table(good, a.bounds, lambda n: n.split("_")[0], "Block"); table(good, a.bounds, lambda n: " -> ".join(n.split("_")[1:3]), "Map -> camera")
+    print(f"# {a.site}, {a.height} m, {nav_system.NAME}\n")
+    if SITES[a.site]["split"] == "final":
+        print(f"**Frozen map bound: {fz['map_bound_m']:g} m. This column is the result; the others are for information.**")
+    table(good, a.bounds, lambda n: n.split("_")[0], "Block"); table(good, a.bounds, lambda n: " -> ".join(n.split("_")[1:3]), "Map -> camera"); table(good, a.bounds, lambda n: labels[n.split("_")[0]], "Ground")
     if bad:
         print("\nKnown bad map (not in the tables above):"); table(bad, a.bounds, lambda n: " -> ".join(n.split("_")[1:3]), "Map -> camera")
     if a.attacks:

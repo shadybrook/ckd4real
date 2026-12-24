@@ -24,6 +24,7 @@ FORMS = {"round 12": {}, "no anchors": dict(anchor_gate=0.0), "spread": dict(anc
          "spec + gate": dict(anchor_exact="spread", anchor_wander=S1_WANDER, anchor_gate=17.0),
          "two steps": dict(anchor_exact="spread", anchor_wander=S1_WANDER, anchor_gate=17.0, anchor_doubt=6.0)}
 FORMS["strict doubt"] = dict(FORMS["two steps"], anchor_doubt_wander=False)
+FORMS["variant 7"], FORMS["scale only"] = dict(theta_rw_deg_per_sqrt_s=0.065, scale_rw_per_sqrt_s=0.0016), dict(scale_rw_per_sqrt_s=0.0016)      # entry 5
 FORMS["strict doubt, 120 s"] = dict(FORMS["strict doubt"], anchor_max_s=120.0)
 
 

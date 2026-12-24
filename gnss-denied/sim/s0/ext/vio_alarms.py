@@ -1,6 +1,6 @@
 """Does the filter raise false alarms with a real VIO's errors? As written in results/ext/VIO_STUDY.md, second question.
 Input: results/ext/vio/*.npz (time, true and VIO path in metres east north, heading, height above ground), derived from Leaving the City (Schleiss et al., ECCV 2026, CC BY 4.0).
-Usage: python vio_alarms.py [--workers 3]"""
+Usage: python vio_alarms.py [--workers 3] [--form "variant 7"]        --form: another wander assumption, results/anchors/PASS_MARKS.md entry 5"""
 import argparse
 import math
 import sys
@@ -15,11 +15,12 @@ import attitude
 import height_ceiling as hc
 
 DATA = Path(__file__).resolve().parents[3] / "results" / "ext" / "vio"
+FORMS = {"round 12": {}, "variant 7": dict(theta_rw_deg_per_sqrt_s=0.065, scale_rw_per_sqrt_s=0.0016), "scale only": dict(scale_rw_per_sqrt_s=0.0016)}
 KINDS, AGL, DT = ("VIO, positions", "VIO, velocity summed up", "S1's model", "no VIO error"), 100.0, 0.5
 
 
 def fly(a):
-    path, kind, seed = a
+    path, kind, seed, form = a
     z = np.load(path); k = float(z["agl"]) / AGL; t = np.arange(z["t"][0], z["t"][-1], DT); at = lambda q: np.stack([np.interp(t, z["t"], z[q][:, i]) for i in (0, 1)], 1) / k
     xy, vio, vel, yaw, rng = at("true"), at("vio"), at("vel"), np.interp(t, z["t"], np.unwrap(z["yaw"])), np.random.default_rng([seed, int(Path(path).stem)]); t = t - t[0]
     if kind == "S1's model":
@@ -27,7 +28,7 @@ def fly(a):
     else:
         odo = {"VIO, positions": vio, "VIO, velocity summed up": vel, "no VIO error": xy}[kind] + np.cumsum(rng.normal(0, 0.05, xy.shape), 0)
     far = lambda q: np.hypot(*(q[-1] - q[0])); assert abs(far(odo) / far(xy) - 1) < 0.2, (path, kind, far(odo), far(xy))
-    err = rf.persistent_errors(t, rng); flt = rf.make_filter(xy[0] + rng.normal(0, 2, 2), 3.0, dict(map_bias_bound_m=4.0, status="measured"), 1.0); dz, out = rf.BARO_BIAS_M, []
+    err = rf.persistent_errors(t, rng); flt = rf.make_filter(xy[0] + rng.normal(0, 2, 2), 3.0, dict(map_bias_bound_m=4.0, status="measured"), 1.0, **FORMS[form]); dz, out = rf.BARO_BIAS_M, []
     for i in range(len(xy)):
         r = rf.rot_z(yaw[i]); r_est = rf.rot_z(err[i][2]) @ r @ rf.rot_x(err[i][0]) @ rf.rot_y(err[i][1]); g = lambda q, h: attitude.boresight(q)[:2] * h / -attitude.boresight(q)[2]
         p = xy[i] + g(r, AGL) - g(r_est, AGL + dz) + rng.normal(0, hc.NOISE_M, 2)
@@ -39,9 +40,9 @@ def fly(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--workers", type=int, default=3); ap.add_argument("--seeds", type=int, default=20); a = ap.parse_args(); P = sorted(map(str, DATA.glob("*.npz")))
+    ap = argparse.ArgumentParser(); ap.add_argument("--workers", type=int, default=3); ap.add_argument("--seeds", type=int, default=20); ap.add_argument("--form", choices=list(FORMS), default="round 12"); a = ap.parse_args(); P = sorted(map(str, DATA.glob("*.npz")))
     with Pool(a.workers) as pool:
-        R = pool.map(fly, [(p, k, s) for p in P for k in KINDS for s in range(a.seeds)], chunksize=4)
+        R = pool.map(fly, [(p, k, s, a.form) for p in P for k in KINDS for s in range(a.seeds)], chunksize=4)
     print("| Stretch (speed at 100 m) | Odometry | False alarms per hour | Available | Worst error | Hazardous / misleading |\n|---|---|---|---|---|---|")
     for p in [Path(q).stem for q in P] + ["all"]:
         for k in KINDS:

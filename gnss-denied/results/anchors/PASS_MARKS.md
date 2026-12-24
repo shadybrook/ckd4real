@@ -108,3 +108,14 @@ The one alarm (`r120`, 225 s into the survey) is neither VIO nor lock: the match
 **What.** `theta_rw_deg_per_sqrt_s` 0.065 and `scale_rw_per_sqrt_s` 0.0016: the largest measured values, rounded up. In the whole filter, not only in the copies. Beside it, for comparison only: scale alone widened (0.11 deg, 0.0016). No other value is tried.
 **Checked offline, in this order:** (1) alarms with the real VIO on the three stretches: this is where the numbers come from, so it can only fail the idea, not prove it; (2) the ten surveys with S1's VIO, which has twice the heading wander of the real one: expected to get worse; (3) dev exam: injected hazardous outputs against 2,996 of round 12 and availability against 29.44 %.
 **Rule.** Dropped if (1) is not at least halved or (3) is above 2,996. If it survives, it is only a candidate: it needs another recorded flight (paused until January) before the promotion rule is even tried. S1's VIO model is not changed to make it pass.
+
+### Result of entry 5 (2026-12-24, 09:46 UTC): dropped, round 12 stays
+
+| Settings | (1) real VIO, summed velocity: false alarms in 6 h / available | (2) ten surveys, S1's VIO: alarms / available | (3) dev exam: injected hazardous / available |
+|---|---|---|---|
+| round 12 | 16 / 87.9 % | 27 / 88.7 % | 2,996 / 29.44 % |
+| variant 7 (0.065 deg, 0.16 %) | 6 / 94.3 % | 58 / 75.7 % | **3,003** / 29.27 % |
+| scale only (0.11 deg, 0.16 %), comparison | 4 / 94.5 % | 18 / 92.3 % | 3,063 / 28.91 % |
+
+(1) is met (more than halved), (3) is missed by 7 outputs: 3,003 against at most 2,996. Dropped, as written. The comparison misses it too. 0 hazardous and 0 misleading without attacks in all runs. Eight variants tried so far, none adopted.
+**What it teaches.** Every widening of what the anchors allow buys fewer false alarms with a few more outputs under slow attacks (here +2 % for a quarter of the alarms). The scale is the part that matters with the real VIO; less heading wander brings nothing there and costs a lot with S1's. A way out would be to *measure* the scale better (for example from the matches on straight legs, or a height sensor), not to allow for more. Needs its own entry.
