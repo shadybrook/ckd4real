@@ -1,0 +1,20 @@
+# Stuck matches: the memory test
+
+Marks written 2026-12-24 15:16 UTC, before the test saw any attack. Loop round 1, first of at most two tries for this cause.
+
+**Diagnosis** (dev, round 16, toughened exam; `diagnosis.json`). A "stuck" match rides along with the vehicle at a fixed wrong offset (10 to 60 m) for 30 or 60 s. 13 bursts give all 470 hazardous outputs. In none of them was the system trusted when the burst began.
+- **7 bursts, 271 outputs: nothing was known.** No usable match since the start, the start known to 25 m. A fixed offset looks exactly like a map that is shifted by it. Nothing measured on board contradicts it, so no check on these data can find it.
+- **6 bursts, 199 outputs: known and forgotten.** Right matches came before (`garden_city` loop 3: 215 usable ones within 120 s), but the filter weighs a new story against the last 40 s only.
+
+**Not used, on purpose:** the exam's injected matches all have the same quality values (0.5 / 0.2 / 0.3) and come in every frame. A test on that would beat the exam, not the problem. Nor a longer burst of agreeing ground than the exam's bursts have (300 or 600 m): it would pass by construction.
+
+**The test** (`sim/s0/memory.py`). Every usable match belongs to a story, and stories are kept. The filter's own story and each other one are fitted together with everything S1's odometry may do in between, plus a jump. If the jump is needed (chi-square over 6.3), both cannot be right, and the filter's existing rule applies (`conflict_ratio` 3): believed only with three times the independent ground of the other. The memory ends by itself, when the odometry can no longer tell the two places apart.
+The limit comes from the spec alone: 95 % of synthetic flights with two right stories stay below 6.23. Not tuned on flights or attacks.
+
+| # | Mark | |
+|---|---|---|
+| T1 | Dev, stuck matches (30 and 60 s) | at most 352 (round 16: 470, so at least a quarter less); no kind of attack above round 16 (0 / 0 / 85 / 385 / 104 / 209 / 0) |
+| T2 | Dev, without attack | 0 / 0, available at least 29.71 % (round 16: 30.21, so at most 0.5 less) |
+| T3 | 652 random flights, once, only if T1 and T2 are met | available at most 1.0 point below round 16 (40.91 %), 0 / 0, stuck matches lower in sum and no kind above round 16 (0 / 0 / 599 / 1,306 / 1,241 / 1,715 / 0) |
+
+If all are met: the locked exam once, against round 16 (rule 4b).
