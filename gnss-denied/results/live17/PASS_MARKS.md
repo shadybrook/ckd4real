@@ -15,3 +15,12 @@ Marks written 2026-12-24 16:07 UTC, before its first flight in PX4. Dev sites on
 | V4 | 99 % of frames within 0.5 s, on one core of this machine |
 
 **Known beforehand:** the attack changes the single match only. The strips made in flight stay right, unlike in the exam since Dec 24, which helps round 17 a little. The survey is flown at 4 m/s, the exam at 10. One try; a miss is reported, nothing is tuned on these flights.
+
+## Interim (16:48 UTC): V1 and V2 met, V3 not judged yet
+
+| # | Result | |
+|---|---|---|
+| V1 | `live17_s1`, 8 flights without attack: 0 hazardous, 0 misleading | met |
+| V2 | within 15 m in 8 of 8 (farthest 4.9 m), trusted 100.0 % (stored flights 100.0 %); neither new test raised the level in any frame | met |
+| V3 | 4 of 8 flights with round 17 done, round 12's eight not flown yet. So far with round 17: `west_texas` 4 hazardous and 4 misleading outputs, `amboy` 42 misleading, `garden_city` and `kelso_mixed` none | open |
+| V4 | 99 % of frames within 0.34 s in the slowest of the 12 flights so far | met so far |
