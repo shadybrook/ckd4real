@@ -64,3 +64,14 @@ Run f without the wide search: error at the end 330 m, 66 matches used, never tr
 - **So R1 + R2 is not adopted.** Both tries for this cause are used. For the loop: a second strip only after a full strip length of new ground, and a threshold that grows with the area searched.
 - Fault (1) is also in strips S1 (400 m strips, second after 80 m). S1 takes the exam as committed; its strips search 60 m, not 300, and never make the filter trusted.
 - Next cause in run f: from km 11.2 on, 167 right matches in a row were refused as "suspect", because a rival story needs three times the ground of the old one.
+
+## Loss flights, final (13:49 UTC, `lost_r1.json`, 24 flights with R1 and the same 24 without)
+
+| # | Result | Mark |
+|---|---|---|
+| W2 | 43 strips accepted, largest error 9.0 m (`chandler`), none over 10 m; German runs with the right map: largest 28 m (limit 34 m) | met |
+| W3 | trusted again within 1.5 km of good ground: **8 of 12** (without R1: 0 of 12). The eight need 637 to 753 m. Failed: `central_valley` (loop 0 ended 185 m off, loop 3 at 22 m), `idaho_conifer` (no strip was ever decided: only 12 % of the ground held still in the archive photos) | **missed** (9 of 10) |
+| W4 | 0 hazardous, 0 misleading in all 48 flights | met |
+| W5, W6 | not flown: R1 is not adopted (W8), the repaired version has to fly them | - |
+
+Good to know: 6 more flights at poor sites came back to within 14 to 22 m without being trusted (`badlands`, `chandler` twice, `ozarks` twice, `central_valley`).
