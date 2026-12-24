@@ -35,3 +35,18 @@ If all are met: the locked exam once, against round 16 (rule 4b).
 **Found on the way** (`stuck_start.py`, dev): with a start known to 3 m, the odometry since the start contradicts 38 of the 39 false stories that are believed (2,294 of 2,334 hazardous outputs). Every flight in PX4 starts like that. That is the second try, below, with its own marks.
 
 All marks of the first try are met, nothing was tuned in between. Next: the locked exam, once, against round 16.
+
+## Second try: the start as evidence (15:27 UTC, marks before its first run)
+
+A start known better than 5 m (the filter's own limit `acquire_sigma_m`: above it the position is unknown) is evidence like a story. If the odometry since the start contradicts the filter's own story, the system is not trusted, however much ground the story has. That ends by itself when the odometry can no longer tell.
+The start's own limit is 6.9: 95 % of synthetic flights with a right start (3 m) and a right story stay below 6.82.
+**The exam cannot show it:** its start is known to 25 m, so there the second try is the first, bit for bit. It is judged on flights that start as in the closed loop: 2 m wrong per axis, told 3 m. Known beforehand: the count of 38 of 39 above, with 3 m per axis on dev. So the random flights decide.
+
+| # | Mark | |
+|---|---|---|
+| U1 | Start known to 25 m, dev | identical to the first try, every number |
+| U2 | Dev, exam's attacks and the other lengths, 3 m start | stuck matches at most a quarter of the first try's with the same start, no kind of attack above it, 0 / 0 without attack, available at most 1.0 point less |
+| U3 | 652 random flights, 3 m start, once, only if U1 and U2 are met | stuck matches (30 and 60 s) at most half of the first try's with the same start, no kind above, 0 / 0, available at most 1.0 point less |
+| U4 | Recorded closed-loop flights without attack (215) | healthy at most 1.0 point less than with the first try, in each set |
+
+If all are met, the start as evidence goes into the version for the closed loop. No exam score: there is nothing for the exam to score.
