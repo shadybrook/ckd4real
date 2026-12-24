@@ -98,3 +98,13 @@ The match error turns with the vehicle: in `west_texas` 5 it lies 2 to 3 m to th
 | X5 | Live in PX4 with the ground lock, after round 17's flights, only if X1 to X4 are met | own marks before the first flight |
 
 If a mark is missed, the third try is not adopted. There is no fourth without the owner.
+
+### Results of the third try so far (16:27 UTC): X1, X2 and X4 met, X3 is running
+
+| # | Result | |
+|---|---|---|
+| X1 | 74,772 frames identical to round 17 (`start3_same.md`) | met |
+| X2 | Exam's attacks, 60 dev flights: stuck 211 -> **0**, all 510 -> 299 (`start3_dev.md`). Other lengths: 2,304 -> **174** (`start3_shapes.md`; left are bursts of 45 to 120 s). No kind above round 17, 0 / 0, available 36.92 -> 36.92 %, no flight loses trusted time | met |
+| X4 | 25 unseen ground-lock flights: trusted 46.4 -> 46.4 %, no flight loses, 0 hazardous (`start3_replay.md`) | met |
+
+The first run of X1 and X2 stopped with a program error before any result (values stored as text); fixed, nothing else changed. Creeps stay as they were (132 and 167): this test does not see them.

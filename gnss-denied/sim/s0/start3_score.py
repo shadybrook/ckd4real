@@ -27,7 +27,18 @@ class Third:                                                                    
 
 
 s.three, s.m2, s.SEED, s.NAMES = three, Third, 78, ["round 16", "round 17", "+ start, third try"]
-s.start = lambda rows, *key: tuple(np.array([rows[0]["true_x"], rows[0]["true_y"]]) + np.random.default_rng([s.SEED, zlib.crc32(rows[0].get("site", "").encode()) if "site" in rows[0] else 0, *key]).normal(0, s.REAL_M, 2))
+rows_of, SITE = s.dev_rows, [""]
+
+
+def dev_rows(site, loop):
+    SITE[0] = site; return rows_of(site, loop)
+
+
+def start(rows, *key):                                                          # start_score.start draws the same error for sites with names of the same length
+    return tuple(np.array([rows[0]["true_x"], rows[0]["true_y"]]) + np.random.default_rng([s.SEED, zlib.crc32(SITE[0].encode()), *key]).normal(0, s.REAL_M, 2))
+
+
+s.dev_rows, s.start = dev_rows, start
 
 if __name__ == "__main__":
     s.main()

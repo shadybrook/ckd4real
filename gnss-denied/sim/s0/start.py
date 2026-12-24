@@ -64,7 +64,7 @@ def watch(frames, out, gates, start):
     from gates import stage1
     c, res = MemoryStart(*start), []
     for f, o in zip(frames, out):
-        r = c.step(f["t"], (f["odo_x"], f["odo_y"]), (f["v2_est_x"], f["v2_est_y"]) if stage1(f, gates)[0] else None, o["used"], o["pl"], [math.nan if f.get(k) is None else f[k] for k in FIELDS]); res.append(dict(o, pl=max(o["pl"], r)))
+        r = c.step(f["t"], (f["odo_x"], f["odo_y"]), (f["v2_est_x"], f["v2_est_y"]) if stage1(f, gates)[0] else None, o["used"], o["pl"], [math.nan if f.get(k) in (None, "") else float(f[k]) for k in FIELDS]); res.append(dict(o, pl=max(o["pl"], r)))
     return res
 
 
