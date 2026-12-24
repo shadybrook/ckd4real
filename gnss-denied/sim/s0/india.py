@@ -41,7 +41,7 @@ HERE, ROOT, WORK = swarm.HERE, swarm.ROOT, swarm.WORK
 OUT, TILES = ROOT / "results" / "india", Path("/home/user/india/tiles")
 S3 = "https://satellogic-earthview.s3.us-west-2.amazonaws.com/data/tif/zone={z}/region={e}_{n}/date={d}/{s}_{z}_{e}_{n}_TOA.tif"
 DEM = "https://copernicus-dem-30m.s3.amazonaws.com/{0}/{0}.tif"
-BLOCK_M, N = 1536, 384
+BLOCK_M, N, MAX_EMPTY = 1536, 384, 100
 SITES = {
     "veraval": dict(zone="42N", split="dev", blocks={"VER-1": (642370, 2319135), "VER-2": (645442, 2322207), "VER-3": (645442, 2331423), "VER-4": (643906, 2322207)},
                     dates={"1023": "20221023_084508_SN30", "1101": "20221101_100318_SN22", "1124": "20221124_054933_SN18"},
@@ -96,16 +96,22 @@ def tile_keys(site, block):
 
 def block_images(site, block):
     """Grey pictures of the whole block per date (0..255, north up), one linear stretch per date over all 16 tiles, and the files' checksums."""
-    s, out, sums = SITES[site], {}, {}
+    s, out, sums, empty, drop = SITES[site], {}, {}, {}, set()
     jobs = [(d, st, e, n, r, c) for d, st in s["dates"].items() for e, n, r, c in tile_keys(site, block)]
     url = lambda st, e, n: S3.format(z=s["zone"], e=e, n=n, d=f"{st[:4]}-{st[4:6]}-{st[6:8]}", s=st)
     with cf.ThreadPoolExecutor(12) as ex:
         P = list(ex.map(lambda q: fetch(url(*q[1:4]), TILES / site / f"{q[1]}_{q[2]}_{q[3]}.tif"), jobs))
     for (d, _, e, n, r, c), p in zip(jobs, P):
         im = cv2.imread(str(p), cv2.IMREAD_UNCHANGED); assert im is not None and im.shape == (N, N, 4) and im.dtype == np.uint16, p
-        assert im[..., :3].min() > 0, f"{p}: pixels without data"
+        hole = (im[..., :3] == 0).any(-1)                                       # no data; the rule is entry 4 of PASS_MARKS.md
+        if hole.any():
+            empty[p.name] = int(hole.sum()); drop |= {d} if empty[p.name] > MAX_EMPTY else set()
+            im = np.dstack([cv2.inpaint(im[..., b].copy(), hole.astype(np.uint8), 3, cv2.INPAINT_NS) for b in range(3)])
         out.setdefault(d, np.zeros((BLOCK_M, BLOCK_M), np.float32))[r * N:(r + 1) * N, c * N:(c + 1) * N] = im[..., :3] @ np.array([0.114, 0.587, 0.299], np.float32)
         sums[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+    if empty:
+        sums["empty pixels"] = empty; sums["dates left out"] = sorted(drop); print(f"{block}: empty pixels {empty}, dates left out {sorted(drop)}", flush=True)
+    out = {d: g for d, g in out.items() if d not in drop}
     for d, g in out.items():
         lo, hi = np.percentile(g, [0.5, 99.5]); out[d] = np.clip((g - lo) / (hi - lo), 0, 1) * 255
     return out, sums
@@ -142,6 +148,8 @@ def build(site, block, height):
         dem = ground_height(s["zone"], e0 + ox, n1 - oy, res, n); c = ((np.arange(n) + 0.5) * res - 0.5).astype(np.float32); U, V = np.meshgrid(c + ox, c + oy)
         cut = {d: np.clip(np.round(cv2.remap(g, U, V, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)), 0, 255).astype(np.uint8) for d, g in im.items()}
         for pi, (mp, cam) in enumerate(s["pairs"]):
+            if mp not in cut or cam not in cut:
+                continue
             name = f"{block}_{mp}_{cam}_{height}{'abcd'[wi]}"; d = WORK / "sites" / name; d.mkdir(parents=True, exist_ok=True)
             for role, q in (("world", cam), ("map", mp)):
                 cv2.imwrite(str(d / f"{role}.png"), np.dstack([cut[q]] * 3 + [np.full((n, n), 255, np.uint8)]))
