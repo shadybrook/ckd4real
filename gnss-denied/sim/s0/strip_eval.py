@@ -52,7 +52,7 @@ def random_job(a):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["dev", "random"]); ap.add_argument("--base"); ap.add_argument("--strips"); ap.add_argument("--forms", nargs="+", default=["S1"]); ap.add_argument("--seeds", type=int, default=6)
-    ap.add_argument("--workers", type=int, default=4); a = ap.parse_args(); forms = [""] + a.forms; kinds = list(eg.INJECT)
+    ap.add_argument("--workers", type=int, default=4); ap.add_argument("--only", action="store_true", help="dev: leave out the row without strips"); a = ap.parse_args(); forms = ([] if a.only else [""]) + a.forms; kinds = list(eg.INJECT)
     with Pool(a.workers) as pool:
         if a.what == "dev":
             import json

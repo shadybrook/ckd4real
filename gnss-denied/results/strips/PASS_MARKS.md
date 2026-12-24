@@ -23,3 +23,8 @@ Available 29.44 -> 32.92 %, 0 / 0 without attacks, all attacks 2,996 -> 2,829 (m
 
 **S1 as built** (fixed before its first run): a strip travels in its own channel and is looked at only when the frame has no usable single match, so an attack still replaces it. It does not count as matching ground, nor as a witness for a single match. While the system is not trusted a strip confirmed by an earlier one
 moves the position, but the protection level stays at 15 m or above. While trusted it is used like any match. It still speaks against matches that contradict it. **S2**: as S1, but ignored while trusted.
+
+## S1 on dev: missed (12:42 UTC, `s1_dev.md`)
+
+Every kind of attack falls or stays (2,996 -> 2,383; mean of 6 placements 2,628 -> 2,210), 0 / 0 without attacks: the cause above was the right one, and the locked rule's conditions are met on dev. But available rises only from 29.44 to 30.80 %, **+1.4 points against my mark of 2: missed.** The mark is not moved.
+S2 follows, as declared. The 652 random flights are run with both for information only: they are development data and do not rescue a missed mark.
