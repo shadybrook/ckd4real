@@ -4,6 +4,7 @@ Veraval (india.py's 48 flights at 100 m) and two flights on each of 24 random wa
 Result: results/weather/<condition>/<level>/<block or site>.npz and .json, pushed by the caller. Finished files are skipped. `twin` flies without weather and compares with the stored flights.
 Usage: python weather_fly.py twin | python weather_fly.py fly --condition gusts [--levels L1 L2 L3] [--places VER-1 r001 ...] [--workers 4] [--push]"""
 import argparse
+import fcntl
 import json
 import shutil
 import subprocess
@@ -106,12 +107,13 @@ def twin(workers):
 
 def push(msg):
     g = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
-    g("add", "results/weather"); g("commit", "-m", msg, "-m", TRAILER)
-    for i in range(4):
-        r = g("push", "-u", "origin", "swarm/wave3-weather")
-        if r.returncode == 0:
-            return
-        time.sleep(2 ** (i + 1))
+    with open(WORK / "push.lock", "w") as lock:                                   # two lanes may fly at once
+        fcntl.flock(lock, fcntl.LOCK_EX); g("add", "results/weather"); g("commit", "-m", msg, "-m", TRAILER)
+        for i in range(4):
+            r = g("push", "-u", "origin", "swarm/wave3-weather")
+            if r.returncode == 0:
+                return
+            time.sleep(2 ** (i + 1))
     print("push failed:", r.stderr[-300:], flush=True)
 
 
