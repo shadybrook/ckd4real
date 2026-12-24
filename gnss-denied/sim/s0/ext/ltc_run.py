@@ -13,6 +13,7 @@ import cv2
 import numpy as np
 
 import ltc
+import online
 import recover
 import score_replay as sr
 from geo import utm
@@ -51,7 +52,15 @@ def build():
     fl.convert(CAMPAIGN / "images", lens, WORK / "flight"); m.save(WORK / "map")
 
 
-def run(kind, frames, wide=False):
+def matcher_metres(k):
+    """R2 of results/recovery/PASS_MARKS.md: every filter length that describes the matcher, or the ground between two matches, times k. At k = 1 the champion."""
+    c = online.FILTER; return {q: getattr(c, q) * k for q in ("support_consistency_m", "sigma_fix_m", "sigma_fix_max_m", "acquire_sigma_m", "anchor_floor_m")}
+
+
+INS = dict(tilt_sigma_deg=0.12, tilt_white_deg=0.12, yaw_sigma_deg=0.225, yaw_white_deg=0.225)      # 1.5 x the stated 0.08 / 0.15 deg
+
+
+def run(kind, frames, wide=False, r2=False, turned=False):
     fl, m = rf.Flight.load(WORK / "flight"), rf.ReplayMap.load(WORK / "map"); k = m.info["scale_k"]; m.map_tex.res = rf.MAP_RES_M * k; t0 = time.time()
     if kind in "bdf":
         fl.a["r_wc_meas"] = fl.a["true_r_wc"].copy(); fl.meta["attitude_error"] = "none added, the flight's INS attitude"
@@ -65,8 +74,11 @@ def run(kind, frames, wide=False):
         import batch_s0
         rng = np.random.default_rng(2026); off = batch_s0.make_prior(rng.uniform(0, 2 * math.pi, 4)); fl.a["prior_xy"] = fl.a["true_xyz"][:, :2] + np.array([off("drift", t, rng) for t in fl.a["t"]])
         fl.meta["attitude_error"] += "; DIAGNOSIS: search window within 40 m of the truth"
-    rows, _ = rf.replay(fl, m, k, window="prior" if kind in "de" else "prediction", frames=range(frames or len(fl)), say=60, **(dict(helper=recover.Recovery, over=dict(strips="S1")) if wide else {})); print(f"{time.time() - t0:.0f} s")
-    s = sr.score(rows, fl, m, k); kind += "_wide" * wide; out = REPO / "results" / ("recovery/german" if wide or kind == "f" else "ext/ltc_first"); out.mkdir(parents=True, exist_ok=True); sr.write(s, out, f"{kind}{'' if not frames else f'_{frames}'}")
+    over = dict(dict(strips="S1") if wide else {}, **(matcher_metres(k) if r2 else {}), **(INS if r2 and kind in "bf" else {}))
+    if turned:                                                                   # W8: every match is wrong; heights stay, so the scale is plausible
+        m.map_tex.data = np.ascontiguousarray(m.map_tex.data[::-1, ::-1])
+    rows, _ = rf.replay(fl, m, k, window="prior" if kind in "de" else "prediction", frames=range(frames or len(fl)), say=60, helper=recover.Recovery if wide else None, over=over); print(f"{time.time() - t0:.0f} s")
+    s = sr.score(rows, fl, m, k); kind += "_wide" * wide + "_r2" * r2 + "_turned" * turned; out = REPO / "results" / ("recovery/german" if wide or r2 or turned or kind[0] == "f" else "ext/ltc_first"); out.mkdir(parents=True, exist_ok=True); sr.write(s, out, f"{kind}{'' if not frames else f'_{frames}'}")
     np.savez_compressed(WORK / f"rows_{kind}.npz", **{q: np.array([r[q] if r[q] is not None else np.nan for r in rows]) for q in ("t", "true_x", "true_y", "est_x", "est_y", "pl", "used", "match_x", "match_y", "prior_x", "prior_y", "v2_ncc_best", "v2_ncc_margin", "fix_source", "v2_reason", "why")}, strip=np.array([str(r.get("reason") or "") for r in rows]))
     print(sr.table(s))
 
@@ -74,5 +86,5 @@ def run(kind, frames, wide=False):
 START_US = 1654852777 * 1_000_000 + int(FIRST_S * 1e6)
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["build", "run"]); ap.add_argument("kind", nargs="?", choices=list("abcdef")); ap.add_argument("--frames", type=int); ap.add_argument("--wide", action="store_true"); a = ap.parse_args()
-    build() if a.what == "build" else run(a.kind, a.frames, a.wide)
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["build", "run"]); ap.add_argument("kind", nargs="?", choices=list("abcdef")); ap.add_argument("--frames", type=int); ap.add_argument("--wide", action="store_true"); ap.add_argument("--r2", action="store_true"); ap.add_argument("--turned", action="store_true"); a = ap.parse_args()
+    build() if a.what == "build" else run(a.kind, a.frames, a.wide, a.r2, a.turned)

@@ -27,3 +27,21 @@ alive until one beats every other place, in both halves of the strip, by the mar
 | W7 | The exam | with R1 off bit-identical, `test_lock.py` and `px4/test_online.py` pass |
 
 **Known limits of the test.** The maps are 1 km wide: a wide window reaches over the edge, and places outside cannot compete. The off-the-map test is there because of that. Three laps over one site repeat its ground. The German flight has one map and no second photo, so its map check cannot be done (development only, bound 4 m assumed) and moved ground is not filtered out.
+
+## R1 on the German pictures, and the second try (12:59 UTC, written before its run)
+
+**R1 finds the way back there, but nothing is trusted. W1 is missed.** Runs b, c and f with the wide search (a still running): 73 strips accepted (13, 49, 11), none more than 11 m off (limit 34 m). Error at the end 469 -> 75 m in b. Hazardous 0, misleading 0, trusted 0. Single matches used: 2, 1 and 67.
+
+**Two causes, both measured:**
+1. *The mark asked for something impossible.* I gave runs b and f the good attitude of the flight's own sensor but left the filter assuming S1's 0.5 deg. With that assumption a PERFECT match on every picture still gives a protection level of 19.0 m at best, 24.9 m median: under 15 m never (`ext/height_ceiling.md` had said so). My mistake in the mark.
+2. *Two right matches do not agree.* The filter wants a second match on separate ground, 80 m x k = 271 m away at this height, but still wants both to agree within the 6 m that belong to 80 m. Odometry drift grows with the distance: of right matches 300 to 600 m apart 74 % disagree by more than 6 m with the real odometry (2 % by more than 6 m x k).
+   So 192 of 340 accepted, right matches in run f were called suspects. The README had named this ("does not scale with height"); now it is shown to be what blocks the filter.
+
+**R2 as planned above ("barren ground") is dropped without a run: it treats a cause that is not the one found. The second and last try is instead:**
+- *Every length in the filter that describes the matcher or the ground between two matches is in matcher metres* (times k, as patch, window and the 80 m steps already are): agreement 6 m, fix noise 1 m and its cap 5 m, start after a take-over 5 m, floor of the anchors 1.5 m. Lengths of the world stay: alert limit 15 m, map bound, odometry. At 100 m k = 1: bit-identical.
+- *The filter is told the attitude sensor it really has:* the data state 0.08 deg roll and pitch, 0.15 deg heading (1 sigma). Declared: 1.5 times that, the ratio of our own spec (0.2 built, 0.3 declared, README). Only in runs b and f.
+
+Marks: W1 and W2 as above, for b and f with R1 + R2. New, **W8: the same pictures with the German map turned by 180 deg, where every match is wrong** (runs b and f): 0 trusted outputs; strips accepted at most 1 % of those decided.
+What this can show and what not: a flight at 430 m with a survey-grade attitude sensor. A drone with our own spec (0.3 deg declared) stays above 15 m at this height.
+
+**W6, added before its run.** Without R1 these flights never claim a position, so they cannot be hazardous, and any attack that works on an ordinary flight will count against R1. The mark stays as written. Beside it the same flights are reported that were never lost (start as in the exam).
