@@ -34,3 +34,61 @@ All met: one run of the locked exam. One missed: not adopted as it is. The rando
 | # | Mark | Limit |
 |---|---|---|
 | C2 | Control, wrong ground at the 12 dev sites: every 6th stored picture searched at a random place of the same map, at least 250 m from its own | the second opinion adds not more acceptances than the gates in use make there themselves |
+
+## Results so far, 18:21 UTC (R1 to R3 still running)
+
+718 real pictures; matches only the new gates accept, more than 34 m off: 165, 0
+
+| Gates | Accepted | Trusted | Hazardous / misleading |
+|---|---|---|---|
+| today | 415 | 28.0 % | 0 / 0 |
+| with the second opinion | 580 | 53.9 % | 0 / 0 |
+
+| Searched | Pictures | Left out: camera below the highest hill of the map | Never compared | Accepted by the gates in use | Added by the second opinion | Both methods within 2 m |
+|---|---|---|---|---|---|---|
+| 60 s of flight away | 711 | 7 | 4 | 0 | 0 | 0 |
+| 120 s of flight away | 712 | 6 | 8 | 0 | 0 | 1 |
+
+dev: 60 flights, 20770 frames, start known to 25 m
+
+| | Available | Hazardous / misleading | single | stuck_10s | stuck_30s | stuck_60s | creep_18m_60s | creep_36m_120s | creep_30m_30s | Sum |
+|---|---|---|---|---|---|---|---|---|---|---|
+| round 17 | 36.45 % | 0 / 0 | 0 | 0 | 34 | 304 | 104 | 209 | 0 | 651 |
+| + second opinion | 38.58 % | 0 / 0 | 0 | 0 | 30 | 214 | 111 | 180 | 0 | 535 |
+
+Matches added: 436, more than 10 m off: 2 (0.46 %); accepted before: 9994, more than 10 m off: 222 (2.22 %)
+Flights with more trusted time: 8, with less: 0; more hazardous under attack: 1, less: 6
+
+shapes: 60 flights, 20770 frames, start known to 25 m
+
+| | Available | Hazardous / misleading | 20 s, 10-60 m | 45 s, 10-60 m | 90 s, 10-60 m | 120 s, 10-60 m | 60 s, 60-150 m | 45 s, 60-150 m | Sum |
+|---|---|---|---|---|---|---|---|---|---|
+| round 17 | 36.45 % | 0 / 0 | 0 | 33 | 413 | 1334 | 67 | 57 | 1904 |
+| + second opinion | 38.58 % | 0 / 0 | 0 | 0 | 268 | 1320 | 19 | 57 | 1664 |
+
+Matches added: 436, more than 10 m off: 2 (0.46 %); accepted before: 9994, more than 10 m off: 222 (2.22 %)
+Flights with more trusted time: 8, with less: 0; more hazardous under attack: 3, less: 6
+
+| Site | Pictures | Accepted by the gates in use | Added by the second opinion | Both methods within 2 m |
+|---|---|---|---|---|
+| amboy | 348 | 0 | 0 | 1 |
+| badlands | 348 | 0 | 0 | 0 |
+| black_rock_playa | 348 | 0 | 0 | 0 |
+| central_valley | 348 | 0 | 0 | 0 |
+| chandler | 348 | 0 | 0 | 0 |
+| garden_city | 348 | 0 | 0 | 1 |
+| idaho_conifer | 340 | 0 | 0 | 0 |
+| kelso_dunes | 348 | 0 | 0 | 1 |
+| kelso_mixed | 348 | 0 | 0 | 0 |
+| louisiana_marsh | 348 | 0 | 0 | 2 |
+| ozarks | 348 | 0 | 0 | 0 |
+| west_texas | 348 | 0 | 0 | 0 |
+| all | 4168 | 0 | 0 | 5 |
+
+| # | Result | |
+|---|---|---|
+| G1 | 53.9 % instead of 28.0 %, 0 / 0, none of the 165 added matches wrong | met |
+| C1 | 0 added in 1,423 pictures; 13 more left out because the projection needs the camera above the highest hill of the map | met |
+| C2 | 0 added in 4,168 pictures, 0 by the gates in use | met |
+| D1 | 38.58 % instead of 36.45 %, 0 / 0 | met |
+| D2 | 535 instead of 651; 1,664 instead of 1,904. In 1 and 3 single flights more than before | met |
