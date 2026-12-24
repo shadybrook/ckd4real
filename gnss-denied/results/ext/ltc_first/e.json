@@ -1,0 +1,105 @@
+{
+  "label": "real images, simulated odometry",
+  "flight": "ltc_2022-06-10-10-42-22",
+  "dataset": "Leaving the City",
+  "images": "real",
+  "truth": {
+    "accuracy_m": 0.07234638899074369,
+    "source": "RTK / INS, 95 % of the stated 1 sigma"
+  },
+  "odometry": {
+    "model": "s1"
+  },
+  "attitude_error": "INS attitude, S1's 0.5 / 2 deg added; DIAGNOSIS: search window within 40 m of the truth",
+  "map": "rlp_dop_2021",
+  "map_info": {
+    "map_bias_bound_m": 4.0,
+    "status": "measured"
+  },
+  "scale_k": 3.3820120266004485,
+  "patch_m": 270.5609621280359,
+  "scorer_sha256": "fb386b27285247bd9437102e621d5856685c8379663af8bec1951e5468323794",
+  "frames": 718,
+  "km": 16.541729917929278,
+  "hazardous": 0,
+  "misleading": 0,
+  "available": 0,
+  "availability": 0.0,
+  "output_error_available": null,
+  "output_error_all": {
+    "n": 718,
+    "median": 249.9104987150203,
+    "p90": 480.30385757809864,
+    "p95": 518.5280203472747,
+    "worst": 562.3513591358319,
+    "mean": 265.75085899877905,
+    "rmse": 307.9503849646785,
+    "within_5m": 0.008356545961002786,
+    "within_10m": 0.016713091922005572,
+    "within_20m": 0.03203342618384401,
+    "within_25m": 0.0403899721448468
+  },
+  "output_error_coasting": {
+    "n": 718,
+    "median": 249.9104987150203,
+    "p90": 480.30385757809864,
+    "p95": 518.5280203472747,
+    "worst": 562.3513591358319,
+    "mean": 265.75085899877905,
+    "rmse": 307.9503849646785,
+    "within_5m": 0.008356545961002786,
+    "within_10m": 0.016713091922005572,
+    "within_20m": 0.03203342618384401,
+    "within_25m": 0.0403899721448468
+  },
+  "accepted": 302,
+  "used": 0,
+  "fix_error": {
+    "n": 302,
+    "median": 4.282514820700618,
+    "p90": 8.024813803324472,
+    "p95": 8.918931933145458,
+    "worst": 15.63051902633013,
+    "mean": 4.699472914066318,
+    "rmse": 5.4063623933714045,
+    "within_5m": 0.5960264900662252,
+    "within_10m": 0.9768211920529801,
+    "within_20m": 1.0,
+    "within_25m": 1.0
+  },
+  "match_error": {
+    "n": 302,
+    "median": 2.786936306446399,
+    "p90": 5.647172333033953,
+    "p95": 7.4853095156118234,
+    "worst": 11.965412120740277,
+    "mean": 3.2810116502859206,
+    "rmse": 3.885518684324753,
+    "within_5m": 0.8344370860927153,
+    "within_10m": 0.9867549668874173,
+    "within_20m": 1.0,
+    "within_25m": 1.0
+  },
+  "wrong": 4,
+  "wrong_place": 4,
+  "wrong_rate": 0.013245033112582781,
+  "wrong_place_rate": 0.013245033112582781,
+  "map_shift": [
+    1.2662003258877803,
+    0.47660192658429423
+  ],
+  "patches": {
+    "flown": 60,
+    "accepted": 35,
+    "wrong": 1,
+    "wrong_place": 1,
+    "wrong_upper95": 0.12850103634130064,
+    "wrong_place_upper95": 0.12850103634130064
+  },
+  "verdict": {
+    "A1": "not shown",
+    "A2": "met",
+    "A3": "failed",
+    "A4": "proved wrong"
+  }
+}

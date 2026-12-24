@@ -61,3 +61,30 @@ The same site hosts VPAIR, academic use only: not used.
 
 What this means. (1) The flight can test the matcher on real pictures against a real map of another year, and real VIO. (2) It cannot show availability at our height: with S1's 0.5 deg attitude error the filter is healthy 4 % of the time at 300 m (`results/ext`, height ceiling). With the flight's own attitude (0.08 deg) it can.
 (3) The data hold no VIO output. To learn how much heading and scale wander over 60 s, a VIO has to be run on pictures and IMU. Its IMU is better than a small drone's, so the result is a lower bound for ours.
+
+## First run on real pictures and a real map (written 2026-12-24 09:21 UTC, before the run)
+
+Stretch: pictures 203000 to 221000 of the DEVELOPMENT flight (6 min, 16.6 km, 330 to 600 m above ground, June 2022), 2 pictures per second.
+Map: official aerial photo of Rhineland-Palatinate, flown 2021 (before the flight; the 2023 photo is not used), 0.5 m, fetched in 1 km tiles; terrain Copernicus GLO-30. Land and photo: © GeoBasis-DE / LVermGeoRP, dl-de/by-2-0.
+Runner: `ltc_run.py`. Matchers, front end, filter as they are; scale k from the height by `scale_for`, fixed for the stretch; map bound 4 m, "measured" (no archive check). No setting is chosen on this stretch before the first result is written down.
+Three runs on the same frames: (a) attitude and height with S1's errors, S1's odometry, as in the marks above; (b) the same with the flight's own attitude; (c) as (a) with the REAL VIO of `results/ext/vio/203000.npz` (its summed velocity) as odometry.
+It is a development result: A1 to A9 are reported, but they are only passed or failed on test flights. At this height almost no output can be healthy with S1's attitude error (height ceiling: 4 % at 300 m), so A1 will show little. What it can show is A3: does the matcher find the right place in real camera pictures.
+
+**First result (09:24 UTC, `results/ext/ltc_first/a.md`, `b.md`).** (a) 29 accepted fixes of 718 frames, (b) 63; **none more than 10 m wrong** (match error median 4.3 m and 4.0 m, worst 6.4 m and 8.6 m), but on 5 and 8 independent patches only: A3 not shown. 0 available outputs (A1 not shown), 0 misleading. The filter used none of the fixes: it had no confirmation on separate ground (step 80 m x k = 271 m) before the odometry had drifted.
+Without used fixes the error grew to 560 m, and from about 200 m on the true place lies outside the search window (302 of 718 frames had it inside). So the low number of fixes says little about the matcher. (c) stopped at a check of mine (true north frame against grid 4.7 m over 16 km, limit 3 m); limit raised to 10 m, this is odometry.
+**Diagnosis, added after this result:** (d) as (b) and (e) as (a), but with the search window within 40 m of the truth, as in the simulator's exam flights (`window="prior"`). It shows what the matcher can do on real pictures, not what the system does.
+
+**Diagnosis and run (c) (09:26 UTC, all tables in `results/ext/ltc_first/`):**
+
+| Run | Search window | Attitude | Odometry | Accepted fixes (of 718 frames) | Match error median / 95 % / worst | Over 10 m |
+|---|---|---|---|---|---|---|
+| a | filter's own | S1's errors | simulated | 29 | 4.3 / 5.2 / 6.4 m | 0 |
+| b | filter's own | the flight's | simulated | 63 | 4.0 / 6.0 / 8.6 m | 0 |
+| c | filter's own | S1's errors | **real VIO** | 150 | 2.9 / 7.5 / 10.8 m | 5 (3.3 %), 1 of 21 patches |
+| d | near the truth | the flight's | (not used) | **415 (58 %)** | 2.7 / 7.1 / 13.2 m | 4 (0.96 %), 2 of 44 patches |
+| e | near the truth | S1's errors | (not used) | 302 (42 %) | 2.8 / 7.5 / 12.0 m | 4 (1.3 %), 1 of 35 patches |
+
+- Real camera pictures find their place on a real map a year older. No fix was at a different place altogether: the worst of all runs is 13.2 m, at 430 m height, where one map pixel is 2 m.
+- **By the letter of A3 and A4 this stretch fails** (over 0.19 %; A4 "proved wrong"), because fixes 10 to 13 m off count as wrong whatever the height. It is a development stretch, so no verdict on a test flight; the marks stay as they are.
+- **The system as a whole gave no healthy output in any run and used none of the fixes.** At this height a patch covers 271 m, so separate ground for confirmation comes rarely, and the attitude alone keeps the level above 15 m (height ceiling). It says nothing about 100 m.
+- With the real VIO as odometry the estimate was a median 49 m off after 16.5 km without a single used fix, at most 286 m; with the simulated one 250 m and 562 m (one draw of S1's errors each).
