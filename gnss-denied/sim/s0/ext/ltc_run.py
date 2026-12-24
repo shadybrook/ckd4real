@@ -1,5 +1,5 @@
 """Real pictures of the Leaving the City development flight against the official aerial photo of 2021 (Rhineland-Palatinate). Set-up and limits: MARKS.md, "First run on real pictures".
-Usage: python ltc_run.py build | run a|b|c|d|e [--frames N]
+Usage: python ltc_run.py build | run a|b|c|d|e|f [--frames N] [--wide]       (f = the real odometry of c with the flight's own attitude of b; --wide = recover.py)
 Map photo: © GeoBasis-DE / LVermGeoRP, dl-de/by-2-0. Flight: Schleiss et al., ECCV 2026, CC BY 4.0. Terrain: Copernicus GLO-30."""
 import argparse
 import math
@@ -13,6 +13,7 @@ import cv2
 import numpy as np
 
 import ltc
+import recover
 import score_replay as sr
 from geo import utm
 from world import Layer
@@ -50,11 +51,11 @@ def build():
     fl.convert(CAMPAIGN / "images", lens, WORK / "flight"); m.save(WORK / "map")
 
 
-def run(kind, frames):
+def run(kind, frames, wide=False):
     fl, m = rf.Flight.load(WORK / "flight"), rf.ReplayMap.load(WORK / "map"); k = m.info["scale_k"]; m.map_tex.res = rf.MAP_RES_M * k; t0 = time.time()
-    if kind in "bd":
+    if kind in "bdf":
         fl.a["r_wc_meas"] = fl.a["true_r_wc"].copy(); fl.meta["attitude_error"] = "none added, the flight's INS attitude"
-    if kind == "c":                                                              # the VIO's path is in a true north frame at its start; the map grid is turned against it
+    if kind in "cf":                                                              # the VIO's path is in a true north frame at its start; the map grid is turned against it
         z = np.load(REPO / "results" / "ext" / "vio" / "203000.npz"); t = z["t"] - z["t"][0]; at = lambda q: np.stack([np.interp(fl.a["t"] + (FIRST_S - z["t"][0]), t, z[q][:, i]) for i in (0, 1)], 1)
         A, B = at("true") - at("true")[0], fl.a["true_xyz"][:, :2] - fl.a["true_xyz"][0, :2]; a, b = A[:, 0] + 1j * A[:, 1], B[:, 0] + 1j * B[:, 1]; g = (np.conj(a) @ b) / (np.conj(a) @ a)
         assert np.abs(g * a - b).max() < 10.0, np.abs(g * a - b).max(); print("grid turned against true north by", round(math.degrees(np.angle(g)), 2), "deg, scale", round(abs(g), 5))
@@ -64,14 +65,14 @@ def run(kind, frames):
         import batch_s0
         rng = np.random.default_rng(2026); off = batch_s0.make_prior(rng.uniform(0, 2 * math.pi, 4)); fl.a["prior_xy"] = fl.a["true_xyz"][:, :2] + np.array([off("drift", t, rng) for t in fl.a["t"]])
         fl.meta["attitude_error"] += "; DIAGNOSIS: search window within 40 m of the truth"
-    rows, _ = rf.replay(fl, m, k, window="prior" if kind in "de" else "prediction", frames=range(frames or len(fl)), say=60); print(f"{time.time() - t0:.0f} s")
-    s = sr.score(rows, fl, m, k); sr.write(s, REPO / "results" / "ext" / "ltc_first", f"{kind}{'' if not frames else f'_{frames}'}")
-    np.savez_compressed(WORK / f"rows_{kind}.npz", **{q: np.array([r[q] if r[q] is not None else np.nan for r in rows]) for q in ("t", "true_x", "true_y", "est_x", "est_y", "pl", "used", "match_x", "match_y", "prior_x", "prior_y", "v2_ncc_best", "v2_ncc_margin", "fix_source", "v2_reason", "why")})
+    rows, _ = rf.replay(fl, m, k, window="prior" if kind in "de" else "prediction", frames=range(frames or len(fl)), say=60, **(dict(helper=recover.Recovery, over=dict(strips="S1")) if wide else {})); print(f"{time.time() - t0:.0f} s")
+    s = sr.score(rows, fl, m, k); kind += "_wide" * wide; out = REPO / "results" / ("recovery/german" if wide or kind == "f" else "ext/ltc_first"); out.mkdir(parents=True, exist_ok=True); sr.write(s, out, f"{kind}{'' if not frames else f'_{frames}'}")
+    np.savez_compressed(WORK / f"rows_{kind}.npz", **{q: np.array([r[q] if r[q] is not None else np.nan for r in rows]) for q in ("t", "true_x", "true_y", "est_x", "est_y", "pl", "used", "match_x", "match_y", "prior_x", "prior_y", "v2_ncc_best", "v2_ncc_margin", "fix_source", "v2_reason", "why")}, strip=np.array([str(r.get("reason") or "") for r in rows]))
     print(sr.table(s))
 
 
 START_US = 1654852777 * 1_000_000 + int(FIRST_S * 1e6)
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["build", "run"]); ap.add_argument("kind", nargs="?", choices=list("abcde")); ap.add_argument("--frames", type=int); a = ap.parse_args()
-    build() if a.what == "build" else run(a.kind, a.frames)
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["build", "run"]); ap.add_argument("kind", nargs="?", choices=list("abcdef")); ap.add_argument("--frames", type=int); ap.add_argument("--wide", action="store_true"); a = ap.parse_args()
+    build() if a.what == "build" else run(a.kind, a.frames, a.wide)

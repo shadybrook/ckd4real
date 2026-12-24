@@ -105,6 +105,46 @@ def strip_fix(f):
     return v[:2], v[2:].reshape(2, 4)
 
 
+def hear_strip(cfg, f, s, P, H, white, rival, heard, sigma_fix):
+    """Strips help, but do not vouch: no witness for single matches, no "ground that matches" for the Skeptic, and no trust: whatever they do while
+    the system is not healthy, it stays not healthy (results/strips/PASS_MARKS.md). Shared by run_filter and px4/online.py. Returns s, P, used, reason, heard."""
+    z, sens = strip_fix(f)
+    t, odo = f["t"], (f["odo_x"], f["odo_y"])
+    match = (t, z[0], z[1], *odo)
+    heard = [h for h in heard if t - h[0] <= cfg.confirm_window_s]
+    witness = confirmed(z, odo, heard, cfg)
+    heard.append(match)
+    H[:, 4:] = sens
+    nu = z - H @ s
+    S = H @ P @ H.T + np.eye(2) * sigma_fix ** 2 + sens @ white @ sens.T
+    d2 = float(nu @ np.linalg.solve(S, nu))
+    unhealthy = cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m >= cfg.healthy_pl_m
+    if cfg.strips == "S2" and not unhealthy:
+        return s, P, False, "strip_idle", heard
+    if d2 >= cfg.chi2_gate or rival.suspicious(match) or (unhealthy and rival.contradicts(match)):
+        if rival.reject(match, float(np.hypot(*nu))):
+            rival.take_over()
+            s = s.copy()
+            s[0:2] = s[0:2] + nu
+            P[0:2, :] = 0.0; P[:, 0:2] = 0.0
+            P[0, 0] = P[1, 1] = cfg.acquire_sigma_m ** 2
+        return s, P, False, "innovation_gate" if d2 >= cfg.chi2_gate else "suspect", heard
+    if unhealthy and not witness:
+        rival.remember(match)
+        return s, P, False, "unconfirmed", heard
+    K = P @ H.T @ np.linalg.inv(S)
+    s = s + K @ nu
+    P = (np.eye(len(s)) - K @ H) @ P
+    P = 0.5 * (P + P.T)
+    if unhealthy:
+        need = 1.001 * max(cfg.healthy_pl_m - cfg.map_bias_bound_m, 0.0) / cfg.pl_k
+        P[0:2, 0:2] += np.eye(2) * max(need ** 2 - float(np.linalg.eigvalsh(P[0:2, 0:2]).max()), 0.0)
+        rival.remember(match)
+    else:
+        rival.accept(match)
+    return s, P, True, None, heard
+
+
 def confirmed(z, odo, history, cfg):
     """Does this fix agree with earlier ones over INDEPENDENT ground?
 
@@ -516,43 +556,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 if rival:
                     rival.accept(match)
         elif cfg.strips and strip_fix(f):
-            # Strips help, but do not vouch: no witness for single matches, no "ground that matches" for the Skeptic, and no trust: whatever they
-            # do while the system is not healthy, it stays not healthy (results/strips/PASS_MARKS.md).
-            z, sens = strip_fix(f)
-            match = (t, z[0], z[1], f["odo_x"], f["odo_y"])
-            heard = [h for h in heard if t - h[0] <= cfg.confirm_window_s]
-            witness = confirmed(z, (f["odo_x"], f["odo_y"]), heard, cfg)
-            heard.append(match)
-            H[:, 4:] = sens
-            nu, geo = z - H @ s, sens @ white @ sens.T
-            HPH = H @ P @ H.T
-            S = HPH + np.eye(2) * sigma_fix ** 2 + geo
-            d2 = float(nu @ np.linalg.solve(S, nu))
-            unhealthy = cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m >= cfg.healthy_pl_m
-            if cfg.strips == "S2" and not unhealthy:
-                reason = "strip_idle"
-            elif d2 >= cfg.chi2_gate or rival.suspicious(match) or (unhealthy and rival.contradicts(match)):
-                reason = "innovation_gate" if d2 >= cfg.chi2_gate else "suspect"
-                if rival.reject(match, float(np.hypot(*nu))):
-                    rival.take_over()
-                    s[0:2] = s[0:2] + nu
-                    P[0:2, :] = 0.0; P[:, 0:2] = 0.0
-                    P[0, 0] = P[1, 1] = cfg.acquire_sigma_m ** 2
-            elif unhealthy and not witness:
-                reason = "unconfirmed"
-                rival.remember(match)
-            else:
-                K = P @ H.T @ np.linalg.inv(S)
-                s = s + K @ nu
-                P = (np.eye(dim) - K @ H) @ P
-                P = 0.5 * (P + P.T)
-                used, reason = True, None
-                if unhealthy:
-                    need = 1.001 * max(cfg.healthy_pl_m - cfg.map_bias_bound_m, 0.0) / cfg.pl_k
-                    P[0:2, 0:2] += np.eye(2) * max(need ** 2 - float(np.linalg.eigvalsh(P[0:2, 0:2]).max()), 0.0)
-                    rival.remember(match)
-                else:
-                    rival.accept(match)
+            s, P, used, reason, heard = hear_strip(cfg, f, s, P, H, white, rival, heard, sigma_fix)
         if anchors:
             i = anchors.check(t, s, P, drift)
             if i is not None:

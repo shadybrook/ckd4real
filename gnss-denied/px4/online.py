@@ -9,7 +9,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from estimator import FIX_FIELDS, J, Anchors, Conflict, Drift, Skeptic, confirmed
+from estimator import FIX_FIELDS, J, Anchors, Conflict, Drift, Skeptic, confirmed, hear_strip, strip_fix
 from gates import stage1
 import nav_system
 from nav_system import FILTER, GATES
@@ -31,7 +31,7 @@ class OnlineFilter:
         self.s, self.P = np.concatenate([s, np.zeros(4)]), np.diag(np.concatenate([np.diag(P), self.b_var]))
         self.H = np.zeros((2, 8)); self.H[0, 0] = self.H[1, 1] = 1.0
         self.q_th, self.q_k = math.radians(cfg.theta_rw_deg_per_sqrt_s) ** 2, cfg.scale_rw_per_sqrt_s ** 2
-        self.history, self.innov, self.sigma_fix = [], [], cfg.sigma_fix_m
+        self.history, self.heard, self.innov, self.sigma_fix = [], [], [], cfg.sigma_fix_m
         self.rival, self.doubt, self.prev = Conflict(cfg), Skeptic(cfg), None
         self.anchors = Anchors(cfg) if cfg.anchor_gate > 0 else None
         self.drift = Drift(cfg, 8) if Drift.wanted(cfg) else None
@@ -79,6 +79,7 @@ class OnlineFilter:
                           < cfg.support_consistency_m)
             confirm_ok = cfg.confirm_step_m <= 0 or confirmed(z, (f["odo_x"], f["odo_y"]), self.history, cfg)
             self.history.append((t, z[0], z[1], f["odo_x"], f["odo_y"]))
+            self.heard.append(self.history[-1])
             confirm_ok = doubt.match(self.history[-1]) and confirm_ok
             R = np.eye(2) * self.sigma_fix ** 2
             sens = np.array([float(f[c]) for c in FIX_FIELDS]).reshape(2, 4)
@@ -124,13 +125,15 @@ class OnlineFilter:
                     self.drift.used(K, H)
                 used, reason = True, None
                 rival.accept(match)
+        elif cfg.strips and strip_fix(f):
+            s, P, used, reason, self.heard = hear_strip(cfg, f, s, P, H, self.white, rival, self.heard, self.sigma_fix)
         if self.anchors:
             i = self.anchors.check(t, s, P, self.drift)
             if i is not None:
                 if self.drift:
                     self.drift.back_to(self.anchors.t[i])
                 (s, P), reason, used = self.anchors.back_to(i), "anchor_alarm", False
-                self.history = []
+                self.history, self.heard = [], []
                 rival.disown(t)
             elif used and cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m < cfg.healthy_pl_m:
                 self.anchors.keep(t, s, P)

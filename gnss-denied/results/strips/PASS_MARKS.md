@@ -32,3 +32,6 @@ S2 follows, as declared. The 652 random flights are run with both for informatio
 ## S2 on dev: missed. Strips stay out (12:48 UTC, `s2_dev.md`)
 
 Available 29.44 -> 29.95 %, attacks 2,996 -> 2,514, 0 / 0. +0.5 points against 2: missed. **Neither form is adopted, and the exam is not run.** What was learned is used elsewhere: a strip in its own channel, which moves the position but never vouches for it, makes the system safer under every kind of attack.
+
+**The 652 random flights, for information** (163 sites, `random_s1_s2.md`; not tuned, one run): S1 38.0 -> 42.8 % available (per site +4.9 +- 0.6 points, 1 site worse), attacks 17,885 -> 15,759 (per site -13.0 +- 2.5), 10 s attacks 3 -> 3, 0 / 0 without attacks.
+S2 +2.3 points, attacks 16,148. The dev mark stays missed: 12 sites said +1.4 where 2 were asked. The random sites are 13 times as many places and say +4.9. Whether S1 may take the exam all the same is the owner's decision.
