@@ -6,6 +6,8 @@
 **VIO.** OpenVINS (github.com/rpng/open_vins, 6948812, GPL-3.0, run as a separate program, no code taken over), one camera, the dataset's calibration and IMU noise values, started from the true state as with GNSS before it is lost, default settings of its own outdoor configurations. The IMU's delta values are used, because the raw ones alias the engine's vibration.
 Settings are changed only if the filter does not run at all, and every change is listed here.
 
+Start: attitude, velocity and the constant IMU biases (gyro up to 0.4 deg/s) as an INS with GNSS knows them, the biases from the 60 s before the start, never from later. Compared in a local true-north frame at the start point, because the flight's attitude is to true north and the map grid is turned 1.5 deg there.
+
 **Measured.** Truth: INS (5 cm, heading 0.15 deg). For every window of 10 s, VIO's displacement over the true displacement, as a complex number in the plane: its angle is the heading error, its length the scale error.
 From these two series: the spread of the change over 10, 30, 60 and 120 s, against what S1 and the filter assume for the same time; and what is left after heading and scale, as a velocity error.
 
