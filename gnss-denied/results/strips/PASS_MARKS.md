@@ -72,3 +72,13 @@ Dev rehearsal again, now with the full table: 30.80 %, 0 / 0, 2,383. Every frame
 
 **S1 is the exam's champion (round 13, `nav_system_s1strips.py`) by the locked rule.** My own dev mark of +2 points stays missed; the test split gives +4.1, the 652 random flights +4.9 per site.
 What it does not mean: `nav_system.py` (round 12) stays what the Indian test, the iDEX entry and the closed loop use. Strips have not run live, and have not flown over India. Known fault, to be repaired in the loop: the second strip shares four fifths of its ground with the first (`results/recovery/PASS_MARKS.md`).
+
+## A gap in the attack test, found after the exam (13:59 UTC), and the check for it
+
+The exam's attacks replace the single match of a frame. A strip adds up the pictures of 400 m, and those pictures stay the natural ones even where the single match is attacked. A real false picture would mislead the strip as well. So a part of the fall in attack hazards (test 2,051 -> 1,467) may come from how the attack is made, not from the strips. This was not said before the exam; it should have been.
+
+Check on the dev flights (`sim/s0/strip_attack.py`, no test site), same attacks, two harder versions:
+- **dropped:** a strip that contains any attacked picture is not issued.
+- **fooled:** a strip whose attacked pictures are half or more points at the false place, moved along with odometry; one is issued every 40 m after the attack as long as that holds and the frame has no usable single match. Strips with fewer attacked pictures are not issued.
+
+Reading, fixed before the run: if with **fooled** strips any kind of attack is above round 12 (0 / 0 / 150 / 795 / 395 / 1,656 / 0 = 2,996), strips are not put into use anywhere until that is repaired, and the owner is told that the exam's attack numbers for rounds 13 and 14 flatter them. Otherwise the numbers of the harder versions are quoted beside the exam's from now on. Trusted time without attack is not touched by any of this.
