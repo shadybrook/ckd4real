@@ -40,7 +40,7 @@ def certify(site, date):
 def look(site, out):
     date = next(iter(india.SITES[site]["dates"])); T = []
     for block in india.SITES[site]["blocks"]:
-        g = cv2.resize(india.block_images(site, block)[0][date], (600, 600), interpolation=cv2.INTER_AREA); cv2.putText(g, block, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, 255, 5); cv2.putText(g, block, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, 0, 2); T.append(cv2.copyMakeBorder(g, 6, 6, 6, 6, cv2.BORDER_CONSTANT, value=255))
+        g = cv2.resize(india.block_images(site, block)[0][date], (600, 600), interpolation=cv2.INTER_AREA).astype(np.uint8); cv2.putText(g, block, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, 255, 5); cv2.putText(g, block, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, 0, 2); T.append(cv2.copyMakeBorder(g, 6, 6, 6, 6, cv2.BORDER_CONSTANT, value=255))
     k = 2 if len(T) <= 4 else 3
     cv2.imwrite(out, np.vstack([np.hstack(T[i:i + k]) for i in range(0, len(T), k)]).astype(np.uint8)); print(date, out)
 
