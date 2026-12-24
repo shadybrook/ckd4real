@@ -28,3 +28,9 @@ In the exam the strips came from a table made beforehand. Here they are made in 
 | L7 | One frame (match, strip, filter) takes less than 0.5 s, the time between frames, in 99 % of frames, on one core of this machine. An onboard computer is not measured by this |
 
 At most two tries. What strips can gain here is not a mark: at good sites everything is trusted already, at poor ones strips never make the system trusted by themselves. The gain on trusted time was measured in the exam.
+
+## L1 and L2 met (13:57 UTC, `l1.txt`, `l2.txt`)
+
+- **L1:** 216 flights, 74,772 frames: position, level and used matches identical to the exam's candidate.
+- **L2:** 124 strips in the exam's table for these 24 flights, 124 live, all in the same frame, 0 m apart. Time per frame for the strip alone: about 0.03 s, at most 0.3 s in 99 % of frames, on one core of this machine.
+- `test_online.py`, `test_chain.py`, `test_lock.py` pass.
