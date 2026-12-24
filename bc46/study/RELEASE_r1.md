@@ -78,7 +78,13 @@ Heat is a model, not a measurement: hottest FET 98.2 C (2-D check 100.5 C) at 10
    across flats, not fatter. About 18.4 mm of cable between the housings; plug it into both boards before the FC goes on. 8 mm standoffs fail.
 3. **Panel upload choices:** "Panel by Customer", then "Complete File, just proceed with my own files". The other choice ("Single Piece, please help me
    repeat the data") would double parts that are already doubled. The quantity is in panels: 1 panel = 2 boards. No price has been read for the panel.
-4. **Stock:** last read 11 Dec 2026. Re-check on order day, U7 (TPS7A20285) first: 170 left then.
+4. **Stock: U14 blocks a fully assembled FC.** U14 (RTC6705, C913074, the video transmitter chip) has 0 in stock at JLC: pre-order only, minimum 9, and it must arrive
+   before the board order. About 11 days when read on 11 Dec 2026. The page estimates 1.03 USD each, but shows a recent order of 9 at 11.20 USD each: check the
+   real price first.
+   - Read on JLC's part pages, 23 Dec 2026, in stock / orderable: U7 TPS7A20285PDQNR (C3748388) 705 / 702; U15 SE5004L-R 850 / 777; U8 STM32G473CEU6 1510 / 1370;
+     Y4 1988 / 1977; ESC U1 INA186A3 3229 / 3154; ESC diodes NSR0340 4602 / 4512 (12 per board).
+   - Every other release part had 3000 or more on 11 Dec 2026 and has not been read since. Re-check all of them on order day.
+   - Corrected 23 Dec 2026: this item used to say 170 left for U7. That was the old SOT-23-5 part (C2866495), which is not on this board.
 5. **Heavy bottom parts:** 7 on the FC, 30 on the ESC hang upside down in the second reflow. List in `release/panels/*-dfa.txt`.
 
 ## Order notes (each board)
