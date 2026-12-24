@@ -39,3 +39,27 @@ The prediction is for planning only, never a safety check.
 
 Nearly the whole miss is one site: `chandler`, predicted 95 %, flown 0 %. The other nine are off by 7.2 points on average (from the rounded table), at most 19. Chandler was a known trap: map and archive photos agree there, but the fields had changed by the day of the flight (README, `matchability.py`: promised 93 %, flown 7 %). Photos taken before the flight cannot show that, so the rule inherits the flaw. On farmland that is replanted, a high prediction is a hope and not a promise.
 With only one archive year the rule is of little use: 29.2 points off, 22.6 too high on average. **A site needs two archive dates besides the map.**
+
+### V1 and V2, Veraval, 19:07 UTC: both clearly missed (49.2 points off, 47.2 too high; marks 15)
+
+| Block | Map, camera | S (one other date) | B, m | H, m | Predicted | Flown |
+|---|---|---|---|---|---|---|
+| VER-1 | 1023, 1101 | 0.88 | 2.0 | 15 | 62 % | 69 % |
+| VER-1 | 1023, 1124 | 1.00 | 2.0 | 15 | 87 % | 37 % |
+| VER-1 | 1101, 1124 | 1.00 | 2.0 | 15 | 87 % | 0 % |
+| VER-2 | 1023, 1101 | 0.96 | 3.2 | 12 | 78 % | 62 % |
+| VER-2 | 1023, 1124 | 1.00 | 4.1 | 12 | 84 % | 33 % |
+| VER-2 | 1101, 1124 | 1.00 | 4.1 | 12 | 84 % | 0 % |
+| VER-3 | 1023, 1101 | 0.98 | 8.3 | 23 | 59 % | 18 % |
+| VER-3 | 1023, 1124 | 0.99 | 8.3 | 23 | 60 % | 18 % |
+| VER-3 | 1101, 1124 | 1.00 | 8.3 | 23 | 63 % | 7 % |
+| VER-4 | 1023, 1101 | 0.95 | 3.3 | 17 | 73 % | 60 % |
+| VER-4 | 1023, 1124 | 1.00 | 3.8 | 17 | 81 % | 27 % |
+| VER-4 | 1101, 1124 | 1.00 | 3.8 | 17 | 81 % | 0 % |
+
+48 flights (each line: 4 windows). Average miss 49.2 points, average predicted minus flown +47.2; saying the average (28 %) everywhere would miss by 23.5
+
+**The missing date is not the main reason.** With 1023 as the map, each of the two lines measures its ground on the other line's camera date. Swapping the two predictions therefore gives the rule the very photo that is flown, which nobody has before a flight. It is still 26 points too high for camera date 1101 and 39 for 1124 (from the rounded table).
+**What the rule does not know:** the same ground on the same map is trusted 52 % of the time in the photo of Nov 1 and 29 % in that of Nov 24; with the map of Nov 1 it is 2 %. So the picture of the day decides, not only the ground. The two were taken by different satellites and at different times of day (10:03 and 05:49 UTC), and either may be the reason; not examined.
+
+**Conclusion:** the rule is no use for Indian ground with these photos, and no Indian tile gets a prediction from it. On US ground it ranks sites, with changed fields as a known trap. In the map of tested terrain Indian tiles stay "tested" or "unknown".
