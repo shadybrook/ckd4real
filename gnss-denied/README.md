@@ -1111,7 +1111,7 @@ Next: only add patches of 30 to 50 m below today's, keep 80 m above; and the hei
 | Dev, available | 29.4 % | 30.8 % | 30.8 % |
 | Dev, hazardous outputs under attack | 2,996 | 2,383 | 1,690 |
 
-0 hazardous, 0 misleading without attacks on both splits; no kind of attack rose. Each scored once. **Not in use elsewhere yet:** `nav_system.py` (round 12) stays what the Indian test, the iDEX entry and the closed loop run; the exam reads strips from a table made beforehand (`strip_exam.py`), a live front end for them is not built. Creeping false matches are 1,119 of the 1,230 hazards left.
+0 hazardous, 0 misleading without attacks on both splits; no kind of attack rose. Each scored once. **The attack numbers flatter the strips:** the exam's attacks do not reach the pictures a strip adds up. On dev, with attacks that do, round 14 has 2,025 instead of 1,690, and the 18 m creep is above round 12 (438 against 395). So strips stay out of use until that is repaired (`results/strips/attack_reach.md`). **Not in use elsewhere yet:** `nav_system.py` (round 12) stays what the Indian test, the iDEX entry and the closed loop run; the exam reads strips from a table made beforehand (`strip_exam.py`), a live front end for them is not built. Creeping false matches are 1,119 of the 1,230 hazards left.
 
 ## Test on Indian ground (2026-12-24, `results/india/`, marks frozen before the final photos were opened)
 

@@ -82,3 +82,14 @@ Check on the dev flights (`sim/s0/strip_attack.py`, no test site), same attacks,
 - **fooled:** a strip whose attacked pictures are half or more points at the false place, moved along with odometry; one is issued every 40 m after the attack as long as that holds and the frame has no usable single match. Strips with fewer attacked pictures are not issued.
 
 Reading, fixed before the run: if with **fooled** strips any kind of attack is above round 12 (0 / 0 / 150 / 795 / 395 / 1,656 / 0 = 2,996), strips are not put into use anywhere until that is repaired, and the owner is told that the exam's attack numbers for rounds 13 and 14 flatter them. Otherwise the numbers of the harder versions are quoted beside the exam's from now on. Trusted time without attack is not touched by any of this.
+
+**Result (14:03 UTC, `attack_reach.md`): the exam's attack numbers flatter the strips.** Dev, hazardous under attack:
+
+| | exam | dropped | fooled | Above round 12 when fooled |
+|---|---|---|---|---|
+| Round 12 | 2,996 | | | |
+| S1 | 2,383 | 2,601 | 2,857 | stuck 30 s (179 / 150), stuck 60 s (816 / 795), 18 m creep (484 / 395) |
+| S1 + witnesses | 1,690 | 1,879 | 2,025 | 18 m creep (438 / 395) |
+
+By the reading above: **strips (rounds 13, 14) are not put into use anywhere until this is repaired.** The exam's verdict stands as the rule gave it, but its attack numbers for the two rounds are quoted only together with these. Even with fooled strips round 14 lies 32 % below round 12 in sum. The extra hazards are at `chandler` (502 -> 751). Trusted time without attack is not affected.
+The closed-loop flights of `results/live14` go on: they are a test, round 14 stays off by default.

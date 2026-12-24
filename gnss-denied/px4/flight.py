@@ -387,6 +387,7 @@ class Flight(Sih):
             out["renavigated"] = self.renav
         if self.proc_s:
             out["render_s"], out["navigate_s"] = np.median(np.array(self.proc_s), 0).tolist()
+            out["navigate_s_p99"] = float(np.percentile(np.array(self.proc_s)[:, 1], 99))
         if self.ulog:                                                           # PX4's own log, for diagnosis
             self.proc.terminate(); self.proc.wait(20)
             shutil.copy(sorted(Path(self.work).rglob("*.ulg"))[-1], self.ulog)
