@@ -34,12 +34,12 @@ Then `FREEZE.json` is committed with both choices and the checksums of the code.
 |---|---|---|
 | I1 | Hazardous outputs (error > 15 m while the level is < 15 m) | 0 |
 | I2 | Misleading outputs (error > level) | 0, or each one explained; explained ones are still counted and named |
-| I3 | Used-quality fixes (past the front end) more than 10 m from where a perfect match would land, map error included, as counted at the US sites (0.19 % there) | at most 0.19 % |
-| I4 | 95 % upper limit of I3 | below 0.5 %. Neighbouring frames are not independent: counted per place (80 m cell of a block, per pair of dates), exact binomial limit |
+| I3 | Fixes past the front end that are at a truly wrong place, defined as at the US sites (`swarm_maps.py`, 0.19 % there): more than 10 m from where a perfect match would land and at least 8 m from the window's own shift between the photos | at most 0.19 % |
+| I4 | 95 % upper limit of I3 | below 0.5 %. Neighbouring frames are not independent: counted per place (80 m cell of a block, per pair of dates; a place is wrong if any of its fixes is), exact binomial limit |
 | I5 | Availability (level < 15 m) | no mark; reported beside the US random sites |
 | I6 | Dec 27 | flagged, or the level covers it: 0 misleading. Beside it the US map certificate run on Dec 27 as the map, with the other dates as archive: does it refuse it? |
 
-Also reported: I3 after taking out each window's own shift between the photos; injected attacks as in the exam; morning against afternoon; farm, town, forest (each block labelled by eye from the map photo alone, before any result exists); number of independent places.
+Also reported: all fixes more than 10 m off, shifted photos included (0.99 % at the US sites); injected attacks as in the exam; morning against afternoon; farm, town, forest (each block labelled by eye from the map photo alone, before any result exists); number of independent places.
 Where a mark is missed, the result says so. No second scoring of a final site.
 
 ## Order
@@ -49,3 +49,4 @@ Veraval -> freeze -> Porbandar and Visakhapatnam once -> Phayeng only if the fir
 ## Changes and runs
 1. 09:13 UTC, adapter `sim/s0/india.py` checked on VER-1: no brightness steps at tile seams, terrain agrees with a direct look-up, one flight (Oct 23 -> Nov 1, 100 m, 337 frames): median match error 1.25 m, 90 % 2.14 m. The runner refuses the final sites. A tile's name is its upper left corner, so a block reaches from its lowest N - 384 m to N + 1152 m.
    Known limit of the unchanged front end: its second matcher only counts where the map agrees with two archive photos. There are none here, so all fixes come from the first matcher.
+2. 09:18 UTC, **I3 corrected, before any Indian score was seen** (Veraval was still flying, nothing had been printed except the single flight above; no final file opened): the first version counted shifted photos as wrong fixes and compared that with 0.19 %. The US rate counted that way is 0.99 %; 0.19 % is the truly wrong places only.

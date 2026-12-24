@@ -228,15 +228,15 @@ def upper95(x, n):
 
 
 def table(R, bounds, key, title):
-    print(f"\n| {title} | Flights | " + " | ".join(f"Available, {b:g} m" for b in bounds) + " | " + " | ".join(f"Hazardous / misleading, {b:g} m" for b in bounds) + " | Fixes | Over 10 m off | Places (wrong) | 95 % limit | Over 10 m from the window's own shift | Median shift (m) |\n|" + "---|" * (8 + 2 * len(bounds)))
+    print(f"\n| {title} | Flights | " + " | ".join(f"Available, {b:g} m" for b in bounds) + " | " + " | ".join(f"Hazardous / misleading, {b:g} m" for b in bounds) + " | Fixes | Over 10 m off (US 0.99 %) | Truly wrong place (US 0.19 %) | Places (wrong) | 95 % limit | Shift between the photos, median (m) |\n|" + "---|" * (8 + 2 * len(bounds)))
     for g in list(dict.fromkeys(key(r[0]) for r in R)) + ["all"]:
         q = [r for r in R if g == "all" or key(r[0]) == g]; n = sum(r[3] for r in q); fx = sum(len(r[2]) for r in q); off = own = 0; cells, sh = {}, []
         for r in q:
-            e = np.hypot(*r[2][:, :2].T); off += int((e > 10).sum()); m = np.median(r[2][:, :2], 0) if len(e) else np.zeros(2); own += int((np.hypot(*(r[2][:, :2] - m).T) > 10).sum()); sh += [math.hypot(*m)] if len(e) >= 20 else []
-            for x, w in zip(r[2], e > 10):
+            e = np.hypot(*r[2][:, :2].T); off += int((e > 10).sum()); m = np.median(r[2][:, :2], 0) if len(e) else np.zeros(2); wrong = (e > 10) & (np.hypot(*(r[2][:, :2] - m).T) >= 8); own += int(wrong.sum()); sh += [math.hypot(*m)] if len(e) >= 20 else []
+            for x, w in zip(r[2], wrong):
                 c = (r[0].split("_")[0], *r[0].split("_")[1:3], int(x[2] // 80), int(x[3] // 80)); cells[c] = cells.get(c, False) or bool(w)
         print(f"| {g} | {len(q)} | " + " | ".join(f"{100 * sum(r[1][b]['available'] for r in q) / n:.1f} %" for b in bounds) + " | " + " | ".join(f"{sum(r[1][b]['hmi'] for r in q)} / {sum(r[1][b]['mi'] for r in q)}" for b in bounds)
-              + f" | {fx} ({100 * fx / n:.0f} %) | {off} ({100 * off / max(fx, 1):.2f} %) | {len(cells)} ({sum(cells.values())}) | {100 * upper95(sum(cells.values()), len(cells)):.2f} % | {own} ({100 * own / max(fx, 1):.2f} %) | {np.median(sh) if sh else math.nan:.1f}, largest {max(sh, default=math.nan):.1f} |")
+              + f" | {fx} ({100 * fx / n:.0f} %) | {off} ({100 * off / max(fx, 1):.2f} %) | {own} ({100 * own / max(fx, 1):.2f} %) | {len(cells)} ({sum(cells.values())}) | {100 * upper95(sum(cells.values()), len(cells)):.2f} % | {np.median(sh) if sh else math.nan:.1f}, largest {max(sh, default=math.nan):.1f} |")
 
 
 def main():
