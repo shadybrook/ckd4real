@@ -1121,7 +1121,11 @@ together with everything S1's odometry may do in between, plus a jump. If the ju
 
 0 hazardous, 0 misleading without attack everywhere.
 
-**The exam flatters it.** On dev with lengths and offsets the exam does not have, one fresh burst per flight, it hardly helps: 1,980 -> 1,904 (`results/stuck/shapes1.md`). It can only help where right matches came first. **Where nothing was known before, a fixed offset looks exactly like a shifted map,** and nothing measured on board contradicts it, unless the start itself was known (`results/stuck/PASS_MARKS.md`, second try).
+**The exam flatters it.** On dev with lengths and offsets the exam does not have, one fresh burst per flight, it hardly helps: 1,980 -> 1,904 (`results/stuck/shapes1.md`). It can only help where right matches came first. **Where nothing was known before, a fixed offset looks exactly like a shifted map,** and nothing measured on board contradicts it, unless the start itself was known.
+
+**Second try, not adopted: the start as evidence** (`results/stuck/PASS_MARKS.md`). With a start known to 3 m, as after a take-off on GNSS, it removes nearly all stuck-match hazards on dev (202 -> 0 on the exam's attacks, 2,277 -> 40 on the other lengths). But it costs 1.10 points of availability there (allowed: 1.0), and in recorded closed-loop flights it raises false alarms in 89 of 215. One cause is known (it ignores the way flown between start and story), the rest is not.
+
+`nav_system.py` is still round 12. The live version (`px4/round17.py`) equals the exam's frame by frame and has not been flown in the closed loop.
 
 ## Round 16: the creep test (`sim/s0/creep.py`, 2026-12-24), promoted by the locked rule over rounds 12 and 15
 

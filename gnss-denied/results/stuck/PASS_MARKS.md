@@ -52,3 +52,22 @@ The start's own limit is 6.9: 95 % of synthetic flights with a right start (3 m)
 | U4 | Recorded closed-loop flights without attack (215) | healthy at most 1.0 point less than with the first try, in each set |
 
 If all are met, the start as evidence goes into the version for the closed loop. No exam score: there is nothing for the exam to score.
+
+### Result of the second try (15:33 UTC): U2 and U4 missed, NOT adopted, U3 not flown
+
+| # | Result | |
+|---|---|---|
+| U1 | 74,772 frames identical to the first try | met |
+| U2 | Exam's attacks, 60 dev flights: stuck 202 -> **0**, all 471 -> 255 (`start_dev.md`). Other lengths: 2,277 -> **40** (`start_shapes.md`). 0 / 0. **Available 36.91 -> 35.81 %, 1.10 points less** | **missed** (at most 1.0) |
+| U3 | not run: only allowed if U1 and U2 are met | - |
+| U4 | Healthy 72.6 -> 68.8 % (dev sites), 36.2 -> 33.9 % (random sites), 89.4 -> 76.4 % (ground lock); 89 of 215 flights lose time (`start_replay.md`) | **missed** (at most 1.0 point) |
+
+**Why U2:** one flight of 60. `amboy` loop 0 drew a start 6.7 m wrong (told 3 m; chance about 0.4 %), and the level came out just over 15 m. Not repeated with other random numbers.
+
+**Why U4** (`why_start.py`, samples every 30 s while trusted, every fourth random site):
+- The test knows only the straight line between start and story, not the way flown, and so underrates the odometry's error. With the way flown the share of samples over the limit falls from 4.9 to 3.1 % (dev sites) and 6.8 to 4.3 % (random sites). Better, not enough: 6 of 20 and 11 of 31 flights still have one. The rest is not explained yet.
+- In flights with the ground lock the logged odometry jumps (median 3.4 m) where it is corrected afterwards. The live filter starts again from the corrected path, the log does not show it. So these 24 logs cannot judge this test. The same holds for the ground lock rows in `replay1.md` here and in `../creep/`: their losses may be too high.
+
+**What stays:** a known start is strong evidence against stuck matches, and the filter ignores it. Both tries for this cause are used. A third needs the owner's yes and new marks, on flights not used so far: the way flown between start and story, and live flights with the ground lock instead of logs.
+
+**Live** (`px4/round17.py`, `live_equal.txt`): the first try, round 17, equals the exam's version frame by frame on 216 dev flights. Not flown in the closed loop yet.
