@@ -10,13 +10,13 @@ import witness
 from estimator import run_filter
 
 NAME = champion.NAME + "+ages"
-FILTER, GATES = replace(s3.FILTER, story_ages=True), champion.GATES
+FILTER, GATES = replace(s3.FILTER, story_ages=1), champion.GATES
 
 
-def navigate(frames, init_xy, init_sigma_m, map_info=None, ages=True):
+def navigate(frames, init_xy, init_sigma_m, map_info=None, ages=None):
     if not map_info or map_info["status"] != "certified":
         return champion.navigate(frames, init_xy, init_sigma_m, map_info)
-    out = run_filter(frames, init_xy, init_sigma_m, replace(FILTER, story_ages=ages, map_bias_bound_m=nav.map_bound(map_info)), GATES)
+    out = run_filter(frames, init_xy, init_sigma_m, replace(FILTER, story_ages=FILTER.story_ages if ages is None else ages, map_bias_bound_m=nav.map_bound(map_info)), GATES)
     out = witness.watch(frames, [dict(est_x=o["est_x"], est_y=o["est_y"], pl=o["pl"], used=o["used"]) for o in out], GATES)
     return memory.watch(frames, creep.watch(frames, out, GATES), GATES)
 

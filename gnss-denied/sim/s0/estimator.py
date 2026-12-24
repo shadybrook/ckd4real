@@ -72,7 +72,7 @@ class FilterConfig:
     remember: bool = False             # unconfirmed matches count as evidence too, see Conflict.remember
     unproven_ratio: float = 0.0        # > 0: conflict_ratio as long as NO story was ever accepted. Nothing is trusted yet, so waiting is
                                        # safe; once a story was trusted and is contradicted, conflict_ratio applies, to recover fast
-    story_ages: bool = False           # a rival story is refused only while the odometry can tell it from the accepted one, see Conflict.tells_apart
+    story_ages: int = 0                # 1, 2: a rival story is refused only while the odometry can tell it from the accepted one, see Conflict.tells_apart (two tries, results/stories/PASS_MARKS.md)
     skeptic: float = 0.0               # extra independent patches needed per barren patch flown, see Skeptic
     skeptic_window_s: float = 120.0
     anchor_gate: float = 0.0           # > 0: compare with copies that stopped listening to fixes, see Anchors
@@ -246,7 +246,7 @@ class Conflict:
 
     def accept(self, m):
         if self.cfg.story_ages and self.trusted and self.agrees(m, self.suspects) and not self.agrees(m, self.trusted):
-            self.gap, self.owed = self.tells_apart(m)[1], self.n_t      # the new story moves the position; the level covers both places until it has the old one's ground
+            self.gap, self.owed = self.tells_apart(m)[1], self.n_t if self.cfg.story_ages == 1 else 0      # the new story moves the position; the level covers both places until it has the old one's ground
             self.trusted, self.suspects, self.n_t, self.last_t, self.n_s, self.last_s = self.suspects, [], self.n_s, self.last_s, 0, None
         self.trusted = [h for h in self.trusted if m[0] - h[0] <= self.cfg.confirm_window_s] + [m]
         self.reach, self.proven = 0.0, True
@@ -264,7 +264,7 @@ class Conflict:
 
     def contradicts(self, m):
         """Recent evidence exists and this match agrees with none of it."""
-        return any(m[0] - h[0] <= self.cfg.confirm_window_s for h in self.trusted) and not self.agrees(m, self.trusted)
+        return any(m[0] - h[0] <= self.cfg.confirm_window_s for h in self.trusted) and not self.agrees(m, self.trusted) and not (self.cfg.story_ages == 2 and self.tells_apart(m)[0] is False)
 
     def reject(self, m, distance):
         """Returns True when the suspect story has earned a takeover."""

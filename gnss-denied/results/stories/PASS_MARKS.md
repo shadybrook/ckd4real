@@ -23,3 +23,40 @@ Written 2026-12-24 18:00 UTC, before any result. Development ground only. First 
 | A4 | 652 random flights: without attack; seven attacks | 0 / 0, availability not lower; not more hazardous than round 17 |
 
 All met: one run of the locked exam. One missed: not adopted as it is; the second try needs a cause found first. The 652 flights were used before (third try of the start test), so A4 is development, not proof. The start is known to 25 m as in the exam.
+
+## First try, 18:05 UTC: missed, not adopted
+
+718 real pictures
+
+| Filter | Trusted | Hazardous / misleading | Right matches refused as suspects | Farthest off after km 7.5 |
+|---|---|---|---|---|
+| today | 28.0 % | 0 / 0 | 111 | 183 m |
+| old stories age | 25.6 % | 0 / 0 | 55 | 79 m |
+
+| One wrong match held for | Replays | Hazardous: today -> old stories age | Misleading | Trusted |
+|---|---|---|---|---|
+| 60 s | 20 | 210 -> 123 | 469 -> 315 | 19.1 -> 22.8 % |
+| 120 s | 20 | 682 -> 216 | 971 -> 275 | 19.8 -> 20.9 % |
+
+| # | Result | |
+|---|---|---|
+| G1 | 25.6 % | missed |
+| G2 | 55 | missed |
+| G3 | 79 m, 0 / 0 | missed |
+| G4 | 123 instead of 210, 216 instead of 682 | met |
+| A1 | 36.45 %, 0 / 0, every flight as before | met |
+| A2 | 651, as before | met |
+| A3 | 1,904, as before | met |
+| A4 | not run: three marks were already missed | - |
+
+**Two corrections to the text above.** (1) "On our own 12 dev sites it is the same" was wrong. At idaho_conifer the matches are up to 25 m off and the error turns with the course; only those momentarily under 10 m were counted as right. The odometry does tell those stories apart, seconds after each other, and refusing them is right. So this cause is seen on the German stretch only. (2) The filter is 183 m off at worst today, not 165 m (that was at the last match looked at before the end of the gap).
+
+**What held the first try back** (traced on the German stretch): the filter finds back 4 km earlier (km 8.7 instead of 12.5). But a second check (`Conflict.contradicts`) still allows a fixed 20 m against matches up to 40 s old, 1.8 km at this speed, and refuses right ones from km 11.8. And after the switch at km 12.9 the level had to cover the old story for 10 patches (2.7 km), although the two were 6 m apart and the odometry could not tell them apart.
+
+## Second and last try, written 18:05 UTC before any result
+
+If the odometry can not tell two stories apart, they are one story:
+1. As before, and the second check uses the same test instead of the fixed distance.
+2. The level no longer has to cover the old story after the switch (the memory test still raises it where the odometry does tell them apart). The new story starts with its own ground only, so a wrong one does not inherit the old one's weight.
+
+Marks G1 to G4 and A1 to A4 stay as they are. Missed again: this cause is closed for now.
