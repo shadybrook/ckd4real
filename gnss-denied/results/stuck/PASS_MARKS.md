@@ -36,6 +36,8 @@ If all are met: the locked exam once, against round 16 (rule 4b).
 
 All marks of the first try are met, nothing was tuned in between. Next: the locked exam, once, against round 16.
 
+**The locked exam, once (15:28 UTC, `../gauntlet/score_stripexam_memory1.md`): PROMOTE over round 16 (4b) and over round 12 (4a). Round 17.** Test 395 -> 305 (0 / 0 / 0 / 0 / 32 / 273 / 0), stuck 90 -> 0, available 36.73 -> 36.73 %. Dev 783 -> 651, available 30.21 -> 30.21 %. 0 / 0 on both. Lock checks pass before and after.
+
 ## Second try: the start as evidence (15:27 UTC, marks before its first run)
 
 A start known better than 5 m (the filter's own limit `acquire_sigma_m`: above it the position is unknown) is evidence like a story. If the odometry since the start contradicts the filter's own story, the system is not trusted, however much ground the story has. That ends by itself when the odometry can no longer tell.

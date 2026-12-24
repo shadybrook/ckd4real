@@ -1106,6 +1106,23 @@ passed). Now the exam hands out the strips itself, from a table that is locked w
 pictures were attacked, strips at the false place come instead, every 40 m. Flights, attacks on single matches, alert limit and promotion rule are unchanged; systems that ignore strips score exactly as before. A new way of
 making strips needs a new table, which is again the owner's decision. Marks and reading: `results/strips/PASS_MARKS.md`. Attack numbers of rounds 13 and 14 below are from the old exam.
 
+## Round 17: the memory test (`sim/s0/memory.py`, 2026-12-24), promoted by the locked rule over rounds 12 and 16
+
+A "stuck" wrong match rides along with the vehicle at a fixed wrong offset for 30 or 60 s. The filter weighs a new story against the last 40 s only, so right matches from a minute before counted for nothing. Now every story is kept. The filter's own story and each other one are fitted
+together with everything S1's odometry may do in between, plus a jump. If the jump is needed, the own story is believed only with three times the ground of the other (the filter's existing rule). Position and used matches stay the same, the level is never lower. The limit comes from the odometry spec, first try, nothing tuned.
+
+| | Round 12 (in use) | Round 16 | **Round 17** |
+|---|---|---|---|
+| Test, available | 34.62 % | 36.73 % | **36.73 %** |
+| Test, hazardous under attack | 2,051 | 395 | **305** (0 / 0 / 0 / 0 / 32 / 273 / 0) |
+| Dev, available | 29.44 % | 30.21 % | 30.21 % |
+| Dev, hazardous under attack | 2,996 | 783 | **651** (0 / 0 / 34 / 304 / 104 / 209 / 0) |
+| 652 random flights, available / under attack (fooled strips) | | 40.91 % / 4,861 | 40.90 % / **4,166** (stuck 1,905 -> 1,216) |
+
+0 hazardous, 0 misleading without attack everywhere.
+
+**The exam flatters it.** On dev with lengths and offsets the exam does not have, one fresh burst per flight, it hardly helps: 1,980 -> 1,904 (`results/stuck/shapes1.md`). It can only help where right matches came first. **Where nothing was known before, a fixed offset looks exactly like a shifted map,** and nothing measured on board contradicts it, unless the start itself was known (`results/stuck/PASS_MARKS.md`, second try).
+
 ## Round 16: the creep test (`sim/s0/creep.py`, 2026-12-24), promoted by the locked rule over rounds 12 and 15
 
 Most of the attack hazards left were creeps that begin **before anything is trusted**: the filter takes them for a heading and scale error of the odometry. In a turn that error would have to swing. So matches that agree with each other form a story,
