@@ -315,6 +315,7 @@ Steps:
      holds the motor back; set too low, it protects less, and at 20 KV or under it switches itself off (AM32 2.22 `main.c`);
    - **temperature limit 70, and never lower:** AM32 2.22 treats any value under 70 or over 140 as off (its `main.c`). Each ESC has its own NTC
      on PA3 (STAGE1.md);
+   - **max ramp 1 % per ms on every ESC** (`max_ramp` 10 in the firmware; its default is 160, 16 % per ms). Leave it there until the jab test below has passed;
    - in Betaflight, `dshot_edt = ON`, so each ESC's temperature can be read;
    - bidirectional DShot on, matching Betaflight.
 5. Betaflight Motors tab: spin each motor alone at the lowest slider step that turns it. **The sliders ignore the output cap** (Betaflight 4.5.2 source: they
@@ -324,7 +325,7 @@ Steps:
    - eRPM telemetry shows (bidirectional DShot).
    - Then all four together.
 6. Watch the supply. If it hits CC, stop, power down, and find out which channel is responsible.
-   - Fan on the ESC, and an oscilloscope from a motor phase to ground (how: the loaded test below). Check all 12 phases, stop if any peak passes 24 V,
+   - **No-propeller scope check:** fan on the ESC, and an oscilloscope from a motor phase to ground (how: the loaded test below). Check all 12 phases, stop if any peak passes 24 V,
      and note the worst one for the loaded test.
 7. **Stay on 2S (8.4 V at most) until the loaded test below has passed on 2S.** No 12.0 V step here any more: on 3S and 4S the low-side FETs may ring
    up to their 30 V limit, and only an oscilloscope can tell.
@@ -342,6 +343,8 @@ total-current warning.**
 - **Betaflight motor output cap (`motor_output_limit`, 1–100 %): the only per-motor guard.** Set it only in the loaded test below, with its fan and its stops.
   - **It belongs to one pack size and one motor and propeller.** At the same cap the current rises with the square of the voltage (estimate): 8.5 A on 2S
     becomes about 19 A on 3S and 34 A on 4S. Fly only the cell count the cap was set for. Test again after any change of motor, propeller or pack.
+  - **It does not stop short spikes.** In the flight model a quick throttle jab on a capped 4S pack still pulls about 30 A in each motor for a few milliseconds,
+    while the propeller speeds up. The heat is fine; the voltage spike has to be seen on the oscilloscope (jab test below).
   - **It is stored per PID profile.** Set the same cap in every profile, or changing profile in flight removes it.
 - **AM32 temperature limit: a backup only. It guards the board against slow overheating, not one motor's FETs.** In the 3-D model one motor at 30 A
   passes 150 °C in 0.25 s while the sensors move 0–1 °C. The sensors TH1–TH4 sit beside their MCUs on the top
@@ -353,8 +356,8 @@ total-current warning.**
 - **Total-current warning: set it on the radio, not in Betaflight.** Betaflight 4.5.2 and master have no alarm on total current. `osd_esc_current_alarm` is per
   ESC and would read 0 A here; `osd_cap_alarm` counts mAh used. Betaflight does send the INA186 total to the radio (CRSF battery frame).
   - Check first that the radio shows the current and that it matches the supply's ammeter.
-  - Then set a radio alarm on that value, at once: above 40 A x cap / 100 (28 A at a cap of 70). On 2S: above 34 A x cap / 100. A flat 40 A alarm is too late
-    for a capped motor.
+  - Then set a radio alarm on that value, **with a delay of about 1 s**: above 40 A x cap / 100 (28 A at a cap of 70). On 2S: above 34 A x cap / 100. A flat 40 A
+    alarm is too late for a capped motor. Without the delay, normal throttle jabs set it off: they pass the limit for a tenth of a second or so.
   - Put the current draw on the video display too. It is a number only, with no alarm.
   - It only warns. Three idle motors can hide one overloaded motor, so it does not replace the output cap.
 - **Not covered: a sudden jam or overload of one motor.** Nothing on this board sees it in time, and the temperature limit can miss a short burst. Current
@@ -369,7 +372,7 @@ Set up:
   after.
 - A thermocouple on **Q13** (motor 4). If you have a second one, put it on Q10 (motor 3). The model's hottest FET changes with its grid, but these two stay within
   about 2 °C of it.
-- An oscilloscope from the worst phase of step 6 to ground, right at its low-side FET, with a short ground spring. Use 200 MHz or more if you can: we estimate
+- An oscilloscope from the worst phase of the no-propeller scope check to ground, right at its low-side FET, with a short ground spring. Use 200 MHz or more if you can: we estimate
   the ringing at 100–200 MHz, and a slower scope hides the peak.
 - The video display, showing battery current, ESC temperature and ESC RPM: it is how you read the ESCs. VTX at its lowest level, antenna on J2, after
   section 6. Armed from the radio, **never from the Motors tab**: the sliders ignore the cap.
@@ -384,10 +387,15 @@ Run it, once for each row of the table:
      and its higher rows are skipped.
    - Expect this on 2S. Estimate for a loaded 1300 KV, 12-pole motor: the output tops out near 80 % on 2S with the right KV. With the KV left at 2000 it
      sticks near 20 % on 2S and 65 % on 3S, so check the KV setting first.
+   - **A pack that cannot reach a row is not a failure.** The 3800 KV motor of the flight model tops out near 4.7 A on 2S and 9.7 A on 3S (our estimate). Do steps 5 and 6
+     at the highest cap that still counts, and move on.
 5. Charge or swap the pack, then hold full throttle for 60 s. Write down the cap, the display current, all four ESC temperatures and RPMs, the thermocouple
-   and the peak voltage. Let everything cool before the next row.
+   and the peak voltage. Let everything cool.
+6. **Jab test, at the same cap:** idle to full throttle and straight back, as fast as the stick goes, five times, a few seconds apart. Set the oscilloscope to
+   catch and hold the highest peak: the spike lasts milliseconds. Watch the snap back down too, because braking pushes current back into the battery line.
+   Any peak above 24 V: stop. Then the next row.
 
-The cap after the last row of a pack is the flight cap for that pack size.
+The cap after the last row of a pack is the flight cap for that pack size. **2S is for the bench only** (first flight, below).
 
 | Pack | Motor current | Model at the end: hottest FET | Model: hottest sensor |
 |---|---|---|---|
@@ -402,6 +410,17 @@ The model runs the rows of one pack back to back at full output, with a 10 m/s f
 cap should both read a little cooler. The 3S / 4S rows are for a full 4S pack. The last row lands right on the 70 °C sensor limit: on a warm day AM32 may cut
 power there. That is the limit working, not a fault; don't raise it.
 
+**Ramp:** fly only with a ramp that has passed the jab test. 1 % per ms is the default choice. A faster one is optional, after the flight pack has passed its rows
+and jabs at 1 %: go to 2, 4, 8, then 16 % per ms, repeat the jab test at each, and go back to the last one that stayed under 24 V. The flight model, 4S at a
+cap of 73:
+
+| Ramp | Peak motor current | Peak battery current | Time to 90 % speed |
+|---|---|---|---|
+| **1 % per ms** | **19 A** | **55 A** | **63 ms** |
+| 2 % per ms | 23 A | 66 A | 52 ms |
+| 4 % per ms | 25 A | 74 A | 47 ms |
+| 16 % per ms | 28 A | 82 A | 43 ms |
+
 **Stop at once if:**
 - the thermocouple passes **100 °C**: the 110 °C limit less 10 °C, because the fan cools the probe (our margin, not a datasheet figure);
 - any ESC reports more than **70 °C**;
@@ -409,14 +428,21 @@ power there. That is the limit working, not a fault; don't raise it.
 - one motor's RPM is more than **5 %** off the others. The display only gives the average current, and a motor 5 % faster draws about 10 % more (estimate; the 5 % is
   our margin).
 
-**Going up a pack:** from 2S to 3S, and from 3S to 4S, only if every row on the smaller pack stayed inside all four limits. Then, in this order:
-1. Battery off, propellers off, cap back to 20 in every PID profile.
-2. Step 6 again on the bigger pack: lowest speed, all 12 phases on the oscilloscope. The worst phase can change with the voltage.
+**Going up a pack:** from 2S to 3S, and from 3S to 4S, only if every row the smaller pack could reach, and every jab, stayed inside all four limits. Then, in this order:
+1. Battery off, propellers off, cap back to 20 in every PID profile, ramp back to 1 % per ms on every ESC.
+2. The no-propeller scope check again on the bigger pack: lowest speed, all 12 phases on the oscilloscope. The worst phase can change with the voltage.
 3. Propellers on, and the loaded test from its first row.
 
 If the peak passes 24 V, stay on the smaller pack and stop there: what to do next is the owner's decision. There is no 15 A step.
 
-Sources: `bc46/sim/REPORT.md` of the original session (not in this branch yet) for the air speeds, sensor gap and voltages. The old test and the table were
+**First flight: on 3S, not 2S (owner, 24 Dec 2026).** Only after every row 3S can reach, and every jab, has passed.
+- On 2S, AM32's low RPM protect holds the output back as the battery sags. Lift against weight in the flight model: 1.73 on a full 2S pack, 1.04 at half
+  charge, 0.64 nearly empty. Below half charge it can barely stop a descent, and nearly empty it cannot leave the ground.
+- That is for a 3-inch, 280 g drone with 3800 KV motors (T-Motor F1404). The weight is assumed; another motor or weight changes the figures.
+- **If 3S fails the 24 V check, there is no pack left to fly with motors like these.** Do not fly. The ESC needs a change first, and that is the owner's decision.
+
+Sources: `bc46/sim/REPORT.md` of the original session (not in this branch yet) for the air speeds, sensor gap and voltages, and its
+`bc46/study/BOARDS_REPORT.md` for the jabs, the ramp table and the 2S lift (jabs and lift checked here with a separate calculation). The old test and the table were
 run on 24 Dec 2026 with that session's model on `gens/esc5/fin`. How the cap, the sliders and the profiles behave: Betaflight 4.5.2 source (`mixer.c`,
 `mixer_init.c`, `msp.c`, `dshot.c`, `settings.c`), read 24 Dec 2026. All of it is a model: the test is what settles it.
 
