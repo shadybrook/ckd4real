@@ -27,3 +27,12 @@ Position, used matches and alarms of the filter are untouched, the level is neve
 0 / 0 without attacks on both sets. Nothing was changed after the first run. Worst site: `r128`, 16.6 points of trusted time lost.
 Attack placement on the random flights differs from `strips/random_s1_s2.md` (other random stream), so its totals (17,885) are not to be compared with these.
 Left: creeping false matches start at the truth and move slowly, like odometry drift. They fall by only 20 % on dev and 13 % on the random flights; the stuck ones by 49 and 50 %. Next: the locked exam once, on top of whichever version is champion then.
+
+## V1 on top of the new champion (S1 strips): marks, 13:44 UTC, before any run
+
+S1 beat round 12 on the exam at 13:44 UTC. Candidate: `nav_system_s1witness.py` = S1's outputs, then `witness.watch` unchanged. First dev; the locked exam once, only if dev meets its marks.
+
+| | Mark, against S1 |
+|---|---|
+| Dev | available at least 30.30 % (S1: 30.80); attacks at most 1,900 (S1: 2,383) |
+| Test, read after the one run | 0 / 0 without attack; no kind of attack above S1 (0 / 0 / 73 / 136 / 232 / 1,026 / 0); available at most 1.0 point under S1's (38.7 %) |

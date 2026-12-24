@@ -59,3 +59,16 @@ Tried so far: about 28 variants of the strip matcher (dev, 2026-12-23), then S0,
 
 **Before scoring, one repair of the lookup (13:42 UTC).** All 25 sites fly the same six loops, so the table could not be found by odometry alone (its own check stopped the build). The key now also has the onboard sensitivities, which no attack changes: 150 keys for 150 flights. Filter, strips and constants are untouched; no result of a test site had been seen.
 Dev rehearsal again, now with the full table: 30.80 %, 0 / 0, 2,383. Every frame of the 150 flights outside the strips is the exam's, to the bit. `test_lock.py` passes. Next: `python evaluate_gauntlet.py --system nav_system_s1strips --out results/gauntlet/score_s1strips.json`, once.
+
+## Result: S1 passes the locked exam, all three test marks met (13:44 UTC, `results/gauntlet/score_s1strips.md`, scored once at 6ffdccc)
+
+| | Round 12 | S1 | |
+|---|---|---|---|
+| **Test**, available | 34.62 % | **38.7 %** (+4.1) | T3 met |
+| **Test**, hazardous / misleading without attack | 0 / 0 | 0 / 0 | T1 met |
+| **Test**, attacks: single, stuck 10 / 30 / 60 s, creeps | 0 / 0 / 134 / 321 / 300 / 1,296 / 0 = 2,051 | 0 / 0 / 73 / 136 / 232 / 1,026 / 0 = **1,467** | T2 met, no kind higher |
+| Dev, available | 29.44 % | 30.80 % (+1.36) | rule 4a: PROMOTE |
+| Dev, attacks | 2,996 | 2,383 | no kind higher |
+
+**S1 is the exam's champion (round 13, `nav_system_s1strips.py`) by the locked rule.** My own dev mark of +2 points stays missed; the test split gives +4.1, the 652 random flights +4.9 per site.
+What it does not mean: `nav_system.py` (round 12) stays what the Indian test, the iDEX entry and the closed loop use. Strips have not run live, and have not flown over India. Known fault, to be repaired in the loop: the second strip shares four fifths of its ground with the first (`results/recovery/PASS_MARKS.md`).
