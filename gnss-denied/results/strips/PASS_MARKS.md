@@ -35,3 +35,22 @@ Available 29.44 -> 29.95 %, attacks 2,996 -> 2,514, 0 / 0. +0.5 points against 2
 
 **The 652 random flights, for information** (163 sites, `random_s1_s2.md`; not tuned, one run): S1 38.0 -> 42.8 % available (per site +4.9 +- 0.6 points, 1 site worse), attacks 17,885 -> 15,759 (per site -13.0 +- 2.5), 10 s attacks 3 -> 3, 0 / 0 without attacks.
 S2 +2.3 points, attacks 16,148. The dev mark stays missed: 12 sites said +1.4 where 2 were asked. The random sites are 13 times as many places and say +4.9. Whether S1 may take the exam all the same is the owner's decision.
+
+## S1 takes the locked exam once: owner's decision (2026-12-24, 13:11 UTC, "Run the strips exam"), written before any test-site data was built
+
+S1 missed my own mark on dev (+1.4 points where 2 were asked). The owner lets it take the exam all the same. Scorer, exam flights and promotion rule are used as they are; `test_lock.py` before and after.
+
+**How strips reach the scorer.** The exam's flights hold single matches only. The scorer hands each frame's `reason` text to the system, and that is the strip channel. The candidate (`sim/s0/nav_system_s1strips.py`) brings the strips itself: a table made beforehand from the same stored pictures (`sim/s0/strip_exam.py`), found by the flight's odometry. No truth goes into it.
+Strips are built with the constants of 2026-12-23, nothing changed for the test sites. **New: on a map without a passed map check strips are refused, as single matches are** (4 of 13 test sites, 2 of 12 dev sites).
+
+**Order.** (1) Rehearsal on dev: the builder must reproduce stored dev flights to the bit, and the candidate must give 30.80 %, 0 / 0, attacks 0 / 0 / 136 / 587 / 291 / 1,369 / 0 as in `s1_dev.md`. (2) Commit the candidate. (3) Build the 13 test sites without looking at any number but "frames outside strips identical to the exam's flights". (4) Score once. No second run, no change afterwards.
+
+**Reading, fixed now.** The rule judges dev only, and the dev numbers are known: **it will say PROMOTE. The open question is the test split.**
+
+| # | Test split, against round 12 (34.62 %, 0 / 0, attacks 0 / 0 / 134 / 321 / 300 / 1,296 / 0) | Mark |
+|---|---|---|
+| T1 | Hazardous and misleading without attack | 0 / 0. If not, S1 is not put into use whatever the rule says, and goes back to the owner |
+| T2 | Attacks | no kind above round 12. If one is, it is reported and the owner decides |
+| T3 | Available | more than 34.62 % |
+
+Tried so far: about 28 variants of the strip matcher (dev, 2026-12-23), then S0, S1, S2 in the filter. Whatever comes out, the version frozen for the Indian test and iDEX (76eaa82, no strips) stays: strips have not flown over India, nor in the closed loop.
