@@ -149,7 +149,7 @@ def build(site, block, height):
             man = dict(name=name, terrain="india", split=s["split"], res_m=res, size_px=n, top_left_utm=[e0 + ox, n1 - oy], epsg=32600 + int(s["zone"][:2]),
                        files=dict(world=dict(item=s["dates"][cam]), map=dict(item=s["dates"][mp])), dem_range_m=[float(dem.min()), float(dem.max())])
             (d / "manifest.json").write_text(json.dumps(man)); (d / "certificate.json").write_text(json.dumps(dict(status="certified", map_bias_bound_m=4.0, pairs=[], method=dict(tile_px=416, grid=4 if height == 100 else 3))))
-            jobs += [(name, 200000 + 1000 * bi + 100 * pi + 10 * wi + j + (5 if height != 100 else 0), height, 5000 + bi) for j in range(1 if height == 100 else 4)]
+            jobs += [(name, 200000 + 1000 * bi + 100 * pi + 10 * wi + j + (5 if height != 100 else 0), height, 5000 + bi) for j in range((1 if height == 100 else 4) * (2 if s["split"] == "final" else 1))]
     return jobs, sums
 
 

@@ -101,3 +101,10 @@ These sites were chosen because they had an alarm, so the gain at an average sit
 The one alarm (`r120`, 225 s into the survey) is neither VIO nor lock: the matches there were 5.5 m off for more than a minute and then jumped to 1.9 m. The anchors took the jump for an attack; the level rose from 11 to 20 m.
 
 **So the false alarms after a hover are solved by the lock, and the anchors stay as strict as they are.** Open: fast long legs (14 alarms in 4 h at 10 m/s, replayed).
+
+## Entry 5, 2026-12-24, 09:32 UTC: variant 7, more scale and less heading wander, as a real VIO shows it (written before any run)
+
+**Why.** On three stretches of a recorded flight (`results/ext/VIO_STUDY.md`) a real VIO's summed velocity wandered by 0.041 to 0.062 deg and 0.123 to 0.155 % per root second. The filter assumes 0.11 deg and 0.10 %. The alarms with the real VIO (2.7 per hour) come from scale.
+**What.** `theta_rw_deg_per_sqrt_s` 0.065 and `scale_rw_per_sqrt_s` 0.0016: the largest measured values, rounded up. In the whole filter, not only in the copies. Beside it, for comparison only: scale alone widened (0.11 deg, 0.0016). No other value is tried.
+**Checked offline, in this order:** (1) alarms with the real VIO on the three stretches: this is where the numbers come from, so it can only fail the idea, not prove it; (2) the ten surveys with S1's VIO, which has twice the heading wander of the real one: expected to get worse; (3) dev exam: injected hazardous outputs against 2,996 of round 12 and availability against 29.44 %.
+**Rule.** Dropped if (1) is not at least halved or (3) is above 2,996. If it survives, it is only a candidate: it needs another recorded flight (paused until January) before the promotion rule is even tried. S1's VIO model is not changed to make it pass.

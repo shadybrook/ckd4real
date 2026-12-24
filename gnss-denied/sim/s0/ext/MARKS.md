@@ -88,3 +88,5 @@ Without used fixes the error grew to 560 m, and from about 200 m on the true pla
 - **By the letter of A3 and A4 this stretch fails** (over 0.19 %; A4 "proved wrong"), because fixes 10 to 13 m off count as wrong whatever the height. It is a development stretch, so no verdict on a test flight; the marks stay as they are.
 - **The system as a whole gave no healthy output in any run and used none of the fixes.** At this height a patch covers 271 m, so separate ground for confirmation comes rarely, and the attitude alone keeps the level above 15 m (height ceiling). It says nothing about 100 m.
 - With the real VIO as odometry the estimate was a median 49 m off after 16.5 km without a single used fix, at most 286 m; with the simulated one 250 m and 562 m (one draw of S1's errors each).
+
+Why no fix was used in (c), looked up afterwards (2026-12-24, 09:32 UTC): the filter's caution as designed, not a fault. Example: frames 338 to 384, 45 agreeing right fixes over 1,120 m = 4 separate patches, but after about 2 km without a match it asks for about 8 (`skeptic`, half a patch more per barren patch of the last 120 s). Nothing changed.
