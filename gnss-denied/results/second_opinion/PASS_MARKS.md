@@ -92,3 +92,41 @@ Flights with more trusted time: 8, with less: 0; more hazardous under attack: 3,
 | C2 | 0 added in 4,168 pictures, 0 by the gates in use | met |
 | D1 | 38.58 % instead of 36.45 %, 0 / 0 | met |
 | D2 | 535 instead of 651; 1,664 instead of 1,904. In 1 and 3 single flights more than before | met |
+
+## First try, 18:36 UTC: missed on the random flights, not adopted
+
+random: 652 flights, 212969 frames, start known to 25 m
+
+| | Available | Hazardous / misleading | single | stuck_10s | stuck_30s | stuck_60s | creep_18m_60s | creep_36m_120s | creep_30m_30s | Sum |
+|---|---|---|---|---|---|---|---|---|---|---|
+| round 17 | 40.90 % | 0 / 0 | 0 | 0 | 128 | 1088 | 1235 | 1715 | 0 | 4166 |
+| + second opinion | 44.18 % | 0 / 56 | 0 | 0 | 89 | 863 | 1302 | 1685 | 11 | 3950 |
+
+Matches added: 7529, more than 10 m off: 321 (4.26 %); accepted before: 119596, more than 10 m off: 1613 (1.35 %)
+Flights with more trusted time: 211, with less: 29; more hazardous under attack: 32, less: 43
+
+| # | Result | |
+|---|---|---|
+| R1 | 321 of 7,529 added matches more than 10 m off, 4.26 % (mark 1 %) | **missed** |
+| R2 | 44.18 % instead of 40.90 %, 0 hazardous, **56 misleading** | **missed** |
+| R3 | 3,950 instead of 4,166 | met |
+
+**Cause: shifted photos, not mistaken places.** 299 of the 321 (93 %) lie up to 30 m to the east or west and at most 5 m to the north or south, where chance would put 5 %. None is more than 30 m off. The other 22 are 0.29 % of the added ones (0.26 % for the gates in use). At a place they all point the same way: 10.9 m east at r198, 13.3 m west at r049, 11.8 m west at r184, 11.4 m east at r065. The matches the gates already accept have the same offset there. These sites were known from wave 1 (`research/LOG.md`): photo and map are shifted against each other, mostly over woods.
+All 56 misleading outputs come from one flight at r184, where the certificate promises 2.1 m and the photos are some 12 m apart. Round 17 stays at 0 there because it seldom gets enough matches to be trusted, not because it notices.
+
+**A known start notices** (looked at on six such sites after the result, so no proof): with the start told to 3 m, r184 has 45 misleading outputs, with the start as evidence (`start.py`, the third try now flying live) none.
+
+## Second and last try, written 18:36 UTC before it was run on any flight but those six sites
+
+The same gates, together with the start as evidence: `nav_system_second2.py` = `nav_system_second1.py` + `start.watch`. Compared with `nav_system_start1.py` (round 17 + start). Start 2 m wrong per axis, told 3 m, as in the live flights; the start errors are drawn anew. If the start is not known better than 5 m, it is the first try again.
+
+| # | Mark | Limit |
+|---|---|---|
+| S1 | 652 random flights without attack | 0 hazardous, 0 misleading, availability at least 2 points above `nav_system_start1` |
+| S2 | the same, seven attacks, hazardous in sum | not more than `nav_system_start1` |
+| S3 | Dev without attack; seven attacks | 0 / 0, availability higher; not more hazardous |
+| S4 | Veraval, 48 stored flights, never used for this question, map bound from the map check | 0 / 0, no added match more than 10 m off, availability not lower |
+
+R1 is **not** repeated as a mark: over shifted photos it counts right places as wrong. The share is reported all the same. This makes the second try easier on that point, and it is the reason why S1 asks for 0 misleading outputs at the very same places.
+**Not new ground:** the 652 flights and their sites are known by now, so S1 and S2 are development. Proof needs sites nobody has looked at (a download, the owner's yes) and live flights.
+All met: one run of the locked exam, where the start is known to 25 m only, and a proposal to the owner. One missed: closed.
