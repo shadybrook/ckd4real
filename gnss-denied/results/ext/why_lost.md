@@ -12,8 +12,14 @@
 | Trusted | | 28 % |
 
 1. **The gates refuse 303 pictures, and in 268 of them (88 %) the best place was right.** The peak is weak or not clear enough. It happens over open meadows with roads and hedges (km 3 to 6 and 11), not over forest, which matches well. Not shown yet: why. Suspicion: most of such a patch is even grass, which looks different every year and drowns the few edges.
-2. **The filter holds back 158 accepted matches, all of them right.** Two right matches 1 to 1.9 km apart differ by 37 m (median) once the odometry is taken off, 2.8 % of the distance. The filter allows a fixed 20 m, however far apart. With perfect odometry trusted time would be 47.6 instead of 28.0 %.
-3. Less ground for a new story does not help (21.4 %), nor does doubling the allowed 20 m (29.2 %).
+2. **The filter holds back 158 accepted matches, all of them right, 111 of them as "suspect" in one stretch of 5 km.** Traced step by step (17:53 UTC):
+   - km 5.5 to 7.1: no usable match. The odometry drifts, the filter is 44 m off and believes 16 m (1 sigma), so the first right matches fail its gate and count as a rival story.
+   - From then on a match that agrees with the rival is refused "however wide the gate has become", until the rival has three times the ground of the old story. The old one keeps its 10 patches for ever, so 30 are needed, about 8 km at this height.
+   - So right matches (0.2 to 9 m off) are refused from km 7.2 to 10.5, while the filter's own position runs from 44 to 128 m off (165 m by km 11.8) and its own uncertainty grows to 90 m. The next match is used at km 12.5.
+   - **Cause: the old story never ages, even when the odometry can no longer tell the two apart.** The memory test (`sim/s0/memory.py`) already has the right rule for that; the filter underneath does not.
+3. Less ground for a new story does not help by itself (21.4 %), nor does a wider allowance for agreement (29.2 %, and more suspects: 133). With perfect odometry trusted time would be 47.6 instead of 28.0 %: real drift is 2.8 % of the distance here.
+
+**Corrected 17:53 UTC:** the first version of this page, a few minutes older, named the fixed 20 m allowance as the cause of point 2. Its own table spoke against that.
 
 **Limits:** one flight, one season, 430 m instead of our 100 m, a survey-grade attitude sensor, and a window held near the truth: a system that has lost its way does not have that. "Right by chance" is about 3 % for such a window.
 
