@@ -77,3 +77,22 @@ Veraval -> freeze -> Porbandar and Visakhapatnam once -> Phayeng only if the fir
 **What I6 means.** Dec 27 lies 11 m off as a whole. The matches are right for that photo, so nothing in flight can see it; 64.6 % of the fixes are more than 10 m off and none is at a wrong place. A fixed bound of 4 m is therefore not safe for a photo nobody has checked. **The map check has to be a required step before a flight, not an extra.** For information, computed after the result: the same 40 flights with each window's own bound from the map check (13.1 to 21.7 m) give no healthy output, 0 hazardous, 0 misleading, also under attack.
 At 6 and 8 m the normal flights stay at 0 / 0 with 20.0 and 10.6 % available; Dec 27 still gives 72 / 403 and 3 / 46.
 **Injected attacks** (normal flights, 4 m, hazardous outputs over 80 flights): one wrong match 0, stuck for 10 s 2, 30 s 364, 60 s 865, creeping 18 m in 60 s 840, 36 m in 120 s 1,837, 30 m in 30 s 154. Long stuck and slowly creeping wrong matches remain the known weak spot, here as in the US exam.
+
+## Result: Visakhapatnam (2026-12-24, 12:07 UTC, flown and scored once, `visakhapatnam_100.md`)
+
+128 flights on 6 blocks (one town, five forest on hills; VIS-3 with one pair of dates of three). Flown on the second machine: its code equals the freeze, its 288 photos equal the copies here.
+
+| | Mark | Visakhapatnam | Both final sites (208 flights) | |
+|---|---|---|---|---|
+| I1 | 0 hazardous | 0 | 0 | met |
+| I2 | 0 misleading | 0 | 0 of 69,195 moments | met |
+| I3 | truly wrong places at most 0.19 % | 0 of 28,005 fixes | 0 of 37,020 | met |
+| I4 | 95 % upper limit below 0.5 % | 0.14 % (0 of 2,142 places) | 0.11 % (0 of 2,830) | met |
+| I5 | availability, reported | 23.9 %; town 29.8 %, forest 22.5 % | 24.8 % (US random sites 31.8 %) | |
+
+- Error while a position was available, both sites: median 1.8 m, 95 % 4.6 m, largest 10.5 m. 157 of the 208 flights had a usable position at some time.
+- **The closest call, VIS-4:** the Dec 5 photo lies 4.9 to 7.1 m off against both other dates (single flights up to 8.0 m), more than the 4 m bound allows for. 90 fixes (0.32 % of the site's) are more than 10 m off because of it, none at a wrong place. The largest error came to 87 % of the system's own limit there (8.2 m at 9.4 m); at every other block it stayed at 51 % or less. The level held because its other parts had room, not because of the bound. The US map check asks for 10.7 to 11.6 m at that block (`visakhapatnam_map_check.md`).
+- At 6 and 8 m: 0 / 0 as well, available 10.6 and 2.8 %.
+- Injected attacks (hazardous outputs over 128 flights, 4 m): one wrong match 0, stuck 10 s 0, 30 s 9, 60 s 6, creeping 18 m in 60 s 288, 36 m in 120 s 1,766, 30 m in 30 s 14.
+
+**The Indian test as a whole:** I1 to I5 met at both final sites. I6 missed by the filter with its fixed bound, caught by the map check. Three of the 16 blocks flown (VER-3, VIS-4 and all of Dec 27 at Porbandar) show photo shifts above 4 m: **in India the map check with a bound per map has to be part of the system.** That is the next change, with its own marks; these two sites cannot judge it any more, it needs fresh ones.

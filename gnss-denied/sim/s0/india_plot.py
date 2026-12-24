@@ -36,7 +36,7 @@ def main():
         x.fill_between([0, L], [0, L], 0, color="#f3f3f3", lw=0, zorder=0); x.plot([0, L], [0, L], color=INK2, lw=1.2, zorder=3); x.axhline(15, color="#c2c2c2", lw=1.2, zorder=1)
         h = x.hist2d(e, pl, bins=np.arange(0, L + 0.01, 0.4), cmap=cm, norm=LogNorm(1, 1000), zorder=2)
         if x is ax[0]:
-            x.text(14.7, 15.2, "No usable position above 15 m", ha="right", va="bottom", fontsize=9, color=INK2, zorder=4)
+            x.text(L - 0.4, 14.7, "Above this line:\nno usable position", ha="right", va="top", fontsize=9.5, color=INK2, zorder=4)
         x.text(L - 0.4, 0.5, f"Misleading: error larger than its limit\n{mis.sum():,} of {len(e):,} moments", ha="right", va="bottom", fontsize=11, color=INK, zorder=4)
         x.set(xlim=(0, L), ylim=(0, L), xlabel="True error, m", aspect="equal", xticks=range(0, 21, 5), yticks=range(0, 21, 5)); x.set_title(title, loc="left", fontsize=12.5, fontweight="semibold", color=INK, pad=10)
         x.spines[["top", "right"]].set_visible(False); x.spines[["left", "bottom"]].set_color("#c2c2c2"); x.tick_params(length=0)
