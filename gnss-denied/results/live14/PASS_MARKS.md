@@ -34,3 +34,7 @@ At most two tries. What strips can gain here is not a mark: at good sites everyt
 - **L1:** 216 flights, 74,772 frames: position, level and used matches identical to the exam's candidate.
 - **L2:** 124 strips in the exam's table for these 24 flights, 124 live, all in the same frame, 0 m apart. Time per frame for the strip alone: about 0.03 s, at most 0.3 s in 99 % of frames, on one core of this machine.
 - `test_online.py`, `test_chain.py`, `test_lock.py` pass.
+
+## Change before the remaining sets (14:16 UTC): the live version now flies S3
+
+While `live14_poor` was in the air, a gap in the attack test was found and S1 was taken out of use (`results/strips/PASS_MARKS.md`). `px4/round14.py` now uses the repaired form S3. No closed-loop result had been seen. `live14_poor` is S1; `live14_creep`, `live14_attack`, `live14_s1` fly S3, and the four flights of `live14_poor` are repeated with S3 as `live14_poor_s3`. The marks stay as they are and count for S3; L1 is repeated against `nav_system_s3witness.py`.

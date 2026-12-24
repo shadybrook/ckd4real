@@ -1,4 +1,4 @@
-"""Round 14 live: strips of ground (S1, sim/s0/seq_*.py) and weak matches as witnesses (sim/s0/witness.py), one frame at a time. Marks: results/live14/PASS_MARKS.md.
+"""Round 14 live, with the repaired strips S3 (results/strips/PASS_MARKS.md): strips of ground (sim/s0/seq_*.py) and weak matches as witnesses (sim/s0/witness.py), one frame at a time. Marks: results/live14/PASS_MARKS.md.
 
 LiveStrips does per frame what seq_surfaces.py, seq_fuse.decide_loop and fuse_loop do with a stored flight: same functions, same constants, same order. test_round14.py compares it with the exam's table.
 Two things exist only in a live flight:
@@ -25,7 +25,7 @@ from seq_match import Look, SequenceMatcher, rank_evidence                      
 from seq_surfaces import CELL_M, LCN_M, REACH_M, ncc_surface, relevel_shift, to_offsets  # noqa: E402
 from witness import Witness, weak                                                # noqa: E402
 
-NAME = online.NAME + "+strips1+witness"                                          # as nav_system_s1witness.NAME (tested)
+NAME = online.NAME + "+strips3+witness"                                          # as nav_system_s3witness.NAME (tested)
 GROUND = Path(__file__).resolve().parents[1] / "results" / "strips" / "ground"   # seq_ground.py's maps, from archive photos, made before the flight
 EVERY, MOVE_M, WARP_M = 2, 2.0, 6.0
 
@@ -34,7 +34,7 @@ class Filter14(online.OnlineFilter):
     """Round 12 that also hears strips (in the frame's own channel "reason") and whose level witnesses can raise, never lower."""
 
     def __init__(self, init_xy, init_sigma_m, map_info):
-        keep = online.FILTER; online.FILTER = replace(keep, strips="S1")
+        keep = online.FILTER; online.FILTER = replace(keep, strips="S3")
         try:
             super().__init__(init_xy, init_sigma_m, map_info)
         finally:

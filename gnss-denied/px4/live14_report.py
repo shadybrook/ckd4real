@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 C = Path(__file__).resolve().parents[1] / "results" / "closed_loop"; PH = {"confirm": 7, "hold": 5, "survey": 6}
-AGAINST = dict(live14_s1="drift_s1", live14_creep="drift_creep", live14_poor="live14_poor_r12", live14_attack="attack_confirm_v15")
+AGAINST = dict(live14_s1="drift_s1", live14_creep="drift_creep", live14_poor="live14_poor_r12", live14_poor_s3="live14_poor_r12", live14_attack="attack_confirm_v15")
 
 
 def read(p):

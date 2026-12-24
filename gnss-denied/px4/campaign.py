@@ -103,8 +103,8 @@ def tasks(name):
         T = [(n, dict(a, r14=True)) for n, a in tasks("drift_s1") if a["seed"] <= 2]
     if name == "live14_creep":
         T = [(n, dict(a, r14=True)) for n, a in tasks("drift_creep")]
-    if name in ("live14_poor", "live14_poor_r12"):
-        T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=60.0, vio_bias=0.05, confirm=True, lock=True, r14=name == "live14_poor")) for s in ("central_valley", "badlands", "chandler", "kelso_dunes")]
+    if name in ("live14_poor", "live14_poor_r12", "live14_poor_s3"):
+        T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=60.0, vio_bias=0.05, confirm=True, lock=True, r14=name != "live14_poor_r12")) for s in ("central_valley", "badlands", "chandler", "kelso_dunes")]
     if name == "live14_attack":
         T = [(n, dict(a, r14=True)) for n, a in tasks("attack_confirm_v15") if a["seed"] == 1]
     T = [(n, dict({"lock": False}, **a)) for n, a in T]                         # sets that do not name the lock were flown without it (default on since 2026-12-23): new sets must name it

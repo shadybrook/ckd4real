@@ -1,4 +1,4 @@
-"""Round 14 live against the exam. L1: Filter14 step by step equals nav_system_s1witness.navigate exactly. L2: LiveStrips on the exam's stored pictures makes the exam's strips.
+"""Round 14 live against the exam. L1: Filter14 step by step equals nav_system_s3witness.navigate exactly. L2: LiveStrips on the exam's stored pictures makes the exam's strips.
 Usage: python test_round14.py l1 [--workers 4] | l2 --patches DIR [--sites ...] [--loops 0 3] [--workers 4]     (dev sites only)"""
 import argparse
 import sys
@@ -11,7 +11,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sim" / "s0"))
 import evaluate_gauntlet as eg                                                   # noqa: E402  (read only: injection and map_info)
 import nav_system_s1strips as strips                                             # noqa: E402
-import nav_system_s1witness as exam                                              # noqa: E402
+import nav_system_s3witness as exam                                              # noqa: E402
 import round14                                                                   # noqa: E402
 from estimator import strip_fix                                                  # noqa: E402
 from evaluate_v2 import load                                                     # noqa: E402
