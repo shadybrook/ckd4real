@@ -1,0 +1,19 @@
+# Slow creeps: the creep test
+
+Marks written 2026-12-24 14:44 UTC, before the test saw any attack. Loop round 1, first of at most two tries for this cause.
+
+**Diagnosis** (dev, round 15, toughened exam; `diagnosis.json`). 34 of the dev creeps still give 1,440 hazardous outputs of the 1,910 left. 1,317 of them (29 creeps) begin before the system was ever trusted in that flight.
+The filter takes the creep for a heading and scale error of the odometry. In a turn that error has to swing (`garden_city` loop 3: scale -1.7 to +1.2 % within a minute). Every one becomes hazardous 50 s or later after it began, which is when 0.3 m/s has made 15 m. 184 of the 371 hazards of the 18 m creep come after it has ended, while the system still trusts itself.
+What was tried before and failed: copies kept 120 s instead of 60, other allowances in the anchors (`results/anchors`): they judge only what happens after trust began.
+
+**The test** (`sim/s0/creep.py`). Matches that agree with each other form a story, from its first match on, used or not. Match minus odometry is fitted with everything S1's odometry may do, plus a steady creep since the story began. If the creep is needed (chi-square over 6.9) the system is not trusted; nothing else changes.
+The limit comes from the spec alone: with odometry exactly as in S1's spec and right matches, 5 % of synthetic flights have a false alarm within 120 s. It was not tuned on flights or attacks.
+**What it cannot do:** at 50 s a creep stands out by about 6 on the same scale, at 60 s by 10 (computed on the exam's paths). So about half are caught by the time they become dangerous, most of the rest within the next 10 to 20 s.
+
+| # | Mark | |
+|---|---|---|
+| K1 | Dev, attacks | at most 1,430 (round 15: 1,910, so at least a quarter less), no kind above round 15 (0 / 0 / 85 / 385 / 371 / 1,069 / 0) |
+| K2 | Dev, without attack | 0 / 0, available at least 29.74 % (round 15: 30.24, so at most 0.5 less) |
+| K3 | 652 random flights, once, only if K1 and K2 are met | available at most 1.0 point below round 15 (41.3 %), 0 / 0, attacks lower in sum and no kind above round 15 (0 / 0 / 599 / 1,306 / 2,638 / 8,226 / 50) |
+
+If all are met: the locked exam once, against round 15 (rule 4b).
