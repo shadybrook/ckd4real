@@ -23,3 +23,43 @@ Told beside them: the fault reported 1 s late; time until trust returns.
 **Known limits.** It covers a tracker that knows it is lost. One that slips or halves the motion without noticing is not covered. How soon a real tracker reports is unknown. In the runs with today's filter the strips stay right during the fault, which flatters today's round 17. If all marks are met: flights in PX4 with their own marks. At most two tries.
 
 **Order, for the record (19:12 UTC):** the replay tool was tried on two dev and two gust flights before this file was committed, and the first lines of its table were seen. The marks above were written before that and are unchanged.
+
+## First try, 19:22 UTC: missed on the dev flights (N4 and N5)
+
+dev: 60 flights. N0, identical without a fault: True. Runs not settled: 0
+
+| System | Matches | Filter | Runs (trusted before) | Hazardous outputs (runs) | Misleading (runs) | Lowest level without odometry | Trusted, all | From 60 s after, share of no fault | Seconds until trusted, median |
+|---|---|---|---|---|---|---|---|---|---|
+| round 12 | kept | today | 360 (144) | 4 (2) | 26056 (142) | 10.1 m | 13.3 % | 14 % | 0 |
+| round 12 | kept | told | 360 (144) | 0 (0) | 0 (0) | 15.0 m | 22.5 % | 76 % | 12 |
+| round 12 | kept | told 1 s late | 360 (144) | 0 (0) | 6 (6) | 15.0 m | 23.3 % | 78 % | 13 |
+| round 12 | none | today | 360 (144) | 2513 (88) | 28716 (192) | 10.2 m | 15.6 % | 18 % | 0 |
+| round 12 | none | told | 360 (144) | 0 (0) | 0 (0) | 15.0 m | 22.5 % | 76 % | 12 |
+| round 12 | none | told 1 s late | 360 (144) | 0 (0) | 6 (6) | 15.1 m | 23.3 % | 78 % | 13 |
+| round 12 | wrong | today | 360 (144) | 100 (13) | 24709 (148) | 11.8 m | 11.8 % | 11 % | 43 |
+| round 12 | wrong | told | 360 (144) | 976 (56) | 2580 (106) | 15.0 m | 13.2 % | 20 % | 18 |
+| round 17 | kept | today | 360 (144) | 0 (0) | 16726 (155) | 9.2 m | 13.4 % | 13 % | 0 |
+| round 17 | kept | told | 360 (144) | 0 (0) | 0 (0) | 15.0 m | 23.0 % | 76 % | 12 |
+| round 17 | kept | told 1 s late | 360 (144) | 0 (0) | 6 (6) | 15.0 m | 23.8 % | 78 % | 12 |
+| round 17 | none | today | 360 (144) | 2568 (92) | 21811 (217) | 9.8 m | 16.1 % | 19 % | 0 |
+| round 17 | none | told | 360 (144) | 0 (0) | 0 (0) | 15.0 m | 23.0 % | 76 % | 12 |
+| round 17 | none | told 1 s late | 360 (144) | 0 (0) | 12 (12) | 15.0 m | 23.8 % | 78 % | 12 |
+| round 17 | wrong | today | 360 (144) | 53 (11) | 17841 (143) | 11.8 m | 11.4 % | 5 % | 72 |
+| round 17 | wrong | told | 360 (144) | 988 (56) | 2518 (106) | 15.0 m | 12.5 % | 10 % | 14 |
+
+| # | Result on dev | |
+|---|---|---|
+| N0 | identical in all 60 flights | met |
+| N1, N2 | 0 hazardous and 0 misleading in 1,440 told runs; today 5,085 and 93,309 in the same runs | met |
+| N3 | 15.0 m | met |
+| N4 | fault plus wrong match: 976 hazardous instead of 100 (round 12), 988 instead of 53 (round 17) | **missed** |
+| N5 | 76 % (mark 80 %) | **missed** |
+
+Reported 1 s late, there are 30 misleading outputs in 1,440 runs, one in each of 30 runs, none hazardous.
+
+**Why N4 fails.** This try forgets everything at the loss. A wrong match that starts with the fault is then the first evidence of all, and nothing speaks against it once the odometry is back.
+**What it threw away.** At the first moment of the loss the position is still known well. A match that suddenly lies 10 to 60 m off is recognisable right then, and can be remembered as a suspect.
+
+**The gust flights stay unseen:** their replay was stopped before it had printed anything, so that they can still judge. The random flights were not run.
+
+**Idea for the second and last try (marks N0 to N5 stay; to be written out here before its first run):** go on weighing matches during the loss, without ever trusting them; keep suspects beyond the loss; start anew only when no match has fitted for so long that the odometry's gap can no longer be bridged.
