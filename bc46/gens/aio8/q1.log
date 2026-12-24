@@ -1,0 +1,8 @@
+open net E1_GL_B        movable islands 2 kind 0
+extracted {'movable': 362, 'fixed': 36} lines 6206 opens 1
+start: 1 nets to route, 0 conflicts among existing copper (off-grid tolerance)
+legal finish best 0
+RESULT open 0 conflicts 0 changed 2
+applied 2 nets: -4 items, +15 tracks, +2 vias
+dangling removed: 0 vias, 0 tracks
+DRC violations 0 {} unconnected 0

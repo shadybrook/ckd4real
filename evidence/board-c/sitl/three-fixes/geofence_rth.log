@@ -1,0 +1,11 @@
+[fixed-harness] fixes applied: rz,yaw,acc
+[harness] === scenario: geofence_rth
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] flying north until the 50 m geofence trips (action=RTH)
+[harness] ok: mission departs toward the fence
+[harness] === FAIL: geofence_rth: timeout waiting for: vehicle returns inside the fence
+[harness] --- summary
+[harness] FAIL  geofence_rth

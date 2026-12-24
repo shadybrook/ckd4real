@@ -1,0 +1,7 @@
+rx_disable rc=0 [harness] === PASS: rx_disable
+rx_land rc=0 [harness] === PASS: rx_land
+rx_continue rc=0 [harness] === PASS: rx_continue
+rescue rc=1 [harness] === FAIL: rescue: timeout waiting for: vehicle 120 m out
+rescue_gps_loss rc=1 [harness] === FAIL: rescue_gps_loss: timeout waiting for: vehicle 120 m out
+rescue_near_home rc=1 [harness] === FAIL: rescue_near_home: held 15.6 m from home, outside the close-range case
+geofence_land rc=1 [harness] === FAIL: geofence_land: timeout waiting for: mission departs toward the fence

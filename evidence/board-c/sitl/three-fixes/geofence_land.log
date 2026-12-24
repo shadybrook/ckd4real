@@ -1,0 +1,13 @@
+[fixed-harness] fixes applied: rz,yaw,acc
+[harness] === scenario: geofence_land
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] flying north until the 50 m geofence trips (action=LAND)
+[harness] ok: mission departs toward the fence
+[harness] mission holds LANDING state at current position
+[harness] ok: touchdown detection disarms
+[harness] === PASS: geofence_land
+[harness] --- summary
+[harness] PASS  geofence_land

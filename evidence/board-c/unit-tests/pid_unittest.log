@@ -1,0 +1,62 @@
+Makefile:180: GNU make 3.81 detected, falling back to linking without an arguments file. Support for GNU make older than 4.0 may be dropped in a future release. macOS ships an old system make: install a current one with 'brew install make' and build with gmake.
+cd src/test && /Library/Developer/CommandLineTools/usr/bin/make --no-print-directory test_pid_unittest
+Falling back to 'clang'
+CC version: Apple clang version 16.0.0 (clang-1600.0.23.1) Target: arm64-apple-darwin24.0.0 Thread model: posix InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+CXX version: Apple clang version 16.0.0 (clang-1600.0.23.1) Target: arm64-apple-darwin24.0.0 Thread model: posix InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+Running main() from ../../lib/test/gtest/src/gtest_main.cc
+[==========] Running 22 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from PidProfileStorageTest
+[ RUN      ] PidProfileStorageTest.RejectsProfilesFromBeforeSpeedCurveFields
+[       OK ] PidProfileStorageTest.RejectsProfilesFromBeforeSpeedCurveFields (0 ms)
+[ RUN      ] PidProfileStorageTest.LoadsCurrentProfilesWithoutShiftingSettings
+[       OK ] PidProfileStorageTest.LoadsCurrentProfilesWithoutShiftingSettings (0 ms)
+[----------] 2 tests from PidProfileStorageTest (0 ms total)
+
+[----------] 20 tests from pidControllerTest
+[ RUN      ] pidControllerTest.testInitialisation
+[       OK ] pidControllerTest.testInitialisation (0 ms)
+[ RUN      ] pidControllerTest.testStabilisationDisabled
+[       OK ] pidControllerTest.testStabilisationDisabled (0 ms)
+[ RUN      ] pidControllerTest.testPidLoop
+[       OK ] pidControllerTest.testPidLoop (0 ms)
+[ RUN      ] pidControllerTest.testPidLevel
+[       OK ] pidControllerTest.testPidLevel (0 ms)
+[ RUN      ] pidControllerTest.testPidHorizon
+[       OK ] pidControllerTest.testPidHorizon (0 ms)
+[ RUN      ] pidControllerTest.testMixerSaturation
+[       OK ] pidControllerTest.testMixerSaturation (0 ms)
+[ RUN      ] pidControllerTest.testAntiGravityNotCompoundedWhenFilterNotFed
+[       OK ] pidControllerTest.testAntiGravityNotCompoundedWhenFilterNotFed (0 ms)
+[ RUN      ] pidControllerTest.testiTermWindup
+[       OK ] pidControllerTest.testiTermWindup (0 ms)
+[ RUN      ] pidControllerTest.testCrashRecoveryMode
+[       OK ] pidControllerTest.testCrashRecoveryMode (0 ms)
+[ RUN      ] pidControllerTest.testFeedForward
+[       OK ] pidControllerTest.testFeedForward (0 ms)
+[ RUN      ] pidControllerTest.testFeedforwardInterpolateFollowsRxConfig
+[       OK ] pidControllerTest.testFeedforwardInterpolateFollowsRxConfig (0 ms)
+[ RUN      ] pidControllerTest.testItermRelax
+[       OK ] pidControllerTest.testItermRelax (0 ms)
+[ RUN      ] pidControllerTest.testDtermFiltering
+[       OK ] pidControllerTest.testDtermFiltering (0 ms)
+[ RUN      ] pidControllerTest.testItermRotationHandling
+[       OK ] pidControllerTest.testItermRotationHandling (0 ms)
+[ RUN      ] pidControllerTest.testLaunchControl
+[       OK ] pidControllerTest.testLaunchControl (0 ms)
+[ RUN      ] pidControllerTest.testTpaClassic
+[       OK ] pidControllerTest.testTpaClassic (0 ms)
+[ RUN      ] pidControllerTest.testTpaHyperbolic
+[       OK ] pidControllerTest.testTpaHyperbolic (0 ms)
+[ RUN      ] pidControllerTest.testAutoLandingImpactDisarm
+[       OK ] pidControllerTest.testAutoLandingImpactDisarm (0 ms)
+[ RUN      ] pidControllerTest.testTpaSpeedBasicMaxSpeedIsDiveSpeed
+[       OK ] pidControllerTest.testTpaSpeedBasicMaxSpeedIsDiveSpeed (44 ms)
+[ RUN      ] pidControllerTest.testTpaSpeedAdvancedMaxSpeedIsDiveSpeed
+[       OK ] pidControllerTest.testTpaSpeedAdvancedMaxSpeedIsDiveSpeed (54 ms)
+[----------] 20 tests from pidControllerTest (99 ms total)
+
+[----------] Global test environment tear-down
+[==========] 22 tests from 2 test suites ran. (100 ms total)
+[  PASSED  ] 22 tests.
+running test_pid_unittest: PASS

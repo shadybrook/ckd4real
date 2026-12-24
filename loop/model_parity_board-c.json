@@ -1,0 +1,39 @@
+{
+  "net_capacitance_min_uF": {
+    "VBAT": [
+      20.0,
+      "model/bec_6s.py input bulk: 2 x 10 uF 50 V, about 4.7 uF effective at 25 V"
+    ],
+    "V5": [
+      110.0,
+      "model/bec_6s.py buck output: 5 x 22 uF rated (54.6 uF effective on Samsung's bias curve, warm)"
+    ],
+    "VDD": [
+      4.7,
+      "LDO output capacitor (AP2112K needs >= 1 uF)"
+    ]
+  },
+  "part_on_net": [
+    [
+      "SMBJ28A",
+      "VBAT",
+      "model TVS: BV 31.1 V, 45.4 V clamp"
+    ],
+    [
+      "LMR33630BDDAR",
+      "VBAT",
+      "model buck: 36 V operating / 38 V absolute"
+    ],
+    [
+      "AP2112K-3.3TRG1",
+      "VDD",
+      "model 3.3 V LDO"
+    ]
+  ],
+  "ref_values": {
+    "R10": "470R",
+    "R11": "470R",
+    "R12": "470R",
+    "R13": "470R"
+  }
+}

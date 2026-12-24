@@ -1,0 +1,12 @@
+// QFC-C virtual board: Renode's STM32F746 (same F7 peripherals as the F722; larger memories cover it)
+// plus the ITCM RAM the firmware runs its scheduler from, the two SPI sensors, and the I2C barometer.
+using "platforms/cpus/stm32f746.repl"
+
+itcm: Memory.MappedMemory @ sysbus 0x00000000
+    size: 0x4000
+
+gyro: SPI.Icm42688Spi @ spi1
+
+flashchip: SPI.W25q128Spi @ spi2
+
+baro: Sensors.Bmp581I2c @ i2c1 0x47

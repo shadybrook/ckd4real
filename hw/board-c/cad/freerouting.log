@@ -1,0 +1,65 @@
+2026-12-11 21:21:10.893 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-11 21:21:10.899 INFO   Hardware: 8 CPU cores, 6553 MB RAM
+2026-12-11 21:21:10.903 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2026-12-11 21:21:10.903 WARN   The '-mt' command-line flag is deprecated and will be removed in a future release; use '--router.max_threads=<n>' instead.
+2026-12-11 21:21:11.166 INFO   [596811\9EC60E] Loading board file 'board.dsn'...
+2026-12-11 21:21:11.240 INFO   Layer 'In1.Cu' contains a power plane / large copper pour covering >=30% of the board; associated net(s) configured for plane routing.
+2026-12-11 21:21:11.240 WARN   DSN file 'board.dsn' was loaded with 1 warning(s).
+2026-12-11 21:21:11.244 INFO   The board's own vias decide: router.autorouter.via_in_pad = true.
+2026-12-11 21:21:11.246 INFO   5 multi-pin net-tie cluster(s) identified and indexed.
+2026-12-11 21:21:11.246 INFO   Auto-detected differential pair: USB (USB_DP, USB_DM)
+2026-12-11 21:21:11.246 INFO   [596811\9EC60E] Job '596811\9EC60E' started at 2026-12-11T15:51:11.246763Z.
+2026-12-11 21:21:11.268 WARN   Design Warning: Board has 8 pre-existing clearance violation(s) in the loaded design (before routing):
+  - 8 unfixable violation(s) (cannot be resolved by Freerouting):
+      * 8 fixed trace/via clearance violations (first 5 shown):
+          - FixedVia#862 [net GND] <-> J1.SH@2 [net GND]
+          - FixedVia#862 [net GND] <-> J1.SH@2 [net GND]
+          - FixedVia#862 [net GND] <-> J1.SH@2 [net GND]
+          - FixedVia#862 [net GND] <-> J1.SH@2 [net GND]
+          - FixedVia#841 [net GND] <-> J1.SH@2 [net GND]
+          ... and 3 more
+  - 0 potentially fixable violations
+Notice: Freerouting does not modify component placement, board outlines, or fixed items.
+Resolving these 8 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
+2026-12-11 21:21:11.282 INFO   [596811\9EC60E] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=6.
+2026-12-11 21:21:11.308 INFO   [596811\9EC60E] Fanout stage started on board 'b81fc94af65df5492b86bd67cdb477d0' with 274 of 297 SMD pins needing fanout (23 already connected, 0 netless, 0 ignored).
+2026-12-11 21:21:11.309 INFO   BGA detector: evaluated 91 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-11 21:21:11.309 INFO   [596811\9EC60E] BGA detector: evaluated 91 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-11 21:21:13.169 INFO   [596811\9EC60E] Fanout pass #1 on board '17fdd1cf0d45d751e12110925713fbdb' completed in 1.84 seconds with 179 SMD pins fanouted, 3 not routed, 0 insert errors, +97 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-11 21:21:13.980 INFO   [596811\9EC60E] Fanout pass #2 on board 'cee4b52b931a21f8be1fc6fbe763f8cb' completed in 0.80 seconds with 34 SMD pins fanouted, 6 not routed, 0 insert errors, +13 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-11 21:21:14.383 INFO   [596811\9EC60E] Fanout pass #3 on board '730dbb6d0dfbe23f599d262e535644b8' completed in 0.39 seconds with 13 SMD pins fanouted, 1 not routed, 0 insert errors, +4 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-11 21:21:14.692 INFO   [596811\9EC60E] Fanout pass #4 on board '320a3cee37dbf1f8bd94f70eb7cc3b83' completed in 0.30 seconds with 7 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2026-12-11 21:21:14.950 INFO   [596811\9EC60E] Fanout pass #5 on board '87513ccf2603dc54142c45d645f244be' completed in 0.25 seconds with 7 SMD pins fanouted, 0 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=500).
+2026-12-11 21:21:15.156 INFO   [596811\9EC60E] Fanout pass #6 on board 'dc3b52363938ad19228fdb4db0665a6c' completed in 0.19 seconds with 5 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2026-12-11 21:21:15.400 INFO   [596811\9EC60E] Fanout pass #7 on board 'e29f9da55b2b9908ee68388a8e758e24' completed in 0.23 seconds with 5 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=700).
+2026-12-11 21:21:15.715 INFO   [596811\9EC60E] Fanout pass #8 on board '190d414b37e4249f9fae64c82626c49b' completed in 0.30 seconds with 5 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=800).
+2026-12-11 21:21:15.948 INFO   [596811\9EC60E] Fanout pass #9 on board '4adcbf5886c86ba7a479e48c3ef980cf' completed in 0.22 seconds with 5 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=900).
+2026-12-11 21:21:15.948 INFO   Fanout stopped after 9 passes: no progress for 3 consecutive passes.
+2026-12-11 21:21:15.963 INFO   [596811\9EC60E] Fanout stage completed: started with 297 total SMD pins, completed in 4.64 seconds, escaped pins: 238/297 (80.1%), using 4.54 total CPU seconds, 2.39 GB total allocated, and 116.4 MB peak heap usage.
+2026-12-11 21:21:16.103 INFO   [596811\9EC60E] Auto-routing stage started on board '4adcbf5886c86ba7a479e48c3ef980cf' with baseline score 520.47 for 82 unrouted items.
+2026-12-11 21:21:25.154 INFO   [596811\9EC60E] Auto-routing pass #1 on board '4adcbf5886c86ba7a479e48c3ef980cf' was completed in 9.01 seconds with score 859.65 (24 unrouted and 8 violations).
+2026-12-11 21:21:30.196 INFO   [596811\9EC60E] Auto-routing pass #2 on board 'a94ac89304e5e2b64c2e1866bcb8e0ee' was completed in 4.99 seconds with score 894.74 (18 unrouted and 8 violations).
+2026-12-11 21:21:34.534 INFO   [596811\9EC60E] Auto-routing pass #3 on board '252465d9881da911efcbe7d0cbe84e81' was completed in 4.29 seconds with score 941.52 (10 unrouted and 8 violations).
+2026-12-11 21:21:38.590 INFO   [596811\9EC60E] Auto-routing pass #4 on board 'dd448096d86832741484dffc1cbaee1e' was completed in 3.99 seconds with score 959.06 (7 unrouted and 8 violations).
+2026-12-11 21:21:41.766 INFO   [596811\9EC60E] Auto-routing pass #5 on board 'f47b2784c6c7a9d06dc9a18c7d7a7dc2' was completed in 3.10 seconds with score 959.06 (7 unrouted and 8 violations).
+2026-12-11 21:21:46.094 INFO   [596811\9EC60E] Auto-routing pass #6 on board '0e5cf915efdcdb04c0cd9ee25a021d75' was completed in 4.27 seconds with score 964.91 (6 unrouted and 8 violations).
+2026-12-11 21:21:47.776 INFO   [596811\9EC60E] Auto-routing pass #7 on board '8a41e0eb4bdc7a572fee87c4b285a601' was completed in 1.63 seconds with score 994.15 (1 unrouted and 8 violations).
+2026-12-11 21:21:48.331 INFO   [596811\9EC60E] Auto-routing pass #8 on board '197df1ee7e246b93232e9f5b86aeee3b' was completed in 0.48 seconds with score 994.15 (1 unrouted and 8 violations).
+2026-12-11 21:21:48.547 INFO   [596811\9EC60E] Auto-routing pass #9 on board '4c78c5d85907c264839729c3bb8a987d' was completed in 0.15 seconds with score 994.15 (1 unrouted and 8 violations).
+2026-12-11 21:21:49.305 INFO   [596811\9EC60E] Auto-routing pass #10 on board '6806934d5ff2557d4e8b3f77147a2229' was completed in 0.58 seconds with score 994.15 (1 unrouted and 8 violations).
+2026-12-11 21:21:50.755 INFO   [596811\9EC60E] Auto-routing pass #11 on board '283e9b7121df82056568a00db421fca3' was completed in 1.38 seconds with score 1000.00 (0 unrouted and 8 violations).
+2026-12-11 21:21:50.865 INFO   [596811\9EC60E] Auto-routing pass #12 on board 'fcab728a31ac4dd5bd4d71653e279051' was completed in 0.04 seconds with score 1000.00 (0 unrouted and 8 violations).
+2026-12-11 21:21:51.117 INFO   [596811\9EC60E] Auto-routing stage completed: started with 155 unrouted nets, completed in 39.79 seconds, final score: 1000.00 (0 unrouted and 8 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 117.6 MB peak heap usage.
+2026-12-11 21:21:51.270 INFO   [596811\9EC60E] Optimization stage started on board '0132cd33a154a642ae76b1570347b3d1'. Baseline router score: 1000.00, optimizer score: 84.98, incomplete connections: 0, clearance violations: 8.
+2026-12-11 21:22:45.778 INFO   [596811\9EC60E] Optimizer pass #1 on board '651f7b38c7f22bf449e92e22bec018a6' was completed in 54.32 seconds with the score of 83.49 (0 unrouted and 8 violations).
+2026-12-11 21:22:45.822 INFO   [596811\9EC60E] Optimizer pass #1 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score 84.98, incomplete connections: 0, clearance violations: 8).
+2026-12-11 21:22:45.939 INFO   [596811\9EC60E] Optimizer pass #1: optimizer score 84.98 -> 83.49 (REGRESSED, -1.7470%), router score: 1000.00, incomplete connections: 0, clearance violations: 8.
+2026-12-11 21:24:52.836 INFO   [596811\9EC60E] Optimizer pass #2 on board 'f96ce5144557829e796b49d91627808f' was completed in 126.69 seconds with the score of 83.49 (0 unrouted and 8 violations).
+2026-12-11 21:24:52.865 INFO   [596811\9EC60E] Optimizer pass #2 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score 84.98, incomplete connections: 0, clearance violations: 8).
+2026-12-11 21:24:52.923 INFO   [596811\9EC60E] Optimizer pass #2: optimizer score 84.98 -> 83.49 (REGRESSED, -1.7470%), router score: 1000.00, incomplete connections: 0, clearance violations: 8.
+2026-12-11 21:24:52.923 INFO   [596811\9EC60E] Stopping optimizer because the improvement in this pass (0.0000%) is below the threshold (2.50%).
+2026-12-11 21:24:53.013 INFO   [596811\9EC60E] Step slide: 0 of 0 tried moves kept in 0 passes, trace length 1346.38 -> 1346.38 mm, bends 567 -> 567, vias 202 -> 202, incomplete connections 0 -> 0, clearance violations 8 -> 8, in 0.05 seconds using 0.05 CPU seconds.
+2026-12-11 21:24:53.044 INFO   [596811\9EC60E] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 84.98, final router score: 1000.00, final optimizer score: 84.98, completed in 181.75 seconds, using 616.80 total CPU seconds, 175.68 GB total allocated, and 118.2 MB peak heap usage.
+2026-12-11 21:24:53.057 INFO   [596811\9EC60E] Job '596811\9EC60E' finished with state: COMPLETED (elapsed: 3 minutes 41.81 seconds, finished at UTC: 2026-12-11T15:54:53.057488Z).
+2026-12-11 21:24:53.113 INFO   Saving output file '/private/tmp/claude-501/s/604349673933/scratchpad/b3-r1/board.ses' (SES)...
+2026-12-11 21:24:53.114 INFO   Successfully saved output file '/private/tmp/claude-501/s/604349673933/scratchpad/b3-r1/board.ses' (83840 bytes).

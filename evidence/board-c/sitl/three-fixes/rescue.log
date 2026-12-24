@@ -1,0 +1,13 @@
+[fixed-harness] fixes applied: rz,yaw,acc
+[harness] === scenario: rescue
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] ok: vehicle 120 m out
+[harness] ok: pilot hold (AUTOPILOT off, POSHOLD on)
+[harness] [B] killing RC 125 m out
+[harness] ok: rescue mission engaged (FAILSAFE + AUTOPILOT)
+[harness] === FAIL: rescue: timeout waiting for: returns within 20 m of home
+[harness] --- summary
+[harness] FAIL  rescue

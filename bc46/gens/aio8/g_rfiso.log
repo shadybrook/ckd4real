@@ -1,0 +1,11 @@
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+PASS  U15      (F) - U10   (F)   14.0 mm (min 12.0)  5.8 GHz PA (up to 26 dBm) near the gyro: RF rectification in the MEMS front end
+PASS  U17      (F) - U10   (F)   18.4 mm (min 10.0)  2.4 GHz radio near the gyro
+PASS  U16      (F) - U10   (F)    9.0 mm (min  8.0)  ESP32-C3 digital noise near the gyro
+PASS  U15      (F) - U17   (F)   32.2 mm (min 20.0)  VTX PA output desensing the ELRS receiver
+PASS  U14      (F) - U17   (F)   24.2 mm (min 15.0)  VTX synthesiser near the ELRS receiver
+PASS  J2       (F) - J3    (F)   33.0 mm (min 20.0)  antenna feeds apart (opposite corners)
+PASS  L1       (F) - U10   (F)   14.6 mm (min  8.0)  2 MHz buck switch node near radios and gyro
+PASS  Q5       (B) - U10   (F)   18.6 mm (min  8.0)  ESC switching (24 kHz, 10 A edges) under the gyro
+PASS  Q9       (B) - U14   (F)    9.2 mm (min  6.0)  ESC switching under a radio
+rf_isolation: PASS

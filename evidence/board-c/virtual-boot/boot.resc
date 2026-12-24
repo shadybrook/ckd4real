@@ -1,0 +1,41 @@
+include @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/.claude/worktrees/flight-computer-design-review-bc1351/sim/board-c/Icm42688Spi.cs
+include @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/.claude/worktrees/flight-computer-design-review-bc1351/sim/board-c/W25q128Spi.cs
+include @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/.claude/worktrees/flight-computer-design-review-bc1351/sim/board-c/Bmp581I2c.cs
+mach create "qfc-c"
+machine LoadPlatformDescription @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/.claude/worktrees/flight-computer-design-review-bc1351/sim/board-c/qfc-c.repl
+sysbus LoadELF @/Users/chintandedhia/100xDevs/flight-computer/ckd4real/.claude/worktrees/flight-computer-design-review-bc1351/evidence/board-c/virtual-boot/quadfc_f722.elf
+cpu VectorTableOffset 0x08000000
+log "MARK W0"
+sysbus ReadDoubleWord 0x08000000
+log "MARK W1"
+sysbus ReadDoubleWord 0x08008000
+cpu AddHook 0x0804f774 "self.InfoLog('HIT main'); self.RemoveHooksAt(0x0804f774)"
+cpu AddHook 0x0801d928 "self.InfoLog('HIT tasksInit'); self.RemoveHooksAt(0x0801d928)"
+cpu AddHook 0x00001864 "self.InfoLog('HIT scheduler'); self.RemoveHooksAt(0x00001864)"
+cpu AddHook 0x0800dc8c "self.InfoLog('HIT HardFault_Handler'); self.RemoveHooksAt(0x0800dc8c)"
+emulation RunFor "2"
+log "MARK SENS"
+sysbus ReadByte 0x200104a0
+log "MARK BARO"
+sysbus ReadByte 0x200104a2
+log "MARK FD"
+sysbus ReadDoubleWord 0x20011a20
+sysbus ReadDoubleWord 0x20011a24
+sysbus ReadDoubleWord 0x20011a28
+sysbus ReadDoubleWord 0x20011a2c
+sysbus ReadDoubleWord 0x20011a30
+sysbus ReadDoubleWord 0x20011a34
+sysbus ReadDoubleWord 0x20011a38
+sysbus ReadDoubleWord 0x20011a3c
+sysbus ReadDoubleWord 0x20011a40
+sysbus ReadDoubleWord 0x20011a44
+sysbus ReadDoubleWord 0x20011a48
+sysbus ReadDoubleWord 0x20011a4c
+sysbus ReadDoubleWord 0x20011a50
+sysbus ReadDoubleWord 0x20011a54
+sysbus ReadDoubleWord 0x20011a58
+sysbus ReadDoubleWord 0x20011a5c
+log "MARK PC"
+cpu PC
+log "MARK END"
+quit

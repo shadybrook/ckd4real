@@ -1,0 +1,35 @@
+* Board C BEC. Bus 6.0 V, punch sag 0.6 V, spike 0 V. ESTIMATED.
+Vbus bus0 0 DC 6.0
+Bsag bus0 bus V = -0.6 * min(1, max(0, (time - 5m) / 1m)) * ((time < 8m) ? 1 : max(0, 1 - (time - 8m) / 1m))
+Rsrc bus esc 0.03
+Rh esc h1 0.05
+Lh h1 vin 200n
+Dtvs 0 vin dtvs
+.model dtvs D(BV=31.1 IBV=1m RS=1.08)
+Cin vin 0 4.7u IC=6.0
+* Buck: regulated 5.00 V, falls into dropout when Vin is low; smooth UVLO at 4.2 V.
+Bbk bk_i 0 V = min(5.00, max(V(vin) - 0.25, 0)) * 0.5 * (1 + tanh((V(vin) - 4.2) / 0.05))
+Lbk bk_i bk_o 1u
+Rbk bk_o v5 0.02
+Bin vin 0 I = (V(v5) * I(Vsense5)) / (0.9 * max(V(vin), 3.0))
+Cout v5 0 54.7u IC=5.0
+Vsense5 v5 v5l DC 0
+Vlvl lvl 0 PWL(0 0.5 10m 0.5 10.01m 2.0 30m 2.0)
+Bload v5l 0 I = V(lvl) * 0.5 * (1 + tanh((V(v5l) - 1.0) / 0.1)) + I(Vsns3)
+* 3.3 V LDO from 5 V.
+Bldo ldo_i 0 V = min(3.30, max(V(v5l) - 0.47 * 0.3, 0))
+Rldo ldo_i ldo_o 0.05
+Vsns3 v5l ldo_in DC 0
+Rtie ldo_in ldo_o 1e9
+Cvdd ldo_o 0 10u IC=3.3
+Ifc ldo_o 0 0.3
+.options method=gear reltol=1e-4
+.control
+set wr_vecnames
+set wr_singlescale
+set noaskquit
+tran 5e-07 0.03 0 5e-07 uic
+wrdata trace.txt v(vin) v(v5) v(ldo_o)
+quit
+.endc
+.end

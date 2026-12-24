@@ -1,0 +1,29 @@
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+info ESP_LNA      path  3.0 mm (copper  3.0) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.2], vias 0)
+info ESP_TERM     path  1.1 mm (copper  1.1) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.2], vias 0)
+FAIL PA_IN        path  3.0 mm (copper  3.0) > lambda/10 3.0 mm at 5.80 GHz
+       - width [0.11] mm (want 0.20 +/- 10 %)
+       - coplanar: GND both sides for 25 % of the length (want 80 %)
+       - fence: 4.8 mm without a GND via (want <= 1.5)
+FAIL PA_OUT       path  3.3 mm (copper  3.3) > lambda/10 3.0 mm at 5.80 GHz
+       - width [0.11] mm (want 0.20 +/- 10 %)
+       - reference: 3 of 17 points without In1.Cu GND under them
+       - coplanar: GND both sides for 0 % of the length (want 80 %)
+       - fence: 5.2 mm without a GND via (want <= 1.5)
+info SX_ANT       path  1.0 mm (copper  1.1) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.16], vias 0)
+info SX_RF1       path  1.8 mm (copper  2.4) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.16], vias 0)
+info SX_RF2       path  1.8 mm (copper  1.8) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.16], vias 0)
+info SX_RFIO      path  4.4 mm (copper  4.4) <= lambda/10 7.1 mm at 2.44 GHz: lumped (widths [0.16], vias 2)
+info VTX_ANT      path  0.0 mm (copper  3.9) <= lambda/10 3.0 mm at 5.80 GHz: lumped (widths [0.16], vias 0)
+info VTX_ATT_IN   path  2.7 mm (copper  2.7) <= lambda/10 3.0 mm at 5.80 GHz: lumped (widths [0.16], vias 0)
+FAIL VTX_ATT_OUT  path  4.7 mm (copper  4.8) > lambda/10 3.0 mm at 5.80 GHz
+       - width [0.16] mm (want 0.20 +/- 10 %)
+       - reference: 2 of 25 points without In1.Cu GND under them
+       - coplanar: GND both sides for 0 % of the length (want 80 %)
+       - fence: 6.6 mm without a GND via (want <= 1.5)
+info VTX_PAFEED   path  1.2 mm (copper  1.2) <= lambda/10 3.0 mm at 5.80 GHz: lumped (widths [0.16], vias 0)
+FAIL VTX_PAOUT    path  4.8 mm (copper  5.3) > lambda/10 3.0 mm at 5.80 GHz
+       - width [0.16] mm (want 0.20 +/- 10 %)
+       - coplanar: GND both sides for 4 % of the length (want 80 %; waiver floor 28 %)
+       - fence: 7.6 mm without a GND via (want <= 1.5)
+rf_feed: 4 transmission-line nets, FAIL (4)

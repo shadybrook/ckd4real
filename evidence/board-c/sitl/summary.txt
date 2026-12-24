@@ -1,0 +1,12 @@
+baseline rc=0 [harness] === PASS: baseline
+rx_disable rc=0 [harness] === PASS: rx_disable
+rx_land rc=0 [harness] === PASS: rx_land
+rx_continue rc=0 [harness] === PASS: rx_continue
+rescue rc=0 [harness] === PASS: rescue
+rescue_gps_loss rc=0 [harness] === PASS: rescue_gps_loss
+rescue_near_home rc=0 [harness] === PASS: rescue_near_home (retried after a provisioning crash)
+geofence_land rc=0 [harness] === PASS: geofence_land
+geofence_rth rc=0 [harness] === PASS: geofence_rth
+mission_takeoff rc=0 [harness] === PASS: mission_takeoff
+mission_land rc=0 [harness] === PASS: mission_land
+mission_flight rc=0 [harness] === PASS: mission_flight

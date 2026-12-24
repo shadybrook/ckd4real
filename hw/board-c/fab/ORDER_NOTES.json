@@ -1,0 +1,80 @@
+{
+  "board": "QFC-C",
+  "layers": 4,
+  "thickness_mm": 1.6,
+  "outer_copper_oz": 1,
+  "inner_copper_oz": 0.5,
+  "stackup": "JLC default 4-layer impedance stack (JLC04161H-7628) or equivalent",
+  "surface_finish": "ENIG recommended (fine-pitch LQFP and LGA)",
+  "assembly": "Standard PCBA, both sides",
+  "gerber_files": [
+    "QFC-C-B_Cu.gbl",
+    "QFC-C-B_Mask.gbs",
+    "QFC-C-B_Paste.gbp",
+    "QFC-C-B_Silkscreen.gbo",
+    "QFC-C-Edge_Cuts.gm1",
+    "QFC-C-F_Cu.gtl",
+    "QFC-C-F_Mask.gts",
+    "QFC-C-F_Paste.gtp",
+    "QFC-C-F_Silkscreen.gto",
+    "QFC-C-In1_Cu.g1",
+    "QFC-C-In2_Cu.g2",
+    "QFC-C-NPTH.drl",
+    "QFC-C-PTH.drl",
+    "QFC-C-job.gbrjob"
+  ],
+  "rotation_check_in_jlc_preview": {
+    "D_SOD-123": [
+      "D3(B)",
+      "D2"
+    ],
+    "SOT-23": [
+      "Q1(B)",
+      "U6(B)",
+      "D4",
+      "D5",
+      "U5"
+    ],
+    "SOT-23-6": [
+      "U6(B)"
+    ],
+    "Crystal_SMD_3225": [
+      "Y1(B)"
+    ],
+    "D_SMB": [
+      "D1"
+    ],
+    "LED_0603": [
+      "D6"
+    ],
+    "USB_C_Receptacle": [
+      "J1"
+    ],
+    "JST_SH": [
+      "J2",
+      "J3"
+    ],
+    "L_Sunlord": [
+      "L1"
+    ],
+    "LQFP-64": [
+      "U1"
+    ],
+    "LGA-14": [
+      "U2"
+    ],
+    "SOIC-8": [
+      "U3"
+    ],
+    "TI_SO-PowerPAD-8": [
+      "U4"
+    ],
+    "SOT-23-5": [
+      "U5"
+    ],
+    "LGA-10": [
+      "U7"
+    ]
+  },
+  "parts_jlc_places": "all, including U1/U2/U4 while JLC stock lasts (owner decision 2026-12-11)"
+}

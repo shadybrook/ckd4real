@@ -1,0 +1,14 @@
+[fixed-harness] fixes applied: rz,yaw,acc
+[harness] === scenario: mission_land
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] ok: vehicle departs toward the first waypoint
+[harness] ok: LAND waypoint approach (ground truth)
+[harness] loitering at 12.1 m before descent
+[harness] ok: touchdown disarms
+[harness] landed 0.0 m from the LAND waypoint
+[harness] === PASS: mission_land
+[harness] --- summary
+[harness] PASS  mission_land

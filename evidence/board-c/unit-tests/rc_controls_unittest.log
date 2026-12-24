@@ -1,0 +1,57 @@
+Makefile:180: GNU make 3.81 detected, falling back to linking without an arguments file. Support for GNU make older than 4.0 may be dropped in a future release. macOS ships an old system make: install a current one with 'brew install make' and build with gmake.
+cd src/test && /Library/Developer/CommandLineTools/usr/bin/make --no-print-directory test_rc_controls_unittest
+Falling back to 'clang'
+CC version: Apple clang version 16.0.0 (clang-1600.0.23.1) Target: arm64-apple-darwin24.0.0 Thread model: posix InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+CXX version: Apple clang version 16.0.0 (clang-1600.0.23.1) Target: arm64-apple-darwin24.0.0 Thread model: posix InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+compiling unit/rc_controls_unittest.cc 
+linking ../../obj/test/rc_controls_unittest/rc_controls_unittest 
+Running main() from ../../lib/test/gtest/src/gtest_main.cc
+[==========] Running 17 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 6 tests from RcControlsModesTest
+[ RUN      ] RcControlsModesTest.updateActivatedModesWithAllInputsAtMidde
+[       OK ] RcControlsModesTest.updateActivatedModesWithAllInputsAtMidde (0 ms)
+[ RUN      ] RcControlsModesTest.isRangeActiveStepBoundaries
+[       OK ] RcControlsModesTest.isRangeActiveStepBoundaries (0 ms)
+[ RUN      ] RcControlsModesTest.isRangeActiveOpenEndedBeyondChannelRange
+[       OK ] RcControlsModesTest.isRangeActiveOpenEndedBeyondChannelRange (0 ms)
+[ RUN      ] RcControlsModesTest.updateActivatedModesUsingValidAuxConfigurationAndRXValues
+[       OK ] RcControlsModesTest.updateActivatedModesUsingValidAuxConfigurationAndRXValues (0 ms)
+[ RUN      ] RcControlsModesTest.updateActivatedModesBoxParalyzeLatchesForeverOnceActivated
+[       OK ] RcControlsModesTest.updateActivatedModesBoxParalyzeLatchesForeverOnceActivated (0 ms)
+[ RUN      ] RcControlsModesTest.updateActivatedModesBoxBlackboxEraseDoesNotLatchForever
+[       OK ] RcControlsModesTest.updateActivatedModesBoxBlackboxEraseDoesNotLatchForever (0 ms)
+[----------] 6 tests from RcControlsModesTest (0 ms total)
+
+[----------] 6 tests from RcControlsAdjustmentsTest
+[ RUN      ] RcControlsAdjustmentsTest.processRcAdjustmentsSticksInMiddle
+[       OK ] RcControlsAdjustmentsTest.processRcAdjustmentsSticksInMiddle (0 ms)
+[ RUN      ] RcControlsAdjustmentsTest.processRcAdjustmentsWithRcRateFunctionSwitchUp
+[       OK ] RcControlsAdjustmentsTest.processRcAdjustmentsWithRcRateFunctionSwitchUp (0 ms)
+[ RUN      ] RcControlsAdjustmentsTest.processRcRateProfileAdjustments
+[       OK ] RcControlsAdjustmentsTest.processRcRateProfileAdjustments (0 ms)
+[ RUN      ] RcControlsAdjustmentsTest.processRcRateProfileAdjustmentsIgnoresUnchangedFractionalInput
+[       OK ] RcControlsAdjustmentsTest.processRcRateProfileAdjustmentsIgnoresUnchangedFractionalInput (0 ms)
+[ RUN      ] RcControlsAdjustmentsTest.processHorizonStrengthSelectDoesNotWrapAtHighInput
+[       OK ] RcControlsAdjustmentsTest.processHorizonStrengthSelectDoesNotWrapAtHighInput (0 ms)
+[ RUN      ] RcControlsAdjustmentsTest.processPIDIncreasePidController0
+[       OK ] RcControlsAdjustmentsTest.processPIDIncreasePidController0 (0 ms)
+[----------] 6 tests from RcControlsAdjustmentsTest (0 ms total)
+
+[----------] 5 tests from RcControlsStickCommandsTest
+[ RUN      ] RcControlsStickCommandsTest.pidProfileStickCommandChangesProfileWhenEnabled
+[       OK ] RcControlsStickCommandsTest.pidProfileStickCommandChangesProfileWhenEnabled (0 ms)
+[ RUN      ] RcControlsStickCommandsTest.rateProfileStickCommandChangesProfileWhenEnabled
+[       OK ] RcControlsStickCommandsTest.rateProfileStickCommandChangesProfileWhenEnabled (0 ms)
+[ RUN      ] RcControlsStickCommandsTest.profileStickCommandsIgnoredWhenEnableStickProfileSwitchOff
+[       OK ] RcControlsStickCommandsTest.profileStickCommandsIgnoredWhenEnableStickProfileSwitchOff (0 ms)
+[ RUN      ] RcControlsStickCommandsTest.profileStickCommandsIgnoredWhenArmed
+[       OK ] RcControlsStickCommandsTest.profileStickCommandsIgnoredWhenArmed (0 ms)
+[ RUN      ] RcControlsStickCommandsTest.profileStickCommandsIgnoredWhenStickCommandDisableActive
+[       OK ] RcControlsStickCommandsTest.profileStickCommandsIgnoredWhenStickCommandDisableActive (0 ms)
+[----------] 5 tests from RcControlsStickCommandsTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 17 tests from 3 test suites ran. (0 ms total)
+[  PASSED  ] 17 tests.
+running test_rc_controls_unittest: PASS

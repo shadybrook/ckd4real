@@ -1,0 +1,29 @@
+PASS files     3 order files and Board C's design match the manifest
+PASS files     same 14 factory files as the single board
+PASS outline   panel 74.00 x 72.00 mm (JLC minimum 70 x 70)
+PASS outline   nothing is milled out of either board; boards 2.00 mm apart
+PASS outline   board _1 held by 4 tabs, 5.0 mm wide at the narrowest
+PASS outline   board _2 held by 4 tabs, 5.0 mm wide at the narrowest
+PASS drill     PTH.drl: 428 holes, single board 214; missing 0; extra none
+PASS drill     NPTH.drl: 55 holes, single board 6; missing 0; extra {0.6: 40, 2.0: 3}
+PASS drill     closest breakaway holes: 0.65 mm of board between them
+PASS drill     breakaway holes stay 1.10 mm from the board's own unplated holes (mounting, USB pegs)
+PASS artwork   B_Cu.gbl             twice the single board, missing 0.0000 mm2; extra: 3 alignment marks, [3.85, 3.85, 3.85] mm from the panel edge; nearest copper to a new hole 0.25 mm
+PASS artwork   B_Mask.gbs           twice the single board, missing 0.0000 mm2; extra: 3 alignment marks
+PASS artwork   B_Paste.gbp          twice the single board, missing 0.0000 mm2; extra: 0 alignment marks
+PASS artwork   B_Silkscreen.gbo     twice the single board, missing 0.0000 mm2; extra: 0 alignment marks
+PASS artwork   F_Cu.gtl             twice the single board, missing 0.0000 mm2; extra: 3 alignment marks, [3.85, 3.85, 3.85] mm from the panel edge; nearest copper to a new hole 0.25 mm
+PASS artwork   F_Mask.gts           twice the single board, missing 0.0000 mm2; extra: 3 alignment marks
+PASS artwork   F_Paste.gtp          twice the single board, missing 0.0000 mm2; extra: 0 alignment marks
+PASS artwork   F_Silkscreen.gto     twice the single board, missing 0.0000 mm2; extra: the label on the rail
+PASS artwork   In1_Cu.g1            twice the single board, missing 0.0000 mm2; extra: 0 alignment marks; nearest copper to a new hole 0.25 mm
+PASS artwork   In2_Cu.g2            twice the single board, missing 0.0000 mm2; extra: 0 alignment marks; nearest copper to a new hole 0.25 mm
+PASS placement 138 parts = 2 x 69, names unique, all moved with their board; wrong: none
+PASS placement every part is as far from its solder paste as on the single board; not: none
+PASS parts     34 lines, each the single board's with every part twice; same 138 names as the placement file; longest line 24 (JLC limit 200)
+PASS rules     48  note: breakaway hole inside an M3 hole's screw-head zone (goes away when the board is snapped out)
+PASS rules     190  note: footprint library not configured on this computer
+PASS rules     2  warning on Board C itself: silk_overlap
+PASS rules     46  warning on Board C itself: text_height
+PASS rules     0 missing connections
+panel check: PASS

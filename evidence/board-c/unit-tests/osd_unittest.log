@@ -1,0 +1,69 @@
+Makefile:180: GNU make 3.81 detected, falling back to linking without an arguments file. Support for GNU make older than 4.0 may be dropped in a future release. macOS ships an old system make: install a current one with 'brew install make' and build with gmake.
+cd src/test && /Library/Developer/CommandLineTools/usr/bin/make --no-print-directory test_osd_unittest
+Falling back to 'clang'
+CC version: Apple clang version 16.0.0 (clang-1600.0.23.1) Target: arm64-apple-darwin24.0.0 Thread model: posix InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+CXX version: Apple clang version 16.0.0 (clang-1600.0.23.1) Target: arm64-apple-darwin24.0.0 Thread model: posix InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+compiling unit/osd_unittest.cc 
+linking ../../obj/test/osd_unittest/osd_unittest 
+Running main() from ../../lib/test/gtest/src/gtest_main.cc
+[==========] Running 26 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 26 tests from OsdTest
+[ RUN      ] OsdTest.TestInit
+[       OK ] OsdTest.TestInit (0 ms)
+[ RUN      ] OsdTest.TestArm
+[       OK ] OsdTest.TestArm (0 ms)
+[ RUN      ] OsdTest.TestDisarm
+[       OK ] OsdTest.TestDisarm (0 ms)
+[ RUN      ] OsdTest.TestDisarmWithImmediateRearm
+[       OK ] OsdTest.TestDisarmWithImmediateRearm (0 ms)
+[ RUN      ] OsdTest.TestDisarmWithDismissStats
+[       OK ] OsdTest.TestDisarmWithDismissStats (0 ms)
+[ RUN      ] OsdTest.TestStatsTiming
+[       OK ] OsdTest.TestStatsTiming (0 ms)
+[ RUN      ] OsdTest.TestRtcDateTimeVariantsUseTimezoneOffset
+[       OK ] OsdTest.TestRtcDateTimeVariantsUseTimezoneOffset (0 ms)
+[ RUN      ] OsdTest.TestStatsImperial
+[       OK ] OsdTest.TestStatsImperial (0 ms)
+[ RUN      ] OsdTest.TestStatsMetric
+[       OK ] OsdTest.TestStatsMetric (0 ms)
+[ RUN      ] OsdTest.TestStatsMetricDistanceUnits
+[       OK ] OsdTest.TestStatsMetricDistanceUnits (0 ms)
+[ RUN      ] OsdTest.TestAlarms
+[       OK ] OsdTest.TestAlarms (0 ms)
+[ RUN      ] OsdTest.TestCapacityAlarmUsesLegacyOsdAlarmWhenProfileCapacityIsUnset
+[       OK ] OsdTest.TestCapacityAlarmUsesLegacyOsdAlarmWhenProfileCapacityIsUnset (0 ms)
+[ RUN      ] OsdTest.TestCapacityAlarmUsesCurrentBatteryProfileCapacity
+[       OK ] OsdTest.TestCapacityAlarmUsesCurrentBatteryProfileCapacity (0 ms)
+[ RUN      ] OsdTest.TestElementRssi
+[       OK ] OsdTest.TestElementRssi (0 ms)
+[ RUN      ] OsdTest.TestElementRssiAlarmSeverity
+[       OK ] OsdTest.TestElementRssiAlarmSeverity (0 ms)
+[ RUN      ] OsdTest.TestElementAmperage
+[       OK ] OsdTest.TestElementAmperage (0 ms)
+[ RUN      ] OsdTest.TestElementMahDrawn
+[       OK ] OsdTest.TestElementMahDrawn (0 ms)
+[ RUN      ] OsdTest.TestElementPower
+[       OK ] OsdTest.TestElementPower (0 ms)
+[ RUN      ] OsdTest.TestElementAltitude
+[       OK ] OsdTest.TestElementAltitude (0 ms)
+[ RUN      ] OsdTest.TestElementCoreTemperature
+[       OK ] OsdTest.TestElementCoreTemperature (0 ms)
+[ RUN      ] OsdTest.TestElementWarningsBattery
+[       OK ] OsdTest.TestElementWarningsBattery (0 ms)
+[ RUN      ] OsdTest.TestFormatTimeString
+[       OK ] OsdTest.TestFormatTimeString (0 ms)
+[ RUN      ] OsdTest.TestConvertTemperatureUnits
+[       OK ] OsdTest.TestConvertTemperatureUnits (0 ms)
+[ RUN      ] OsdTest.TestGpsElements
+[       OK ] OsdTest.TestGpsElements (0 ms)
+[ RUN      ] OsdTest.TestHdPositioning
+[       OK ] OsdTest.TestHdPositioning (0 ms)
+[ RUN      ] OsdTest.TestBatteryUsageCapacityZero
+[       OK ] OsdTest.TestBatteryUsageCapacityZero (0 ms)
+[----------] 26 tests from OsdTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 26 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 26 tests.
+running test_osd_unittest: PASS

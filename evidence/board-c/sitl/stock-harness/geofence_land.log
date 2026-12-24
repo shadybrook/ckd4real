@@ -1,0 +1,9 @@
+[harness] === scenario: geofence_land
+[harness] ok: GPS fix + RX recovery (arming flags clear)
+[harness] ok: recalibration complete
+[harness] ok: armed
+[harness] ok: AUTOPILOT + ALTHOLD + POSHOLD active (mode wiring)
+[harness] flying north until the 50 m geofence trips (action=LAND)
+[harness] === FAIL: geofence_land: timeout waiting for: mission departs toward the fence
+[harness] --- summary
+[harness] FAIL  geofence_land
