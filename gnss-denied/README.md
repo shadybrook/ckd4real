@@ -1099,7 +1099,7 @@ Use VIO's velocity, not its position output (10.3 alarms per hour). Limits: one 
 **Not adopted as it is.** It gains only at 50 m, and with a wrong match held for 60 s it gives 13 hazardous outputs at 250 m and 3 at 400 m where today's gives none (perhaps because the filter counts ground 80 m apart as independent, which is false for bigger patches; not tested).
 Next: only add patches of 30 to 50 m below today's, keep 80 m above; and the height faults (H4: a baro step and a baro drift), not flown yet. Limits: 6 draws of the attitude error, loops shrunk to 0.7 and ground mirrored beyond the 1 km window, no trees or buildings.
 
-## Exam: attacks also mislead the strips (owner's decision 2026-12-24, re-locked `@@LOCK@@`)
+## Exam: attacks also mislead the strips (owner's decision 2026-12-24, re-locked `73e9f24b6cb5`)
 
 Until now an attack replaced only a frame's single match. A strip adds up 400 m of pictures, and those stayed the natural ones, so the exam flattered every system that uses strips (found by us after rounds 13 and 14 had
 passed). Now the exam hands out the strips itself, from a table that is locked with the scorer, and an attack reaches them: a strip with any attacked picture is not issued, and while half or more of the last 400 m of
