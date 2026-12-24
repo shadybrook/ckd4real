@@ -1,0 +1,447 @@
+{
+ "trials": 100,
+ "seed": 2026,
+ "settings": [
+  {
+   "label": "plan: oracle orth rule lr 0.5, oracle gate [realistic]",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "oracle_orth",
+    "gate": "oracle",
+    "gate_thresh": 0.3,
+    "n_pairings": 20,
+    "lr": 0.5,
+    "always_on": false,
+    "replay": 0,
+    "lr_replay": 0.5
+   },
+   "result": {
+    "new": 0.34,
+    "first": 0.35,
+    "old": 0.9983333333333334,
+    "fid": 0.8027075,
+    "fid_obs": 0.8638491859439345,
+    "accept": 1.0,
+    "capture": 0.0208,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.04737087712930805
+   }
+  },
+  {
+   "label": "oracle orth rule lr 0.2, oracle gate [realistic]",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "oracle_orth",
+    "gate": "oracle",
+    "gate_thresh": 0.3,
+    "n_pairings": 20,
+    "lr": 0.2,
+    "always_on": false,
+    "replay": 0,
+    "lr_replay": 0.5
+   },
+   "result": {
+    "new": 0.66,
+    "first": 0.64,
+    "old": 1.0,
+    "fid": 0.8027075,
+    "fid_obs": 0.8638491859439345,
+    "accept": 1.0,
+    "capture": 0.034,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.04737087712930805
+   }
+  },
+  {
+   "label": "oracle orth rule lr 0.2, observed gate [realistic]",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "oracle_orth",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.2,
+    "always_on": false,
+    "replay": 0,
+    "lr_replay": 0.5
+   },
+   "result": {
+    "new": 0.67,
+    "first": 0.65,
+    "old": 1.0,
+    "fid": 0.8027075,
+    "fid_obs": 0.8638491859439345,
+    "accept": 0.9955000000000002,
+    "capture": 0.03440000000000001,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.04702127178203498
+   }
+  },
+  {
+   "label": "local delta lr 0.1, observed gate [realistic]",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 0,
+    "lr_replay": 0.5
+   },
+   "result": {
+    "new": 0.89,
+    "first": 0.88,
+    "old": 0.965,
+    "fid": 0.8572274999999999,
+    "fid_obs": 0.8914491591046046,
+    "accept": 0.9984999999999999,
+    "capture": 0.08280000000000001,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.03128897569432403
+   }
+  },
+  {
+   "label": "local delta lr 0.05, observed gate [realistic]",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.05,
+    "always_on": false,
+    "replay": 0,
+    "lr_replay": 0.5
+   },
+   "result": {
+    "new": 0.23,
+    "first": 0.23,
+    "old": 1.0,
+    "fid": 0.8369,
+    "fid_obs": 0.8814500711659494,
+    "accept": 0.998,
+    "capture": 0.005,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.042083250825001625
+   }
+  },
+  {
+   "label": "local delta + replay 2, observed gate [realistic]",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 2,
+    "lr_replay": 0.1
+   },
+   "result": {
+    "new": 0.74,
+    "first": 0.72,
+    "old": 0.9816666666666666,
+    "fid": 0.8551249999999999,
+    "fid_obs": 0.8910226813773663,
+    "accept": 0.9990000000000001,
+    "capture": 0.033600000000000005,
+    "new_before": 0.0,
+    "ctrl": 0.01,
+    "new_se": 0.043863424398922615
+   }
+  },
+  {
+   "label": "local delta + replay 5, observed gate [realistic]",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 5,
+    "lr_replay": 0.1
+   },
+   "result": {
+    "new": 0.5,
+    "first": 0.55,
+    "old": 0.9916666666666667,
+    "fid": 0.8510550000000001,
+    "fid_obs": 0.8898541439735985,
+    "accept": 0.9990000000000001,
+    "capture": 0.0104,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.05
+   }
+  },
+  {
+   "label": "hebbian, observed gate [realistic]",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "hebb",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 0,
+    "lr_replay": 0.5
+   },
+   "result": {
+    "new": 0.57,
+    "first": 0.56,
+    "old": 0.645,
+    "fid": 0.87099,
+    "fid_obs": 0.901393514082401,
+    "accept": 0.9990000000000001,
+    "capture": 0.46480000000000005,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.04950757517794625
+   }
+  },
+  {
+   "label": "local delta, always on (no gate) [realistic]",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "oracle",
+    "gate_thresh": 0.3,
+    "n_pairings": 20,
+    "lr": 0.02,
+    "always_on": true,
+    "replay": 0,
+    "lr_replay": 0.5
+   },
+   "result": {
+    "new": 1.0,
+    "first": 1.0,
+    "old": 0.8933333333333333,
+    "fid": 0.8865474999999999,
+    "fid_obs": 0.9031404882349087,
+    "accept": 1.0,
+    "capture": 0.1612,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+[repro] baseline (ideal loop)                                new 0.60±0.05 old 1.00 fid 0.88
+[repro] readout noise 0.3                                    new 0.66±0.05 old 1.00 fid 0.87
+[repro] readout noise 0.6                                    new 0.50±0.05 old 1.00 fid 0.83
+[repro] readout noise 1.0                                    new 0.31±0.05 old 1.00 fid 0.75
+[repro] delay 1 cycles                                       new 0.59±0.05 old 1.00 fid 0.88
+[repro] delay 2 cycles                                       new 0.52±0.05 old 1.00 fid 0.88
+[repro] delay 4 cycles                                       new 0.47±0.05 old 1.00 fid 0.88
+[repro] blanking prob 0.3                                    new 0.62±0.05 old 1.00 fid 0.88
+[repro] blanking prob 0.6                                    new 0.63±0.05 old 1.00 fid 0.86
+[repro] stim artifact 0.5                                    new 0.26±0.04 old 1.00 fid 0.81
+[repro] stim artifact 1.0                                    new 0.14±0.03 old 1.00 fid 0.74
+[repro] stim artifact 2.0                                    new 0.00±0.00 old 1.00 fid 0.61
+
+### repro
+
+| setting | new | old | ctrl | 1st write | fid | fid seen | accepted | capture |
+|---|---|---|---|---|---|---|---|---|
+| baseline (ideal loop) | 0.60 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+| readout noise 0.3 | 0.66 ± 0.05 | 1.00 | 0.00 | 0.65 | 0.87 | 0.91 | 1.00 | 0.04 |
+| readout noise 0.6 | 0.50 ± 0.05 | 1.00 | 0.00 | 0.52 | 0.83 | 0.77 | 1.00 | 0.04 |
+| readout noise 1.0 | 0.31 ± 0.05 | 1.00 | 0.00 | 0.34 | 0.75 | 0.57 | 1.00 | 0.02 |
+| delay 1 cycles | 0.59 ± 0.05 | 1.00 | 0.00 | 0.62 | 0.88 | 0.96 | 1.00 | 0.03 |
+| delay 2 cycles | 0.52 ± 0.05 | 1.00 | 0.00 | 0.55 | 0.88 | 0.96 | 1.00 | 0.03 |
+| delay 4 cycles | 0.47 ± 0.05 | 1.00 | 0.00 | 0.48 | 0.88 | 0.95 | 1.00 | 0.03 |
+| blanking prob 0.3 | 0.62 ± 0.05 | 1.00 | 0.00 | 0.59 | 0.88 | 0.96 | 1.00 | 0.04 |
+| blanking prob 0.6 | 0.63 ± 0.05 | 1.00 | 0.00 | 0.62 | 0.86 | 0.94 | 1.00 | 0.04 |
+| stim artifact 0.5 | 0.26 ± 0.04 | 1.00 | 0.00 | 0.27 | 0.81 | 0.93 | 1.00 | 0.01 |
+| stim artifact 1.0 | 0.14 ± 0.03 | 1.00 | 0.00 | 0.14 | 0.74 | 0.88 | 1.00 | 0.01 |
+| stim artifact 2.0 | 0.00 ± 0.00 | 1.00 | 0.00 | 0.00 | 0.61 | 0.77 | 1.00 | 0.00 |
+(36s)
+
+[loop] 16 elec, ls 0.15, open loop                          new 0.00±0.00 old 1.00 fid 0.52
+[loop] 16 elec, ls 0.15, closed loop                        new 0.00±0.00 old 1.00 fid 0.61
+[loop] 16 elec, ls 0.3, open loop                           new 0.02±0.01 old 1.00 fid 0.71
+[loop] 16 elec, ls 0.3, closed loop                         new 0.18±0.04 old 1.00 fid 0.79
+[loop] 64 elec, ls 0.15, open loop                          new 0.00±0.00 old 1.00 fid 0.74
+[loop] 64 elec, ls 0.15, closed loop                        new 0.08±0.03 old 1.00 fid 0.81
+[loop] 64 elec, ls 0.3, open loop                           new 0.20±0.04 old 1.00 fid 0.85
+[loop] 64 elec, ls 0.3, closed loop                         new 0.60±0.05 old 1.00 fid 0.88
+[loop] 256 elec, ls 0.15, open loop                         new 0.67±0.05 old 1.00 fid 0.91
+[loop] 256 elec, ls 0.15, closed loop                       new 0.86±0.03 old 1.00 fid 0.88
+[loop] 256 elec, ls 0.3, open loop                          new 0.92±0.03 old 1.00 fid 0.94
+[loop] 256 elec, ls 0.3, closed loop                        new 0.98±0.01 old 1.00 fid 0.92
+
+### loop
+
+| setting | new | old | ctrl | 1st write | fid | fid seen | accepted | capture |
+|---|---|---|---|---|---|---|---|---|
+| 16 elec, ls 0.15, open loop | 0.00 ± 0.00 | 1.00 | 0.00 | 0.00 | 0.52 | 0.84 | 0.98 | 0.00 |
+| 16 elec, ls 0.15, closed loop | 0.00 ± 0.00 | 1.00 | 0.00 | 0.00 | 0.61 | 0.90 | 1.00 | 0.00 |
+| 16 elec, ls 0.3, open loop | 0.02 ± 0.01 | 1.00 | 0.00 | 0.02 | 0.71 | 0.90 | 1.00 | 0.00 |
+| 16 elec, ls 0.3, closed loop | 0.18 ± 0.04 | 1.00 | 0.00 | 0.15 | 0.79 | 0.96 | 1.00 | 0.01 |
+| 64 elec, ls 0.15, open loop | 0.00 ± 0.00 | 1.00 | 0.00 | 0.00 | 0.74 | 0.88 | 1.00 | 0.00 |
+| 64 elec, ls 0.15, closed loop | 0.08 ± 0.03 | 1.00 | 0.00 | 0.08 | 0.81 | 0.93 | 1.00 | 0.01 |
+| 64 elec, ls 0.3, open loop | 0.20 ± 0.04 | 1.00 | 0.00 | 0.20 | 0.85 | 0.93 | 1.00 | 0.01 |
+| 64 elec, ls 0.3, closed loop | 0.60 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+| 256 elec, ls 0.15, open loop | 0.67 ± 0.05 | 1.00 | 0.00 | 0.65 | 0.91 | 0.90 | 1.00 | 0.05 |
+| 256 elec, ls 0.15, closed loop | 0.86 ± 0.03 | 1.00 | 0.00 | 0.88 | 0.88 | 0.90 | 1.00 | 0.08 |
+| 256 elec, ls 0.3, open loop | 0.92 ± 0.03 | 1.00 | 0.00 | 0.92 | 0.94 | 0.94 | 1.00 | 0.05 |
+| 256 elec, ls 0.3, closed loop | 0.98 ± 0.01 | 1.00 | 0.00 | 0.99 | 0.92 | 0.94 | 1.00 | 0.06 |
+(37s)
+
+[gate] oracle gate |overlap|>0.3                            new 0.60±0.05 old 1.00 fid 0.88
+[gate] observed gate r>0.3                                  new 0.60±0.05 old 1.00 fid 0.88
+[gate] observed gate r>0.5                                  new 0.60±0.05 old 1.00 fid 0.88
+[gate] observed gate r>0.7                                  new 0.60±0.05 old 1.00 fid 0.88
+[gate] observed gate r>0.8                                  new 0.60±0.05 old 1.00 fid 0.88
+[gate] no gate                                              new 0.60±0.05 old 1.00 fid 0.88
+
+### gate
+
+| setting | new | old | ctrl | 1st write | fid | fid seen | accepted | capture |
+|---|---|---|---|---|---|---|---|---|
+| oracle gate |overlap|>0.3 | 0.60 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+| observed gate r>0.3 | 0.60 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+| observed gate r>0.5 | 0.60 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+| observed gate r>0.7 | 0.60 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+| observed gate r>0.8 | 0.60 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+| no gate | 0.60 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+(18s)
+
+[rules] plan: oracle orth rule lr 0.5, oracle gate           new 0.60±0.05 old 1.00 fid 0.88
+[rules] oracle orth rule lr 0.2, oracle gate                 new 0.95±0.02 old 1.00 fid 0.88
+[rules] oracle orth rule lr 0.2, observed gate               new 0.95±0.02 old 1.00 fid 0.88
+[rules] local delta lr 0.1, observed gate                    new 0.99±0.01 old 0.96 fid 0.91
+[rules] local delta lr 0.05, observed gate                   new 0.71±0.05 old 1.00 fid 0.90
+[rules] local delta + replay 2, observed gate                new 0.98±0.01 old 0.98 fid 0.91
+[rules] local delta + replay 5, observed gate                new 0.94±0.02 old 0.98 fid 0.91
+[rules] hebbian, observed gate                               new 0.89±0.03 old 0.63 fid 0.91
+[rules] local delta, always on (no gate)                     new 0.99±0.01 old 0.89 fid 0.92
+
+### rules
+
+| setting | new | old | ctrl | 1st write | fid | fid seen | accepted | capture |
+|---|---|---|---|---|---|---|---|---|
+| plan: oracle orth rule lr 0.5, oracle gate | 0.60 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+| oracle orth rule lr 0.2, oracle gate | 0.95 ± 0.02 | 1.00 | 0.00 | 0.94 | 0.88 | 0.97 | 1.00 | 0.05 |
+| oracle orth rule lr 0.2, observed gate | 0.95 ± 0.02 | 1.00 | 0.00 | 0.94 | 0.88 | 0.97 | 1.00 | 0.05 |
+| local delta lr 0.1, observed gate | 0.99 ± 0.01 | 0.96 | 0.00 | 0.99 | 0.91 | 0.97 | 1.00 | 0.09 |
+| local delta lr 0.05, observed gate | 0.71 ± 0.05 | 1.00 | 0.00 | 0.69 | 0.90 | 0.97 | 1.00 | 0.01 |
+| local delta + replay 2, observed gate | 0.98 ± 0.01 | 0.98 | 0.01 | 0.97 | 0.91 | 0.97 | 1.00 | 0.05 |
+| local delta + replay 5, observed gate | 0.94 ± 0.02 | 0.98 | 0.00 | 0.94 | 0.91 | 0.97 | 1.00 | 0.02 |
+| hebbian, observed gate | 0.89 ± 0.03 | 0.63 | 0.00 | 0.90 | 0.91 | 0.97 | 1.00 | 0.74 |
+| local delta, always on (no gate) | 0.99 ± 0.01 | 0.89 | 0.00 | 0.99 | 0.92 | 0.97 | 1.00 | 0.15 |
+(41s)
+
+[rules_realistic] plan: oracle orth rule lr 0.5, oracle gate [realistic] new 0.34±0.05 old 1.00 fid 0.80
+[rules_realistic] oracle orth rule lr 0.2, oracle gate [realistic]     new 0.66±0.05 old 1.00 fid 0.80
+[rules_realistic] oracle orth rule lr 0.2, observed gate [realistic]   new 0.67±0.05 old 1.00 fid 0.80
+[rules_realistic] local delta lr 0.1, observed gate [realistic]        new 0.89±0.03 old 0.96 fid 0.86
+[rules_realistic] local delta lr 0.05, observed gate [realistic]       new 0.23±0.04 old 1.00 fid 0.84
+[rules_realistic] local delta + replay 2, observed gate [realistic]    new 0.74±0.04 old 0.98 fid 0.86
+[rules_realistic] local delta + replay 5, observed gate [realistic]    new 0.50±0.05 old 0.99 fid 0.85
+[rules_realistic] hebbian, observed gate [realistic]                   new 0.57±0.05 old 0.65 fid 0.87
+[rules_realistic] local delta, always on (no gate) [realistic]         new 1.00±0.00 old 0.89 fid 0.89
+
+### rules_realistic
+
+| setting | new | old | ctrl | 1st write | fid | fid seen | accepted | capture |
+|---|---|---|---|---|---|---|---|---|
+| plan: oracle orth rule lr 0.5, oracle gate [realistic] | 0.34 ± 0.05 | 1.00 | 0.00 | 0.35 | 0.80 | 0.86 | 1.00 | 0.02 |
+| oracle orth rule lr 0.2, oracle gate [realistic] | 0.66 ± 0.05 | 1.00 | 0.00 | 0.64 | 0.80 | 0.86 | 1.00 | 0.03 |
+| oracle orth rule lr 0.2, observed gate [realistic] | 0.67 ± 0.05 | 1.00 | 0.00 | 0.65 | 0.80 | 0.86 | 1.00 | 0.03 |
+| local delta lr 0.1, observed gate [realistic] | 0.89 ± 0.03 | 0.96 | 0.00 | 0.88 | 0.86 | 0.89 | 1.00 | 0.08 |
+| local delta lr 0.05, observed gate [realistic] | 0.23 ± 0.04 | 1.00 | 0.00 | 0.23 | 0.84 | 0.88 | 1.00 | 0.01 |
+| local delta + replay 2, observed gate [realistic] | 0.74 ± 0.04 | 0.98 | 0.01 | 0.72 | 0.86 | 0.89 | 1.00 | 0.03 |
+| local delta + replay 5, observed gate [realistic] | 0.50 ± 0.05 | 0.99 | 0.00 | 0.55 | 0.85 | 0.89 | 1.00 | 0.01 |
+| hebbian, observed gate [realistic] | 0.57 ± 0.05 | 0.65 | 0.00 | 0.56 | 0.87 | 0.90 | 1.00 | 0.46 |
+| local delta, always on (no gate) [realistic] | 1.00 ± 0.00 | 0.89 | 0.00 | 1.00 | 0.89 | 0.90 | 1.00 | 0.16 |
+(41s)
+
+[artifact] artifact 1.0, 0% cancelled                           new 0.14±0.03 old 1.00 fid 0.74
+[artifact] artifact 1.0, 50% cancelled                          new 0.26±0.04 old 1.00 fid 0.81
+[artifact] artifact 1.0, 80% cancelled                          new 0.46±0.05 old 1.00 fid 0.85
+[artifact] artifact 1.0, 90% cancelled                          new 0.59±0.05 old 1.00 fid 0.87
+[artifact] artifact 1.0, 95% cancelled                          new 0.60±0.05 old 1.00 fid 0.87
+[artifact] artifact 2.0, 0% cancelled                           new 0.00±0.00 old 1.00 fid 0.61
+[artifact] artifact 2.0, 50% cancelled                          new 0.14±0.03 old 1.00 fid 0.74
+[artifact] artifact 2.0, 80% cancelled                          new 0.35±0.05 old 1.00 fid 0.82
+[artifact] artifact 2.0, 90% cancelled                          new 0.46±0.05 old 1.00 fid 0.85
+[artifact] artifact 2.0, 95% cancelled                          new 0.59±0.05 old 1.00 fid 0.87
+
+### artifact
+
+| setting | new | old | ctrl | 1st write | fid | fid seen | accepted | capture |
+|---|---|---|---|---|---|---|---|---|
+| artifact 1.0, 0% cancelled | 0.14 ± 0.03 | 1.00 | 0.00 | 0.14 | 0.74 | 0.88 | 1.00 | 0.01 |
+| artifact 1.0, 50% cancelled | 0.26 ± 0.04 | 1.00 | 0.00 | 0.27 | 0.81 | 0.93 | 1.00 | 0.01 |
+| artifact 1.0, 80% cancelled | 0.46 ± 0.05 | 1.00 | 0.00 | 0.48 | 0.85 | 0.95 | 1.00 | 0.03 |
+| artifact 1.0, 90% cancelled | 0.59 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.87 | 0.96 | 1.00 | 0.04 |
+| artifact 1.0, 95% cancelled | 0.60 ± 0.05 | 1.00 | 0.00 | 0.61 | 0.87 | 0.96 | 1.00 | 0.04 |
+| artifact 2.0, 0% cancelled | 0.00 ± 0.00 | 1.00 | 0.00 | 0.00 | 0.61 | 0.77 | 1.00 | 0.00 |
+| artifact 2.0, 50% cancelled | 0.14 ± 0.03 | 1.00 | 0.00 | 0.14 | 0.74 | 0.88 | 1.00 | 0.01 |
+| artifact 2.0, 80% cancelled | 0.35 ± 0.05 | 1.00 | 0.00 | 0.35 | 0.82 | 0.94 | 1.00 | 0.02 |
+| artifact 2.0, 90% cancelled | 0.46 ± 0.05 | 1.00 | 0.00 | 0.48 | 0.85 | 0.95 | 1.00 | 0.03 |
+| artifact 2.0, 95% cancelled | 0.59 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.87 | 0.96 | 1.00 | 0.04 |
+(29s)
+
+[dropout] 0% of 64 electrodes dead                             new 0.60±0.05 old 1.00 fid 0.88
+[dropout] 25% of 64 electrodes dead                            new 0.17±0.04 old 1.00 fid 0.84
+[dropout] 50% of 64 electrodes dead                            new 0.05±0.02 old 1.00 fid 0.77
+[dropout] 75% of 64 electrodes dead                            new 0.00±0.00 old 1.00 fid 0.61
+
+### dropout
+
+| setting | new | old | ctrl | 1st write | fid | fid seen | accepted | capture |
+|---|---|---|---|---|---|---|---|---|
+| 0% of 64 electrodes dead | 0.60 ± 0.05 | 1.00 | 0.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+| 25% of 64 electrodes dead | 0.17 ± 0.04 | 1.00 | 0.00 | 0.19 | 0.84 | 0.96 | 1.00 | 0.01 |
+| 50% of 64 electrodes dead | 0.05 ± 0.02 | 1.00 | 0.00 | 0.05 | 0.77 | 0.96 | 1.00 | 0.00 |
+| 75% of 64 electrodes dead | 0.00 ± 0.00 | 1.00 | 0.00 | 0.00 | 0.61 | 0.95 | 0.96 | 0.00 |
+(11s)
+
+[controls] plan rule, smooth target                             new 0.60±0.05 old 1.00 fid 0.88
+[controls] plan rule, random target                             new 0.00±0.00 old 1.00 fid 0.14
+[controls] local+replay, smooth target                          new 0.98±0.01 old 0.98 fid 0.91
+[controls] local+replay, random target                          new 0.00±0.00 old 1.00 fid 0.14
+
+### controls
+
+| setting | new | old | ctrl | no-stim | 1st write | fid | fid seen | accepted | capture |
+|---|---|---|---|---|---|---|---|---|---|
+| plan rule, smooth target | 0.60 ± 0.05 | 1.00 | 0.00 | 0.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+| plan rule, random target | 0.00 ± 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.14 | 0.30 | 0.00 | 0.00 |
+| local+replay, smooth target | 0.98 ± 0.01 | 0.98 | 0.01 | 0.00 | 0.97 | 0.91 | 0.97 | 1.00 | 0.05 |
+| local+replay, random target | 0.00 ± 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.14 | 0.30 | 0.14 | 0.00 |
+(18s)
+
+[sequential] plan rule, 1 writes                                  new 0.60±0.05 old 1.00 fid 0.88
+[sequential] local+replay, 1 writes                               new 0.98±0.01 old 0.98 fid 0.91
+[sequential] plan rule, 3 writes                                  new 0.63±0.03 old 1.00 fid 0.88
+[sequential] local+replay, 3 writes                               new 0.65±0.02 old 0.92 fid 0.91
+[sequential] plan rule, 6 writes                                  new 0.57±0.02 old 0.99 fid 0.88
+[sequential] local+replay, 6 writes                               new 0.40±0.02 old 0.86 fid 0.91
+
+### sequential
+
+| setting | new | old | 1st write | fid | fid seen | accepted | capture |
+|---|---|---|---|---|---|---|---|
+| plan rule, 1 writes | 0.60 ± 0.05 | 1.00 | 0.60 | 0.88 | 0.97 | 1.00 | 0.04 |
+| local+replay, 1 writes | 0.98 ± 0.01 | 0.98 | 0.97 | 0.91 | 0.97 | 1.00 | 0.05 |
+| plan rule, 3 writes | 0.63 ± 0.03 | 1.00 | 0.64 | 0.88 | 0.97 | 1.00 | 0.04 |
+| local+replay, 3 writes | 0.65 ± 0.02 | 0.92 | 0.33 | 0.91 | 0.97 | 1.00 | 0.04 |
+| plan rule, 6 writes | 0.57 ± 0.02 | 0.99 | 0.40 | 0.88 | 0.97 | 1.00 | 0.03 |
+| local+replay, 6 writes | 0.40 ± 0.02 | 0.86 | 0.05 | 0.91 | 0.97 | 1.00 | 0.04 |
+(40s)
+
+DONE

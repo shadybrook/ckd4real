@@ -1,0 +1,526 @@
+{
+ "trials": 100,
+ "seed": 2026,
+ "settings": [
+  {
+   "label": "64 elec, smooth weight 1.0",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "smooth_weight": 1.0,
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 2,
+    "lr_replay": 0.1,
+    "rehearse": 0,
+    "lr_rehearse": 0.1
+   },
+   "result": {
+    "new": 0.74,
+    "first": 0.72,
+    "old": 0.9816666666666666,
+    "fid": 0.8551249999999999,
+    "fid_obs": 0.8910226813773663,
+    "accept": 0.9990000000000001,
+    "capture": 0.033600000000000005,
+    "new_before": 0.0,
+    "ctrl": 0.01,
+    "new_se": 0.043863424398922615
+   }
+  },
+  {
+   "label": "64 elec, smooth weight 0.9",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "smooth_weight": 0.9,
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 2,
+    "lr_replay": 0.1,
+    "rehearse": 0,
+    "lr_rehearse": 0.1
+   },
+   "result": {
+    "new": 0.0,
+    "first": 0.0,
+    "old": 1.0,
+    "fid": 0.5839075,
+    "fid_obs": 0.7664079826041688,
+    "accept": 0.9580000000000001,
+    "capture": 0.0,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.0
+   }
+  },
+  {
+   "label": "64 elec, smooth weight 0.7",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "smooth_weight": 0.7,
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 2,
+    "lr_replay": 0.1,
+    "rehearse": 0,
+    "lr_rehearse": 0.1
+   },
+   "result": {
+    "new": 0.0,
+    "first": 0.0,
+    "old": 1.0,
+    "fid": 0.3641675,
+    "fid_obs": 0.6266767674724614,
+    "accept": 0.7869999999999999,
+    "capture": 0.0,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.0
+   }
+  },
+  {
+   "label": "64 elec, smooth weight 0.5",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "smooth_weight": 0.5,
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 2,
+    "lr_replay": 0.1,
+    "rehearse": 0,
+    "lr_rehearse": 0.1
+   },
+   "result": {
+    "new": 0.0,
+    "first": 0.0,
+    "old": 1.0,
+    "fid": 0.23091250000000002,
+    "fid_obs": 0.5027791696681255,
+    "accept": 0.553,
+    "capture": 0.0,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.0
+   }
+  },
+  {
+   "label": "64 elec, smooth weight 0.3",
+   "trial": {
+    "n_elec": 64,
+    "radius": 0.1,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "smooth_weight": 0.3,
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 2,
+    "lr_replay": 0.1,
+    "rehearse": 0,
+    "lr_rehearse": 0.1
+   },
+   "result": {
+    "new": 0.0,
+    "first": 0.0,
+    "old": 1.0,
+    "fid": 0.12200749999999999,
+    "fid_obs": 0.32661540363195884,
+    "accept": 0.24250000000000005,
+    "capture": 0.0,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.0
+   }
+  },
+  {
+   "label": "256 elec, smooth weight 1.0",
+   "trial": {
+    "n_elec": 256,
+    "radius": 0.05,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "smooth_weight": 1.0,
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 2,
+    "lr_replay": 0.1,
+    "rehearse": 0,
+    "lr_rehearse": 0.1
+   },
+   "result": {
+    "new": 1.0,
+    "first": 1.0,
+    "old": 0.975,
+    "fid": 0.9181124999999999,
+    "fid_obs": 0.8850861233283758,
+    "accept": 1.0,
+    "capture": 0.051,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.0
+   }
+  },
+  {
+   "label": "256 elec, smooth weight 0.9",
+   "trial": {
+    "n_elec": 256,
+    "radius": 0.05,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "smooth_weight": 0.9,
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 2,
+    "lr_replay": 0.1,
+    "rehearse": 0,
+    "lr_rehearse": 0.1
+   },
+   "result": {
+    "new": 0.01,
+    "first": 0.01,
+    "old": 0.9983333333333334,
+    "fid": 0.690365,
+    "fid_obs": 0.7631727377517608,
+    "accept": 0.987,
+    "capture": 0.0002,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.0099498743710662
+   }
+  },
+  {
+   "label": "256 elec, smooth weight 0.7",
+   "trial": {
+    "n_elec": 256,
+    "radius": 0.05,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "smooth_weight": 0.7,
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 2,
+    "lr_replay": 0.1,
+    "rehearse": 0,
+    "lr_rehearse": 0.1
+   },
+   "result": {
+    "new": 0.0,
+    "first": 0.0,
+    "old": 1.0,
+    "fid": 0.49372499999999997,
+    "fid_obs": 0.5959122872932304,
+    "accept": 0.8195,
+    "capture": 0.0,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.0
+   }
+  },
+  {
+   "label": "256 elec, smooth weight 0.5",
+   "trial": {
+    "n_elec": 256,
+    "radius": 0.05,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "smooth_weight": 0.5,
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 2,
+    "lr_replay": 0.1,
+    "rehearse": 0,
+    "lr_rehearse": 0.1
+   },
+   "result": {
+    "new": 0.0,
+    "first": 0.0,
+    "old": 1.0,
+    "fid": 0.3808075,
+    "fid_obs": 0.4614525906024157,
+    "accept": 0.43900000000000006,
+    "capture": 0.0,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.0
+   }
+  },
+  {
+   "label": "256 elec, smooth weight 0.3",
+   "trial": {
+    "n_elec": 256,
+    "radius": 0.05,
+    "ls": 0.3,
+    "p_old": 6,
+    "dead_frac": 0.0,
+    "target": "smooth",
+    "smooth_weight": 0.3,
+    "n_writes": 1,
+    "control": true,
+    "nostim": false
+   },
+   "loop": {
+    "amp": 2.0,
+    "noise": 0.3,
+    "rec_frac": 0.3,
+    "n_iter": 12,
+    "gain": 0.5,
+    "read_noise": 0.3,
+    "delay": 1,
+    "blank_prob": 0.3,
+    "artifact": 1.0,
+    "artifact_cancel": 0.8,
+    "closed_loop": true
+   },
+   "write": {
+    "rule": "local_delta",
+    "gate": "observed",
+    "gate_thresh": 0.5,
+    "n_pairings": 20,
+    "lr": 0.1,
+    "always_on": false,
+    "replay": 2,
+    "lr_replay": 0.1,
+    "rehearse": 0,
+    "lr_rehearse": 0.1
+   },
+   "result": {
+    "new": 0.0,
+    "first": 0.0,
+    "old": 1.0,
+    "fid": 0.3113575,
+    "fid_obs": 0.3317596032583852,
+    "accept": 0.0875,
+    "capture": 0.0,
+    "new_before": 0.0,
+    "ctrl": 0.0,
+    "new_se": 0.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+# Real data: DANDI 000004 (human MTL single units, new/old recognition)
+
+REAL DATA. Faraut et al. 2018, Sci Data 5:180010. Category analyses use firing rates 200-1000 ms after image onset, all 200 trials. Old/new analyses follow the dataset paper: 200-1700 ms, correctly answered recognition trials only, sessions with at least 60% correct and 10 correct trials per class. Decoder: shrinkage LDA on z-scored rates.
+
+87 sessions; 772 hippocampal and 1092 amygdala units.
+
+## 0. Single-unit selectivity (sanity check against the dataset paper)
+
+| region | visually selective (category ANOVA p < 0.05, recognition trials) | memory selective (old vs new t-test p < 0.05, correct trials) | published VS / MS |
+|---|---|---|---|
+| Hippocampus | 128/771 (16.6%) | 54/710 (7.6%) | 17% / 11% |
+| Amygdala | 214/1090 (19.6%) | 54/1009 (5.4%) | 20% / 8% |
+
+5% of units pass either test by chance. The paper used a bootstrap test for memory selectivity and an AUC-based session filter, so fractions differ slightly.
+
+## 1. Per-session decoding (sessions with at least 5 units in the region)
+
+| region | task | sessions | median units | mean accuracy | chance | sessions above chance (permutation p < 0.05, 100 shuffles) |
+|---|---|---|---|---|---|---|
+| Hippocampus | category | 52 | 10 | 0.264 | 0.2 | 20 (38%; 5% expected by chance) |
+| Hippocampus | old/new | 48 | 10 | 0.546 | 0.5 | 2 (4%; 5% expected by chance) |
+| Amygdala | category | 67 | 14 | 0.280 | 0.2 | 32 (48%; 5% expected by chance) |
+| Amygdala | old/new | 60 | 15 | 0.547 | 0.5 | 8 (13%; 5% expected by chance) |
+
+## 2. Pseudo-population: accuracy versus number of neurons
+
+Units pooled across sessions; mean ± SD over 20 random unit draws. Shuffled-label rows give the empirical chance level.
+
+**category** (39 pseudo-trials per class)
+
+| region | 1 units | 2 units | 5 units | 10 units | 20 units | 50 units | 100 units | 200 units | 400 units |
+|---|---|---|---|---|---|---|---|---|---|
+| Hippocampus | 0.24 ± 0.05 | 0.17 ± 0.05 | 0.22 ± 0.05 | 0.29 ± 0.09 | 0.30 ± 0.08 | 0.36 ± 0.07 | 0.47 ± 0.10 | 0.57 ± 0.10 | 0.73 ± 0.09 |
+| Amygdala | 0.24 ± 0.06 | 0.21 ± 0.07 | 0.27 ± 0.07 | 0.29 ± 0.08 | 0.34 ± 0.12 | 0.46 ± 0.06 | 0.56 ± 0.10 | 0.69 ± 0.06 | 0.84 ± 0.06 |
+| Hippocampus, shuffled labels | 0.20 ± 0.03 | 0.19 ± 0.06 | 0.21 ± 0.06 | 0.20 ± 0.06 | 0.20 ± 0.06 | 0.19 ± 0.07 | 0.18 ± 0.05 | 0.20 ± 0.05 | 0.20 ± 0.04 |
+
+**old/new** (20 pseudo-trials per class)
+
+| region | 1 units | 2 units | 5 units | 10 units | 20 units | 50 units | 100 units | 200 units | 400 units |
+|---|---|---|---|---|---|---|---|---|---|
+| Hippocampus | 0.55 ± 0.15 | 0.58 ± 0.18 | 0.52 ± 0.15 | 0.51 ± 0.11 | 0.56 ± 0.18 | 0.55 ± 0.14 | 0.62 ± 0.13 | 0.61 ± 0.17 | 0.64 ± 0.16 |
+| Amygdala | 0.47 ± 0.16 | 0.52 ± 0.17 | 0.50 ± 0.18 | 0.45 ± 0.12 | 0.52 ± 0.17 | 0.55 ± 0.14 | 0.48 ± 0.21 | 0.58 ± 0.14 | 0.57 ± 0.15 |
+| Hippocampus, shuffled labels | 0.51 ± 0.11 | 0.49 ± 0.16 | 0.55 ± 0.14 | 0.47 ± 0.12 | 0.47 ± 0.13 | 0.53 ± 0.10 | 0.50 ± 0.12 | 0.52 ± 0.15 | 0.55 ± 0.13 |
+
+## 3. Pseudo-population: accuracy versus training trials (all hippocampal units)
+
+| task | 2 train trials/class | 5 train trials/class | 10 train trials/class | 20 train trials/class | 30 train trials/class |
+|---|---|---|---|---|---|
+| category | 0.20 | 0.56 | 0.67 | 0.77 | 0.84 |
+| old/new | 0.53 | 0.56 | 0.68 | 0.59 | 0.69 |
+
+## 4. Is tuning spatially smooth at electrode scale?
+
+Signal correlation is the cross-validated correlation of two units' category tuning (5 categories, computed on independent halves of the trials). Noise correlation is the trial-by-trial correlation after removing category means.
+
+| pair type | pairs | signal corr, all | signal corr, both category-selective (pairs) | noise corr |
+|---|---|---|---|---|
+| same wire | 1754 | 0.059 ± 0.009 (vs other bundle p = 0.15) | 0.294 (120) | 0.055 |
+| same bundle, other wire | 11581 | 0.045 ± 0.004 (vs other bundle p = 1) | 0.255 (946) | 0.085 |
+| same region, other bundle | 4241 | 0.045 ± 0.006 | 0.159 (359) | 0.019 |
+| different region | 9239 | 0.013 ± 0.004 (vs other bundle p = 8.8e-06) | 0.065 (419) | 0.014 |
+
+Same measure (correlation across 400 stored patterns) in the simulation's smooth patterns, ls 0.3:
+
+- same electrode (d < 0.05): 0.91
+- neighbouring electrodes (0.1 < d < 0.2): 0.61
+- far apart (d > 0.5): -0.22
+DONE

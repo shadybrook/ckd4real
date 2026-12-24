@@ -1,0 +1,96 @@
+### verify
+
+400 writes of random strength (2-24 pairings, 30% wrong-pattern writes), realistic loop, 64 electrodes. Success rate 0.28.
+
+| readout | AUC for predicting true recall | best threshold | accuracy at it | threshold for 95% precision | mean score: success / failure |
+|---|---|---|---|---|---|
+| electrode average, during write (v2 gate) | 0.69 | 0.93 | 0.72 | 0.95 | 0.90 / 0.88 |
+| probe, electrode average | 0.98 | 0.95 | 0.93 | 0.97 | 0.97 / 0.71 |
+| probe, 1 sorted unit(s) per electrode | 0.95 | 0.79 | 0.89 | 0.87 | 0.85 / 0.53 |
+| probe, 2 sorted unit(s) per electrode | 0.97 | 0.78 | 0.93 | 0.87 | 0.86 / 0.54 |
+| probe, 4 sorted unit(s) per electrode | 0.97 | 0.82 | 0.92 | 0.89 | 0.85 / 0.54 |
+| probe, every neuron (oracle ceiling) | 0.99 | 0.89 | 0.97 | 0.90 | 0.94 / 0.61 |
+
+Always answering the majority class would score 0.72.
+(verify: 4s)
+
+| 0% | fixed 20 pairings | 0.90 ± 0.03 | 0.96 | 20.0 |
+| 0% | fixed 40 pairings | 0.99 ± 0.01 | 0.90 | 40.0 |
+| 0% | stop when electrode-average probe passes | 0.97 ± 0.02 | 0.94 | 25.9 |
+| 0% | stop when 2-unit probe passes | 0.96 ± 0.02 | 0.93 | 28.7 |
+| 25% | fixed 20 pairings | 0.50 ± 0.05 | 0.94 | 20.0 |
+| 25% | fixed 40 pairings | 0.73 ± 0.04 | 0.89 | 40.0 |
+| 25% | stop when electrode-average probe passes | 0.55 ± 0.05 | 0.92 | 25.8 |
+| 25% | stop when 2-unit probe passes | 0.67 ± 0.05 | 0.90 | 32.1 |
+### adaptive
+
+Realistic loop, 64 electrodes, local delta rule. Adaptive writes pair 2 at a time, probe, and stop after two consecutive passes at the 95%-precision threshold from the verify experiment (at most 40 pairings).
+
+| dead electrodes | procedure | new | old | mean pairings |
+|---|---|---|---|---|
+| 0% | fixed 20 pairings | 0.90 ± 0.03 | 0.96 | 20.0 |
+| 0% | fixed 40 pairings | 0.99 ± 0.01 | 0.90 | 40.0 |
+| 0% | stop when electrode-average probe passes | 0.97 ± 0.02 | 0.94 | 25.9 |
+| 0% | stop when 2-unit probe passes | 0.96 ± 0.02 | 0.93 | 28.7 |
+| 25% | fixed 20 pairings | 0.50 ± 0.05 | 0.94 | 20.0 |
+| 25% | fixed 40 pairings | 0.73 ± 0.04 | 0.89 | 40.0 |
+| 25% | stop when electrode-average probe passes | 0.55 ± 0.05 | 0.92 | 25.8 |
+| 25% | stop when 2-unit probe passes | 0.67 ± 0.05 | 0.90 | 32.1 |
+
+100 trials per setting, seed 2026.
+
+(adaptive: 19s)
+
+[rehearsal] plan rule (oracle) 1 writes: 0.34 / 0.35 / 1.00
+[rehearsal] plan rule (oracle) 3 writes: 0.31 / 0.24 / 1.00
+[rehearsal] plan rule (oracle) 6 writes: 0.28 / 0.21 / 0.99
+[rehearsal] plan rule (oracle) 10 writes: 0.27 / 0.14 / 0.91
+[rehearsal] local, no protection 1 writes: 0.89 / 0.88 / 0.96
+[rehearsal] local, no protection 3 writes: 0.67 / 0.46 / 0.82
+[rehearsal] local, no protection 6 writes: 0.47 / 0.12 / 0.66
+[rehearsal] local, no protection 10 writes: 0.36 / 0.04 / 0.53
+[rehearsal] local + spontaneous replay 2 1 writes: 0.74 / 0.72 / 0.98
+[rehearsal] local + spontaneous replay 2 3 writes: 0.43 / 0.20 / 0.91
+[rehearsal] local + spontaneous replay 2 6 writes: 0.25 / 0.04 / 0.88
+[rehearsal] local + spontaneous replay 2 10 writes: 0.15 / 0.02 / 0.82
+[rehearsal] local + device rehearsal 1 1 writes: 0.89 / 0.88 / 0.96
+[rehearsal] local + device rehearsal 1 3 writes: 0.89 / 0.95 / 0.77
+[rehearsal] local + device rehearsal 1 6 writes: 0.77 / 0.85 / 0.59
+[rehearsal] local + device rehearsal 1 10 writes: 0.65 / 0.65 / 0.51
+[rehearsal] local + device rehearsal 2 1 writes: 0.89 / 0.88 / 0.96
+[rehearsal] local + device rehearsal 2 3 writes: 0.92 / 1.00 / 0.74
+[rehearsal] local + device rehearsal 2 6 writes: 0.85 / 0.95 / 0.54
+[rehearsal] local + device rehearsal 2 10 writes: 0.76 / 0.89 / 0.48
+[rehearsal] local + rehearsal 2 + replay 2 1 writes: 0.74 / 0.72 / 0.98
+[rehearsal] local + rehearsal 2 + replay 2 3 writes: 0.85 / 0.97 / 0.87
+[rehearsal] local + rehearsal 2 + replay 2 6 writes: 0.79 / 0.95 / 0.77
+[rehearsal] local + rehearsal 2 + replay 2 10 writes: 0.57 / 0.80 / 0.72
+### rehearsal
+
+Realistic loop, 64 electrodes, 20 pairings per new memory, written one after another. Cells: mean recall of all written memories / first written / old memories.
+
+| method | 1 writes | 3 writes | 6 writes | 10 writes |
+|---|---|---|---|---|
+| plan rule (oracle) | 0.34 / 0.35 / 1.00 | 0.31 / 0.24 / 1.00 | 0.28 / 0.21 / 0.99 | 0.27 / 0.14 / 0.91 |
+| local, no protection | 0.89 / 0.88 / 0.96 | 0.67 / 0.46 / 0.82 | 0.47 / 0.12 / 0.66 | 0.36 / 0.04 / 0.53 |
+| local + spontaneous replay 2 | 0.74 / 0.72 / 0.98 | 0.43 / 0.20 / 0.91 | 0.25 / 0.04 / 0.88 | 0.15 / 0.02 / 0.82 |
+| local + device rehearsal 1 | 0.89 / 0.88 / 0.96 | 0.89 / 0.95 / 0.77 | 0.77 / 0.85 / 0.59 | 0.65 / 0.65 / 0.51 |
+| local + device rehearsal 2 | 0.89 / 0.88 / 0.96 | 0.92 / 1.00 / 0.74 | 0.85 / 0.95 / 0.54 | 0.76 / 0.89 / 0.48 |
+| local + rehearsal 2 + replay 2 | 0.74 / 0.72 / 0.98 | 0.85 / 0.97 / 0.87 | 0.79 / 0.95 / 0.77 | 0.57 / 0.80 / 0.72 |
+
+Recall of each memory after 10 writes, oldest first:
+
+| method | #1 | #2 | #3 | #4 | #5 | #6 | #7 | #8 | #9 | #10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| plan rule (oracle) | 0.09 | 0.15 | 0.20 | 0.21 | 0.25 | 0.21 | 0.32 | 0.35 | 0.44 | 0.35 |
+| local, no protection | 0.03 | 0.05 | 0.10 | 0.12 | 0.22 | 0.39 | 0.47 | 0.53 | 0.77 | 0.89 |
+| local + spontaneous replay 2 | 0.01 | 0.01 | 0.06 | 0.02 | 0.03 | 0.06 | 0.07 | 0.15 | 0.33 | 0.68 |
+| local + device rehearsal 1 | 0.70 | 0.75 | 0.71 | 0.66 | 0.53 | 0.70 | 0.58 | 0.55 | 0.63 | 0.84 |
+| local + device rehearsal 2 | 0.87 | 0.87 | 0.84 | 0.77 | 0.78 | 0.68 | 0.68 | 0.63 | 0.65 | 0.80 |
+| local + rehearsal 2 + replay 2 | 0.85 | 0.89 | 0.75 | 0.56 | 0.60 | 0.45 | 0.43 | 0.39 | 0.40 | 0.55 |
+
+100 trials per setting, seed 2026.
+
+(rehearsal: 353s)
+
+DONE
