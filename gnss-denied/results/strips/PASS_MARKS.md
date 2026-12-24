@@ -28,3 +28,7 @@ moves the position, but the protection level stays at 15 m or above. While trust
 
 Every kind of attack falls or stays (2,996 -> 2,383; mean of 6 placements 2,628 -> 2,210), 0 / 0 without attacks: the cause above was the right one, and the locked rule's conditions are met on dev. But available rises only from 29.44 to 30.80 %, **+1.4 points against my mark of 2: missed.** The mark is not moved.
 S2 follows, as declared. The 652 random flights are run with both for information only: they are development data and do not rescue a missed mark.
+
+## S2 on dev: missed. Strips stay out (12:48 UTC, `s2_dev.md`)
+
+Available 29.44 -> 29.95 %, attacks 2,996 -> 2,514, 0 / 0. +0.5 points against 2: missed. **Neither form is adopted, and the exam is not run.** What was learned is used elsewhere: a strip in its own channel, which moves the position but never vouches for it, makes the system safer under every kind of attack.
