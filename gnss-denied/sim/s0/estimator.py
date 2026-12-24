@@ -34,6 +34,7 @@ import math
 
 import numpy as np
 
+from lost import SPEED_MPS, STRIP_M
 from gates import GateConfig, stage1
 
 J = np.array([[0.0, -1.0], [1.0, 0.0]])
@@ -490,8 +491,9 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
     anchors = Anchors(cfg) if cfg.anchor_gate > 0 else None
     drift = Drift(cfg, dim) if Drift.wanted(cfg) else None
     out, prev = [], None
+    gone, clean = 0.0, math.inf                           # odometry lost (lost.py): seconds without it, metres flown with it since
     for f in frames:
-        t = f["t"]
+        t, lost = f["t"], bool(f.get("odo_lost"))
         if prev is not None:
             d = np.array([f["odo_x"] - prev["odo_x"], f["odo_y"] - prev["odo_y"]])
             dt = t - prev["t"]
@@ -508,12 +510,22 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 s[4:] = a * s[4:]
                 Q = np.diag(np.concatenate([np.diag(Q), (1 - a * a) * b_var]))
             P = F @ P @ F.T + Q
+            if lost:                                      # the step is a guess (lost.bridge): widen, and forget what rests on the path flown so far
+                P[0:2, 0:2] += np.eye(2) * SPEED_MPS ** 2 * ((gone + dt) ** 2 - gone ** 2)
+                gone, clean, history, heard = gone + dt, 0.0, [], []
+                rival = Conflict(cfg) if rival else None
+                if doubt:
+                    doubt.run, doubt.n, doubt.last = [], 0, None
+                if anchors:
+                    anchors.t, anchors.s, anchors.P = [], None, None
+            elif clean < math.inf:
+                gone, clean = 0.0, clean + float(np.hypot(*d))
             if anchors:
                 anchors.predict(d, F, Q, a if cfg.attitude else 1.0)
             if drift:
                 drift.predict(F, dt, f.get("odo_locked", False))
         prev = f
-        ok, reason = stage1(f, gate_cfg)
+        ok, reason = stage1(f, gate_cfg) if not lost else (False, "odometry_lost")
         used = False
         if doubt:
             doubt.fly(t, f["odo_x"], f["odo_y"])
@@ -578,7 +590,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 used, reason = True, None
                 if rival:
                     rival.accept(match)
-        elif cfg.strips and strip_fix(f):
+        elif cfg.strips and clean >= STRIP_M and strip_fix(f):
             s, P, used, reason, heard = hear_strip(cfg, f, s, P, H, white, rival, heard, sigma_fix)
         if anchors:
             i = anchors.check(t, s, P, drift)
@@ -603,6 +615,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
             pl = max(pl, anchors.doubt(s))
         if drift:
             pl += sum(drift.reach())
+        if lost:
+            pl = max(pl, cfg.healthy_pl_m)                # no trust without odometry
         out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(),
                         used=used, reason=reason, theta_deg=math.degrees(s[2]), scale=float(s[3]),
                         sigma_fix=sigma_fix, **(dict(anchor_stat=anchors.stat, anchor_age=anchors.age) if anchors else {}),
