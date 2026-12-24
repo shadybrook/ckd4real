@@ -122,3 +122,5 @@ The first run of X1 and X2 stopped with a program error before any result (value
 
 All attacks together 4,143 -> 2,873. The loss of trusted time sits in 7 of the 652 flights, so those few lose a lot (about 27 points each on average, from the rounded figures). Dev and the recorded PX4 flights showed no loss at all: without the random flights this cost would have gone unseen.
 **X1 to X4 are met. X5, live in PX4, comes next, with its own marks (`../live18/PASS_MARKS.md`), after round 17's flights and the usage reset at 17:40 UTC.** Not adopted before that.
+
+**X5, live in PX4, 20:18 UTC: missed** (W3 and W4 of `../live18/PASS_MARKS.md`). 30 m off for 225 s no longer fools it (945 -> 0), 20 m off for 300 s still does (1,764 -> 1,177), and in two flights it was worse than round 17. Not adopted, cause closed.
