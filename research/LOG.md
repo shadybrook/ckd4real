@@ -64,3 +64,8 @@ Goal: S1's locked limits (15 m alert limit, integrity below 1e-4, 5-minute hold,
 - 4 m minimum map error bound: yes. Harder S1 mark (moving flight, worse odometry, counts only where the same flight fails without our fixes): yes.
 - Repo stays public; research published here with name and links left in.
 - Hover fix (unproven_ratio 8): yes, against the locked rule. Was the champion (`nav_system_v14hover.py`) until round 11 replaced it by the rule. No open decisions.
+
+## Decisions by the owner, 2026-12-24
+- Work moves into a Claude project after the iDEX results are in, not before. Planned threads: Indian test, real flights, filter upgrades, iDEX. Before the move: everything committed, project instructions written, flight pictures on this machine named as re-fetchable (`sim/s0/ext/vio_tools/ltc_get.py`).
+- Simulations go to sub-sessions, the main session keeps the bigger work.
+- Access to the Rhineland-Palatinate photo server: yes (card). New German flight data: paused until after Dec 31.
