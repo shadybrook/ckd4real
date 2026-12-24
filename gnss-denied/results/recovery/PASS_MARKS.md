@@ -70,8 +70,10 @@ Run f without the wide search: error at the end 330 m, 66 matches used, never tr
 | # | Result | Mark |
 |---|---|---|
 | W2 | 43 strips accepted, largest error 9.0 m (`chandler`), none over 10 m; German runs with the right map: largest 28 m (limit 34 m) | met |
-| W3 | trusted again within 1.5 km of good ground: **8 of 12** (without R1: 0 of 12). The eight need 637 to 753 m. Failed: `central_valley` (loop 0 ended 185 m off, loop 3 at 22 m), `idaho_conifer` (no strip was ever decided: only 12 % of the ground held still in the archive photos) | **missed** (9 of 10) |
+| W3 | trusted again within 1.5 km of good ground: **8 of 12** (without R1: 0 of 12). The eight need 639 to 687 m of good ground (634 to 753 m flown), at most 1.7 m off when trusted. Failed: `central_valley` (loop 0 ended 185 m off, loop 3 at 22 m), `idaho_conifer` (no strip was ever decided: the ground check for strips passes only 1.9 % of its places, although single matches are right there) | **missed** (9 of 10) |
 | W4 | 0 hazardous, 0 misleading in all 48 flights | met |
 | W5, W6 | not flown: R1 is not adopted (W8), the repaired version has to fly them | - |
 
 Good to know: 6 more flights at poor sites came back to within 14 to 22 m without being trusted (`badlands`, `chandler` twice, `ozarks` twice, `central_valley`).
+
+Correction, same day: the first version of this table said "637 to 753 m" and "12 % of the ground held still" for `idaho_conifer`. The 12 % had no source. Both are now computed from `lost_r1.json` and the ground maps; no mark changes.
