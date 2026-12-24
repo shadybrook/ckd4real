@@ -1,0 +1,3 @@
+Paths of the "Leaving the City" development flight `2022-06-10-10-42-22`: true (INS) and as OpenVINS estimated them from the flight's pictures and IMU. One file per stretch, named by its first picture. Made as written in `../VIO_STUDY.md`.
+Derived from: M. Schleiss, H. Hölzemann, F. Rouatbi, T. Fiolka, T. Pany, R. Förstner, D. Cremers, "Leaving the City: A Large-Scale Aerial Dataset for Cross-Season Localization in Unstructured Environments", ECCV 2026. © 2026 Fraunhofer-Gesellschaft, represented by Fraunhofer FKIE, https://ltc.cvg.cit.tum.de, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Changed: only positions, heading and median height, moved to a local origin; VIO paths added. No pictures are stored here.
