@@ -47,3 +47,5 @@ Where a mark is missed, the result says so. No second scoring of a final site.
 Veraval -> freeze -> Porbandar and Visakhapatnam once -> Phayeng only if the first two are done in time (its own marks are written before its files are opened). Pictures shown: Veraval or Porbandar only.
 
 ## Changes and runs
+1. 09:13 UTC, adapter `sim/s0/india.py` checked on VER-1: no brightness steps at tile seams, terrain agrees with a direct look-up, one flight (Oct 23 -> Nov 1, 100 m, 337 frames): median match error 1.25 m, 90 % 2.14 m. The runner refuses the final sites. A tile's name is its upper left corner, so a block reaches from its lowest N - 384 m to N + 1152 m.
+   Known limit of the unchanged front end: its second matcher only counts where the map agrees with two archive photos. There are none here, so all fixes come from the first matcher.
