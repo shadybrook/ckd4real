@@ -40,3 +40,5 @@ W1 and W2 are judged with the bounds of the clear twins: Veraval the fixed 4 m, 
 ## Where to resume
 
 `cd sim/s0`, then `../../.venv/bin/python weather_fly.py fly --condition gusts --push` (finished places are skipped), `weather_score.py --condition gusts`; the same with `fog`.
+
+State on 2026-12-24, 17:01 UTC: paused because the session's five-hour usage limit was nearly reached. 132 of 288 gust flights done: VER-1 to VER-3 at all levels, VER-4 at L1 and L2. Next: VER-4 at L3, then the 24 wave sites. The same command continues there. To save time the wave sites can be flown in two lanes of `--workers 2` with separate `--places`; never two levels of one flight at once, they share a work folder. L3 takes 40 to 50 minutes per Veraval block, because the drone flies slowly.
