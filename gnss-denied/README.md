@@ -1106,6 +1106,20 @@ passed). Now the exam hands out the strips itself, from a table that is locked w
 pictures were attacked, strips at the false place come instead, every 40 m. Flights, attacks on single matches, alert limit and promotion rule are unchanged; systems that ignore strips score exactly as before. A new way of
 making strips needs a new table, which is again the owner's decision. Marks and reading: `results/strips/PASS_MARKS.md`. Attack numbers of rounds 13 and 14 below are from the old exam.
 
+## Round 15: strips that do not prolong trust (S3, 2026-12-24), promoted by the locked rule over rounds 12 and 14
+
+`nav_system_s3witness.py`: a strip moves the position, never makes the system trusted (S1) and no longer keeps it trusted either; witnesses as in round 14. Each version scored once with the toughened exam.
+
+| | Round 12 (in use) | Round 14 | **Round 15** |
+|---|---|---|---|
+| Test, available | 34.62 % | 38.71 % | **36.73 %** |
+| Test, hazardous outputs under the seven attacks | 2,051 | 1,291 | **1,240** |
+| Dev, available | 29.44 % | 30.80 % | 30.24 % |
+| Dev, hazardous outputs under attack | 2,996 | 2,025 (18 m creep above round 12: rejected) | 1,910 |
+
+0 hazardous, 0 misleading without attack everywhere. 652 random flights (`results/strips/random_s3.md`): available 38.0 -> 41.3 %. Baseline for the next candidate: `results/gauntlet/score_stripexam_s3.json`.
+`nav_system.py` is still round 12; the live version of round 15 (`px4/round14.py`, off by default) makes exactly the exam's strips and is being flown in the closed loop (`results/live14/PASS_MARKS.md`).
+
 ## Rounds 13 and 14: strips and witnesses (2026-12-24, marks and results in `results/strips/PASS_MARKS.md`, `results/witness/PASS_MARKS.md`), promoted by the locked rule (4a, 4b)
 
 **Round 13, strips in their own channel** (`nav_system_s1strips.py`). The matchers' evidence is added up over 400 m of ground. Such a strip moves the position, never vouches for a single match and never makes the system trusted. It missed the author's own dev mark (+1.4 points where 2 were asked); the owner let it take the exam.

@@ -130,3 +130,17 @@ If all are met: the 652 random flights once, available at least 3 points above r
 | T3 | S3, test split, available | above round 12 (34.62 %) |
 
 The rule judges dev, where all numbers are known already; the test split is the real check. S3 was chosen on dev and the random flights only: 3 forms of strips tried (S1, S2, S3), no test-site number of S3 seen.
+
+### Result (14:24 UTC, `results/gauntlet/score_stripexam_*.md`, each scored once at f96e2b3)
+
+| | Round 12 | Round 14 (S1) | **S3 + witnesses** |
+|---|---|---|---|
+| Test, available | 34.62 % | 38.71 % | **36.73 %** |
+| Test, attacks | 0 / 0 / 134 / 321 / 300 / 1,296 / 0 = 2,051 | 0 / 0 / 82 / 33 / 204 / 972 / 0 = 1,291 | 0 / 0 / 57 / 33 / 190 / 960 / 0 = **1,240** |
+| Dev, available | 29.44 % | 30.80 % | 30.24 % |
+| Dev, attacks | 0 / 0 / 150 / 795 / 395 / 1,656 / 0 = 2,996 | 0 / 0 / 106 / 411 / 438 / 1,070 / 0 = 2,025 | 0 / 0 / 85 / 385 / 371 / 1,069 / 0 = 1,910 |
+| Hazardous / misleading without attack | 0 / 0 | 0 / 0 | 0 / 0 |
+
+E0 met (round 12 identical in every number). E1 as expected: round 14 REJECT, it loses the title. E2 met: S3 PROMOTE over round 12 (4a) and over round 14 (4b). T1, T2, T3 met.
+**S3 with witnesses (`nav_system_s3witness.py`) is the exam's champion, round 15.** The price against round 14 is 2.0 points of trusted time on the test sites.
+On the test sites the old exam had flattered round 14 by little (1,230, now 1,291); the fault shows at dev sites with hardly a match of their own.
