@@ -1,0 +1,30 @@
+# Round 14 live: strips and witnesses in the closed loop
+
+Marks written 2026-12-24 13:53 UTC, before the first run. Code: `px4/round14.py`, switched on with `Flight(r14=True)`; the default stays round 12.
+In the exam the strips came from a table made beforehand. Here they are made in flight, from the camera's own pictures, one frame at a time.
+
+**Same as the exam?** (`px4/test_round14.py`, dev sites)
+
+| # | Check | Mark |
+|---|---|---|
+| L1 | Filter and witnesses frame by frame against `nav_system_s1witness.navigate`: 72 dev flights without attack, with 60 s stuck, with the 36 m creep | identical, every number |
+| L2 | Strips made frame by frame from the stored pictures against the exam's table: 12 sites, loops 0 and 3 | the same frames; positions within 0.05 m |
+
+**Closed loop** (PX4, dev sites, `campaign.py`)
+
+| Set | Flights | Compared with |
+|---|---|---|
+| `live14_s1` | the flights of `drift_s1`, seeds 1 and 2, four good sites (8) | `drift_s1` (round 12, stored) |
+| `live14_creep` | the four flights of `drift_creep` | `drift_creep` (round 12, stored) |
+| `live14_poor` | vertical start, confirming loop, 60 s hold, survey, VIO error 0.05 m/s: `central_valley`, `badlands`, `chandler`, `kelso_dunes`, seed 1 (4) | `live14_poor_r12`: the same four with round 12, flown now |
+| `live14_attack` | the flights of `attack_confirm_v15`, seed 1, five sites (5) | `attack_confirm_v15` (stored; same filter constants but without "coast") |
+
+| # | Mark |
+|---|---|
+| L3 | Every flight with round 14: 0 hazardous, 0 misleading, attacked or not. One hazardous output without an attack stops the campaign |
+| L4 | `live14_s1`: within 15 m in hold and survey in 8 of 8; trusted share of hold and survey together at most 1 point below the stored flights |
+| L5 | Every strip the filter uses is at most 10 m from the true position |
+| L6 | `live14_creep`, `live14_attack`: farthest from the commanded point at most 2 m more than in the compared flight, each |
+| L7 | One frame (match, strip, filter) takes less than 0.5 s, the time between frames, in 99 % of frames, on one core of this machine. An onboard computer is not measured by this |
+
+At most two tries. What strips can gain here is not a mark: at good sites everything is trusted already, at poor ones strips never make the system trusted by themselves. The gain on trusted time was measured in the exam.

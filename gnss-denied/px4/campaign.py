@@ -4,6 +4,7 @@ Seeds 1-5 are the exam; seeds from 900 are for development and never reported as
 Sets: shadow exam attack vertical control bias bias_control attack_lost s1_confirm s1_confirm_control vertical_confirm attack_confirm
       lock_bias20 lock_bias20_off lock_creep lock_s1 (marks: results/ground_lock/PASS_MARKS.md)
       creep; creep_v14 = the same flights by the former champion (fly_candidate.py nav_system_v14hover).
+      live14_s1 live14_creep live14_poor live14_poor_r12 live14_attack: round 14 live (marks: results/live14/PASS_MARKS.md)
 Usage: python campaign.py --set exam [--workers 4] [--minutes 9]     (stops starting new flights after --minutes; call again to go on)
 """
 import argparse
@@ -98,6 +99,14 @@ def tasks(name):
         T = tasks("lock_s1")
     if name == "vertical_r9":                                                   # does the stricter rule delay a normal start?
         T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=60.0)) for s in GOOD + POOR]
+    if name == "live14_s1":                                                     # round 14 live (results/live14/PASS_MARKS.md)
+        T = [(n, dict(a, r14=True)) for n, a in tasks("drift_s1") if a["seed"] <= 2]
+    if name == "live14_creep":
+        T = [(n, dict(a, r14=True)) for n, a in tasks("drift_creep")]
+    if name in ("live14_poor", "live14_poor_r12"):
+        T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=60.0, vio_bias=0.05, confirm=True, lock=True, r14=name == "live14_poor")) for s in ("central_valley", "badlands", "chandler", "kelso_dunes")]
+    if name == "live14_attack":
+        T = [(n, dict(a, r14=True)) for n, a in tasks("attack_confirm_v15") if a["seed"] == 1]
     T = [(n, dict({"lock": False}, **a)) for n, a in T]                         # sets that do not name the lock were flown without it (default on since 2026-12-23): new sets must name it
     split = json.loads(eg.LOCK.read_text())["sites"]
     assert T and all(split[a["site"]]["split"] == "dev" for _, a in T), "dev sites only"
