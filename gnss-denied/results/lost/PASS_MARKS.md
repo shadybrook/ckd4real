@@ -101,3 +101,62 @@ dev: 60 flights. N0, identical without a fault: True. Runs not settled: 0
 | round 17 | wrong | told | 360 (144) | 26 (2) | 188 (8) | 22.8 m | 12.8 % | 23 % | 84 |
 
 The code is the one committed before the run (ff4cdb9), run once. Now the gust flights and the random flights, once each.
+
+### Gust flights and random flights, once each, 23:25 UTC: N4 missed on the gust flights. Closed
+
+gusts: 144 flights. N0, identical without a fault: True. Runs not settled: 0
+
+| System | Matches | Filter | Runs (trusted before) | Hazardous outputs (runs) | Misleading (runs) | Lowest level without odometry | Trusted, all | From 60 s after, share of no fault | Seconds until trusted, median |
+|---|---|---|---|---|---|---|---|---|---|
+| round 12 | kept | today | 864 (252) | 735 (34) | 51418 (326) | 8.8 m | 13.6 % | 48 % | 0 |
+| round 12 | kept | told | 864 (252) | 0 (0) | 0 (0) | 15.1 m | 17.1 % | 83 % | 32 |
+| round 12 | kept | told 1 s late | 864 (252) | 0 (0) | 9 (9) | 15.0 m | 17.1 % | 83 % | 33 |
+| round 12 | none | today | 864 (252) | 3859 (150) | 58809 (421) | 9.1 m | 13.4 % | 43 % | 0 |
+| round 12 | none | told | 864 (252) | 0 (0) | 0 (0) | 15.1 m | 16.8 % | 82 % | 34 |
+| round 12 | none | told 1 s late | 864 (252) | 0 (0) | 12 (12) | 15.1 m | 16.9 % | 83 % | 34 |
+| round 12 | wrong | today | 864 (252) | 144 (12) | 47396 (269) | 10.2 m | 11.1 % | 37 % | 82 |
+| round 12 | wrong | told | 864 (252) | 180 (14) | 552 (18) | 17.2 m | 14.8 % | 72 % | 56 |
+| round 17 | kept | today | 864 (246) | 721 (33) | 49687 (317) | 8.8 m | 12.7 % | 40 % | 0 |
+| round 17 | kept | told | 864 (246) | 0 (0) | 0 (0) | 15.1 m | 17.0 % | 83 % | 32 |
+| round 17 | kept | told 1 s late | 864 (246) | 0 (0) | 9 (9) | 15.0 m | 17.0 % | 83 % | 33 |
+| round 17 | none | today | 864 (246) | 3748 (145) | 58634 (420) | 9.1 m | 12.7 % | 37 % | 0 |
+| round 17 | none | told | 864 (246) | 0 (0) | 0 (0) | 15.1 m | 16.7 % | 82 % | 33 |
+| round 17 | none | told 1 s late | 864 (246) | 0 (0) | 12 (12) | 15.1 m | 16.8 % | 83 % | 34 |
+| round 17 | wrong | today | 864 (246) | 49 (7) | 46255 (260) | 10.2 m | 9.6 % | 24 % | 130 |
+| round 17 | wrong | told | 864 (246) | 180 (14) | 430 (18) | 17.2 m | 12.4 % | 51 % | 120 |
+
+random: 163 flights. N0, identical without a fault: True. Runs not settled: 0
+
+| System | Matches | Filter | Runs (trusted before) | Hazardous outputs (runs) | Misleading (runs) | Lowest level without odometry | Trusted, all | From 60 s after, share of no fault | Seconds until trusted, median |
+|---|---|---|---|---|---|---|---|---|---|
+| round 12 | kept | today | 978 (414) | 320 (30) | 78773 (508) | 7.7 m | 13.3 % | 14 % | 0 |
+| round 12 | kept | told | 978 (414) | 0 (0) | 0 (0) | 15.0 m | 26.2 % | 89 % | 14 |
+| round 12 | kept | told 1 s late | 978 (414) | 0 (0) | 24 (21) | 15.0 m | 25.3 % | 84 % | 14 |
+| round 12 | none | today | 978 (414) | 7552 (286) | 87343 (635) | 7.7 m | 16.0 % | 20 % | 0 |
+| round 12 | none | told | 978 (414) | 0 (0) | 0 (0) | 15.0 m | 23.8 % | 80 % | 14 |
+| round 12 | none | told 1 s late | 978 (414) | 12 (12) | 63 (57) | 15.0 m | 24.7 % | 84 % | 14 |
+| round 12 | wrong | today | 978 (414) | 273 (26) | 73768 (459) | 8.2 m | 11.4 % | 13 % | 58 |
+| round 12 | wrong | told | 978 (414) | 26 (4) | 316 (14) | 15.0 m | 19.4 % | 73 % | 37 |
+| round 17 | kept | today | 978 (438) | 55 (20) | 36710 (504) | 7.7 m | 13.1 % | 12 % | 0 |
+| round 17 | kept | told | 978 (438) | 0 (0) | 0 (0) | 15.0 m | 26.8 % | 89 % | 13 |
+| round 17 | kept | told 1 s late | 978 (438) | 0 (0) | 21 (18) | 15.0 m | 26.0 % | 85 % | 13 |
+| round 17 | none | today | 978 (438) | 7705 (300) | 47676 (671) | 7.7 m | 16.2 % | 19 % | 0 |
+| round 17 | none | told | 978 (438) | 0 (0) | 0 (0) | 15.0 m | 24.4 % | 80 % | 14 |
+| round 17 | none | told 1 s late | 978 (438) | 12 (12) | 72 (66) | 15.0 m | 25.4 % | 84 % | 14 |
+| round 17 | wrong | today | 978 (438) | 163 (21) | 42974 (458) | 8.2 m | 10.7 % | 6 % | 93 |
+| round 17 | wrong | told | 978 (438) | 26 (4) | 204 (10) | 15.0 m | 12.6 % | 23 % | 82 |
+
+| # | Dev, 60 flights | Gusts, 144 flights | Random, 163 flights |
+|---|---|---|---|
+| N0 | identical | identical | identical |
+| N1, N2 told, no wrong match | 0 / 0 | 0 / 0 | 0 / 0 |
+| hazardous today in the same runs, round 12 / 17 | 2,517 / 2,568 | 4,594 / 4,469 | 7,872 / 7,760 |
+| N3 lowest level | 15.5 m | 15.1 m | 15.0 m |
+| N4 fault plus wrong match, hazardous told against today, round 12 | 26 / 100 | **180 / 144, missed** | 26 / 273 |
+| N4, round 17 | 26 / 53 | **180 / 49, missed** | 26 / 163 |
+| N5 from 60 s after | 90, 89 % | 83, 83 % | 89, 89 % |
+
+**Verdict by the rule written beforehand: one mark missed, so not adopted; no third try. Whether this form is worth having all the same is the owner's decision.**
+For it: without a wrong match at the same moment 14,983 hazardous outputs of round 12 become 0 in 4,404 runs, and later trust is won back (from 60 s after the fault 83 to 90 % instead of 13 to 48 %). It changes nothing as long as no loss is reported.
+Against it: when the odometry fails for 5 or 10 s and a wrong match begins at the same moment and stays for 30 s, 14 of 864 runs in gusts were hazardous (180 outputs) instead of 12 (144); after a loss of 30 s none. Round 17 stands better today in this case (7 runs, 49 outputs).
+Reported 1 s late, the random flights have 12 hazardous outputs in 12 of 1,956 runs (one each): the report has to come within a second, or that second is a gap.
