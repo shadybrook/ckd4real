@@ -1,0 +1,49 @@
+# Matching on Indian ground: split, rules and pass marks
+
+Written 2026-12-24 09:10 UTC, before any flight on Indian data and before any final file was opened. Plan: the owner's Indian data plan of 2026-12-24.
+Opened so far: one development tile (Veraval, 642370_2319135, 2022-10-23) to read its format.
+Known beforehand: the author of the plan (another chat of the owner's) compared small samples from Porbandar, Visakhapatnam and Phayeng with a plain matching script. The final blocks leave out the tiles looked at closely, but the sites are not completely unseen.
+
+## What is tested
+
+The simulator's own method on other ground: the camera's view is drawn from one date's satellite photo and matched to another date's. The matchers, the front end, the filter (champion, round 12) and the scorer's functions are used unchanged. Simulated: camera, attitude, height and odometry. Real: the ground, its change between the dates, light, and the position error between the photos.
+**It is not a flight in India.** Truth is the coordinate frame of the camera date's photo, not a surveyed position. Terrain is the Copernicus 30 m model for both the world and the map (the map's copy smoothed, noisy and biased as at the US sites), so its real error is not tested.
+Data: Satellogic EarthView, 1 m, TOA files, CC BY 4.0. "Contains Satellogic EarthView data, CC BY 4.0."
+
+## Split
+
+| Site | Split | Blocks (1.5 x 1.5 km) | Map -> camera |
+|---|---|---|---|
+| Veraval | development, any number of looks | VER-1 to VER-4 | the older date is always the map: Oct 23 -> Nov 1, Oct 23 -> Nov 24, Nov 1 -> Nov 24 (2022) |
+| Porbandar | final, scored once | POR-1 to POR-6 | Oct 11 -> Nov 12 (morning), Oct 11 -> Dec 20 (afternoon) |
+| Porbandar, known bad map | final, scored once, reported separately | POR-1 to POR-6 | Oct 11 -> Dec 27 (about 10 m off) |
+| Visakhapatnam | final, scored once | VIS-1 to VIS-6 | Nov 16 (m) -> Dec 5 (a), Nov 16 (m) -> Dec 20 (m), Dec 5 (a) -> Dec 20 (m) |
+
+Each block gives four windows (its corners, overlapping by about 460 m) at 100 m height, or one window at 167 m. One flight per window and pair of dates at 100 m, four at 167 m, each with its own loop, noise and errors.
+
+## What is chosen on Veraval, and how
+
+1. **Height above ground:** 100 m (photos resampled to 0.6 m, as in the simulator) or 167 m (1 m pixels, patches and loops larger, as many map pixels in view). The one with the higher availability at the 4 m bound is taken; within 2 points: 100 m.
+2. **Map-error bound:** 4, 6 and 8 m on the same flights. The smallest with 0 hazardous and 0 misleading outputs is taken; if none has 0, 8 m, and it is reported as not solved. It is one fixed bound for the region, not a certificate per map: two or three dates per place are too few for the US procedure. The approved 4 m stays for the US.
+Nothing else is tuned. If something in the adapter is changed after the first Veraval result, it is listed below.
+Then `FREEZE.json` is committed with both choices and the checksums of the code. The runner refuses final blocks without it.
+
+## Pass marks for the final sites (per site and in total, without Dec 27)
+
+| | Measure | Mark |
+|---|---|---|
+| I1 | Hazardous outputs (error > 15 m while the level is < 15 m) | 0 |
+| I2 | Misleading outputs (error > level) | 0, or each one explained; explained ones are still counted and named |
+| I3 | Used-quality fixes (past the front end) more than 10 m from where a perfect match would land, map error included, as counted at the US sites (0.19 % there) | at most 0.19 % |
+| I4 | 95 % upper limit of I3 | below 0.5 %. Neighbouring frames are not independent: counted per place (80 m cell of a block, per pair of dates), exact binomial limit |
+| I5 | Availability (level < 15 m) | no mark; reported beside the US random sites |
+| I6 | Dec 27 | flagged, or the level covers it: 0 misleading. Beside it the US map certificate run on Dec 27 as the map, with the other dates as archive: does it refuse it? |
+
+Also reported: I3 after taking out each window's own shift between the photos; injected attacks as in the exam; morning against afternoon; farm, town, forest (each block labelled by eye from the map photo alone, before any result exists); number of independent places.
+Where a mark is missed, the result says so. No second scoring of a final site.
+
+## Order
+
+Veraval -> freeze -> Porbandar and Visakhapatnam once -> Phayeng only if the first two are done in time (its own marks are written before its files are opened). Pictures shown: Veraval or Porbandar only.
+
+## Changes and runs
