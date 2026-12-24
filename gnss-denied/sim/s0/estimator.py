@@ -72,6 +72,7 @@ class FilterConfig:
     remember: bool = False             # unconfirmed matches count as evidence too, see Conflict.remember
     unproven_ratio: float = 0.0        # > 0: conflict_ratio as long as NO story was ever accepted. Nothing is trusted yet, so waiting is
                                        # safe; once a story was trusted and is contradicted, conflict_ratio applies, to recover fast
+    story_ages: bool = False           # a rival story is refused only while the odometry can tell it from the accepted one, see Conflict.tells_apart
     skeptic: float = 0.0               # extra independent patches needed per barren patch flown, see Skeptic
     skeptic_window_s: float = 120.0
     anchor_gate: float = 0.0           # > 0: compare with copies that stopped listening to fixes, see Anchors
@@ -217,6 +218,7 @@ class Conflict:
         self.cfg, self.trusted, self.suspects, self.n_t, self.n_s, self.reach = cfg, [], [], 0, 0, 0.0
         self.last_t = self.last_s = None
         self.proven = False                               # has any story been accepted?
+        self.owed, self.gap = 0, 0.0                      # cfg.story_ages: patches the new story still has to reach, metres between the two
 
     def agrees(self, m, group):
         t, zx, zy, ox, oy = m
@@ -225,16 +227,33 @@ class Conflict:
                    for h in group)
 
     def suspicious(self, m):
-        return self.agrees(m, self.suspects) and not self.agrees(m, self.trusted)
+        return self.agrees(m, self.suspects) and not self.agrees(m, self.trusted) and not (self.cfg.story_ages and self.trusted and self.tells_apart(m)[0] is False)
+
+    def tells_apart(self, m):
+        """cfg.story_ages (results/stories/PASS_MARKS.md): (can the odometry tell the rival story from the accepted one?, metres between them). The accepted one is its last confirm_window_s of matches, however old. The test and
+        its limit are the memory test's (memory.jump, LIMIT from S1's odometry spec)."""
+        from memory import BIN_S, LIMIT, jump
+        def table(group):
+            b = {}
+            for t, zx, zy, ox, oy in group:
+                b.setdefault(int(t // BIN_S), []).append((t, ox, oy, zx - ox, zy - oy))
+            return np.array([np.mean(v, axis=0) for v in b.values()])
+        chi2, metres = jump(table(self.trusted), table([h for h in self.suspects if m[0] - h[0] <= self.cfg.confirm_window_s] + [m]))
+        return bool(chi2 > LIMIT), metres
 
     def _far(self, m, last):
         return last is None or math.hypot(m[3] - last[3], m[4] - last[4]) >= self.cfg.conflict_step_m
 
     def accept(self, m):
+        if self.cfg.story_ages and self.trusted and self.agrees(m, self.suspects) and not self.agrees(m, self.trusted):
+            self.gap, self.owed = self.tells_apart(m)[1], self.n_t      # the new story moves the position; the level covers both places until it has the old one's ground
+            self.trusted, self.suspects, self.n_t, self.last_t, self.n_s, self.last_s = self.suspects, [], self.n_s, self.last_s, 0, None
         self.trusted = [h for h in self.trusted if m[0] - h[0] <= self.cfg.confirm_window_s] + [m]
         self.reach, self.proven = 0.0, True
         if self._far(m, self.last_t):
             self.n_t, self.last_t = min(self.n_t + 1, 10), m
+        if self.owed:
+            self.reach, self.owed = (self.gap, self.owed) if self.n_t < self.owed else (0.0, 0)
 
     def remember(self, m):
         """An unconfirmed match (cfg.remember): too little independent ground to act on, but it happened. A hovering vehicle sees the
@@ -263,11 +282,11 @@ class Conflict:
     def disown(self, t):
         """Anchors raised the alarm: the matches trusted lately become the rival story."""
         self.suspects = [h for h in self.trusted if t - h[0] <= self.cfg.support_window_s]
-        self.trusted, self.n_t, self.last_t, self.n_s, self.last_s = [], self.cfg.anchor_patches, None, 0, None
+        self.trusted, self.n_t, self.last_t, self.n_s, self.last_s, self.owed = [], self.cfg.anchor_patches, None, 0, None, 0
 
     def take_over(self):
         self.trusted, self.suspects = self.suspects, []
-        self.n_t, self.last_t, self.n_s, self.last_s, self.reach = min(self.n_s, 10), self.last_s, 0, None, 0.0
+        self.n_t, self.last_t, self.n_s, self.last_s, self.reach, self.owed = min(self.n_s, 10), self.last_s, 0, None, 0.0, 0
 
 
 class Drift:
