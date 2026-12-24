@@ -63,3 +63,16 @@ Reported 1 s late, there are 30 misleading outputs in 1,440 runs, one in each of
 **The gust flights stay unseen:** their replay was stopped before it had printed anything, so that they can still judge. The random flights were not run.
 
 **Idea for the second and last try (marks N0 to N5 stay; to be written out here before its first run):** go on weighing matches during the loss, without ever trusting them; keep suspects beyond the loss; start anew only when no match has fitted for so long that the odometry's gap can no longer be bridged.
+
+## Second and last try, written 22:49 UTC before its first run
+
+**Where the first try lost trust (dev, matches kept, round 12):** after 5 s it is back nearly everywhere; after 30 s never again at garden_city, kelso_mixed and west_texas (0 of 1,946 moments). It ignored the matches during the loss, flew on by a guessed speed and left the 60 m in which the matcher looks.
+
+**The change: during a loss matches steer the position, but count as proof of nothing.**
+- *Level.* Grows as if there were no matches at all: position error (1 sigma) = v T after T seconds, v = 3 m/s + 0.5 m/s for every second (a turn or a push nobody measured; 0.5 m/s2 is 3 deg of tilt). At least 15 m. It stays that wide after the loss, until matches over fresh ground with odometry have been confirmed by the filter's usual rules.
+- *Steering.* Only if the system was trusted when the loss began. A side calculation keeps the error of the steered position: the filter's own at the beginning, plus v times the time since the last match. A match within the usual gate moves the position; if that error is over 5 m, a second match within 10 s has to agree. Heading, scale and attitude are left alone.
+- *Stories.* Rival stories live on through the loss. A match that jumps away, or contradicts the accepted story while the gap is still bridged (v times the time since the last match under 6 m), becomes a suspect and stays one after the loss. The accepted story is dropped when the gap is longer; its count of ground stays. No story takes over during a loss.
+- Everything else as in the first try: strips off for 400 m, copies, creep and memory test start anew, confirmation starts anew.
+
+**Marks N0 to N5 as they stand.** Order: dev; if all are met there, once the 144 gust flights (two of them were in the smoke test of the first try) and the 163 random flights. One missed: closed, and the owner decides whether the first or second form is worth having all the same.
+**Known limits beforehand:** a wrong match that begins late in a long loss, when the gate has become wide, can steer the position and then be confirmed; reported 1 s late, a frozen odometry makes the right matches of that second look like suspects.

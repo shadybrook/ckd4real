@@ -34,7 +34,7 @@ import math
 
 import numpy as np
 
-from lost import SPEED_MPS, STRIP_M
+from lost import STRIP_M, Loss
 from gates import GateConfig, stage1
 
 J = np.array([[0.0, -1.0], [1.0, 0.0]])
@@ -491,7 +491,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
     anchors = Anchors(cfg) if cfg.anchor_gate > 0 else None
     drift = Drift(cfg, dim) if Drift.wanted(cfg) else None
     out, prev = [], None
-    gone, clean = 0.0, math.inf                           # odometry lost (lost.py): seconds without it, metres flown with it since
+    loss, clean = None, math.inf                          # odometry lost (lost.py): what is known during it, metres flown with odometry since
     for f in frames:
         t, lost = f["t"], bool(f.get("odo_lost"))
         if prev is not None:
@@ -510,25 +510,38 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 s[4:] = a * s[4:]
                 Q = np.diag(np.concatenate([np.diag(Q), (1 - a * a) * b_var]))
             P = F @ P @ F.T + Q
-            if lost:                                      # the step is a guess (lost.bridge): widen, and forget what rests on the path flown so far
-                P[0:2, 0:2] += np.eye(2) * SPEED_MPS ** 2 * ((gone + dt) ** 2 - gone ** 2)
-                gone, clean, history, heard = gone + dt, 0.0, [], []
-                rival = Conflict(cfg) if rival else None
+            if lost:                                      # the step is a guess (lost.bridge): widen as if no match came, let matches steer, trust nothing
+                loss = loss or Loss(cfg, out[-1]["pl"] < cfg.healthy_pl_m, math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())))
+                P[0:2, 0:2] += np.eye(2) * loss.step(dt, rival)
+                clean = 0.0
                 if doubt:
                     doubt.run, doubt.n, doubt.last = [], 0, None
                 if anchors:
                     anchors.t, anchors.s, anchors.P = [], None, None
             elif clean < math.inf:
-                gone, clean = 0.0, clean + float(np.hypot(*d))
+                if loss:
+                    loss, history, heard = None, [], []   # confirmation starts anew, suspects stay
+                clean += float(np.hypot(*d))
             if anchors:
                 anchors.predict(d, F, Q, a if cfg.attitude else 1.0)
             if drift:
                 drift.predict(F, dt, f.get("odo_locked", False))
         prev = f
-        ok, reason = stage1(f, gate_cfg) if not lost else (False, "odometry_lost")
+        ok, reason = stage1(f, gate_cfg)
         used = False
         if doubt:
             doubt.fly(t, f["odo_x"], f["odo_y"])
+        if lost:
+            if ok and loss:
+                nu, var = np.array([f["v2_est_x"], f["v2_est_y"]]) - s[0:2], sigma_fix ** 2
+                if cfg.attitude:
+                    sens = np.array([float(f[c]) for c in FIX_FIELDS]).reshape(2, 4)
+                    nu, var = nu - sens @ s[4:], var + float(np.linalg.eigvalsh(sens @ white @ sens.T).max())
+                gain = loss.weigh((t, f["v2_est_x"], f["v2_est_y"], f["odo_x"], f["odo_y"]), nu, var, rival, history)
+                s[0:2] = s[0:2] + gain * nu
+                if doubt and gain > 0:
+                    doubt.hit = True
+            ok, reason = False, "odometry_lost"
         if ok:
             z = np.array([f["v2_est_x"], f["v2_est_y"]])
             keep_s = max(cfg.support_window_s, cfg.confirm_window_s if cfg.confirm_step_m > 0 else 0.0)
