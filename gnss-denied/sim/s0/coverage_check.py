@@ -51,8 +51,8 @@ def us_job(site):
 
 
 def veraval_job(block):
+    import india                                                                 # first: sets the paths
     import certify_maps as cm
-    import india
     import india_mapcheck as mc
     from india_maps import window
     im, _ = india.block_images("veraval", block); s = india.SITES["veraval"]; e0, n0 = s["blocks"][block]; n1 = n0 + 3 * india.N; R = []; F = {(*n.split("_")[:3], n[-1]): r for n, _, r in india.flights("veraval", 100) if n.startswith(block)}
