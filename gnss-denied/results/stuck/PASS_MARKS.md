@@ -110,3 +110,15 @@ If a mark is missed, the third try is not adopted. There is no fourth without th
 The first run of X1 and X2 stopped with a program error before any result (values stored as text); fixed, nothing else changed. Creeps stay as they were (132 and 167): this test does not see them.
 
 **Idea weighed (16:27 UTC), not used: a limit from each flight's own trusted fixes instead of one fixed limit.** It came with the owner's go-ahead, as a suggestion. With only the odometry's errors switched on there was no false alarm (0.0 % in all three sets), so differing drift was not the cause. Such a limit would also be learned from the very matches the test has to doubt: a wrong match that is believed would widen it. Changing the test now, after its marks, would be another variant.
+
+### X3, the 652 random flights, once (16:34 UTC): met (`start3_random.md`)
+
+| Part of the mark | Round 17 | Third try | |
+|---|---|---|---|
+| Stuck matches (30 and 60 s), at most half | 67 + 1,269 = 1,336 | 0 + 147 = **147** | met |
+| No kind of attack above round 17 | 0 / 1 / 67 / 1,269 / 1,226 / 1,580 / 0 | 0 / 1 / 0 / 147 / 1,226 / 1,499 / 0 | met |
+| Without attack | 0 / 0 | 0 / 0 | met |
+| Available, at most 1.0 point less | 41.74 % | 41.45 % (-0.29) | met |
+
+All attacks together 4,143 -> 2,873. The loss of trusted time sits in 7 of the 652 flights, so those few lose a lot (about 27 points each on average, from the rounded figures). Dev and the recorded PX4 flights showed no loss at all: without the random flights this cost would have gone unseen.
+**X1 to X4 are met. X5, live in PX4, comes next, with its own marks (`../live18/PASS_MARKS.md`), after round 17's flights and the usage reset at 17:40 UTC.** Not adopted before that.
