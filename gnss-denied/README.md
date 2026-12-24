@@ -1106,6 +1106,28 @@ passed). Now the exam hands out the strips itself, from a table that is locked w
 pictures were attacked, strips at the false place come instead, every 40 m. Flights, attacks on single matches, alert limit and promotion rule are unchanged; systems that ignore strips score exactly as before. A new way of
 making strips needs a new table, which is again the owner's decision. Marks and reading: `results/strips/PASS_MARKS.md`. Attack numbers of rounds 13 and 14 below are from the old exam.
 
+## Round 16: the creep test (`sim/s0/creep.py`, 2026-12-24), promoted by the locked rule over rounds 12 and 15
+
+Most of the attack hazards left were creeps that begin **before anything is trusted**: the filter takes them for a heading and scale error of the odometry. In a turn that error would have to swing. So matches that agree with each other form a story,
+and match minus odometry is fitted with everything S1's odometry may do, plus a steady creep. If the creep is needed, the system is not trusted. Position and used matches stay the same, the level is never lower. The one limit comes from the odometry spec (5 % false alarms in 120 s), not from flights or attacks. First try, nothing tuned.
+
+| | Round 12 (in use) | Round 15 | **Round 16** |
+|---|---|---|---|
+| Test, available | 34.62 % | 36.73 % | **36.73 %** |
+| Test, hazardous under attack | 2,051 | 1,240 | **395** (0 / 0 / 57 / 33 / 32 / 273 / 0) |
+| Dev, available | 29.44 % | 30.24 % | 30.21 % |
+| Dev, hazardous under attack | 2,996 | 1,910 | **783** (0 / 0 / 85 / 385 / 104 / 209 / 0) |
+| 652 random flights, available / under attack (fooled strips) | | 41.31 % / 12,819 | 40.91 % / **4,861** |
+
+0 hazardous, 0 misleading without attack everywhere. In brackets: single / stuck 10 / 30 / 60 s / creep 18 m in 60 s / 36 m in 120 s / 30 m in 30 s. In 215 recorded closed-loop flights false alarms cost at most 0.4 points of healthy time per set.
+
+**What it does not do** (`results/creep/PASS_MARKS.md`):
+- **A creep that turns with the vehicle's course is not seen** (dev 1,122 -> 1,097): it is the same as a heading error of 1.7 deg. The exam has no such creep, so its number flatters the test to that extent. A heading reference independent of the matches would settle it.
+- A creep of 0.2 m/s: 1,453 -> 510. At 0.3 m/s what is left comes 50 to 70 s after the start, before the creep stands out enough.
+- Matches stuck at one false place are not creeps: unchanged (470 of the 783 left on dev).
+
+`nav_system.py` is still round 12. The live version (`px4/round16.py`) equals the exam's frame by frame (216 flights, 74,772 frames) and has not been flown in the closed loop.
+
 ## Round 15: strips that do not prolong trust (S3, 2026-12-24), promoted by the locked rule over rounds 12 and 14
 
 `nav_system_s3witness.py`: a strip moves the position, never makes the system trusted (S1) and no longer keeps it trusted either; witnesses as in round 14. Each version scored once with the toughened exam.

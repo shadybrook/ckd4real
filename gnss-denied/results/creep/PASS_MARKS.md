@@ -29,3 +29,9 @@ If all are met: the locked exam once, against round 15 (rule 4b).
 **Recorded closed-loop flights without attack** (`replay1.md`, 215 flights in PX4, most with a constant VIO velocity error of 0.05 m/s; for information). Healthy time 72.7 -> 72.6 % (dev sites), 36.8 -> 36.6 % (163 random sites), 91.1 -> 90.7 % (24 with the ground lock); 19 flights lose some. The 469 hazardous outputs in `random_sites` are those of the version flown then (before round 12); the creep test does not change them.
 
 All marks met at the first try, nothing was tuned in between. Next: the locked exam, once, against round 15.
+
+**The locked exam, once (14:58 UTC, `../gauntlet/score_stripexam_creep1.md`): PROMOTE over round 15 (4b) and over round 12 (4a). Round 16.** Dev 1,910 -> 783, available 30.24 -> 30.21 %. Test 1,240 -> 395 (0 / 0 / 57 / 33 / 32 / 273 / 0), available 36.73 -> 36.73 %. 0 / 0 on both. Lock checks pass before and after.
+
+**What is left on dev:** 470 of 783 are matches stuck at one false place for 30 or 60 s (13 flights); the test cannot see those, they do not creep. 313 are creeps in 17 flights; most come within 50 to 70 s of the start, with the test value still below the limit.
+
+**Live** (`px4/round16.py`, `live_equal.txt`): 216 dev flights, 74,772 frames, identical to the exam's version. Not flown in the closed loop yet; that gets its own marks.
