@@ -17,3 +17,7 @@ The limit comes from the spec alone: with odometry exactly as in S1's spec and r
 | K3 | 652 random flights, once, only if K1 and K2 are met | available at most 1.0 point below round 15 (41.3 %), 0 / 0, attacks lower in sum and no kind above round 15 (0 / 0 / 599 / 1,306 / 2,638 / 8,226 / 50) |
 
 If all are met: the locked exam once, against round 15 (rule 4b).
+
+**Dev: K1 and K2 met at the first try (14:45 UTC, `dev1.md`).** Attacks 0 / 0 / 85 / 385 / 104 / 209 / 0 = **783** (1,910), available 30.21 % (30.24), 0 / 0.
+
+**Doubt, and a stress run beside K3** (written before it ran). The exam's creeps go in a straight line on the map at a constant speed from the truth, and that is the very shape the test fits. So other shapes, dev flights, same places and lengths as the exam's 36 m creep, for information, no mark: 0.2 m/s; 0.5 m/s; speed swinging between 0 and 0.6 m/s every 40 s; direction turning by 90 deg on the way; and one that turns with the vehicle's own course (always to its right). The last is exactly a heading error of 1.7 deg: expected not to be seen, by this or any test that has only odometry and matches.
