@@ -71,3 +71,5 @@ Judged for round 12 (in use), with the bounds of W1 and W2. Round 17 (`nav_syste
 - The sensitivities `fix_d*` stay as stored: a worse odometry heading does not make the attitude estimate worse here.
 
 Resume: `cd sim/s0`, `../../.venv/bin/python weather_vio.py run --system round12 --workers 4`, the same with `round17`; finished places are skipped.
+
+State on 2026-12-24, 19:30 UTC: the odometry replay is done on the 144 Veraval gust flights (`odometry_veraval.md`): drift and scale 0 hazardous, but 4 deg/min on L3 misleading; all dropout marks missed. Paused at 75 % of the five-hour window. Next: the 24 wave sites of the gust block (`weather_fly.py fly --condition gusts --push`), its table (`weather_score.py --condition gusts`), then `weather_vio.py run` for the wave sites (rounds 12 and 17) and `weather_vio_report.py wave`.
