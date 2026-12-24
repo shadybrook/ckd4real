@@ -98,6 +98,9 @@ Options:
 
 **B: ESC rating per motor (replaces 12 A / 20 A for 3 s).**
 
+> **Burst column replaced 24 Dec 2026 (owner, first boards): no burst.** 10 A per motor on 3–4S and 8.5 A on 2S, and only with air over the ESC (about 8 m/s
+> and 6 m/s). The junction figures below are from an older model; use the ones in `study/RELEASE_r1.md`.
+
 | Pack | Continuous | Burst | Worst-case junction (steady / burst) |
 |---|---|---|---|
 | 3–4S | 10 A | 15 A for 4 s | 108.5 / 109.2 °C |
@@ -107,5 +110,7 @@ Options:
   4S switching loss, so they are pessimistic.
 - Margins are thin (about 1.5 °C) and rest on the stage 1 board model's assumptions. **Bench rule:**
   thermocouple on the hottest half-bridge, 10 A on all four motors for 60 s and 15 A for 4 s, before flight.
+  ***Replaced 24 Dec 2026: do not run this test.** The newer 3-D model puts it at 185 °C in still air, and the FETs' absolute maximum is 150 °C. Use the loaded test
+  in `study/BRINGUP.md`, section 4.*
 - **Firmware rule (stage 7):** set AM32's current limit and temperature limit to enforce the rating. *Replaced 23 Dec 2026 (owner): AM32 has no per-motor
   current to measure, so a temperature limit plus a Betaflight motor output cap; see `study/BRINGUP.md`, section 4.*
