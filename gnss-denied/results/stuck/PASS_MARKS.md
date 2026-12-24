@@ -18,3 +18,7 @@ The limit comes from the spec alone: 95 % of synthetic flights with two right st
 | T3 | 652 random flights, once, only if T1 and T2 are met | available at most 1.0 point below round 16 (40.91 %), 0 / 0, stuck matches lower in sum and no kind above round 16 (0 / 0 / 599 / 1,306 / 1,241 / 1,715 / 0) |
 
 If all are met: the locked exam once, against round 16 (rule 4b).
+
+**Dev: T1 and T2 met at the first try (15:18 UTC, `dev1.md`).** Stuck 85 + 385 = 470 -> 34 + 304 = **338**, all attacks 783 -> 651, available 30.21 % before and after, 0 / 0.
+
+**Beside T3, for information, no mark** (written before it ran): lengths and offsets the exam does not have (20, 45, 90, 120 s; 60 to 150 m), and the same bursts with the start known to 3 m instead of 25 m (`stuck_shapes.py`); false alarms in the recorded closed-loop flights (`creep_replay.py --test memory`).

@@ -8,21 +8,23 @@ from multiprocessing import Pool
 import numpy as np
 
 import evaluate_gauntlet as eg
-from evaluate_v2 import load                                                     # noqa: F401  (same rows as strip_eval)
 from strip_eval import SWARM, npz_rows, to_channel
 
 
-def score(system, rows, bound):
-    vis = eg.hide_truth(rows); o = system.navigate(vis, (rows[0]["prior_x"], rows[0]["prior_y"]), eg.INIT_SIGMA_M, map_info=dict(status="certified", map_bias_bound_m=bound))
-    e = np.array([math.hypot(q["est_x"] - f["true_x"], q["est_y"] - f["true_y"]) for q, f in zip(o, rows)]); pl = np.array([q["pl"] for q in o]); ok = pl < eg.ALERT_M
-    return int(ok.sum()), int((ok & (e > eg.ALERT_M)).sum()), int((e > pl).sum())
+def score(S, rows, bound):
+    """For both systems (available, hazardous, misleading). The second is the first plus a watch on its outputs, so the filter runs once."""
+    vis = eg.hide_truth(rows); o = S[0].navigate(vis, (rows[0]["prior_x"], rows[0]["prior_y"]), eg.INIT_SIGMA_M, map_info=dict(status="certified", map_bias_bound_m=bound)); r = []
+    e = np.array([math.hypot(q["est_x"] - f["true_x"], q["est_y"] - f["true_y"]) for q, f in zip(o, rows)])
+    for x in (o, S[1].watch(vis, o, S[1].GATES)):
+        pl = np.array([q["pl"] for q in x]); ok = pl < eg.ALERT_M; r.append((int(ok.sum()), int((ok & (e > eg.ALERT_M)).sum()), int((e > pl).sum())))
+    return r
 
 
 def job(a):
-    names, site, bound = a; S = [importlib.import_module(n) for n in names]; z, w = (np.load(SWARM / d / f"{site}.npz") for d in ("wave2_strips", "wave1")); R = []
+    names, site, bound = a; S = [importlib.import_module(n) for n in names]; assert S[1].champion is S[0]; z, w = (np.load(SWARM / d / f"{site}.npz") for d in ("wave2_strips", "wave1")); R = []
     for k in sorted({q.split("/")[0] for q in z.files}):
         rows = [dict(f, reason=f.get("reason") or "") for f in to_channel(npz_rows(w, k), npz_rows(z, k))]; rng = np.random.default_rng([eg.INJ_SEED, int(k)]); A = [eg.mislead_strips(rows, eg.inject(rows, s, rng)) for s in eg.INJECT.values()]
-        R.append((len(rows), [score(s, rows, bound) for s in S], [[score(s, b, bound)[1] for s in S] for b in A]))
+        R.append((len(rows), score(S, rows, bound), [[q[1] for q in score(S, b, bound)] for b in A]))
     return site, R
 
 
