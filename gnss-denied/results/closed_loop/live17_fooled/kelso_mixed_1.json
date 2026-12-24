@@ -1,0 +1,112 @@
+{
+ "site": "kelso_mixed",
+ "seed": 1,
+ "start": "vertical",
+ "nav": "full",
+ "attack": {
+  "phase": "survey",
+  "after_s": 0.0,
+  "seconds": 120.0,
+  "angle": 3.9591520856132325,
+  "offset": 0.0,
+  "rate": 0.3
+ },
+ "vio_bias": 0.05,
+ "hold_s": 30.0,
+ "survey": {
+  "seconds": 396.96,
+  "max_dist": 23.92937707560432,
+  "end_dist": 23.17611993380578,
+  "over_15m_s": 165.94327858942066,
+  "frames": 794,
+  "healthy": 0.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 48.476377983026055,
+  "pl_max": 86.42614722431509,
+  "err_median": 1.4636132737896652,
+  "err_max": 10.083360144000894,
+  "err_healthy_max": null,
+  "px4_err_max": 23.316393125811267,
+  "fixes_seen": 1.0,
+  "fixes_used": 0.6209068010075567
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": false,
+ "lock": true,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+coast+mapcert4+refuse+confirm80+strips3+witness+creep+memory",
+ "wind_mps": 0.6386865539106112,
+ "gps_error_m": 0.4213950722931064,
+ "alt_amsl": 895.3788452148438,
+ "centre": [
+  532.8156526428327,
+  474.1369345847685
+ ],
+ "outcome": "flown",
+ "wall_s": 387.8091564178467,
+ "sim_s": 480.276,
+ "fixes_sent": 0,
+ "fix_late_s_p99": null,
+ "events": [
+  [
+   2.0,
+   "mode 4"
+  ],
+  [
+   14.9,
+   "mode 6"
+  ],
+  [
+   14.9,
+   "phase climb"
+  ],
+  [
+   38.2,
+   "phase settle"
+  ],
+  [
+   43.3,
+   "phase wait"
+  ],
+  [
+   53.3,
+   "phase hold"
+  ],
+  [
+   83.3,
+   "phase survey"
+  ]
+ ],
+ "init_xy": [
+  532.119620840309,
+  474.5014828870482
+ ],
+ "init_sigma_m": 3.0,
+ "map_info": {
+  "map_bias_bound_m": 5.985712550188127,
+  "status": "certified"
+ },
+ "renavigated": [],
+ "render_s": 0.22088106500086724,
+ "navigate_s": 0.05609655800071778,
+ "navigate_s_p99": 0.1781236455997714,
+ "hold": {
+  "seconds": 29.964000000000006,
+  "max_dist": 1.533750922028884,
+  "end_dist": 0.7851533859531037,
+  "over_15m_s": 0.0,
+  "frames": 60,
+  "healthy": 0.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 24.141612506295083,
+  "pl_max": 24.2179265505009,
+  "err_median": 0.389241890517138,
+  "err_max": 0.4705025470120471,
+  "err_healthy_max": null,
+  "px4_err_max": 1.0759621544399811,
+  "fixes_seen": 1.0,
+  "fixes_used": 0.0
+ }
+}

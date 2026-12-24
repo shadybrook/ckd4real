@@ -24,3 +24,17 @@ Marks written 2026-12-24 16:07 UTC, before its first flight in PX4. Dev sites on
 | V2 | within 15 m in 8 of 8 (farthest 4.9 m), trusted 100.0 % (stored flights 100.0 %); neither new test raised the level in any frame | met |
 | V3 | 4 of 8 flights with round 17 done, round 12's eight not flown yet. So far with round 17: `west_texas` 4 hazardous and 4 misleading outputs, `amboy` 42 misleading, `garden_city` and `kelso_mixed` none | open |
 | V4 | 99 % of frames within 0.34 s in the slowest of the 12 flights so far | met so far |
+
+## All 24 flights (17:42 UTC): V1 to V4 met
+
+| # | Result | |
+|---|---|---|
+| V1 | 8 flights without attack: 0 hazardous, 0 misleading | met |
+| V2 | within 15 m in 8 of 8 (farthest 4.9 m), trusted 100.0 % (100.0 %) | met |
+| V3 | 8 pairs under the creep: hazardous 4 with round 17, 53 with round 12; more in no flight | met |
+| V4 | 99 % of frames within 0.40 s in the slowest flight; largest gap 1.16 s | met |
+
+**What it costs, not covered by a mark:**
+- Under the creep round 17 is trusted less and so sends PX4 fewer positions. Without them the vehicle strays farther: `amboy` 25.9 m from the commanded point (round 12: 7.6), `garden_city` 25.3 (13.5), `kelso_mixed` 23.9 (12.0), `west_texas` 21.6 (14.0). At the four poor sites it is mixed.
+- In `amboy` and `kelso_mixed` round 12 finds back to the right matches after the attack (trusted 57.5 and 32.9 %). Round 17 does not (9.4 and 0.0 %): the memory test sets the level in 492 frames there.
+- Misleading outputs, sum of the 8 pairs: 159 with round 17, 263 with round 12. In `amboy` round 17 has 42 and round 12 none.
