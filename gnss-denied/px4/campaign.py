@@ -6,6 +6,7 @@ Sets: shadow exam attack vertical control bias bias_control attack_lost s1_confi
       creep; creep_v14 = the same flights by the former champion (fly_candidate.py nav_system_v14hover).
       live14_s1 live14_creep live14_poor live14_poor_r12 live14_attack: round 14 live (marks: results/live14/PASS_MARKS.md)
       live17_s1 live17_fooled live17_fooled_r12: round 17 live (marks: results/live17/PASS_MARKS.md)
+      live18_s1 live18_stuck live18_stuck_r17: the start as evidence live (marks: results/live18/PASS_MARKS.md)
 Usage: python campaign.py --set exam [--workers 4] [--minutes 9]     (stops starting new flights after --minutes; call again to go on)
 """
 import argparse
@@ -112,6 +113,11 @@ def tasks(name):
         T = [(n, dict(a, r17=True)) for n, a in tasks("drift_s1") if a["seed"] <= 2]
     if name in ("live17_fooled", "live17_fooled_r12"):                          # vertical start, no confirming loop: nothing is trusted when the match starts to creep
         T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=30.0, vio_bias=0.05, lock=True, r17=name == "live17_fooled", attack=dict(attack(s, 1, "survey", 120), offset=0.0, rate=0.3, after_s=0.0))) for s in GOOD + POOR + ["badlands", "chandler", "kelso_dunes"]]
+    if name == "live18_s1":                                                     # the start as evidence, live (results/live18/PASS_MARKS.md)
+        T = [(n, dict(a, r18=True)) for n, a in tasks("drift_s1") if a["seed"] <= 2]
+    if name in ("live18_stuck", "live18_stuck_r17"):                            # a wrong match that rides along over as much ground as the exam's longest at 10 m/s: 900 and 1,200 m
+        for tag, off, after, sec in (("30m_225s", 30.0, 0.0, 225.0), ("20m_300s", 20.0, 60.0, 300.0)):
+            T += [(f"{s}_{tag}", dict(site=s, seed=1, start="vertical", hold_s=30.0, vio_bias=0.05, lock=True, **{"r18" if name == "live18_stuck" else "r17": True}, attack=dict(attack(s, 1, "survey", sec), offset=off, after_s=after))) for s in GOOD + POOR + ["badlands", "chandler", "kelso_dunes"]]
     T = [(n, dict({"lock": False}, **a)) for n, a in T]                         # sets that do not name the lock were flown without it (default on since 2026-12-23): new sets must name it
     split = json.loads(eg.LOCK.read_text())["sites"]
     assert T and all(split[a["site"]]["split"] == "dev" for _, a in T), "dev sites only"

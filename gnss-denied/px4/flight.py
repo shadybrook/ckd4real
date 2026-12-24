@@ -26,6 +26,7 @@ from ground_lock import GroundLock
 from online import NAME, OnlineFilter
 import round14
 import round17
+import round18
 from sih import M, Sih
 from sites import GauntletSite
 
@@ -79,8 +80,8 @@ def confirm_lap(home, heading, lap):
 
 
 class Flight(Sih):
-    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=False, lock=True, r14=False, r17=False):
-        self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm, lock=lock, navigator=round17.NAME if r17 else round14.NAME if r14 else NAME)
+    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=False, lock=True, r14=False, r17=False, r18=False):
+        self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm, lock=lock, navigator=round18.NAME if r18 else round17.NAME if r17 else round14.NAME if r14 else NAME)
         self.vio_sigma, self.ulog, self.confirm = vio_sigma, ulog, confirm
         self.site, self.f, self.nav, self.start, self.attack, self.hold_s, self.survey = GauntletSite(site), geo.SiteFrame(site), nav, start, attack, hold_s, survey
         r = [np.random.default_rng([4242, seed, len(site), k]) for k in range(6)]                                   # separate streams
@@ -92,7 +93,7 @@ class Flight(Sih):
         self.init_err, self.yaw0 = plan.normal(0, INIT_REAL_SIGMA_M, 2), plan.uniform(-math.pi, math.pi)
         self.camera, self.sensors = chain.Camera(self.site, r[1]), chain.Sensors(r[2])
         self.vio, self.front = chain.Vio(self.f, r[3], bias_mps=vio_bias), chain.FrontEnd(self.site)
-        self.Filter, self.strips = (round17.Filter17 if r17 else round14.Filter14, round14.LiveStrips.of_site(self.site)) if r14 or r17 else (OnlineFilter, None)
+        self.Filter, self.strips = (round18.Filter18 if r18 else round17.Filter17 if r17 else round14.Filter14, round14.LiveStrips.of_site(self.site)) if r14 or r17 or r18 else (OnlineFilter, None)
         self.map_info, self.alt = eg.map_info(site), float(self.site.world_dem.data.max()) + 100.0
         h0 = float(self.site.world_dem.sample(self.start_xy[:1], self.start_xy[1:])[0])
         lat, lon = self.f.to_latlon(*self.start_xy)
@@ -240,7 +241,7 @@ class Flight(Sih):
     @staticmethod
     def strip_columns(f, o):
         z = f.get("reason", ""); x, y = map(float, z.split(":")[1].split()[:2]) if str(z).startswith("strip:") else (math.nan, math.nan)
-        return dict(strip_x=x, strip_y=y, **{k: o.get(k, 0.0) for k in ("witness", "creep", "memory")})
+        return dict(strip_x=x, strip_y=y, **{k: o.get(k, 0.0) for k in ("witness", "creep", "memory", "start")})
 
     def ground_lock(self, t, img, r_est, z_baro, ox, oy):
         """Odometry for the filter: VIO's increments, replaced by the ground lock's while the mission holds position; elsewhere less the error the lock found. Returns ((x, y), locked)."""
