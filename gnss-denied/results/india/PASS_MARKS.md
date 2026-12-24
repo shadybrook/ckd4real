@@ -60,3 +60,20 @@ Veraval -> freeze -> Porbandar and Visakhapatnam once -> Phayeng only if the fir
    **Left out by the rule of entry 4, before any score:** POR-6 completely (it lies on the edge of the photos: 5 empty corners of up to 45,173 pixels on Nov 12, Dec 20 and Dec 27), and Dec 5 at VIS-3 (1,316 empty pixels), so VIS-3 flies one pair of three. No other block takes their place.
    `india_maps.py look` needed a fix to draw its labels (display only, not part of the frozen code). It fetched POR-1's files while the flights' program did the same; the 24 pictures the flights use were compared with the complete files: identical.
 8. 10:08 UTC, I6, second half (does the US certificate catch Dec 27?): yes. As the map, Dec 27 lies 6.3 to 13.8 m off against the other three dates at all 20 windows with photos; the certificate asks for 13.1 to 21.7 m there, never 4 m or less (`porbandar_map_check_1227.md`; POR-6 has no photos to compare). The first half (flights with the frozen 4 m bound) follows with the scores.
+
+## Result: Porbandar (2026-12-24, 11:11 UTC, flown and scored once, `porbandar_100.md`)
+
+80 flights on 5 blocks of farmland (Oct 11 as the map; Nov 12 and Dec 20 as the camera), 40 more with Dec 27. Code unchanged since the freeze.
+
+| | Mark | Porbandar | |
+|---|---|---|---|
+| I1 | 0 hazardous | 0 | met |
+| I2 | 0 misleading | 0 | met |
+| I3 | truly wrong places at most 0.19 % | 0 of 9,015 fixes; none more than 10 m off either | met |
+| I4 | 95 % upper limit below 0.5 % | 0.43 % (0 of 688 places) | met |
+| I5 | availability, reported | 26.3 % (US random sites 31.8 %, Veraval 40.5 %); Nov 12: 19.4 %, Dec 20: 33.0 %; POR-3 only 4.9 % | |
+| I6 | Dec 27 flagged or covered, 0 misleading | **158 hazardous and 885 misleading outputs in 40 flights** with the frozen 4 m bound; the US map certificate flags the photo at all 20 windows (entry 8) | **missed by the filter with a fixed bound; caught by the map check** |
+
+**What I6 means.** Dec 27 lies 11 m off as a whole. The matches are right for that photo, so nothing in flight can see it; 64.6 % of the fixes are more than 10 m off and none is at a wrong place. A fixed bound of 4 m is therefore not safe for a photo nobody has checked. **The map check has to be a required step before a flight, not an extra.** For information, computed after the result: the same 40 flights with each window's own bound from the map check (13.1 to 21.7 m) give no healthy output, 0 hazardous, 0 misleading, also under attack.
+At 6 and 8 m the normal flights stay at 0 / 0 with 20.0 and 10.6 % available; Dec 27 still gives 72 / 403 and 3 / 46.
+**Injected attacks** (normal flights, 4 m, hazardous outputs over 80 flights): one wrong match 0, stuck for 10 s 2, 30 s 364, 60 s 865, creeping 18 m in 60 s 840, 36 m in 120 s 1,837, 30 m in 30 s 154. Long stuck and slowly creeping wrong matches remain the known weak spot, here as in the US exam.
