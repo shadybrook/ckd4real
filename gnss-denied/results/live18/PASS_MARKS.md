@@ -21,3 +21,5 @@ Mark X5 of `../stuck/PASS_MARKS.md`. Marks written 2026-12-24 17:46 UTC, before 
 
 **Told beside the marks:** both attacks apart, misleading outputs, how far the vehicle strays, and whether it finds back after the attack. The second attack is meant to be hard: a small offset, and it starts later.
 **Known beforehand:** the attack changes the single match only; strips made in flight stay right. One try; nothing is tuned on these flights. If W1 to W4 are met, the third try is adopted into the closed loop's candidate; whether that becomes the default is the owner's decision.
+
+**Round 12, the version in use, has the same hole** (2026-12-24 17:47 UTC, the same replays, first direction): 30 m off for 60 or 120 s: 0 of 8 fooled; for 225 s: 8 of 8, 1,032 hazardous outputs; 20 m off for 300 s from 60 s on: 7 of 8, 2,806.
