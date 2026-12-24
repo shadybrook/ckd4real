@@ -76,3 +76,28 @@ Reported 1 s late, there are 30 misleading outputs in 1,440 runs, one in each of
 
 **Marks N0 to N5 as they stand.** Order: dev; if all are met there, once the 144 gust flights (two of them were in the smoke test of the first try) and the 163 random flights. One missed: closed, and the owner decides whether the first or second form is worth having all the same.
 **Known limits beforehand:** a wrong match that begins late in a long loss, when the gate has become wide, can steer the position and then be confirmed; reported 1 s late, a frozen odometry makes the right matches of that second look like suspects.
+
+### Dev, 22:53 UTC: N0 to N5 met
+
+dev: 60 flights. N0, identical without a fault: True. Runs not settled: 0
+
+| System | Matches | Filter | Runs (trusted before) | Hazardous outputs (runs) | Misleading (runs) | Lowest level without odometry | Trusted, all | From 60 s after, share of no fault | Seconds until trusted, median |
+|---|---|---|---|---|---|---|---|---|---|
+| round 12 | kept | today | 360 (144) | 4 (2) | 26056 (142) | 10.1 m | 13.3 % | 14 % | 0 |
+| round 12 | kept | told | 360 (144) | 0 (0) | 0 (0) | 15.6 m | 25.4 % | 90 % | 12 |
+| round 12 | kept | told 1 s late | 360 (144) | 0 (0) | 6 (6) | 15.6 m | 24.7 % | 83 % | 12 |
+| round 12 | none | today | 360 (144) | 2513 (88) | 28716 (192) | 10.2 m | 15.6 % | 18 % | 0 |
+| round 12 | none | told | 360 (144) | 0 (0) | 0 (0) | 15.6 m | 22.6 % | 76 % | 12 |
+| round 12 | none | told 1 s late | 360 (144) | 0 (0) | 6 (6) | 15.7 m | 23.3 % | 78 % | 13 |
+| round 12 | wrong | today | 360 (144) | 100 (13) | 24709 (148) | 11.8 m | 11.8 % | 11 % | 43 |
+| round 12 | wrong | told | 360 (144) | 26 (2) | 282 (12) | 22.8 m | 18.8 % | 71 % | 38 |
+| round 17 | kept | today | 360 (144) | 0 (0) | 16726 (155) | 9.2 m | 13.4 % | 13 % | 0 |
+| round 17 | kept | told | 360 (144) | 0 (0) | 0 (0) | 15.5 m | 25.9 % | 89 % | 12 |
+| round 17 | kept | told 1 s late | 360 (144) | 0 (0) | 6 (6) | 15.4 m | 25.1 % | 82 % | 12 |
+| round 17 | none | today | 360 (144) | 2568 (92) | 21811 (217) | 9.8 m | 16.1 % | 19 % | 0 |
+| round 17 | none | told | 360 (144) | 0 (0) | 0 (0) | 15.5 m | 23.0 % | 76 % | 12 |
+| round 17 | none | told 1 s late | 360 (144) | 0 (0) | 12 (12) | 15.5 m | 23.8 % | 78 % | 12 |
+| round 17 | wrong | today | 360 (144) | 53 (11) | 17841 (143) | 11.8 m | 11.4 % | 5 % | 72 |
+| round 17 | wrong | told | 360 (144) | 26 (2) | 188 (8) | 22.8 m | 12.8 % | 23 % | 84 |
+
+The code is the one committed before the run (ff4cdb9), run once. Now the gust flights and the random flights, once each.
