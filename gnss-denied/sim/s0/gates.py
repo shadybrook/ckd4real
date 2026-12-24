@@ -28,6 +28,8 @@ class GateConfig:
     consistency_m: float = 6.0
     window_s: float = 10.0
     min_support: int = 1
+    second_margin_min: float = 0.0     # > 0: a weak peak or a small margin counts all the same if phase correlation agrees within second_agree_m and the margin is at least this
+    second_agree_m: float = 2.0        # (results/second_opinion/PASS_MARKS.md)
 
     def as_dict(self):
         return asdict(self)
@@ -39,6 +41,8 @@ def stage1(f: dict, cfg: GateConfig):
         return False, f["v2_reason"]
     if f["v2_raw_std"] < cfg.noise_floor_dn:
         return False, "below_noise_floor"
+    if cfg.second_margin_min > 0 and f["v2_agree_m"] is not None and f["v2_agree_m"] <= cfg.second_agree_m and f["v2_ncc_margin"] >= cfg.second_margin_min:
+        return True, None
     if f["v2_ncc_best"] < cfg.ncc_best_min:
         return False, "weak_peak"
     if f["v2_ncc_margin"] < cfg.ncc_margin_min:
