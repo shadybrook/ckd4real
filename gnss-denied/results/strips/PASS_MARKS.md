@@ -111,3 +111,22 @@ If all are met: the 652 random flights once, available at least 3 points above r
 
 **S3 + witnesses on the 652 random flights: met (14:16 UTC, one run, `random_s3.md`).** Available 41.3 % (round 12: 38.0, S1: 42.8; mark: at least 41.0), 0 / 0 without attack. Attacks as in the exam 12,565, with fooled strips 12,819 (round 12: 17,885), no kind above round 12 in either.
 **What is next for S3** (`nav_system_s3witness.py`): in the exam as it is, S3 and round 14 have the same attack numbers on dev, because the exam does not see the gap; S3 only has 0.56 points less. The locked rule would therefore keep round 14, the version with the fault. Whether attacks in the exam should reach the strips is a change of the exam and the owner's decision. S3's one exam run waits for it.
+
+## The exam is toughened (owner's decision "Toughen the exam", 2026-12-24; written 14:22 UTC, before re-locking and before any score)
+
+**Change** (`evaluate_gauntlet.py`): the exam now hands out the strips itself, from the locked table `exam_strips.npz`, and its attacks mislead them as in the form "fooled" above. Placement and size of all attacks, the 150 flights, the alert limit and the promotion rule are unchanged. `test_exam_strips.py`: identical to the check that found the gap, 174,468 attacked frames.
+**Rehearsal on dev**, all three as known: round 12 29.44 %, 2,996; round 14 30.80 %, 2,025; S3 + witnesses 30.24 %, 1,910; 0 / 0 each.
+**Order.** Commit, re-lock, `test_lock.py`, then one run each: round 12 (`nav_system`), round 14 (`nav_system_s1witness`), S3 (`nav_system_s3witness`).
+
+**Reading, fixed now**
+
+| # | Check | Mark |
+|---|---|---|
+| E0 | Round 12, which knows no strips | every number as in `score_r12_coast.json`. If not, the change did more than it should and nothing below counts |
+| E1 | Round 14 against round 12 | expected on dev: REJECT (18 m creep 438 / 395). It then loses the title of round 13 / 14 |
+| E2 | S3 against round 12, and against round 14 | the rule must say PROMOTE both times. Then S3 is the exam's champion |
+| T1 | S3, test split, without attack | 0 / 0. If not, it is not put into use whatever the rule says |
+| T2 | S3, test split, attacks | no kind above round 12 (0 / 0 / 134 / 321 / 300 / 1,296 / 0). If one is, the owner decides |
+| T3 | S3, test split, available | above round 12 (34.62 %) |
+
+The rule judges dev, where all numbers are known already; the test split is the real check. S3 was chosen on dev and the random flights only: 3 forms of strips tried (S1, S2, S3), no test-site number of S3 seen.

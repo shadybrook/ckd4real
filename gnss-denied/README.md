@@ -1099,6 +1099,13 @@ Use VIO's velocity, not its position output (10.3 alarms per hour). Limits: one 
 **Not adopted as it is.** It gains only at 50 m, and with a wrong match held for 60 s it gives 13 hazardous outputs at 250 m and 3 at 400 m where today's gives none (perhaps because the filter counts ground 80 m apart as independent, which is false for bigger patches; not tested).
 Next: only add patches of 30 to 50 m below today's, keep 80 m above; and the height faults (H4: a baro step and a baro drift), not flown yet. Limits: 6 draws of the attitude error, loops shrunk to 0.7 and ground mirrored beyond the 1 km window, no trees or buildings.
 
+## Exam: attacks also mislead the strips (owner's decision 2026-12-24, re-locked `@@LOCK@@`)
+
+Until now an attack replaced only a frame's single match. A strip adds up 400 m of pictures, and those stayed the natural ones, so the exam flattered every system that uses strips (found by us after rounds 13 and 14 had
+passed). Now the exam hands out the strips itself, from a table that is locked with the scorer, and an attack reaches them: a strip with any attacked picture is not issued, and while half or more of the last 400 m of
+pictures were attacked, strips at the false place come instead, every 40 m. Flights, attacks on single matches, alert limit and promotion rule are unchanged; systems that ignore strips score exactly as before. A new way of
+making strips needs a new table, which is again the owner's decision. Marks and reading: `results/strips/PASS_MARKS.md`. Attack numbers of rounds 13 and 14 below are from the old exam.
+
 ## Rounds 13 and 14: strips and witnesses (2026-12-24, marks and results in `results/strips/PASS_MARKS.md`, `results/witness/PASS_MARKS.md`), promoted by the locked rule (4a, 4b)
 
 **Round 13, strips in their own channel** (`nav_system_s1strips.py`). The matchers' evidence is added up over 400 m of ground. Such a strip moves the position, never vouches for a single match and never makes the system trusted. It missed the author's own dev mark (+1.4 points where 2 were asked); the owner let it take the exam.

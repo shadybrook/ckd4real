@@ -1,8 +1,8 @@
 """Candidate: round 12 (nav_system.py) plus strips in their own channel, form S1 (results/strips/PASS_MARKS.md). A strip adds up the matchers' evidence over 400 m of ground. It moves the
 position, never vouches for a single match and never makes the system trusted (estimator.hear_strip).
 
-The strips come from the flight's own pictures, like the single matches, but the exam's flights do not hold them. So they are read from a table made beforehand (strip_exam.py), found by the
-flight's time, odometry and sensitivities. A flight that is not in the table is an error, not a flight without strips. On a map without a passed map check neither strips nor single matches are used."""
+The strips come from the flight's own pictures, like the single matches. Until 2026-12-24 14:20 UTC this module read them from a table made beforehand (strip_exam.py), and the exam's attacks did not reach them.
+Since the owner toughened the exam, the exam hands them out (evaluate_gauntlet.with_strips), attacks included; with_strips below stays for the dev tools. On a map without a passed map check neither strips nor single matches are used."""
 import hashlib
 from dataclasses import replace
 from pathlib import Path
@@ -36,7 +36,7 @@ def with_strips(frames):
 def navigate(frames, init_xy, init_sigma_m, map_info=None):
     if not map_info or map_info["status"] != "certified":
         return nav.navigate(frames, init_xy, init_sigma_m, map_info)
-    out = run_filter(with_strips(frames), init_xy, init_sigma_m, replace(FILTER, map_bias_bound_m=nav.map_bound(map_info)), GATES)
+    out = run_filter(frames, init_xy, init_sigma_m, replace(FILTER, map_bias_bound_m=nav.map_bound(map_info)), GATES)
     return [dict(est_x=o["est_x"], est_y=o["est_y"], pl=o["pl"], used=o["used"]) for o in out]
 
 

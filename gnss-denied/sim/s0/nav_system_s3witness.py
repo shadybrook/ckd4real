@@ -1,4 +1,4 @@
-"""Candidate: round 14 with the repaired strips S3 (results/strips/PASS_MARKS.md): a strip moves the position, never makes the system trusted and no longer prolongs trust either. Same table of strips, same witnesses."""
+"""Candidate: round 14 with the repaired strips S3 (results/strips/PASS_MARKS.md): a strip moves the position, never makes the system trusted and no longer prolongs trust either. Strips as the exam hands them out, same witnesses."""
 from dataclasses import replace
 
 import nav_system as nav
@@ -13,7 +13,7 @@ FILTER, GATES = replace(nav.FILTER, strips="S3"), nav.GATES
 def navigate(frames, init_xy, init_sigma_m, map_info=None):
     if not map_info or map_info["status"] != "certified":
         return nav.navigate(frames, init_xy, init_sigma_m, map_info)
-    out = run_filter(s1.with_strips(frames), init_xy, init_sigma_m, replace(FILTER, map_bias_bound_m=nav.map_bound(map_info)), GATES)
+    out = run_filter(frames, init_xy, init_sigma_m, replace(FILTER, map_bias_bound_m=nav.map_bound(map_info)), GATES)
     return watch(frames, [dict(est_x=o["est_x"], est_y=o["est_y"], pl=o["pl"], used=o["used"]) for o in out], GATES)
 
 

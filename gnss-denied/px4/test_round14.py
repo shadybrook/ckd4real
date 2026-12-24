@@ -24,9 +24,9 @@ def l1(a):
     site, k, kind = a; rows, info = load(eg.GAUNTLET / site / f"loop{k:03d}" / "frames.csv"), eg.map_info(site)
     if kind != "natural":
         rows = eg.inject(rows, eg.INJECT[kind], np.random.default_rng([1, k, len(site)]))
-    rows, init = eg.hide_truth(rows), (rows[0]["prior_x"], rows[0]["prior_y"]); want = exam.navigate(rows, init, 25.0, map_info=info)
+    rows, init = eg.hide_truth(rows), (rows[0]["prior_x"], rows[0]["prior_y"]); rows = strips.with_strips(rows); want = exam.navigate(rows, init, 25.0, map_info=info)
     f, n, raised = round14.Filter14(init, 25.0, info), 0, 0
-    for r, w in zip(strips.with_strips(rows), want):
+    for r, w in zip(rows, want):
         g = f.step(r); assert all(g[q] == w[q] for q in ("est_x", "est_y", "pl", "used")), (site, k, kind, r["t"], g, w); n += 1; raised += g.get("witness", 0.0) >= g["pl"]
     return n, raised
 

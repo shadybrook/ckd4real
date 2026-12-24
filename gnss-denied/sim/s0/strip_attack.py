@@ -19,7 +19,6 @@ from seq_fuse import EVERY_M, SEQ
 from seq_surfaces import dev_sites
 from witness import watch
 
-ORIG, NOW = s1.with_strips, dict(form="exam", hit=None)
 FORMS = ["exam", "dropped", "fooled"]
 
 
@@ -39,26 +38,19 @@ def reach(out, frames, hit, form):
     return out
 
 
-def with_strips(frames):
-    return reach(ORIG(frames), frames, NOW["hit"], NOW["form"])
-
-
 def attacked(rows, bad):
     return np.array([(x["v2_est_x"], x["v2_est_y"], x["v2_reason"]) != (y["v2_est_x"], y["v2_est_y"], y["v2_reason"]) for x, y in zip(rows, bad)])
 
 
-s1.with_strips = with_strips
-
-
 def job(a):
     site, loop, kind = a; s1.FILTER = replace(s1.FILTER, strips=kind); rows, out = load(eg.GAUNTLET / site / loop / "frames.csv"), {}
-    NOW.update(form="exam", hit=None); n = eg.score_loop(s14, rows, site); out["natural"] = (n["available"], n["frames"], n["hmi"], n["mi"])
+    n = eg.score_loop(s14, s1.with_strips(rows), site); out["natural"] = (n["available"], n["frames"], n["hmi"], n["mi"])
     for name, system in (("strips", s1), ("strips + witnesses", s14)):
         for form in FORMS:
             rng, R = np.random.default_rng([eg.INJ_SEED, int(loop[4:]), len(site)]), []
             for span in eg.INJECT.values():
-                bad = eg.inject(rows, span, rng); NOW.update(form=form, hit=attacked(rows, bad))
-                R.append(eg.score_loop(system, bad, site)["hmi"])
+                bad = eg.inject(rows, span, rng)
+                R.append(eg.score_loop(system, reach(s1.with_strips(bad), bad, attacked(rows, bad), form), site)["hmi"])
             out[name, form] = R
     return site, out
 
