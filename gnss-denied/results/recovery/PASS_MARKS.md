@@ -48,3 +48,19 @@ What this can show and what not: a flight at 430 m with a survey-grade attitude 
 
 **Run a, finished later (13:14 UTC):** 75 strips accepted, 3 to 28 m off (limit 34 m): worse than b, c and f, S1's 0.5 deg of tilt alone moves a match by 3.8 m per axis at this height. None of them moved the filter, no second strip agreed with a first within 6 m (simulated odometry drifts most in this run): error at the end 562 m, as before. So R1 alone does **not** bring run a back.
 Run f without the wide search: error at the end 330 m, 66 matches used, never trusted; with it 66 m.
+
+## The second try on the German pictures (13:34 UTC): trusted for the first time, but W8 is missed
+
+| Run, R1 + R2 | Trusted | Hazardous / misleading | Median error while trusted | Error at the end |
+|---|---|---|---|---|
+| f, real odometry | 62 of 718 frames (8.6 %) | 0 / 0 | 3.1 m | 61 m |
+| b, simulated odometry | 49 (6.8 %) | 0 / 0 | 5.3 m | 21 m |
+| f, **map turned, every match wrong** | 0 | 0 / **94** | - | 1,419 m |
+| b, **map turned** | 0 | 0 / **76** | - | 1,131 m |
+
+- **W1 met** (b and f). **W2 met** so far: no wrong strip in runs with the right map (largest 28 m, run a, limit 34 m).
+- **W8 missed, in both runs.** On the turned map 3 strips (f) and 14 strips (b) were accepted 1,100 to 1,290 m off (f: of about 92 tries, 3 %; limit 1 %), and the filter was moved there. Nothing was trusted, but 94 and 76 outputs had an error above their level.
+- **Two faults of the design, both mine.** (1) "A second strip on separate ground" was not separate: a strip is 1,353 m long here, the second one only has to start 271 m further on, so four fifths of the ground is the same. The three wrong strips followed each other at 149 m. (2) The score a strip needs was fixed for a search of 125 m. The wrong ones came at a radius of 1,015 m, the right ones at 244 to 380 m: more places, more chance winners, same threshold.
+- **So R1 + R2 is not adopted.** Both tries for this cause are used. For the loop: a second strip only after a full strip length of new ground, and a threshold that grows with the area searched.
+- Fault (1) is also in strips S1 (400 m strips, second after 80 m). S1 takes the exam as committed; its strips search 60 m, not 300, and never make the filter trusted.
+- Next cause in run f: from km 11.2 on, 167 right matches in a row were refused as "suspect", because a rival story needs three times the ground of the old one.

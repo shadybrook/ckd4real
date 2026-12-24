@@ -13,3 +13,17 @@ Position, used matches and alarms of the filter are untouched, the level is neve
 | V-4 | Level never lower, position the same | every frame |
 
 **Known limit.** In the exam a false match takes the place of every match while it lasts, so weak matches speak only before and after it.
+
+## V1: all marks met at the first try (13:40 UTC, `v1_dev.md`, `v1_random.md`)
+
+| | Round 12 | With witnesses | Mark |
+|---|---|---|---|
+| Dev, attacks | 2,996 (0 / 0 / 150 / 795 / 395 / 1,656 / 0) | **2,114** (0 / 0 / 91 / 388 / 349 / 1,286 / 0) | at most 2,400: met |
+| Dev, available | 29.44 % | 29.44 % | at least 28.94 %: met |
+| 652 random flights, attacks | 18,755 | **14,284**, fewer at 47 sites, more at none | lower: met |
+| 652 random flights, available per site | 38.04 % | 37.94 % (-0.10 +- 0.20) | cost at most 1.0: met |
+| Level never lower, position the same | | checked on every frame | met |
+
+0 / 0 without attacks on both sets. Nothing was changed after the first run. Worst site: `r128`, 16.6 points of trusted time lost.
+Attack placement on the random flights differs from `strips/random_s1_s2.md` (other random stream), so its totals (17,885) are not to be compared with these.
+Left: creeping false matches start at the truth and move slowly, like odometry drift. They fall by only 20 % on dev and 13 % on the random flights; the stuck ones by 49 and 50 %. Next: the locked exam once, on top of whichever version is champion then.
