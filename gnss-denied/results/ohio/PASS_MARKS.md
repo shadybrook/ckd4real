@@ -19,3 +19,26 @@ Written 2026-12-24, 22:54 UTC, before any of these photos was matched or shown t
 **What it can show at most:** the photos cover about 460 x 385 m, a few dozen independent patches of ground. No rate under 0.5 % can be shown with that, whatever comes out. One place, one summer day, one camera.
 **If a mark is missed** it is reported and explained; nothing is tuned on these photos.
 **If the set-up is wrong** (axes, turned grid, height datum), that shows as matches wrong everywhere by a common rule; it is then repaired openly and said here. A set-up is not changed to improve a score.
+
+## Result, 22:58 UTC: O1 to O5 met, first run
+
+`sim/s0/ext/ohio_run.py`, run once; every single match in `rows.json`. Set-up checked without a match: turn of the grid -0.496 deg by calculation and by the photos' own GPS tags, their scale 1.0009. Map check: 2019 2.59 m (8 tiles), 2015 1.82 m (16 tiles), bound 4.89 m, certified.
+
+| # | Common shift taken out | As it is | Mark |
+|---|---|---|---|
+| O1 | best place within 10 m in 94.3 % of 760 (76 photos x 10 draws; draw 0: 73 of 76) | 94.1 % | met |
+| O2 | 478 accepted (62.9 %), 0 over 10 m wrong; median 0.43 m, 95 % 1.57 m, worst 2.70 m | 0 over 10 m; median 2.43 m, worst 4.48 m | met |
+| O3 | 0 hazardous in 760 outputs | 0 | met |
+| O4 | 0 misleading | 0 | met |
+| O5 | 0 hazardous | 0 | met, but see below |
+
+Common shift 0.63 m east, 2.32 m south (2.41 m), the same in both flights to 0.1 m. Trusted 29.3 % of the time, error then 0.62 m in the median (2.53 m with the shift).
+
+**What this does not show**
+- *The draws are not independent photos.* The ten draws change the start, the odometry and the attitude, not the 76 pictures. 0 wrong of 76 photos on one site of 460 x 385 m proves no rate.
+- *O5 did not test the filter:* on the turned map no match at all was accepted. It shows that the matcher does not find what is not there.
+- *Round 17 gives the same output to the last digit.* It only acts on contradictions, and there were none; its extra tests were not needed here, so not tested either.
+- *Trust comes late:* flight 1 is trusted from about the 24th of 33 photos at the earliest, in 4 of 10 draws never; flight 2 mostly from the 8th. The flights last 4 minutes and start with a position known to 25 m.
+- Odometry and its errors are simulated; height and attitude come from the photos themselves.
+
+**Where it fails: treetops.** 26 of 76 photos are never accepted. In 232, 268 and 271 the best place is wrong in all ten draws, in 236 in nine; the three looked at show broadleaf canopy (`look.png`: photo above, same ground on the map below; 255 beside them is a photo that works). All of these were refused, none was believed.
