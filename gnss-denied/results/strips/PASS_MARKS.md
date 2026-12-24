@@ -12,3 +12,14 @@ Written 2026-12-24, 12:35 UTC, before any run with round 12 on the dev flights. 
 
 **Marks for S1 and S2** (both must hold on dev): the locked rule promotes, and available at least 2 points more than without strips. Then the 652 random flights, once: 0 hazardous and 0 misleading without attacks; 10 s and 30 s attacks not above the baseline by more than two standard errors per site; available at least 3 points more.
 Only a change that meets all this is run once on the whole exam, test sites included. If neither does, strips stay out and the numbers are kept here.
+
+## S0: rejected by the locked rule (12:39 UTC, `s0_dev.md`)
+
+Available 29.44 -> 32.92 %, 0 / 0 without attacks, all attacks 2,996 -> 2,829 (mean of 6 placements 2,628 -> 2,421, -207 +- 69), 10 s 0 -> 0. But the 18 m creep rises from 395 to 412 at the exam's placement, and no kind may rise. (Its mean over 6 placements falls, 430 -> 368; the exam's placement counts.)
+
+**Cause, from the logs of the attacks that got worse** (6 placements; 10 s 0 -> 12, 30 m creep 33 -> 135, almost all at `chandler` and `central_valley`). Every one starts before the filter was healthy, with no used match in the minute before.
+1. *Strips lower the proof asked of single matches.* The filter asks for more independent patches after ground where nothing matched (`Skeptic`). A strip fix marked that ground as matching, and it also served as the earlier, independent witness (`confirmed`). So a wrong single match was believed after two patches (`chandler` loop 3, frame 318).
+2. *Bookkeeping.* A strip fix sat in the columns of a single match, with the strip's averaged sensitivity to tilt. A wrong match injected on such a frame inherited it and got a lower level than it deserves (`badlands` loop 0).
+
+**S1 as built** (fixed before its first run): a strip travels in its own channel and is looked at only when the frame has no usable single match, so an attack still replaces it. It does not count as matching ground, nor as a witness for a single match. While the system is not trusted a strip confirmed by an earlier one
+moves the position, but the protection level stays at 15 m or above. While trusted it is used like any match. It still speaks against matches that contradict it. **S2**: as S1, but ignored while trusted.

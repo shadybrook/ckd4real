@@ -87,11 +87,22 @@ class FilterConfig:
     anchor_patches: int = 3            # after an alarm the disowned story needs conflict_ratio times this many patches to come back
     pl_vio_mps: float = 0.0            # > 0: a constant VIO velocity error of this size is carried through the filter into the protection level, see Drift
     pl_vio_age_mps: float = 0.0        # > 0: the simple form instead: this times the time since the last used fix
+    strips: str = ""                   # "S1" or "S2": listen to strips of ground (strip_fix). They move the position but never make it trusted; S2 ignores them while trusted
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
     yaw_white_deg: float = 2.0
 
     def as_dict(self):
         return asdict(self)
+
+
+def strip_fix(f):
+    """A strip's fix (seq_fuse.to_channel): position and its sensitivity to roll, pitch, heading and height, or None. It has its own channel, the text
+    "strip:" + 10 numbers in the column reason, so it is never mistaken for a single match and a wrong single match never inherits its sensitivity."""
+    r = f.get("reason")
+    if f["v2_reason"] == "map_uncertified" or not isinstance(r, str) or not r.startswith("strip:"):
+        return None
+    v = np.array([float(q) for q in r[6:].split()])
+    return v[:2], v[2:].reshape(2, 4)
 
 
 def confirmed(z, odo, history, cfg):
@@ -408,6 +419,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
     R = np.eye(2) * cfg.sigma_fix_m ** 2
     q_th, q_k = math.radians(cfg.theta_rw_deg_per_sqrt_s) ** 2, cfg.scale_rw_per_sqrt_s ** 2
     history = []        # stage-1 candidates: (t, fx, fy, ox, oy)
+    heard = []          # the same and the strips, witnesses for strips only
     innov = []          # used fixes: (nu nu^T, H P H^T) before the update, for covariance matching
     sigma_fix = cfg.sigma_fix_m
     rival = Conflict(cfg) if cfg.conflict else None
@@ -451,6 +463,7 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                           < cfg.support_consistency_m)
             confirm_ok = cfg.confirm_step_m <= 0 or confirmed(z, (f["odo_x"], f["odo_y"]), history, cfg)
             history.append((t, z[0], z[1], f["odo_x"], f["odo_y"]))
+            heard.append(history[-1])
             if doubt:
                 confirm_ok = doubt.match(history[-1]) and confirm_ok
             nu = z - s[0:2]
@@ -502,13 +515,51 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 used, reason = True, None
                 if rival:
                     rival.accept(match)
+        elif cfg.strips and strip_fix(f):
+            # Strips help, but do not vouch: no witness for single matches, no "ground that matches" for the Skeptic, and no trust: whatever they
+            # do while the system is not healthy, it stays not healthy (results/strips/PASS_MARKS.md).
+            z, sens = strip_fix(f)
+            match = (t, z[0], z[1], f["odo_x"], f["odo_y"])
+            heard = [h for h in heard if t - h[0] <= cfg.confirm_window_s]
+            witness = confirmed(z, (f["odo_x"], f["odo_y"]), heard, cfg)
+            heard.append(match)
+            H[:, 4:] = sens
+            nu, geo = z - H @ s, sens @ white @ sens.T
+            HPH = H @ P @ H.T
+            S = HPH + np.eye(2) * sigma_fix ** 2 + geo
+            d2 = float(nu @ np.linalg.solve(S, nu))
+            unhealthy = cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m >= cfg.healthy_pl_m
+            if cfg.strips == "S2" and not unhealthy:
+                reason = "strip_idle"
+            elif d2 >= cfg.chi2_gate or rival.suspicious(match) or (unhealthy and rival.contradicts(match)):
+                reason = "innovation_gate" if d2 >= cfg.chi2_gate else "suspect"
+                if rival.reject(match, float(np.hypot(*nu))):
+                    rival.take_over()
+                    s[0:2] = s[0:2] + nu
+                    P[0:2, :] = 0.0; P[:, 0:2] = 0.0
+                    P[0, 0] = P[1, 1] = cfg.acquire_sigma_m ** 2
+            elif unhealthy and not witness:
+                reason = "unconfirmed"
+                rival.remember(match)
+            else:
+                K = P @ H.T @ np.linalg.inv(S)
+                s = s + K @ nu
+                P = (np.eye(dim) - K @ H) @ P
+                P = 0.5 * (P + P.T)
+                used, reason = True, None
+                if unhealthy:
+                    need = 1.001 * max(cfg.healthy_pl_m - cfg.map_bias_bound_m, 0.0) / cfg.pl_k
+                    P[0:2, 0:2] += np.eye(2) * max(need ** 2 - float(np.linalg.eigvalsh(P[0:2, 0:2]).max()), 0.0)
+                    rival.remember(match)
+                else:
+                    rival.accept(match)
         if anchors:
             i = anchors.check(t, s, P, drift)
             if i is not None:
                 if drift:
                     drift.back_to(anchors.t[i])
                 (s, P), reason, used = anchors.back_to(i), "anchor_alarm", False
-                history = []
+                history, heard = [], []
                 if rival:
                     rival.disown(t)
             elif used and cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m < cfg.healthy_pl_m:

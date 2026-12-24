@@ -123,6 +123,12 @@ def fuse_loop(a):
     return site, n
 
 
+def to_channel(base, strips):
+    """The flight without strips, plus each strip fix in its own channel (estimator.strip_fix). A row is a strip's if strips changed it."""
+    cols = ["v2_est_x", "v2_est_y", *attitude.FIELDS]
+    return [dict(b, reason="strip:" + " ".join(repr(float(q[c])) for c in cols)) if (q["v2_est_x"], q["v2_reason"]) != (b["v2_est_x"], b["v2_reason"]) else b for b, q in zip(base, strips)]
+
+
 def errors(ddir, site):
     """(score, distance to the true position) of every stored decision. Truth: scoring and calibration only."""
     out = []
