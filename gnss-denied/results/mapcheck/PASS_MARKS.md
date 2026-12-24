@@ -21,3 +21,21 @@ Written 2026-12-24, 12:27 UTC, before any code or run. Order: the owner's plan o
 
 **Known beforehand.** VER-3's Oct 23 photo is itself 4.8 m off (`results/india/veraval_map_check.md`), so its bound becomes about 8 m and it will lose much of its time with a position; "a good map keeps 90 %" can only mean the other three blocks. I set that split knowing this. M6 will probably fail at r169: the US sites have had the required check with a bound per map since round 2, and r169 passes it with 7.2 m although its matches agree 14.6 m off. Moves that bring the map in line with a photo that is itself off cannot be seen by a comparison of two photos.
 For contrast, not a mark: the same moved maps with the fixed 4 m bound.
+
+## Result (2026-12-24, 12:34 UTC; `veraval_moved.md`, `us_sites.md`; one version, nothing tuned)
+
+| # | Result | |
+|---|---|---|
+| M1 | 1,536 replays with a moved map: 0 hazardous, 0 misleading. With the fixed 4 m bound the same replays give 31,150 hazardous and 77,089 misleading outputs | **met** |
+| M2 | VER-1, 2, 4 keep 100 % (33.1 of 33.2 %). VER-3 keeps 24 % (14.9 of 62.2 %); all four 70 % (28.5 of 40.5 %) | **met** as split beforehand |
+| M3 | 0 available without a check; no other photo: refused | **met** |
+| M4 | 1,536 of 1,536 moves of 20 to 120 m refused | **met** |
+| M5 | `test_lock.py`, `px4/test_online.py`, `test_estimator.py` pass | **met** |
+| M6 | r082, r102, r184: 0 / 0. r169: 2 hazardous, 27 misleading | **missed** at r169 |
+
+**r169.** Offsets in the east direction, photo against photo (the 2020 photo as zero): map -4.1 m, 2018 photo -3.1 m, 2020 photo 0, the simulator's ground photo +7.7 m. The odd one out is the photo that plays the real ground, so most likely
+the simulator's truth is off there and not the map (woods; nobody has surveyed it). A check of maps against maps can neither see that nor needs to in a real flight, where the ground is where it is. The mark stays missed.
+
+**Adopted:** `nav_system.navigate` uses no match without a passed map check. **Price:** where another date is itself shifted, a good map loses time too: the check cannot tell which photo is wrong. **Limits:** the moves are the same over the whole
+window; a map bent inside, or two dates with the same shift, stay unseen. `nav_system.py` is on the list of the Indian freeze, so the final sites cannot be flown with this version (they are used up anyway; the frozen code is commit 76eaa82).
+**For Phayeng:** the check needs a second photo of the same ground from another date. Without one the system refuses the map and gives no position.

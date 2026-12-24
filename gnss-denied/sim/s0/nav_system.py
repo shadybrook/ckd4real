@@ -28,11 +28,10 @@ def map_bound(map_info):
 
 
 def navigate(frames, init_xy, init_sigma_m, map_info=None):
-    cfg = FILTER
-    if map_info:
-        cfg = replace(FILTER, map_bias_bound_m=map_bound(map_info))
-        if map_info["status"] != "certified":
-            frames = [dict(f, v2_reason="map_uncertified") for f in frames]
+    """map_info: the map check's result (data/certify_maps.py). It is required: without one, or with one that failed, no match is used (results/mapcheck/PASS_MARKS.md)."""
+    cfg = replace(FILTER, map_bias_bound_m=map_bound(map_info)) if map_info else FILTER
+    if not map_info or map_info["status"] != "certified":
+        frames = [dict(f, v2_reason="map_uncertified") for f in frames]
     out = run_filter(frames, init_xy, init_sigma_m, cfg, GATES)
     return [dict(est_x=o["est_x"], est_y=o["est_y"], pl=o["pl"], used=o["used"]) for o in out]
 
