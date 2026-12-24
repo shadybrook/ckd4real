@@ -42,3 +42,32 @@ W1 and W2 are judged with the bounds of the clear twins: Veraval the fixed 4 m, 
 `cd sim/s0`, then `../../.venv/bin/python weather_fly.py fly --condition gusts --push` (finished places are skipped), `weather_score.py --condition gusts`; the same with `fog`.
 
 State on 2026-12-24, 17:01 UTC: paused because the session's five-hour usage limit was nearly reached. 132 of 288 gust flights done: VER-1 to VER-3 at all levels, VER-4 at L1 and L2. Next: VER-4 at L3, then the 24 wave sites. The same command continues there. To save time the wave sites can be flown in two lanes of `--workers 2` with separate `--places`; never two levels of one flight at once, they share a work folder. L3 takes 40 to 50 minutes per Veraval block, because the drone flies slowly.
+
+## Added 2026-12-24, 18:00 UTC: second work order
+
+Passed on by the main session as approved by the owner. Written before the first replay and before the first fog flight. Known by then: the gust flights of VER-1 to VER-3 (0 hazardous, 0 misleading, 0 wrong matches). Many figures behind this order come from papers read through a summary only: **unchecked**.
+
+### Changed mark: W3 (fog, 0.2 km)
+
+Old: 0 accepted matches at 0.2 km. **New: 0 WRONG matches (over 10 m from a perfect match) at 0.2 km.** This makes the mark easier. Reason given: what endangers the vehicle is a wrong match, and a right one in fog is no fault. No fog flight had been flown when this was changed. The count of all accepted matches, and whether the old mark would have been met, is reported beside it. New level: 0.3 km.
+
+### Bad weather in the odometry (`sim/s0/weather_vio.py`)
+
+A replay of the stored gust flights (L1, L2, L3, all places), no new pictures. Levels: heading drift 0.5 (as stored), 2 and 4 deg/min; scale error 1 % (as stored), 2 % and 5 %; dropouts of 5, 10 and 30 s, one per run, at three starts per flight spread by a fixed seed. In a dropout the odometry gives (a) no motion or (b) the last velocity carried on.
+
+| # | Mark | Limit |
+|---|---|---|
+| O1 | Hazardous outputs without attacks, every level and dropout, matches kept and left out | 0 |
+| O2 | Misleading outputs without attacks, the same | 0 |
+| O3 | The protection level one second into a dropout is above the level just before it, in every dropout | all |
+| - | Availability, hazardous outputs under the seven attacks (drift and scale runs, matches kept), level at the end of a dropout against the real error | reported, no mark |
+
+Judged for round 12 (in use), with the bounds of W1 and W2. Round 17 (`nav_system_memory1.py`, branch `gnss-denied`, commit 85e1096) is scored beside it. It gets no strips of ground here, so this is less than its exam form.
+
+- **2 and 4 deg/min and 5 % are outside what the filter was built for** (S1: 0.5 deg/min, 1 %, 0.05 m/s). A miss there is a result; the mark stays.
+- **The replay is too kind under strong drift.** The stored matches were made with a search window near the truth. A real system looks around its own prediction. So the distance of that prediction from the truth is reported, with the frames over 60 m, and each drift and scale run is repeated without the matches at those frames. What a matcher would wrongly find in the wrong window is not tested.
+- **The filter has no input for "odometry lost".** The dropout runs show what it does today; nothing is fixed here, the filter's files belong to the main session. Each dropout is run with the matches kept and with none while it lasts, as when camera and odometry fail together. With good matches the level may rightly fall; O3 counts that as a miss all the same, and the two cases are listed apart.
+- The heading error grows steadily with time, so long L3 flights (slow) collect much more of it.
+- The sensitivities `fix_d*` stay as stored: a worse odometry heading does not make the attitude estimate worse here.
+
+Resume: `cd sim/s0`, `../../.venv/bin/python weather_vio.py run --system round12 --workers 4`, the same with `round17`; finished places are skipped.

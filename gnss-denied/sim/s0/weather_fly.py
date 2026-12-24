@@ -24,7 +24,7 @@ ROOT, WORK = swarm.ROOT, swarm.WORK
 OUT, WAVE1 = ROOT / "results" / "weather", ROOT / "results" / "swarm" / "wave1"
 CONDITIONS = {
     "gusts": {"L1": dict(wind_mps=0.0, exposure_ms=2.0, vibration_deg=0.1), "L2": dict(wind_mps=6.0, exposure_ms=8.0, vibration_deg=0.3), "L3": dict(wind_mps=12.0, exposure_ms=20.0, vibration_deg=0.5)},
-    "fog": {f"V{v:g}": dict(visibility_km=v) for v in (5.0, 2.0, 1.0, 0.5, 0.2)},
+    "fog": {f"V{v:g}": dict(visibility_km=v) for v in (5.0, 2.0, 1.0, 0.5, 0.3, 0.2)},
 }
 BLOCKS = list(india.SITES["veraval"]["blocks"])
 TRAILER = "Co-Authored-By: Claude <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YZTstZDzyJfEVXiZQK3vWN"
