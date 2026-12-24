@@ -46,3 +46,9 @@ While `live14_poor` was in the air, a gap in the attack test was found and S1 wa
 **`garden_city` proves nothing about the attack:** the filter raised a false anchor alarm at 99 s, on the approach and before the creep began, and was not trusted for the rest of the flight (0 % against 38.8 %). Round 12 on the same logged frames raises the same alarm at the same second (`drift_study.navigate`): it is the known weakness of the anchors, not the strips. So three flights count for the creep, not four.
 
 The campaign stopped by itself after this set: an error in the script that checks for hazardous outputs (it did not expect flights without a survey), no flight was at fault. Corrected; the other 17 flights run from 14:53 UTC on. The check was run again on this set first.
+
+## `live14_attack`, 5 flights with S3 (15:34 UTC)
+
+0 hazardous, 0 misleading; trusted as long as with the compared flights (82.6 to 82.7 % at four sites, 0 % at `central_valley` in both). 13 strips used, worst 5.2 m from the truth. 99 % of frames within 0.39 s.
+
+**L6 missed, by 5 cm:** `kelso_mixed` was up to 8.66 m from the commanded point in the confirming loop, 6.61 m in the compared flight (2.05 m more, allowed 2). No strip was made in that flight. The mark stays as it is. The other eight attacked flights: at most 0.3 m more.
