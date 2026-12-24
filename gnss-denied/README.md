@@ -1123,7 +1123,7 @@ and match minus odometry is fitted with everything S1's odometry may do, plus a 
 
 **What it does not do** (`results/creep/PASS_MARKS.md`):
 - **A creep that turns with the vehicle's course is not seen** (dev 1,122 -> 1,097): it is the same as a heading error of 1.7 deg. The exam has no such creep, so its number flatters the test to that extent. A heading reference independent of the matches would settle it.
-- A creep of 0.2 m/s: 1,453 -> 510. At 0.3 m/s what is left comes 50 to 70 s after the start, before the creep stands out enough.
+- A creep of 0.2 m/s: 1,453 -> 510. At 0.3 m/s what is left on dev lies 49 to 73 s after the start, before the creep stands out enough.
 - Matches stuck at one false place are not creeps: unchanged (470 of the 783 left on dev).
 
 `nav_system.py` is still round 12. The live version (`px4/round16.py`) equals the exam's frame by frame (216 flights, 74,772 frames) and has not been flown in the closed loop.

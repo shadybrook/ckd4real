@@ -3,7 +3,7 @@
 Marks written 2026-12-24 14:44 UTC, before the test saw any attack. Loop round 1, first of at most two tries for this cause.
 
 **Diagnosis** (dev, round 15, toughened exam; `diagnosis.json`). 34 of the dev creeps still give 1,440 hazardous outputs of the 1,910 left. 1,317 of them (29 creeps) begin before the system was ever trusted in that flight.
-The filter takes the creep for a heading and scale error of the odometry. In a turn that error has to swing (`garden_city` loop 3: scale -1.7 to +1.2 % within a minute). Every one becomes hazardous 50 s or later after it began, which is when 0.3 m/s has made 15 m. 184 of the 371 hazards of the 18 m creep come after it has ended, while the system still trusts itself.
+The filter takes the creep for a heading and scale error of the odometry. In a turn that error has to swing (`garden_city` loop 3: scale -1.7 to +1.2 % within a minute). Every one becomes hazardous 49 s or later after it began, which is when 0.3 m/s has made 15 m. 184 of the 371 hazards of the 18 m creep come after it has ended, while the system still trusts itself.
 What was tried before and failed: copies kept 120 s instead of 60, other allowances in the anchors (`results/anchors`): they judge only what happens after trust began.
 
 **The test** (`sim/s0/creep.py`). Matches that agree with each other form a story, from its first match on, used or not. Match minus odometry is fitted with everything S1's odometry may do, plus a steady creep since the story began. If the creep is needed (chi-square over 6.9) the system is not trusted; nothing else changes.
@@ -32,6 +32,6 @@ All marks met at the first try, nothing was tuned in between. Next: the locked e
 
 **The locked exam, once (14:58 UTC, `../gauntlet/score_stripexam_creep1.md`): PROMOTE over round 15 (4b) and over round 12 (4a). Round 16.** Dev 1,910 -> 783, available 30.24 -> 30.21 %. Test 1,240 -> 395 (0 / 0 / 57 / 33 / 32 / 273 / 0), available 36.73 -> 36.73 %. 0 / 0 on both. Lock checks pass before and after.
 
-**What is left on dev:** 470 of 783 are matches stuck at one false place for 30 or 60 s (13 flights); the test cannot see those, they do not creep. 313 are creeps in 17 flights; most come within 50 to 70 s of the start, with the test value still below the limit.
+**What is left on dev:** 470 of 783 are matches stuck at one false place for 30 or 60 s (13 flights); the test cannot see those, they do not creep. 313 are creeps in 17 flights; all lie between 49 and 73 s after the start, with the test value still below the limit.
 
 **Live** (`px4/round16.py`, `live_equal.txt`): 216 dev flights, 74,772 frames, identical to the exam's version. Not flown in the closed loop yet; that gets its own marks.

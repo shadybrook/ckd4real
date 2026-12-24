@@ -38,3 +38,11 @@ At most two tries. What strips can gain here is not a mark: at good sites everyt
 ## Change before the remaining sets (14:16 UTC): the live version now flies S3
 
 While `live14_poor` was in the air, a gap in the attack test was found and S1 was taken out of use (`results/strips/PASS_MARKS.md`). `px4/round14.py` now uses the repaired form S3. No closed-loop result had been seen. `live14_poor` is S1; `live14_creep`, `live14_attack`, `live14_s1` fly S3, and the four flights of `live14_poor` are repeated with S3 as `live14_poor_s3`. The marks stay as they are and count for S3; L1 is repeated against `nav_system_s3witness.py`.
+
+## First results (14:59 UTC): `live14_creep`, 4 flights with S3
+
+0 hazardous, 0 misleading; farthest from the commanded point at most 0.3 m more than with round 12 (L6 so far met); 99 % of frames within 0.35 s (L7 so far met). No strip was made in these hovers.
+
+**`garden_city` proves nothing about the attack:** the filter raised a false anchor alarm at 99 s, on the approach and before the creep began, and was not trusted for the rest of the flight (0 % against 38.8 %). Round 12 on the same logged frames raises the same alarm at the same second (`drift_study.navigate`): it is the known weakness of the anchors, not the strips. So three flights count for the creep, not four.
+
+The campaign stopped by itself after this set: an error in the script that checks for hazardous outputs (it did not expect flights without a survey), no flight was at fault. Corrected; the other 17 flights run from 14:53 UTC on. The check was run again on this set first.
