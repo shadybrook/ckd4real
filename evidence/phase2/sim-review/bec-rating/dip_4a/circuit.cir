@@ -1,0 +1,59 @@
+* Rev B accessory and core envelope. ESTIMATED behavioral model.
+* ngspice maximum timestep 1e-06 s. Stop 0.018 s.
+* TPS630701 DC setpoint 4.95 V. Cout 2.25e-05 F.
+* TPS2553 Ron 0.135 ohm, current ceiling 0.3423 A.
+* Reservoir 0.000264 F, ESR 0.27 ohm, isolator 0.28 ohm.
+* AP7361C target 3.267 V, dropout ceiling 0.14 V.
+* Efficiency 0.80 is an assumption. Reference thetaJA is not this PCB.
+Vac envelope 0 PWL(0 0 0.0003 4.9 0.008 4.9 0.008005 4.1 0.00865 4.1 0.008655 4.9 0.018 4.9)
+* BEC clamp behind the development path resistance. A model input, not a fuse rating.
+Bbec 0 vsrc I=max(-4, min(4, (v(envelope)-v(vin))/0.22))
+Vbec vsrc vin 0
+Cin vin 0 10u
+* Averaged forced-PWM envelope. tau=5e-06 s. Not a switched macromodel.
+Bvref vref 0 V=4.95
+Braw iraw 0 V=max(0, min(v(vout)>4.5 ? 2 : 1, (v(vref)-v(vout))/0.02))
+Rfilt iraw ifilt 1k
+Cfilt ifilt 0 5e-09
+Bout 0 voutm I=max(0, v(ifilt))
+Vbuck vout voutm 0
+
+Cout vout 0 2.25e-05
+* Receiver and GNSS switches. One-way current, independent limits.
+Bswr vout swr I=max(0, min(0.3423, (v(vout)-v(swr))/0.135))
+Vrx swr prx 0
+Bswg vout swg I=max(0, min(0.3423, (v(vout)-v(swg))/0.135))
+Vgnss swg pgnss 0
+Rbleedr prx 0 1Meg
+Rbleedg pgnss 0 1Meg
+Brx prx 0 I=0.2*u(time-0.002)*min(1,max(0,v(prx)))
+
+Bgnss pgnss 0 I=0.2*u(time-0.002)*min(1,max(0,v(pgnss)))
+* Ideal-diode charge path. The bulk capacitor sits on the reservoir node.
+Biso vchg res I=max(0, min(1, (v(vin)-v(res)-0.012)/0.28))
+Vcharge vin vchg 0
+Cres res 0 0.000264
+* Capacitor ESR is in series with the LDO input so a load transient drops the LDO input.
+Resr res ldos 0.27
+Clds ldos 0 1u
+* LDO pass envelope. Input current is drawn from the reservoir.
+* The 5 mohm term is a stiff loop, not the pass-element resistance.
+Bldo ldos ldop I=max(0, min(1, (min(3.267, v(ldos)-0.14)-v(core))/0.005))
+Vldo ldop core 0
+Ccore core 0 4.7u
+Bload core 0 I=(0.12+(0.34-0.12)*u(time-0.006))*min(1,max(0,v(core)/2.6))
+Rimu core gyro 4.7
+Cimu gyro 0 3.4u
+Bimu gyro 0 I=0.003*min(1,max(0,v(gyro)))
+* Buck input current from output power and the assumed efficiency, plus 1 mA quiescent.
+Bdraw vin 0 I=1*(v(vout)*max(v(ifilt),0)/(0.80*max(v(vin),0.5))+0.001)
+.ic v(vout)=0 v(ifilt)=0 v(prx)=0 v(pgnss)=0 v(res)=0 v(ldos)=0 v(core)=0 v(gyro)=0
+.control
+set wr_vecnames
+set wr_singlescale
+set noaskquit
+tran 1e-06 0.018 0 1e-06 uic
+wrdata trace.txt v(vin) v(vout) v(prx) v(pgnss) v(res) v(ldos) v(core) v(gyro) i(Vldo) i(Vcharge) i(Vbuck) i(Vbec) i(Vrx) i(Vgnss)
+quit
+.endc
+.end

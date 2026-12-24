@@ -1,0 +1,613 @@
+{
+ "board": {
+  "size": [
+   40.0,
+   29.0
+  ],
+  "name": "balloon-net-S1",
+  "corner_r": 2.0,
+  "wio_keepout": false,
+  "title": "balloon-net S1  Iridium power"
+ },
+ "copper_layers": 4,
+ "plane_nets": {
+  "In1.Cu": "GND"
+ },
+ "power_nets": [
+  "VSOL",
+  "VBAT",
+  "VBST",
+  "SW",
+  "+5V"
+ ],
+ "rail_nets": [],
+ "pours_after": {
+  "F.Cu": "GND",
+  "B.Cu": "GND"
+ },
+ "nets": [
+  "+5V",
+  "FB",
+  "GND",
+  "MCU_RX",
+  "MCU_TX",
+  "ONOFF",
+  "PROG",
+  "SAT_EN",
+  "SAT_RXD",
+  "SAT_TXD",
+  "SW",
+  "SW_G",
+  "TEMP",
+  "VBAT",
+  "VBST",
+  "VSOL"
+ ],
+ "parts": [
+  {
+   "ref": "TP1",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "S+",
+   "x": 2.6,
+   "y": 3.0,
+   "rot": 0,
+   "pins": {
+    "1": "VSOL"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP2",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "S-",
+   "x": 2.6,
+   "y": 6.3,
+   "rot": 0,
+   "pins": {
+    "1": "GND"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP3",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "B+",
+   "x": 2.6,
+   "y": 9.6,
+   "rot": 0,
+   "pins": {
+    "1": "VBAT"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP4",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "B-",
+   "x": 2.6,
+   "y": 12.9,
+   "rot": 0,
+   "pins": {
+    "1": "GND"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP5",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "TX",
+   "x": 2.6,
+   "y": 16.2,
+   "rot": 0,
+   "pins": {
+    "1": "MCU_TX"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP6",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "RX",
+   "x": 2.6,
+   "y": 19.5,
+   "rot": 0,
+   "pins": {
+    "1": "MCU_RX"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP7",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "EN",
+   "x": 2.6,
+   "y": 22.8,
+   "rot": 0,
+   "pins": {
+    "1": "SAT_EN"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "TP8",
+   "fp": "TestPoint:TestPoint_Pad_2.0x2.0mm",
+   "value": "G",
+   "x": 2.6,
+   "y": 26.1,
+   "rot": 0,
+   "pins": {
+    "1": "GND"
+   },
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "U1",
+   "fp": "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm",
+   "value": "TP4056",
+   "x": 13.0,
+   "y": 7.0,
+   "rot": 0,
+   "pins": {
+    "1": "TEMP",
+    "2": "PROG",
+    "3": "GND",
+    "4": "VSOL",
+    "5": "VBAT",
+    "8": "VSOL",
+    "9": "GND"
+   },
+   "mpn": "TP4056-42-ESOP8",
+   "lcsc": "C16581",
+   "note": "linear charger, 4.2 V; no MPPT: the panel sags to ~4.3 V while charging (fine for a first spin)",
+   "bom": true,
+   "mfr": "TOPPOWER"
+  },
+  {
+   "ref": "C1",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "value": "10uF",
+   "x": 8.8,
+   "y": 11.6,
+   "rot": 0,
+   "pins": {
+    "1": "VSOL",
+    "2": "GND"
+   },
+   "mpn": "CL21A106KAYNNNE",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "R2",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "4.7k",
+   "x": 16.8,
+   "y": 1.7,
+   "rot": 0,
+   "pins": {
+    "1": "PROG",
+    "2": "GND"
+   },
+   "mpn": "0603WAF4701T5E",
+   "lcsc": "",
+   "note": "charge current 1200/R = 255 mA (a 1 W panel gives ~170 mA, so the panel is the limit)",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "R1",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "8.2k",
+   "x": 9.0,
+   "y": 1.7,
+   "rot": 0,
+   "pins": {
+    "1": "VSOL",
+    "2": "TEMP"
+   },
+   "mpn": "0603WAF8201T5E",
+   "lcsc": "",
+   "note": "TEMP window 45-80 % of VCC: with a 10k B3950 NTC, charging stops below ~0 C and above ~35 C (VERIFY)",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "TH1",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "NTC 10k",
+   "x": 12.9,
+   "y": 1.7,
+   "rot": 0,
+   "pins": {
+    "1": "TEMP",
+    "2": "GND"
+   },
+   "mpn": "NCP18XH103F03RB",
+   "lcsc": "",
+   "note": "keep the LiPo taped over this corner of the board, both under the heat shield",
+   "bom": true,
+   "mfr": "Murata"
+  },
+  {
+   "ref": "C2",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "value": "10uF",
+   "x": 19.6,
+   "y": 9.0,
+   "rot": 90,
+   "pins": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "CL21A106KAYNNNE",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "J1",
+   "fp": "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",
+   "value": "LiPo",
+   "x": 12.0,
+   "y": 23.4,
+   "rot": 0,
+   "pins": {
+    "1": "VBAT",
+    "2": "GND"
+   },
+   "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+   "lcsc": "",
+   "note": "VERIFY your pack's polarity: JST PH packs are wired both ways round. Use a protected cell",
+   "bom": true,
+   "mfr": "JST"
+  },
+  {
+   "ref": "Q1",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "value": "AO3401A",
+   "x": 12.5,
+   "y": 15.4,
+   "rot": 0,
+   "pins": {
+    "1": "SW_G",
+    "2": "VBAT",
+    "3": "VBST"
+   },
+   "mpn": "AO3401A",
+   "lcsc": "",
+   "note": "boost input switch, on when SW_G is pulled low",
+   "bom": true,
+   "mfr": "AOS"
+  },
+  {
+   "ref": "R3",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "100k",
+   "x": 8.8,
+   "y": 15.4,
+   "rot": 90,
+   "pins": {
+    "1": "VBAT",
+    "2": "SW_G"
+   },
+   "mpn": "0603WAF1003T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "Q2",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "value": "AO3400A",
+   "x": 17.0,
+   "y": 15.4,
+   "rot": 0,
+   "pins": {
+    "1": "SAT_EN",
+    "2": "GND",
+    "3": "SW_G"
+   },
+   "mpn": "AO3400A",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "AOS"
+  },
+  {
+   "ref": "R4",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "100k",
+   "x": 17.0,
+   "y": 12.0,
+   "rot": 0,
+   "pins": {
+    "1": "SAT_EN",
+    "2": "GND"
+   },
+   "mpn": "0603WAF1003T5E",
+   "lcsc": "",
+   "note": "the L1 has a 4.7k pull-up on SCL (R11): drive SCL low at boot, or leave R11 off Iridium builds",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "C3",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "value": "22uF",
+   "x": 22.6,
+   "y": 5.0,
+   "rot": 90,
+   "pins": {
+    "1": "VBST",
+    "2": "GND"
+   },
+   "mpn": "CL21A226MAQNNNE",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "U2",
+   "fp": "Package_TO_SOT_SMD:SOT-23-6",
+   "value": "MT3608",
+   "x": 26.0,
+   "y": 5.0,
+   "rot": 0,
+   "pins": {
+    "1": "SW",
+    "2": "GND",
+    "3": "FB",
+    "4": "VBST",
+    "5": "VBST"
+   },
+   "mpn": "MT3608",
+   "lcsc": "C84817",
+   "note": "2 A switch, 1.2 MHz; 3.0-4.2 V in -> 5.1 V at 0.5 A draws ~0.9 A from the LiPo (lcsc VERIFY)",
+   "bom": true,
+   "mfr": "Aerosemi"
+  },
+  {
+   "ref": "L2",
+   "fp": "Inductor_SMD:L_Taiyo-Yuden_NR-40xx",
+   "value": "4.7uH",
+   "x": 26.0,
+   "y": 11.2,
+   "rot": 0,
+   "pins": {
+    "1": "VBST",
+    "2": "SW"
+   },
+   "mpn": "NR4018T4R7M",
+   "lcsc": "",
+   "note": "saturation current must exceed ~1.4 A (VERIFY the exact part)",
+   "bom": true,
+   "mfr": "Taiyo Yuden"
+  },
+  {
+   "ref": "D1",
+   "fp": "Diode_SMD:D_SMA",
+   "value": "SS34",
+   "x": 31.6,
+   "y": 11.2,
+   "rot": 90,
+   "pins": {
+    "1": "+5V",
+    "2": "SW"
+   },
+   "mpn": "SS34",
+   "lcsc": "",
+   "note": "pad 1 = cathode",
+   "bom": true,
+   "mfr": "MDD"
+  },
+  {
+   "ref": "R5",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "75k",
+   "x": 30.2,
+   "y": 1.9,
+   "rot": 0,
+   "pins": {
+    "1": "+5V",
+    "2": "FB"
+   },
+   "mpn": "0603WAF7502T5E",
+   "lcsc": "",
+   "note": "0.6 V x (1 + 75k/10k) = 5.1 V",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "R6",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "10k",
+   "x": 30.2,
+   "y": 4.4,
+   "rot": 0,
+   "pins": {
+    "1": "FB",
+    "2": "GND"
+   },
+   "mpn": "0603WAF1002T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "C4",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "value": "22uF",
+   "x": 36.0,
+   "y": 2.6,
+   "rot": 0,
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "mpn": "CL21A226MAQNNNE",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "C5",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "value": "22uF",
+   "x": 36.0,
+   "y": 5.6,
+   "rot": 0,
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "mpn": "CL21A226MAQNNNE",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "Samsung"
+  },
+  {
+   "ref": "J2",
+   "fp": "Connector_Molex:Molex_PicoBlade_53398-1071_1x10-1MP_P1.25mm_Vertical",
+   "value": "RockBLOCK",
+   "x": 29.0,
+   "y": 24.5,
+   "rot": 0,
+   "pins": {
+    "1": "SAT_RXD",
+    "6": "SAT_TXD",
+    "7": "ONOFF",
+    "8": "+5V",
+    "10": "GND"
+   },
+   "mpn": "53398-1071",
+   "lcsc": "",
+   "note": "RockBLOCK 9603 pinout; cable: 10-way PicoBlade both ends (51021-1000), VERIFY pin 1 lines up end to end",
+   "bom": true,
+   "mfr": "Molex"
+  },
+  {
+   "ref": "R7",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "100k",
+   "x": 33.6,
+   "y": 16.6,
+   "rot": 90,
+   "pins": {
+    "1": "+5V",
+    "2": "ONOFF"
+   },
+   "mpn": "0603WAF1003T5E",
+   "lcsc": "",
+   "note": "OnOff held on; the modem is switched by its supply (Q1) instead",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "R8",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "1k",
+   "x": 22.8,
+   "y": 15.4,
+   "rot": 0,
+   "pins": {
+    "1": "MCU_TX",
+    "2": "SAT_RXD"
+   },
+   "mpn": "0603WAF1001T5E",
+   "lcsc": "",
+   "note": "limits back-feed into an unpowered modem; firmware also sets PA9 low before cutting power",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "R9",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "value": "1k",
+   "x": 22.8,
+   "y": 18.8,
+   "rot": 0,
+   "pins": {
+    "1": "SAT_TXD",
+    "2": "MCU_RX"
+   },
+   "mpn": "0603WAF1001T5E",
+   "lcsc": "",
+   "note": "",
+   "bom": true,
+   "mfr": "UNI-ROYAL"
+  },
+  {
+   "ref": "H1",
+   "fp": "MountingHole:MountingHole_2.2mm_M2",
+   "value": "lace",
+   "x": 37.4,
+   "y": 10.0,
+   "rot": 0,
+   "pins": {},
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  },
+  {
+   "ref": "H2",
+   "fp": "MountingHole:MountingHole_2.2mm_M2",
+   "value": "lace",
+   "x": 37.3,
+   "y": 19.4,
+   "rot": 0,
+   "pins": {},
+   "mpn": "",
+   "lcsc": "",
+   "note": "",
+   "bom": false,
+   "mfr": ""
+  }
+ ],
+ "first_nets": [
+  "SW",
+  "VBST",
+  "+5V"
+ ]
+}

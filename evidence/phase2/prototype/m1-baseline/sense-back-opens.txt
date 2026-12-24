@@ -1,0 +1,34 @@
+opens_by_net
+  GND 8
+  VDD 4
+  IMON_ADC 3
+  IMON_PRE 3
+  SENSE_EN 3
+  VBAT_PRE 3
+  VMON_ADC 3
+  SENSE_FAULT_N 2
+  ESC_CURR_IN 1
+  IMON_BIAS 1
+  IMON_SW 1
+  VBAT_BIAS 1
+  VBAT_DIV_MID 1
+  VBAT_SENSE_IN 1
+  VMON_SW 1
+opens_total 36
+drc_types
+  solder_mask_bridge 19
+  shorting_items 18
+  hole_clearance 17
+  clearance 16
+  silk_over_copper 6
+  via_dangling 5
+  silk_overlap 3
+  courtyards_overlap 2
+  npth_inside_courtyard 2
+drc_total 88
+parity 5
+  PARITY net_conflict Pad missing net given by schematic (unconnected-(D20-K2-Pad2))
+  PARITY net_conflict Pad missing net given by schematic (unconnected-(D20-K4-Pad5))
+  PARITY missing_footprint Missing footprint D21 (PESD30VL1BLS-QYL)
+  PARITY missing_footprint Missing footprint D22 (PESD30VL1BLS-QYL)
+  PARITY missing_footprint Missing footprint R58 (1k 1%)

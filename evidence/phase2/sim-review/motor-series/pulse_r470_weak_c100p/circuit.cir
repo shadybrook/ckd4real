@@ -1,0 +1,20 @@
+* Motor series-resistor envelope. ESTIMATED.
+* Rseries=470 ohm, Rdriver=65.0 ohm, switch=4.5 ohm.
+Vdrv drv 0 PULSE(0 3.3 1e-06 5n 5n 1.25e-06 20u)
+
+Rdrv drv pin 65.0
+Vsense pin series 0
+Rseries series sw 470
+Rsw sw esc 4.5
+Charness esc 0 1e-10
+Rpd esc 0 100k
+
+.control
+set wr_vecnames
+set wr_singlescale
+set noaskquit
+tran 5e-09 8e-06 0 5e-09
+wrdata trace.txt v(esc) i(Vsense)
+quit
+.endc
+.end
