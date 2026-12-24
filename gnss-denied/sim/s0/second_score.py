@@ -1,9 +1,10 @@
-"""A second opinion lets weak right matches through (results/second_opinion/PASS_MARKS.md): round 17 against nav_system_second1. Usage: python second_score.py same | dev | shapes | random | german | wrong [--workers 2]"""
+"""A second opinion lets weak right matches through (results/second_opinion/PASS_MARKS.md): round 17 against nav_system_second1. Usage: python second_score.py same | dev | shapes | random | german | wrong | wrongdev --patches DIR [--workers 2]"""
 import argparse
 import json
 import math
 import pickle
 import sys
+import zlib
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -62,26 +63,56 @@ def german():
 def wrong_job(shift):
     """Every picture searched where the flight was `shift` frames later (wrapping round), with the height above ground it was taken at."""
     sys.path.insert(0, str(EXT)); import ltc_run as L
-    rf = L.rf; fl, m = rf.Flight.load(L.WORK / "flight"), rf.ReplayMap.load(L.WORK / "map"); k = m.info["scale_k"]; m.map_tex.res = rf.MAP_RES_M * k; a, front, R = fl.a, rf.FrontEnd(fl.cam(0), m, k), []
+    rf = L.rf; fl, m = rf.Flight.load(L.WORK / "flight"), rf.ReplayMap.load(L.WORK / "map"); k = m.info["scale_k"]; m.map_tex.res = rf.MAP_RES_M * k; a, front, R = fl.a, rf.FrontEnd(fl.cam(0), m, k), []; low = 0
     ground = lambda p: float(np.ravel(m.map_dem.sample(np.array([p[0]]), np.array([p[1]])))[0])
     for i in range(len(fl)):
         j = (i + shift) % len(fl); t, u = a["true_xyz"][i], a["true_xyz"][j]; far = math.hypot(t[0] - u[0], t[1] - u[1]); front.cam = fl.cam(i)
         if far < 1000:
             continue
-        f = front.fix(fl.image(i), np.array([u[0], u[1], t[2] - ground(t) + ground(u)]), rf.body_from_camera(a["true_r_wc"][i])); R.append((f.get("v2_reason") or "", stage1(f, OLD)[0], stage1(f, NEW)[0], f.get("v2_ncc_best"), f.get("v2_ncc_margin"), f.get("v2_agree_m")))
-    return shift, R
+        try:
+            f = front.fix(fl.image(i), np.array([u[0], u[1], t[2] - ground(t) + ground(u)]), rf.body_from_camera(a["true_r_wc"][i]))
+        except ValueError as x:                                                  # the projection wants the camera above the highest hill of the whole map
+            assert "below the highest terrain" in str(x); low += 1; continue
+        R.append((f.get("v2_reason") or "", stage1(f, OLD)[0], stage1(f, NEW)[0], f.get("v2_ncc_best"), f.get("v2_ncc_margin"), f.get("v2_agree_m")))
+    return shift, R, low
+
+
+def wrongdev_job(a):
+    """Every 6th stored picture of a dev site searched at a random place of the same map, at least 250 m from its own (run_struct.py reads them the same way)."""
+    from matcher_v2 import match_v2
+    from sites import GauntletSite
+    site, folder = a; m = GauntletSite(site).map_tex; grey, res, N = m.data * np.float32(255.0), m.res, m.data.shape; g = np.random.default_rng(zlib.crc32(site.encode())); R = []
+    for p in sorted((Path(folder) / site).glob("loop*.npz")):
+        z = np.load(p); data = z["data"]
+        for i in range(0, len(z["n"]), 6):
+            n, rc, cc = int(z["n"][i]), int(z["rc"][i]), int(z["cc"][i])
+            if n == 0:
+                continue
+            s = n + 2 * math.ceil(60.0 / res)
+            while True:
+                r, c = int(g.integers(s // 2, N[0] - s // 2 - 1)), int(g.integers(s // 2, N[1] - s // 2 - 1))
+                if math.hypot(r - rc, c - cc) * res >= 250:
+                    break
+            q = data[z["off"][i]:z["off"][i + 1]].reshape(n, n); f = match_v2(q, grey[r - s // 2:r - s // 2 + s, c - s // 2:c - s // 2 + s], res); f = dict({f"v2_{k}": v for k, v in f.items()}, v2_reason="")
+            R.append((stage1(f, OLD)[0], stage1(f, NEW)[0], f["v2_agree_m"] <= 2 and f["v2_raw_std"] >= OLD.noise_floor_dn))
+    return site, np.array(R, int).reshape(-1, 3)
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["same", "dev", "shapes", "random", "german", "wrong"]); ap.add_argument("--workers", type=int, default=2); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["same", "dev", "shapes", "random", "german", "wrong", "wrongdev"]); ap.add_argument("--workers", type=int, default=2); ap.add_argument("--patches", help="folder of the stored exam pictures, for wrongdev"); a = ap.parse_args()
     if a.what == "german":
         return german()
     with Pool(a.workers) as p:
         if a.what == "wrong":
-            print("| Searched | Pictures | Never compared | Accepted by the gates in use | Added by the second opinion | Both methods within 2 m |\n|---|---|---|---|---|---|")
-            for s, R in p.imap(wrong_job, (120, 240)):
-                print(f"| {s / 2:.0f} s of flight away | {len(R)} | {sum(bool(r[0]) for r in R)} | {sum(r[1] for r in R)} | {sum(r[2] and not r[1] for r in R)} | {sum(r[5] is not None and r[5] <= 2 for r in R)} |", flush=True)
+            print("| Searched | Pictures | Left out: camera below the highest hill of the map | Never compared | Accepted by the gates in use | Added by the second opinion | Both methods within 2 m |\n|---|---|---|---|---|---|---|")
+            for s, R, low in p.imap(wrong_job, (120, 240)):
+                print(f"| {s / 2:.0f} s of flight away | {len(R)} | {low} | {sum(bool(r[0]) for r in R)} | {sum(r[1] for r in R)} | {sum(r[2] and not r[1] for r in R)} | {sum(r[5] is not None and r[5] <= 2 for r in R)} |", flush=True)
             return
+        if a.what == "wrongdev":
+            print("| Site | Pictures | Accepted by the gates in use | Added by the second opinion | Both methods within 2 m |\n|---|---|---|---|---|"); T = np.zeros(4, int)
+            for site, R in p.imap(wrongdev_job, [(q, a.patches) for q in base.s.dev_sites()]):
+                v = np.array([len(R), R[:, 0].sum(), (R[:, 1] & (1 - R[:, 0])).sum(), R[:, 2].sum()]); T += v; print(f"| {site} | {' | '.join(map(str, v))} |", flush=True)
+            print(f"| all | {' | '.join(map(str, T))} |"); return
         if a.what == "random":
             from strip_eval import SWARM
             D = [json.loads(q.read_text()) for q in sorted((SWARM / "wave2_strips").glob("r*.json"))]; F = [f for r in p.imap(random_job, [(d["site"], d["map_bound_m"]) for d in D if d.get("map_status") == "certified" and "error" not in d]) for f in r]

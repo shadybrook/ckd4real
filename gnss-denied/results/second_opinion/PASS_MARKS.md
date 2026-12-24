@@ -28,3 +28,9 @@ For comparison: the gates in use accept 9,994 matches on the same dev flights, 2
 | R3 | 652 random flights, seven attacks, hazardous in sum | not more than round 17 |
 
 All met: one run of the locked exam. One missed: not adopted as it is. The random flights were used for other questions before (strips, start), never for this one.
+
+**Added 18:17 UTC**, after G1, C1, D1 and D2 were known and before R1 to R3 and C2 were: a control on our own ground, because the German country looks different everywhere and dunes or crop rows do not.
+
+| # | Mark | Limit |
+|---|---|---|
+| C2 | Control, wrong ground at the 12 dev sites: every 6th stored picture searched at a random place of the same map, at least 250 m from its own | the second opinion adds not more acceptances than the gates in use make there themselves |
