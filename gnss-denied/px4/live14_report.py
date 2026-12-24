@@ -11,7 +11,7 @@ AGAINST = dict(live14_s1="drift_s1", live14_creep="drift_creep", live14_poor="li
 def read(p):
     j = json.loads(p.read_text()); z = np.load(p.with_suffix(".npz")); d = {k: z[k] for k in z.files}; e = np.hypot(d["est_x"] - d["true_x"], d["est_y"] - d["true_y"]); gone = np.isin(d["phase"], list(PH.values())); ok = d["pl"] < 15
     s = np.isfinite(d["strip_x"]) if "strip_x" in d else np.zeros(len(e), bool); used = s & d["used"].astype(bool); far = np.hypot(d["strip_x"] - d["true_x"], d["strip_y"] - d["true_y"]) if "strip_x" in d else np.zeros(len(e)); two = np.isin(d["phase"], [5, 6])
-    return dict(out=j["outcome"], hmi=int((ok & (e > 15)).sum()), mi=int((e > d["pl"]).sum()), trust=float(ok[gone].mean()), two=(int(ok[two].sum()), int(two.sum())), far=max(j[k]["max_dist"] for k in PH if k in j and "max_dist" in j[k]), strips=int(s.sum()), used=int(used.sum()),
+    return dict(out=j["outcome"], hmi=int((ok & (e > 15)).sum()), mi=int((e > d["pl"]).sum()), trust=float(ok[gone].mean()), two=(int(ok[two].sum()), int(two.sum())), far=max(j[k]["max_dist"] for k in PH if isinstance(j.get(k), dict) and "max_dist" in j[k]), strips=int(s.sum()), used=int(used.sum()),
                 worst=float(far[used].max()) if used.any() else 0.0, worst_all=float(far[s].max()) if s.any() else 0.0, raised=int((d["witness"] >= d["pl"]).sum()) if "witness" in d else 0, err=float(np.median(e[gone])), p99=j.get("navigate_s_p99"), attack=bool(j["attack"]))
 
 

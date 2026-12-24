@@ -21,3 +21,11 @@ If all are met: the locked exam once, against round 15 (rule 4b).
 **Dev: K1 and K2 met at the first try (14:45 UTC, `dev1.md`).** Attacks 0 / 0 / 85 / 385 / 104 / 209 / 0 = **783** (1,910), available 30.21 % (30.24), 0 / 0.
 
 **Doubt, and a stress run beside K3** (written before it ran). The exam's creeps go in a straight line on the map at a constant speed from the truth, and that is the very shape the test fits. So other shapes, dev flights, same places and lengths as the exam's 36 m creep, for information, no mark: 0.2 m/s; 0.5 m/s; speed swinging between 0 and 0.6 m/s every 40 s; direction turning by 90 deg on the way; and one that turns with the vehicle's own course (always to its right). The last is exactly a heading error of 1.7 deg: expected not to be seen, by this or any test that has only odometry and matches.
+
+**Other shapes of creep** (`shapes1.md`, dev, for information). Seen as well as the exam's: swinging speed 663 -> 84, direction turning by 90 deg 991 -> 83, 0.5 m/s 580 -> 93. Slower is harder: 0.2 m/s 1,453 -> 510. **Not seen, as expected: a creep that turns with the vehicle's course, 1,122 -> 1,097.** It is the same as a heading error of 1.7 deg. The exam has no such creep, so its number flatters this test to that extent.
+
+**652 random flights, once: K3 met** (`random1.md`). Attacks 12,819 -> **4,861** (18 m creep 2,638 -> 1,241, 36 m 8,226 -> 1,715, 30 m 50 -> 0, stuck unchanged), available 41.31 -> 40.91 %, 0 / 0. 23 of 652 flights lose trusted time to a false alarm; worst site `r050`, -9.5 points.
+
+**Recorded closed-loop flights without attack** (`replay1.md`, 215 flights in PX4, most with a constant VIO velocity error of 0.05 m/s; for information). Healthy time 72.7 -> 72.6 % (dev sites), 36.8 -> 36.6 % (163 random sites), 91.1 -> 90.7 % (24 with the ground lock); 19 flights lose some. The 469 hazardous outputs in `random_sites` are those of the version flown then (before round 12); the creep test does not change them.
+
+All marks met at the first try, nothing was tuned in between. Next: the locked exam, once, against round 15.
