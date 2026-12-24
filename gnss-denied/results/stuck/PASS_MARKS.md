@@ -71,3 +71,30 @@ If all are met, the start as evidence goes into the version for the closed loop.
 **What stays:** a known start is strong evidence against stuck matches, and the filter ignores it. Both tries for this cause are used. A third needs the owner's yes and new marks, on flights not used so far: the way flown between start and story, and live flights with the ground lock instead of logs.
 
 **Live** (`px4/round17.py`, `live_equal.txt`): the first try, round 17, equals the exam's version frame by frame on 216 dev flights. Not flown in the closed loop yet.
+
+## Third try: the start as evidence, with the attitude error (2026-12-24 16:23 UTC, marks before it saw any attack)
+
+Allowed by the owner on 2026-12-24, on the two conditions named above: the way flown is modelled, and it is judged on flights not used so far.
+
+**What caused the false alarms** (used flights only; odometry of the ground-lock flights rebuilt as the live filter had it):
+
+| Errors switched on | Samples over the limit: dev sites / random sites / ground lock |
+|---|---|
+| all | 3.1 / 3.8 / 7.9 % |
+| only the odometry's | 0.0 / 0.0 / 0.0 % |
+| only the matches' | 1.3 / 2.1 / 7.1 % |
+
+The match error turns with the vehicle: in `west_texas` 5 it lies 2 to 3 m to the left of the flight direction on every leg and changes sign at each turn. That is the camera's attitude error (0.5 deg per axis, half of it constant). In a turn it looks like a drift, and the test extrapolated that over up to 500 s back to the start.
+
+**The test** (`sim/s0/start.py`): the way flown; the attitude error through each match's own sensitivity, computed on board, with the size from S0's spec; matches over the same 80 m share their error. The limit is 7.4, from the spec alone: at most 5 % false alarms in the harder of two kinds of synthetic flight (hover and survey: 95 % below 7.39; circles: 6.00). Not tuned on flights or attacks.
+**Before these marks:** a first draft without the attitude error, limit 7.9, still gave 3.1 / 3.8 / 7.9 % on the used flights and was dropped; six descriptions of the match error were compared there. With the attitude error (limit still 7.9) the used flights lose 0.00 points. A test that never fires would do that too, so X2 and X3 decide.
+
+| # | Mark | |
+|---|---|---|
+| X1 | Start known to 25 m, dev | identical to round 17, every number |
+| X2 | Dev, exam's attacks and the other lengths, start 2 m wrong per axis, told 3 m, fresh start errors. Dev was used by the second try: a gate, not the proof | stuck matches at most a quarter of round 17's with the same start, no kind of attack above it, 0 / 0 without attack, available at most 1.0 point less |
+| X3 | 652 random flights with such a start, once, only if X1 and X2 are met. Never flown with a known start | stuck matches (30 and 60 s) at most half of round 17's, no kind above it, 0 / 0, available at most 1.0 point less |
+| X4 | The 25 ground-lock flights of sub-session B that no test has seen, without attack | trusted at most 1.0 point less than with round 17's tests, 0 hazardous |
+| X5 | Live in PX4 with the ground lock, after round 17's flights, only if X1 to X4 are met | own marks before the first flight |
+
+If a mark is missed, the third try is not adopted. There is no fourth without the owner.
