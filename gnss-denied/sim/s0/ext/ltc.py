@@ -1,4 +1,4 @@
-"""Leaving the City (Schleiss et al., ECCV 2026) -> the replay format. SKELETON: written from public documentation only, never run on the dataset.
+"""Leaving the City (Schleiss et al., ECCV 2026) -> the replay format. Written from public documentation; the fields below were checked on the sensor files of one flight on 2026-12-24 (2022-06-10-10-42-22). Never run on its pictures and maps yet.
 
 Read for this: README, data/README.md and the readers of pygeon (github.com/hlzmnhnry/pygeon, MIT), the authors' own tools; README of georaffer. Not read: the
 paper and the dataset's page (hosts not reachable from here). What each field is known from:
@@ -7,15 +7,16 @@ paper and the dataset's page (hosts not reachable from here). What each field is
   <campaign>/{camera,ins,imu,barometer,gps_*,magnetometer}.csv, calibration/*.json, images/     data/README.md             confirmed
   camera.csv index, timestamp, exposure; ins.csv timestamp, latitude, longitude, altitude, quat.x..w, undulation, position_accuracy.*    csv_readers.py    confirmed
   timestamps in microseconds (argument names t_start_us)                                        vgl_iterator.py            confirmed
-  pictures named <timestamp>.png or <index>.png, no leading zeros                               vgl_iterator.py            confirmed (which of the two: open)
+  pictures named <timestamp>.png or <index>.png, no leading zeros                               vgl_iterator.py            confirmed: <index>.png (names="index")
   camera.json K (3x3), dist, width, height; OpenCV distortion                                   calibrations.py, images.py confirmed
   extrinsics.json T_bc: camera to body, T_world_camera = T_world_body @ T_bc                    README                     confirmed
   quaternion: body to NED, true north; positions ETRS89, UTM 32N (EPSG:25832)                   README, se3.py             confirmed
   the published T_bc belongs to poses WITHOUT the correction true north -> grid north           README                     confirmed: so none is applied here
   accuracy: INS-stated 1 sigma per sample, m ("a few cm")                                       README                     confirmed; early exports hold zeros
-  altitude: above sea level or above the ellipsoid ("undulation" is a separate column)          -                          UNCONFIRMED
+  altitude: above sea level (209.6 m on the ground at the airfield; `undulation` 47.9 m is separate)                                 ins.csv, 2026-12-24        confirmed: altitude="terrain"
   body axes: forward-right-down, taken from "body to NED"                                       -                          UNCONFIRMED (T_bc carries it either way)
-  flight height above ground, frame rate, picture size, file sizes                              -                          UNCONFIRMED
+  50 pictures per second, 1600 x 1100, 8 bit grey, 1.2 MB each; one zip holds 10,000 of them uncompressed (11 GB), so single ones can be read by HTTP range     data, 2026-12-24           confirmed
+  height above ground 290 to 730 m, median 488 m; 45 m/s; INS 200 Hz, 1 sigma 5 cm, roll and pitch 0.08 deg, heading 0.15 deg     data, 2026-12-24           confirmed
   rolling or global shutter                                                                     -                          UNCONFIRMED
   pressure unit in barometer.csv                                                                -                          UNCONFIRMED (not used: height is made from the truth, S1's error)
 

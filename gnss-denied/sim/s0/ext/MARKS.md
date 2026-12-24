@@ -48,3 +48,16 @@ Reference flight: `amboy`, loop 0, all 360 frames (dev site; both branches of th
 | B11 | Nothing else changed | `test_lock.py` passes before and after; the branch only adds files under `sim/s0/ext/` and `results/ext/` |
 
 A mark that is missed is reported with its size and place. It is not loosened.
+
+## Leaving the City: what the data are (2026-12-24, network access allowed by the owner)
+
+Read so far: file list and licence (CC BY 4.0, citation needed: Schleiss et al., ECCV 2026), and the sensor files of ONE flight, `2022-06-10-10-42-22`, which is hereby the development flight. Of the test flights (both of 2022-02-23, 2024-01-29) only file names and sizes were seen.
+The same site hosts VPAIR, academic use only: not used.
+
+- Size: six flights, 180 zips of about 11 GB, 1.9 TB. Pictures lie uncompressed in the zips, single ones can be fetched.
+- Development flight: 44 min in the air, 117 km, 45 m/s, 50 pictures/s without a gap. Height above ground 290 to 730 m, median 488 m. Nothing at 100 m.
+- Best slice: pictures 167000 to 179000 (minutes 14 to 18), 290 to 360 m, all over North Rhine-Westphalia. The rest is mostly over Rhineland-Palatinate or above 400 m.
+- The ground passes at 0.09 to 0.15 rad/s, as for our drone at 100 m and 9 to 15 m/s.
+
+What this means. (1) The flight can test the matcher on real pictures against a real map of another year, and real VIO. (2) It cannot show availability at our height: with S1's 0.5 deg attitude error the filter is healthy 4 % of the time at 300 m (`results/ext`, height ceiling). With the flight's own attitude (0.08 deg) it can.
+(3) The data hold no VIO output. To learn how much heading and scale wander over 60 s, a VIO has to be run on pictures and IMU. Its IMU is better than a small drone's, so the result is a lower bound for ours.
