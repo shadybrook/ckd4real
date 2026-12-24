@@ -266,7 +266,7 @@ firmware runs on it, with no custom build.
 2. **Main firmware:** `SEQURE_4IN1_F421`. Flash it through the bootloader: join J4, run Betaflight on the FC, then
    use the AM32 configurator's ESC passthrough over the FC's USB. You can also flash it over SWD in the same
    session as the bootloader.
-3. **Settings, before any spin** (section 4): low-RPM power protect **on**; the temperature limit on; motor
+3. **Settings, before any spin** (section 4): low-RPM power protect **on**; the temperature limit at **70**; motor
    direction per corner.
 
 ### 3c. ELRS on the ESP32-C3 + SX1281
@@ -311,37 +311,114 @@ Steps:
    - Raise the limit only after a clean run, and write the value you used here.
 4. AM32 settings (AM32 configurator over Betaflight passthrough):
    - **low RPM power protect on**;
-   - the temperature limit on: each ESC has its own NTC on PA3 (STAGE1.md);
+   - **your motor's real KV and pole count, on every ESC, before any spin.** The low RPM protect works from them. AM32 falls back to 2000 KV. Set too high, it
+     holds the motor back; set too low, it protects less, and at 20 KV or under it switches itself off (AM32 2.22 `main.c`);
+   - **temperature limit 70, and never lower:** AM32 2.22 treats any value under 70 or over 140 as off (its `main.c`). Each ESC has its own NTC
+     on PA3 (STAGE1.md);
+   - in Betaflight, `dshot_edt = ON`, so each ESC's temperature can be read;
    - bidirectional DShot on, matching Betaflight.
-5. Betaflight Motors tab: spin each motor alone at the lowest slider step that turns it. Check:
+5. Betaflight Motors tab: spin each motor alone at the lowest slider step that turns it. **The sliders ignore the output cap** (Betaflight 4.5.2 source: they
+   run to full output), so keep them low, and never touch them with propellers on. Check:
    - the motor number matches the corner;
    - the direction;
    - eRPM telemetry shows (bidirectional DShot).
    - Then all four together.
 6. Watch the supply. If it hits CC, stop, power down, and find out which channel is responsible.
-7. Repeat at 12.0 V (4S empty, split_link) once 7.4 V is clean.
+   - Fan on the ESC, and an oscilloscope from a motor phase to ground (how: the loaded test below). Check all 12 phases, stop if any peak passes 24 V,
+     and note the worst one for the loaded test.
+7. **Stay on 2S (8.4 V at most) until the loaded test below has passed on 2S.** No 12.0 V step here any more: on 3S and 4S the low-side FETs may ring
+   up to their 30 V limit, and only an oscilloscope can tell.
 
 **How the ESC rating is held (owner, 23 Dec 2026, first boards): AM32's temperature limit plus a Betaflight motor output cap, with a
 total-current warning.**
-- Rating per motor: 10 A continuous and 15 A for 4 s on 3–4S; 8.5 A and 11 A on 2S.
+- **Rating per motor since 24 Dec 2026 (owner): 10 A on 3–4S, 8.5 A on 2S, and no burst.** The old 15 A and 11 A bursts are gone. The rating needs air: about
+  8 m/s for 10 A on 4S and 6 m/s for 8.5 A on 2S. In still air stay at 5 A or less.
 - STAGE3.md's rule to use AM32's current limit cannot work: each AT32F421's current input PA2 has "no per-ESC shunt; 10 kΩ to
   ground, reads 0 A" (STAGE1.md). The board has one shunt for all four motors.
-- **Betaflight motor output cap (`motor_output_limit`): the only per-motor guard.** Start low. With the flight motors, propellers and battery on a
-  secured test stand, raise it until full throttle draws the rated current and no more. Test again after any change of motor, propeller or battery.
-- **AM32 temperature limit: guards the board against slow overheating, not one motor's FETs.** The sensors TH1–TH4 sit beside their MCUs on the top
+- **The rating is motor current, not battery current.** The board measures only battery current, for all four motors together. With the output capped, a motor
+  carries more than its share of that reading: motor current = display / 4 / (cap / 100). So the display may show at most **4 x 10 A x cap / 100**: 40 A at a
+  cap of 100, 28 A at a cap of 70 (2S: 34 A and 24 A). Raising the cap until the display shows 40 A overloads the FETs: 160–220 °C in the 3-D model if held, even with a
+  fan, for motors that would draw 20–30 A uncapped.
+- **Betaflight motor output cap (`motor_output_limit`, 1–100 %): the only per-motor guard.** Set it only in the loaded test below, with its fan and its stops.
+  - **It belongs to one pack size and one motor and propeller.** At the same cap the current rises with the square of the voltage (estimate): 8.5 A on 2S
+    becomes about 19 A on 3S and 34 A on 4S. Fly only the cell count the cap was set for. Test again after any change of motor, propeller or pack.
+  - **It is stored per PID profile.** Set the same cap in every profile, or changing profile in flight removes it.
+- **AM32 temperature limit: a backup only. It guards the board against slow overheating, not one motor's FETs.** In the 3-D model one motor at 30 A
+  passes 150 °C in 0.25 s while the sensors move 0–1 °C. The sensors TH1–TH4 sit beside their MCUs on the top
   face, 11.4–20.4 mm from their own FETs on the bottom face. TH1 is nearer to E3's FETs (16.7 mm) than to E1's (20.0 mm).
-  Take the limit from the test below: just above what each ESC reports at the end of the 10 A run, and only if the thermocouple stayed in range.
+  - **Set it to 70 °C.** In the 3-D model the sensors read 22–40 °C below the hottest FET, so 70 is 110 less the worst gap. It is also the lowest value
+    AM32 accepts.
+  - **It cuts hard:** one degree over the limit, AM32 drops the allowed output to a quarter, and to nothing 10 degrees above the limit. In flight that is a loss of lift, not a gentle
+    warning. Set Betaflight's `osd_esc_temp_alarm` to 60 so the display warns first.
 - **Total-current warning: set it on the radio, not in Betaflight.** Betaflight 4.5.2 and master have no alarm on total current. `osd_esc_current_alarm` is per
   ESC and would read 0 A here; `osd_cap_alarm` counts mAh used. Betaflight does send the INA186 total to the radio (CRSF battery frame).
   - Check first that the radio shows the current and that it matches the supply's ammeter.
-  - Then set a radio alarm on that value: above 40 A (4 x 10 A) for more than 4 s, and above 60 A (4 x 15 A) at once. On 2S: 34 A and 44 A.
+  - Then set a radio alarm on that value, at once: above 40 A x cap / 100 (28 A at a cap of 70). On 2S: above 34 A x cap / 100. A flat 40 A alarm is too late
+    for a capped motor.
   - Put the current draw on the video display too. It is a number only, with no alarm.
   - It only warns. Three idle motors can hide one overloaded motor, so it does not replace the output cap.
 - **Not covered: a sudden jam or overload of one motor.** Nothing on this board sees it in time, and the temperature limit can miss a short burst. Current
   sensing per motor is an idea for the next revision, not an approved change.
 
-**Before flight** (STAGE3.md bench rule): put a thermocouple on the hottest half-bridge, and run 10 A on all four
-motors for 60 s, then 15 A for 4 s. The thermal margin is about 1.5 °C on the model. Only this test settles it.
+**Before flight: the loaded test (new 24 Dec 2026).** It replaces STAGE3.md's bench rule. **Do not run the old one** (10 A for 60 s, then 15 A for 4 s): in the
+3-D model it ends at 185 °C in still air and 152 °C with a strong fan. The FETs' absolute maximum is 150 °C.
+
+Set up:
+- A secured test stand, with the flight motors and propellers. Nobody in the propellers' plane; a way to cut the battery from a distance.
+- **A strong fan, about 10 m/s, on the ESC's bottom face**, where the FETs are, and reaching the FC too. Running before the motors start and for a minute
+  after.
+- A thermocouple on **Q13** (motor 4). If you have a second one, put it on Q10 (motor 3). The model's hottest FET changes with its grid, but these two stay within
+  about 2 °C of it.
+- An oscilloscope from the worst phase of step 6 to ground, right at its low-side FET, with a short ground spring. Use 200 MHz or more if you can: we estimate
+  the ringing at 100–200 MHz, and a slower scope hides the peak.
+- The video display, showing battery current, ESC temperature and ESC RPM: it is how you read the ESCs. VTX at its lowest level, antenna on J2, after
+  section 6. Armed from the radio, **never from the Motors tab**: the sliders ignore the cap.
+
+Run it, once for each row of the table:
+1. **Put the cap at 20 in every PID profile before you connect a new pack size.** Never carry a cap over from a smaller pack.
+2. Connect a **fully charged** pack. A cap set on a half-empty pack is too high for a full one: 8.5 A at 7.4 V becomes about 11 A at 8.4 V (estimate).
+3. Arm, go to full throttle for a few seconds, read the display, disarm. Work out the motor current: display / 4 / (cap / 100).
+4. Raise the cap a few points at a time and repeat 3 until you reach the row's motor current. Set the new cap in every profile.
+   - **If a higher cap no longer raises the display current and the RPM, stop raising it.** AM32's low RPM protect is holding the output below the cap, so the
+     formula in 3 reads too low and the motor carries more than it says. Go back to the last cap where both still rose. That is the cap for this pack,
+     and its higher rows are skipped.
+   - Expect this on 2S. Estimate for a loaded 1300 KV, 12-pole motor: the output tops out near 80 % on 2S with the right KV. With the KV left at 2000 it
+     sticks near 20 % on 2S and 65 % on 3S, so check the KV setting first.
+5. Charge or swap the pack, then hold full throttle for 60 s. Write down the cap, the display current, all four ESC temperatures and RPMs, the thermocouple
+   and the peak voltage. Let everything cool before the next row.
+
+The cap after the last row of a pack is the flight cap for that pack size.
+
+| Pack | Motor current | Model at the end: hottest FET | Model: hottest sensor |
+|---|---|---|---|
+| 2S | 5 A | 52 °C | 41 °C |
+| 2S | 7 A | 73 °C | 53 °C |
+| 2S | 8.5 A | 96 °C | 65 °C |
+| 3S, then 4S | 5 A | 48 °C | 40 °C |
+| 3S, then 4S | 7.5 A | 69 °C | 52 °C |
+| 3S, then 4S | 10 A | 101 °C | 70 °C |
+
+The model runs the rows of one pack back to back at full output, with a 10 m/s fan, 30 °C air and maximum datasheet resistance, so cooling between rows and a lower
+cap should both read a little cooler. The 3S / 4S rows are for a full 4S pack. The last row lands right on the 70 °C sensor limit: on a warm day AM32 may cut
+power there. That is the limit working, not a fault; don't raise it.
+
+**Stop at once if:**
+- the thermocouple passes **100 °C**: the 110 °C limit less 10 °C, because the fan cools the probe (our margin, not a datasheet figure);
+- any ESC reports more than **70 °C**;
+- the oscilloscope shows a peak above **24 V** (80 % of the FETs' 30 V);
+- one motor's RPM is more than **5 %** off the others. The display only gives the average current, and a motor 5 % faster draws about 10 % more (estimate; the 5 % is
+  our margin).
+
+**Going up a pack:** from 2S to 3S, and from 3S to 4S, only if every row on the smaller pack stayed inside all four limits. Then, in this order:
+1. Battery off, propellers off, cap back to 20 in every PID profile.
+2. Step 6 again on the bigger pack: lowest speed, all 12 phases on the oscilloscope. The worst phase can change with the voltage.
+3. Propellers on, and the loaded test from its first row.
+
+If the peak passes 24 V, stay on the smaller pack and stop there: what to do next is the owner's decision. There is no 15 A step.
+
+Sources: `bc46/sim/REPORT.md` of the original session (not in this branch yet) for the air speeds, sensor gap and voltages. The old test and the table were
+run on 24 Dec 2026 with that session's model on `gens/esc5/fin`. How the cap, the sliders and the profiles behave: Betaflight 4.5.2 source (`mixer.c`,
+`mixer_init.c`, `msp.c`, `dshot.c`, `settings.c`), read 24 Dec 2026. All of it is a model: the test is what settles it.
 
 ---
 
@@ -361,7 +438,7 @@ motors for 60 s, then 15 A for 4 s. The thermal margin is about 1.5 °C on the m
   - Then fix the label in gen/bc46.py. That's the generator session's job, not this guide's.
 - **Test:** camera on, VTX on (section 2, step F3), with Betaflight's OSD showing characters on the video.
   - No OSD, a rolling OSD, or an OSD that only appears seconds after power-up: suspect the oscillator.
-  - **Repeat it with the VTX at its highest level** (antenna or 50 Ω load on J2) and compare with the lowest. Y2 sits 1.5 mm from the output chip U15, and
+  - **Repeat it with the VTX at its highest level** (antenna or 50 Ω load on J2, **and a fan on the FC**: in still air at 200 mW the model puts U15's pads at 130 °C) and compare with the lowest. Y2 sits 1.5 mm from the output chip U15, and
     C39's empty pad 0.60 mm from the output copper. Characters that jitter, tear or vanish only at high power point to pickup, not a slow start.
   - A scope probe on XI / XO adds its own capacitance, so use your lowest-capacitance probe and treat the reading
     as a hint.
