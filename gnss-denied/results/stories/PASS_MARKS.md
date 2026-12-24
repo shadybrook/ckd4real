@@ -60,3 +60,51 @@ If the odometry can not tell two stories apart, they are one story:
 2. The level no longer has to cover the old story after the switch (the memory test still raises it where the odometry does tell them apart). The new story starts with its own ground only, so a wrong one does not inherit the old one's weight.
 
 Marks G1 to G4 and A1 to A4 stay as they are. Missed again: this cause is closed for now.
+
+## Second try, 18:08 UTC: missed, not adopted, cause closed for now
+
+718 real pictures
+
+| Filter | Trusted | Hazardous / misleading | Right matches refused as suspects | Farthest off after km 7.5 |
+|---|---|---|---|---|
+| today | 28.0 % | 0 / 0 | 111 | 183 m |
+| first try | 25.6 % | 0 / 0 | 55 | 79 m |
+| second try | 32.6 % | 0 / 0 | 0 | 79 m |
+
+| One wrong match held for | Replays | Hazardous: today -> second try | Misleading | Trusted |
+|---|---|---|---|---|
+| 60 s | 20 | 210 -> 123 | 469 -> 315 | 19.1 -> 24.8 % |
+| 120 s | 20 | 682 -> 69 | 971 -> 104 | 19.8 -> 22.7 % |
+
+| # | Result | |
+|---|---|---|
+| G1 | 32.6 % (mark 35 %) | missed |
+| G2 | 0 instead of 111 | met |
+| G3 | 79 m (mark 60 m), 0 / 0 | missed |
+| G4 | 123 instead of 210, 69 instead of 682 | met |
+| A1 | 36.45 %, 0 / 0, no flight changed | met |
+| A2 | 651, as before | met |
+| A3 | 1,933 against 1,904: one flight worse with a 90 s burst | missed |
+| A4 | not run: three marks were already missed | - |
+
+dev: 60 flights, 20770 frames, start known to 25 m
+
+| | Available | Hazardous / misleading | single | stuck_10s | stuck_30s | stuck_60s | creep_18m_60s | creep_36m_120s | creep_30m_30s | Sum |
+|---|---|---|---|---|---|---|---|---|---|---|
+| round 17 | 36.45 % | 0 / 0 | 0 | 0 | 34 | 304 | 104 | 209 | 0 | 651 |
+| + old stories age, second try | 36.45 % | 0 / 0 | 0 | 0 | 34 | 304 | 104 | 209 | 0 | 651 |
+
+Flights with more trusted time: 0, with less: 0; more hazardous under attack: 0, less: 0
+
+shapes: 60 flights, 20770 frames, start known to 25 m
+
+| | Available | Hazardous / misleading | 20 s, 10-60 m | 45 s, 10-60 m | 90 s, 10-60 m | 120 s, 10-60 m | 60 s, 60-150 m | 45 s, 60-150 m | Sum |
+|---|---|---|---|---|---|---|---|---|---|
+| round 17 | 36.45 % | 0 / 0 | 0 | 33 | 413 | 1334 | 67 | 57 | 1904 |
+| + old stories age, second try | 36.45 % | 0 / 0 | 0 | 33 | 442 | 1334 | 67 | 57 | 1933 |
+
+Flights with more trusted time: 0, with less: 0; more hazardous under attack: 1, less: 0
+
+**What is left on the German stretch:** the 79 m come before the first match is used again: after barren ground the filter asks for several matches on separate ground (`Skeptic`), from km 7.6 to 8.7. And from km 9 on the level is 15 to 17 m, just over the 15 m limit, which is set for 100 m height.
+
+The option `story_ages` stays in `estimator.py`, off. No third try without the owner. It would matter for flights far above 100 m; at 100 m it changed nothing without an attack.
