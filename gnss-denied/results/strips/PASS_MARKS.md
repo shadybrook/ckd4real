@@ -106,3 +106,5 @@ The closed-loop flights of `results/live14` go on: they are a test, round 14 sta
 | F3 | Without attack | 0 / 0, available at least 30.0 % (round 12: 29.44, round 14: 30.80) |
 
 If all are met: the 652 random flights once, available at least 3 points above round 12 (S1: +4.9), 0 / 0. Then the locked exam once, and only then may strips be put into use.
+
+**S3 on dev: F1, F2, F3 met at the first try (14:06 UTC, `attack_reach_s3.md`).** Fooled strips: 0 / 0 / 85 / 385 / 371 / 1,069 / 0 = 1,910, no kind above round 12. Exam's form 1,690, dropped 1,879. Available 30.24 %, 0 / 0. The price is 0.56 points of trusted time against S1.
