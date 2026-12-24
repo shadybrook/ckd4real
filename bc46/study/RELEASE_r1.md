@@ -40,7 +40,14 @@ If a board file changes, its sha256 no longer matches and everything here must b
 | Both together: rf_isolation, programming 37 / 37, split_parity, model_parity, bf_config | PASS | PASS |
 | Stack fit with 10 mm standoffs, and its self-test | PASS | PASS |
 
-Heat is a model, not a measurement: hottest FET 98.2 C (2-D check 100.5 C) at 10 A per motor, limit 110 C.
+**Heat, corrected 24 Dec 2026: 10 A per motor stays under the 110 C limit only with about 8 m/s or more of air on the ESC.** A model, not a measurement.
+
+- 3-D model of esc5's real copper, all four motors at 10 A, maximum transistor resistance, 30 C air: 105 C at 10 m/s, 114 C at 6 m/s, 123-127 C in the air
+  the old model assumed. In still air the limit is reached at about 7 A.
+- Over 48 random cases at 5-15 m/s: median 97 C, above 110 C in 19 %.
+- The 98.2 C (2-D check 100.5 C) printed here before was too low: that model had about half the copper loss and spread the heat over the whole board.
+  `model/esc_worst.py` still uses it and still prints PASS. Do not take that PASS as proof.
+- Source: `bc46/sim/REPORT.md` of the original session, not in this branch yet. The 10 A case in the old air was rerun here on esc5: 125-127 C.
 
 ## Owner decisions on this release
 
@@ -57,16 +64,23 @@ Heat is a model, not a measurement: hottest FET 98.2 C (2-D check 100.5 C) at 10
   stub, 0.60 mm from the transmitter's output copper (FL1 pad 1, PA_OUT): the closest live crystal copper. C39 is not fitted. No gate covers this
   spacing. For a later revision: without the pad the gap is 0.96 mm (its own stub), without pad and stub 1.07 mm, so removing C39 helps only a little. Same first-board test as Y2; if the display glitches only at high power, C39 is the first suspect.
 - **23 Dec 2026: ESC rating held by AM32's temperature limit plus a Betaflight motor output cap, with a total-current warning; no hardware change, for the first
-  boards.** Rating per motor:
-  10 A continuous, 15 A for 4 s on 3-4S; 8.5 / 11 A on 2S. AM32's own current limit cannot work here: one shunt for all four motors, PA2 reads 0 A.
+  boards.** Rating per motor since 24 Dec 2026:
+  10 A on 3-4S, 8.5 A on 2S, no burst (next item). AM32's own current limit cannot work here: one shunt for all four motors, PA2 reads 0 A.
   - **The cap is the only per-motor guard.** Set it from the bench test (`study/BRINGUP.md`, section 4), and test again after any change of motor, propeller
     or battery.
   - **The temperature limit guards the board against slow overheating, not one motor's FETs.** TH1-TH4 are on the top face beside their MCUs, 11.4-20.4 mm
     from their own FETs on the bottom face; TH1 is nearer to E3's FETs (16.7 mm) than to its own (20.0 mm).
+    In the 3-D model they read 22-40 C below the hottest FET, and one motor at 30 A passes 150 C in 0.25 s while they move 0-1 C.
   - **The total-current warning has to live on the radio.** Betaflight 4.5.2 and master (source read 23 Dec 2026) have no alarm on the board's total current: they show
     it on the display and send it to the radio. It only warns, and cannot tell which motor is overloaded. Setup: `study/BRINGUP.md`, section 4.
   - **Not covered:** a sudden jam or overload of one motor, and the temperature limit can miss a short burst. Current sensing per motor is an idea for the next
     revision (a new ESC layout), not an approved change.
+- **24 Dec 2026: the burst rating is dropped, for the first boards.** It was 15 A for 4 s on 3-4S and 11 A on 2S. Full throttle is capped at 10 A per motor on
+  3-4S and 8.5 A on 2S. That is motor current: the board shows battery current, which is lower once the output is capped (`study/BRINGUP.md`, section 4).
+  In the 3-D model 15 A for 4 s reaches 135-148 C and 11 A on 2S reaches 129 C; the limit is 110 C and the FETs' absolute maximum 150 C.
+- **24 Dec 2026: esc5 is built as it is, without snubbers** (owner's answer in the original session: "Yes, build as is"). Open risk: on 3S and 4S the low-side
+  FET may ring up to its 30 V limit. The model gives 15-34 V on 3S and 19-34 V on 4S, too wide to settle it, and 23.5 V on 2S. So the first power-up is
+  on 2S with a fan and an oscilloscope, and 3S and 4S wait for that reading (`study/BRINGUP.md`, section 4). The board has no snubber pads.
 - **23 Dec 2026: 10 mm M3 standoffs** (`study/STACK_FIT_V2.md`).
 - 23 Dec 2026: fc10 + esc5 is the release pair. None of these is approval to order.
 
@@ -84,6 +98,8 @@ Heat is a model, not a measurement: hottest FET 98.2 C (2-D check 100.5 C) at 10
    - Read on JLC's part pages, 23 Dec 2026, in stock / orderable: U7 TPS7A20285PDQNR (C3748388) 705 / 702; U15 SE5004L-R 850 / 777; U8 STM32G473CEU6 1510 / 1370;
      Y4 1988 / 1977; ESC U1 INA186A3 3229 / 3154; ESC diodes NSR0340 4602 / 4512 (12 per board).
    - Every other release part had 3000 or more on 11 Dec 2026 and has not been read since. Re-check all of them on order day.
+   - Crystal Y1 / Y3 (C5181477): the parts list names YXC as the maker. LCSC names SOSET and JLC names SST (read 24 Dec 2026). The order number is right, and
+     the upload files carry no maker name.
    - Corrected 23 Dec 2026: this item used to say 170 left for U7. That was the old SOT-23-5 part (C2866495), which is not on this board.
 5. **Heavy bottom parts:** 7 on the FC, 30 on the ESC hang upside down in the second reflow. List in `release/panels/*-dfa.txt`.
 
