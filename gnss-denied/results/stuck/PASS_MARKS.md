@@ -22,3 +22,16 @@ If all are met: the locked exam once, against round 16 (rule 4b).
 **Dev: T1 and T2 met at the first try (15:18 UTC, `dev1.md`).** Stuck 85 + 385 = 470 -> 34 + 304 = **338**, all attacks 783 -> 651, available 30.21 % before and after, 0 / 0.
 
 **Beside T3, for information, no mark** (written before it ran): lengths and offsets the exam does not have (20, 45, 90, 120 s; 60 to 150 m), and the same bursts with the start known to 3 m instead of 25 m (`stuck_shapes.py`); false alarms in the recorded closed-loop flights (`creep_replay.py --test memory`).
+
+**652 random flights, once: T3 met** (`random1.md`). Stuck 599 + 1,306 = 1,905 -> 128 + 1,088 = **1,216**, all attacks 4,861 -> 4,166, no kind above round 16, available 40.91 -> 40.90 %, 0 / 0. One flight of 652 loses trusted time.
+
+**What the test missed on dev:** `central_valley` loop 3 (67 of the 338 left). It sees the contradiction (chi-square 151), but the right matches covered 2 patches and the false ones 6, so the false story has three times the ground. The rule was not changed for this one case.
+
+**Other lengths and offsets** (`shapes1.md`, dev, one fresh burst per flight): **hardly any gain, 1,980 -> 1,904.** Only the 120 s bursts improve. Where nothing was known before, or the false story outlasts three times the right one, the memory has nothing to say. The exam's few bursts on dev flatter it.
+**The same with the start known to 3 m: 2,334 -> 2,334, no gain**, and no better than with 25 m. The filter does not use the start as evidence.
+
+**Recorded closed-loop flights without attack** (`replay1.md`, 215 flights): healthy 72.6 -> 72.6 % (dev sites), 36.6 -> 36.2 % (random sites), 90.7 -> 89.4 % (ground lock); 11 flights lose some, the worst 24 points.
+
+**Found on the way** (`stuck_start.py`, dev): with a start known to 3 m, the odometry since the start contradicts 38 of the 39 false stories that are believed (2,294 of 2,334 hazardous outputs). Every flight in PX4 starts like that. That is the second try, below, with its own marks.
+
+All marks of the first try are met, nothing was tuned in between. Next: the locked exam, once, against round 16.

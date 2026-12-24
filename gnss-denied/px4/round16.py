@@ -28,27 +28,28 @@ class Filter16(round14.Filter14):
 
 
 def same(a):
+    """One dev flight: the live filter's outputs must equal the exam version's, every number. a: site, loop, attack, live filter class, its name, module of the exam's version."""
+    import importlib
     import evaluate_gauntlet as eg
-    import nav_system_creep1 as exam
     from evaluate_v2 import load
-    site, k, kind = a; info = eg.map_info(site)
+    site, k, kind, live, name, module = a; exam = importlib.import_module(module); info = eg.map_info(site)
     with np.load(eg.STRIPS) as z:
         rows = eg.with_strips(load(eg.GAUNTLET / site / f"loop{k:03d}" / "frames.csv"), z)
     if kind != "natural":
         rows = eg.mislead_strips(rows, eg.inject(rows, eg.INJECT[kind], np.random.default_rng([1, k, len(site)])))
-    assert NAME == exam.NAME, (NAME, exam.NAME); init = (rows[0]["prior_x"], rows[0]["prior_y"]); rows = eg.hide_truth(rows); want = exam.navigate(rows, init, eg.INIT_SIGMA_M, map_info=info); f, n, up, T = Filter16(init, eg.INIT_SIGMA_M, info), 0, 0, []
+    assert name == exam.NAME, (name, exam.NAME); init = (rows[0]["prior_x"], rows[0]["prior_y"]); rows = eg.hide_truth(rows); want = exam.navigate(rows, init, eg.INIT_SIGMA_M, map_info=info); f, n, up, T = live(init, eg.INIT_SIGMA_M, info), 0, 0, []
     for r, w in zip(rows, want):
-        t = time.perf_counter(); g = f.step(r); T.append(time.perf_counter() - t); assert all(g[q] == w[q] for q in ("est_x", "est_y", "pl", "used")), (site, k, kind, r["t"], g, w); n += 1; up += 0 < g.get("creep", 0.0) >= g["pl"]
+        t = time.perf_counter(); g = f.step(r); T.append(time.perf_counter() - t); assert all(g[q] == w[q] for q in ("est_x", "est_y", "pl", "used")), (site, k, kind, r["t"], g, w); n += 1; up += 0 < max(g.get("creep", 0.0), g.get("memory", 0.0)) >= g["pl"]
     return n, up, float(np.percentile(T, 99))
 
 
-def main():
+def check(live, name, module):
     from seq_surfaces import dev_sites
     ap = argparse.ArgumentParser(); ap.add_argument("--workers", type=int, default=2); a = ap.parse_args()
     with Pool(a.workers) as p:
-        R = p.map(same, [(s, k, q) for s in dev_sites() for k in range(6) for q in ("natural", "stuck_60s", "creep_36m_120s")], chunksize=1)
-    print(f"{len(R)} flights, {sum(r[0] for r in R)} frames: position, level and used matches identical to nav_system_creep1; the creep test set the level in {sum(r[1] for r in R)} frames; filter, witnesses and creep test together within {max(r[2] for r in R) * 1000:.0f} ms per frame (99 %, slowest flight)")
+        R = p.map(same, [(s, k, q, live, name, module) for s in dev_sites() for k in range(6) for q in ("natural", "stuck_60s", "creep_36m_120s")], chunksize=1)
+    print(f"{len(R)} flights, {sum(r[0] for r in R)} frames: position, level and used matches identical to {module}; its tests set the level in {sum(r[1] for r in R)} frames; everything after the matcher within {max(r[2] for r in R) * 1000:.0f} ms per frame (99 %, slowest flight)")
 
 
 if __name__ == "__main__":
-    main()
+    check(Filter16, NAME, "nav_system_creep1")
