@@ -54,3 +54,5 @@ Strips are built with the constants of 2026-12-23, nothing changed for the test 
 | T3 | Available | more than 34.62 % |
 
 Tried so far: about 28 variants of the strip matcher (dev, 2026-12-23), then S0, S1, S2 in the filter. Whatever comes out, the version frozen for the Indian test and iDEX (76eaa82, no strips) stays: strips have not flown over India, nor in the closed loop.
+
+**Rehearsal on dev, passed (13:14 UTC).** Builder: ground check of `chandler` and four flights (`central_valley`, `chandler`, loops 0 and 3, 70 strips) identical files. Candidate (8b5b8cd) through the scorer's own functions: 30.80 %, 0 / 0, attacks 0 / 0 / 136 / 587 / 291 / 1,369 / 0 = 2,383, as in `s1_dev.md`; refusing strips on unchecked maps changes nothing on dev. The 13 test sites are being built with this code.

@@ -45,3 +45,6 @@ Marks: W1 and W2 as above, for b and f with R1 + R2. New, **W8: the same picture
 What this can show and what not: a flight at 430 m with a survey-grade attitude sensor. A drone with our own spec (0.3 deg declared) stays above 15 m at this height.
 
 **W6, added before its run.** Without R1 these flights never claim a position, so they cannot be hazardous, and any attack that works on an ordinary flight will count against R1. The mark stays as written. Beside it the same flights are reported that were never lost (start as in the exam).
+
+**Run a, finished later (13:14 UTC):** 75 strips accepted, 3 to 28 m off (limit 34 m): worse than b, c and f, S1's 0.5 deg of tilt alone moves a match by 3.8 m per axis at this height. None of them moved the filter, no second strip agreed with a first within 6 m (simulated odometry drifts most in this run): error at the end 562 m, as before. So R1 alone does **not** bring run a back.
+Run f without the wide search: error at the end 330 m, 66 matches used, never trusted; with it 66 m.
