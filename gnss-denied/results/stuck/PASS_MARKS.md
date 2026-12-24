@@ -108,3 +108,5 @@ If a mark is missed, the third try is not adopted. There is no fourth without th
 | X4 | 25 unseen ground-lock flights: trusted 46.4 -> 46.4 %, no flight loses, 0 hazardous (`start3_replay.md`) | met |
 
 The first run of X1 and X2 stopped with a program error before any result (values stored as text); fixed, nothing else changed. Creeps stay as they were (132 and 167): this test does not see them.
+
+**Idea weighed (16:27 UTC), not used: a limit from each flight's own trusted fixes instead of one fixed limit.** It came with the owner's go-ahead, as a suggestion. With only the odometry's errors switched on there was no false alarm (0.0 % in all three sets), so differing drift was not the cause. Such a limit would also be learned from the very matches the test has to doubt: a wrong match that is believed would widen it. Changing the test now, after its marks, would be another variant.
