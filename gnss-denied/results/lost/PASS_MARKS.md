@@ -178,3 +178,10 @@ Sub-session A has flown 144 further gust flights over 24 random US sites (`swarm
 
 Trust from 60 s after the fault on, against the flight without a fault (round 12, no wrong match): 91 % instead of 49 %.
 **For the decision:** the only case in which the input was worse than today is Veraval in gusts (180 against 144). On the 144 flights here it is 30 against 191, on dev 26 against 100, on the random flights 26 against 273. The mark stays missed.
+
+## Decision of the owner, 2026-12-25, 04:25 UTC: "Yes, use the fix"
+
+Given in the owner's Duet chat after the question whether this input should go into the version in use, told that it met five of six marks and that with a wrong match starting at the same moment the results are mixed. Put in 2026-12-25, 06:07 UTC: `nav_system.py` (round 12) and the live filter `px4/online.py`. The exam's champion (round 17) and the iDEX version (76eaa82) stay as they are.
+**The missed mark stays beside it: N4.** Odometry lost and a wrong match beginning at the same moment: Veraval in gusts 180 hazardous outputs with the input, 144 without; other sites in gusts 30 against 191, dev 26 against 100.
+**Checked after putting it in:** `px4/test_online.py`: 240 flights, of them 180 with a loss, 83,080 frames, live filter and batch filter bit-identical; 6,180 frames without odometry, 0 trusted. The search centre during a loss equals the filter's own position (2,428 frames, 0 m difference). `test_lock`, `test_estimator`, `test_anchors`, `test_drift`, `round17.py` pass. `lost.bridge` now works one frame at a time and leaves the odometry untouched until the first loss; before, it added up the steps anew (rounding only).
+**Still to do:** flights in PX4 with their own marks; rounds 14 to 18 live refuse a reported loss (only the batch form of round 17 knows it).

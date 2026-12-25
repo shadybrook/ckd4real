@@ -137,3 +137,7 @@ The offsets against Sentinel-2 at the eight blocks (18.8 km), which do not use t
 
 Over all three pairs of dates: 95 % from 4.7 to 2.7 m. Where two photos fitted already (Nov 1 - Nov 24, 0.9 m) straightening makes it worse (1.5 m): Sentinel-2 is itself only good to about 1 m here.
 **Found after looking, so it is a lead, not a result.** To become part of the system it needs marks and ground not used here. The iDEX version stays as it is.
+
+## Part 5, strength of the made photos, 2026-12-25, 06:07 UTC (`onedate/strength.md`)
+
+Set to **2.5**, half is 1.25. At 2.5, the strongest one tried, the first matcher accepts 68 % on the made photos and 53 % on the 19 real pairs of dates (with "agree" 81 and 72 %; median margin 0.22 and 0.20). So the made photos are still somewhat easier than real ones: trusted time from them (W6) is on the high side. The marks W1 to W6 stay.

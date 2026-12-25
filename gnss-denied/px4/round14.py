@@ -42,6 +42,7 @@ class Filter14(online.OnlineFilter):
         self.witness = Witness()
 
     def step(self, f):
+        assert not f.get("odo_lost"), "rounds 14 to 18 live cannot be told yet that the odometry is lost (nav_system_lost17 can)"
         o = super().step(f)
         if self.certified:
             match = (f["v2_est_x"], f["v2_est_y"]) if weak(f, online.GATES) else None

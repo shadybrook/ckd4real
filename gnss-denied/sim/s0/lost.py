@@ -7,22 +7,38 @@ import numpy as np
 SPEED_MPS, AGES_MPS2, STRIP_M, FROM_S, TO_S = 3.0, 0.5, 400.0, 3.0, 1.0                          # 1 sigma of the assumed speed, and what every second adds; path a strip is made of (seq_match.SeqConfig.length_m); the speed is taken 3 to 1 s before the loss
 
 
+class Bridge:
+    """Lays the last speed over the steps that are not valid, one frame at a time. Until the first loss the odometry passes through untouched."""
+
+    def __init__(self):
+        self.prev, self.off, self.good, self.v, self.was = None, np.zeros(2), [], np.zeros(2), False
+
+    def ahead(self, t, x, y, lost):
+        """(speed laid over a loss, offset to the odometry) as they would be after a frame at time t. Changes nothing."""
+        p = self.prev
+        if p is None or not lost:
+            return self.v, self.off
+        v = self.v
+        if not self.was:
+            q = [g for g in self.good if FROM_S >= p[0] - g[0] >= TO_S] or self.good[:1]; v = np.sum([g[1] for g in q], axis=0) / sum(g[2] for g in q) if q else np.zeros(2)
+        return v, self.off + v * (t - p[0]) - np.array([x - p[1], y - p[2]])
+
+    def step(self, f):
+        t, x, y, lost = f["t"], f["odo_x"], f["odo_y"], bool(f.get("odo_lost")); p = self.prev
+        self.v, self.off = self.ahead(t, x, y, lost)
+        if p is not None:
+            if not lost:
+                self.good = [g for g in self.good if t - g[0] <= 2 * FROM_S] + [(t, np.array([x - p[1], y - p[2]]), t - p[0])]
+            self.was = lost
+        self.prev = (t, x, y)
+        return dict(f, odo_x=float(x + self.off[0]), odo_y=float(y + self.off[1])) if self.off.any() else f
+
+
 def bridge(frames):
     if not any(f.get("odo_lost") for f in frames):
         return frames
-    out, pos, good, v, was = [], np.array([frames[0]["odo_x"], frames[0]["odo_y"]], float), [], np.zeros(2), False
-    for i, f in enumerate(frames):
-        if i:
-            p = frames[i - 1]; dt = f["t"] - p["t"]; d = np.array([f["odo_x"] - p["odo_x"], f["odo_y"] - p["odo_y"]])
-            if f.get("odo_lost"):
-                if not was:
-                    q = [g for g in good if FROM_S >= p["t"] - g[0] >= TO_S] or good[:1]; v = np.sum([g[1] for g in q], axis=0) / sum(g[2] for g in q) if q else np.zeros(2)
-                d = v * dt
-            else:
-                good = [g for g in good if f["t"] - g[0] <= 2 * FROM_S] + [(f["t"], d, dt)]
-            was = bool(f.get("odo_lost")); pos = pos + d
-        out.append(dict(f, odo_x=float(pos[0]), odo_y=float(pos[1])))
-    return out
+    b = Bridge()
+    return [b.step(f) for f in frames]
 
 
 class Loss:
