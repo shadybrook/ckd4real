@@ -1,0 +1,208 @@
+{
+"area": "hanle",
+"kind": "made",
+"date": "20221219_051826_SN16",
+"flown": [
+{
+"name": "hanle0_map_cam1_H100a",
+"k": 355610,
+"level": "day",
+"draws": {
+"wind_mps": 5.091948048949529,
+"exposure_ms": 1.5178525836190544,
+"vibration_deg": 0.028441880364388605,
+"k1": -0.0037726727566333882,
+"visibility_km": 14.96978927448533,
+"sun_azimuth_deg": 48.50474117134408,
+"sun_elevation_deg": 53.67513699718417,
+"cloud_cover": 0.04008295398637975,
+"read_noise_gain": 1.4087302764671712,
+"exposure_ev": 0.2606839715414793,
+"gamma": 1.0109351983746808,
+"jpeg_quality": 90.61092578526831,
+"flooded_share": 0.000948488502760031,
+"lens_drops": 0.02203586013457003,
+"delay_ms": 11.885531388425214,
+"turn_deg_min": -0.5,
+"scale": -0.01,
+"bias_mps": 0.04006613500024092,
+"baro_drift_m": 0.22873852540413142,
+"losses": 1,
+"loss_s": 5.0,
+"bias": [
+-0.03671702528852645,
+0.016036060233712
+],
+"phase": 4.030041316734818,
+"loss": [
+{
+"at": 0.39247603281769716,
+"s": 5.0,
+"frozen": false,
+"late": 0,
+"blind": false
+}
+],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 9.586734957394619,
+"seconds": 164.0,
+"tilt_max_deg": 30.982711791992188,
+"rate_p95_dps": 15.208595275878906,
+"smear_median_px": 0.2923080623149872,
+"blocked": 0.030087891966104507
+},
+{
+"name": "hanle0_map_cam1_H100b",
+"k": 355611,
+"level": "day",
+"draws": {
+"wind_mps": 3.444735295427092,
+"exposure_ms": 1.53323746396456,
+"vibration_deg": 0.047393404194103136,
+"k1": 4.5060759687146935e-05,
+"visibility_km": 19.424676116190852,
+"sun_azimuth_deg": 2.1662170828971554,
+"sun_elevation_deg": 64.2672094421609,
+"cloud_cover": 0.2457560226090829,
+"read_noise_gain": 1.6603034752709807,
+"exposure_ev": -0.22402193152981847,
+"gamma": 1.0332146953366805,
+"jpeg_quality": 83.225245908902,
+"flooded_share": 0.00611504535182888,
+"lens_drops": 0.0035792740311808157,
+"delay_ms": 16.55582079169894,
+"turn_deg_min": -0.5,
+"scale": -0.01,
+"bias_mps": 0.03929539975222588,
+"baro_drift_m": 1.7627762698791167,
+"losses": 1,
+"loss_s": 5.0,
+"bias": [
+-0.010151639596451085,
+0.037961462764111185
+],
+"phase": 5.934225822659502,
+"loss": [
+{
+"at": 0.4263940342808463,
+"s": 5.0,
+"frozen": true,
+"late": 0,
+"blind": false
+}
+],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 9.98183674598054,
+"seconds": 165.5,
+"tilt_max_deg": 30.162256240844727,
+"rate_p95_dps": 9.224963188171387,
+"smear_median_px": 0.5046873688697815,
+"blocked": 0.007985025644302368
+},
+{
+"name": "hanle0_map_cam1_H100c",
+"k": 355612,
+"level": "day",
+"draws": {
+"wind_mps": 3.1382226173986796,
+"exposure_ms": 1.0091630878128344,
+"vibration_deg": 0.012867724566912226,
+"k1": -0.0031538760582894808,
+"visibility_km": 15.515747754428265,
+"sun_azimuth_deg": -57.632934880900834,
+"sun_elevation_deg": 63.80044810678546,
+"cloud_cover": 0.22473299088719348,
+"read_noise_gain": 1.9962360252686735,
+"exposure_ev": 0.09763969869073019,
+"gamma": 1.0799592018512758,
+"jpeg_quality": 84.26452660684369,
+"flooded_share": 0.0311896394694072,
+"lens_drops": 0.026034514263589107,
+"delay_ms": 13.125065933010227,
+"turn_deg_min": -0.5,
+"scale": 0.01,
+"bias_mps": 0.027319410674618256,
+"baro_drift_m": 0.16140612318514203,
+"losses": 1,
+"loss_s": 5.0,
+"bias": [
+-0.018439934914684562,
+-0.02015735597618505
+],
+"phase": 2.1859557259099267,
+"loss": [
+{
+"at": 0.3645693185423684,
+"s": 5.0,
+"frozen": false,
+"late": 0,
+"blind": false
+}
+],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 11.504438540260672,
+"seconds": 152.0,
+"tilt_max_deg": 28.501399993896484,
+"rate_p95_dps": 8.356598854064941,
+"smear_median_px": 0.11676061898469925,
+"blocked": 0.029332682490348816
+},
+{
+"name": "hanle0_map_cam1_H100d",
+"k": 355613,
+"level": "day",
+"draws": {
+"wind_mps": 4.694198823466954,
+"exposure_ms": 0.9527794196030209,
+"vibration_deg": 0.04023959267259987,
+"k1": 0.0018140630118580496,
+"visibility_km": 5.701589199843759,
+"sun_azimuth_deg": 37.79918402362503,
+"sun_elevation_deg": 53.107458978454076,
+"cloud_cover": 0.014367725441934752,
+"read_noise_gain": 1.64747690628437,
+"exposure_ev": 0.20765331847612062,
+"gamma": 1.017602931457247,
+"jpeg_quality": 82.4585603579312,
+"flooded_share": 0.011381329785864126,
+"lens_drops": 0.011973559062501919,
+"delay_ms": 13.896294760695035,
+"turn_deg_min": 0.5,
+"scale": 0.01,
+"bias_mps": 0.01509615429521074,
+"baro_drift_m": 0.9100411752013298,
+"losses": 1,
+"loss_s": 5.0,
+"bias": [
+0.004576594750063751,
+0.01438571009712411
+],
+"phase": 3.4100991478637517,
+"loss": [
+{
+"at": 0.6674398030970732,
+"s": 5.0,
+"frozen": false,
+"late": 1,
+"blind": false
+}
+],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 8.489963930576579,
+"seconds": 218.5,
+"tilt_max_deg": 27.43362808227539,
+"rate_p95_dps": 12.118857383728027,
+"smear_median_px": 0.27651864290237427,
+"blocked": 0.016041666269302368
+}
+],
+"not_flown": []
+}
