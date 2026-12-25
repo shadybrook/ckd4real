@@ -1,0 +1,19 @@
+# Can the map photo alone tell, before the flight, where the ground will do? Marks
+
+Written 22:13 UTC, 2026-12-25, before any calculation. No new flight, no new picture: the stored flights hold for every camera picture where it was taken and whether the match was accepted.
+
+**Why:** the owner asked for a map of the ground on which the software works. Trusted time in India runs from 0 % (Muktsar, Kedarnath) to 50 % (Ludhiana), and the difficulty we had guessed beforehand was wrong. If the photo tells it, routes can be laid over good ground and a plan can say honestly where the software will not work. It changes nothing in the software that flies.
+
+**What is looked at:** the piece of the map photo under each camera picture (128 m square, 1 m, grey). From it a few numbers: how strong the detail is at 1 to 4, 4 to 16 and 16 to 64 m, how much of it is edges, how much the piece resembles its surroundings (`repeats.py`). A straight weighting of these (logistic) gives the expected share of accepted matches.
+**Set on:** the seven Veraval blocks, calm level, real pairs of dates; which numbers to use is chosen by leaving out one block at a time. At most six choices, all reported.
+**Judged once on ground never used for this:** (a) the 13 wide areas, 52 flights, second photo made; (b) real dates: Phalodi 36 flights, and the five final blocks POR-7, POR-8, VIS-7, VIS-8, VIS-9, day level. Reading their stored flights tunes nothing that flies; they stay closed for tuning.
+
+| # | Measure | Mark |
+|---|---|---|
+| M1 | Telling accepted from not accepted pictures (area under the curve; 0.5 is guessing), (a) and (b) each | at least 0.70 |
+| M2 | Order of the 13 areas: expected against real share of accepted pictures, rank correlation | at least 0.60 |
+| M3 | Ground called good (expected at least 50 %) against ground called bad (under 25 %), real dates (b) | accepted at least twice as often |
+| M4 | Expected against real share over all of (b) | within 15 points |
+
+At most two tries; a second one gets no new ground, so it would be reported as a second look and prove less.
+**Not shown even if all are met:** other seasons, other satellites, other heights; that a flight over good ground is safe (that is the filter's task).
