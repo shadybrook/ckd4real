@@ -93,3 +93,16 @@ One smoke test of the window program was seen before its run (Thar, one series o
 
 **Every mark of the second and last try is met. It is not adopted by that: the owner decides,** after the finals (`results/india_sets/FINAL_MARKS.md`) and the 13 areas have been flown with it. It never goes into the frozen iDEX version.
 **What it does not repair:** in hard weather a flight that is lost stays lost (4 of 16). That is the next cause, not this one.
+
+## The 13 wide areas with the second way (D8 to D10), 16:21 UTC, 2026-12-25
+
+Flown by sub-session B (branch `swarm/wave3-long`, b44b68e, `results/india_wide/flights_second2/`), recounted here from its raw flights: all numbers equal. The same 88 flights as test 3.
+
+| # | Result | |
+|---|---|---|
+| D8 | 0 hazardous, 0 misleading | met |
+| D9 | all matches: 16 of 16,676 over 10 m off = 0.096 %; second way alone: 16 of 2,025 = 0.79 % | first half met, **second half missed** |
+| D10 | no area lost more than 3 points: the only loss is Phalodi with real photos, 30.6 -> 29.2 %. Made photos together 23.4 -> 27.9 %; most gained: Mundra 16.0 -> 30.6, Bundelkhand 0.8 -> 10.2, Kumaon 32.2 -> 41.0 % | met |
+
+**The 16 of D9** lie within eight seconds of one flight at Phalodi (pair 05:34 and 05:48 of the same day), 10.0 to 10.9 m off, always the same way. The first matcher, in the flight without the second way, measures the same offset there: (-3.3, -9.2) and (-1.6, -9.2) m. So the matches found the right place, and **the two photos are locally 9 to 10 m apart** although the shift of the whole scene had been taken out. The mark stays missed; it is not a sign that the second way takes wrong places. None of the 16 was trusted (level 17 to 28.5 m).
+For the map check it means: one shift for a whole photo is not enough, neither along 21 km (Veraval) nor within 1.5 km (Phalodi).
