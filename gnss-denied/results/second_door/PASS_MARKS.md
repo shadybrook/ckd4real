@@ -106,3 +106,7 @@ Flown by sub-session B (branch `swarm/wave3-long`, b44b68e, `results/india_wide/
 
 **The 16 of D9** lie within eight seconds of one flight at Phalodi (pair 05:34 and 05:48 of the same day), 10.0 to 10.9 m off, always the same way. The first matcher, in the flight without the second way, measures the same offset there: (-3.3, -9.2) and (-1.6, -9.2) m. So the matches found the right place, and **the two photos are locally 9 to 10 m apart** although the shift of the whole scene had been taken out. The mark stays missed; it is not a sign that the second way takes wrong places. None of the 16 was trusted (level 17 to 28.5 m).
 For the map check it means: one shift for a whole photo is not enough, neither along 21 km (Veraval) nor within 1.5 km (Phalodi).
+
+## Calm level, for the record, 18:24 UTC, 2026-12-25 (no mark was set)
+
+68 flights: 43.1 -> 64.4 % trusted, 9.1 -> 14.5 % under 10 m, 0 hazardous, 0 misleading, 0 of 13,337 matches wrong.

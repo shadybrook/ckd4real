@@ -1,0 +1,94 @@
+[
+{
+"name": "VER-8_1023_1101_H100a",
+"k": 385540,
+"level": "calm",
+"draws": {
+"turn_deg_min": -0.5,
+"scale": 0.01,
+"bias": [
+0.0,
+0.0
+],
+"phase": 3.797020021288211,
+"loss": [],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 9.500434313952123,
+"seconds": 151.0,
+"tilt_max_deg": 27.49066162109375,
+"rate_p95_dps": 5.766822338104248,
+"smear_median_px": 0.0,
+"blocked": 0.0
+},
+{
+"name": "VER-8_1023_1101_H100b",
+"k": 385541,
+"level": "calm",
+"draws": {
+"turn_deg_min": -0.5,
+"scale": -0.01,
+"bias": [
+0.0,
+-0.0
+],
+"phase": 2.700615723871854,
+"loss": [],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 11.347303205666758,
+"seconds": 158.0,
+"tilt_max_deg": 26.4925537109375,
+"rate_p95_dps": 5.998970031738281,
+"smear_median_px": 0.0,
+"blocked": 0.0
+},
+{
+"name": "VER-8_1023_1101_H100c",
+"k": 385542,
+"level": "calm",
+"draws": {
+"turn_deg_min": 0.5,
+"scale": 0.01,
+"bias": [
+0.0,
+-0.0
+],
+"phase": 6.14865751901294,
+"loss": [],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 10.000553249138308,
+"seconds": 148.5,
+"tilt_max_deg": 20.479816436767578,
+"rate_p95_dps": 3.6028127670288086,
+"smear_median_px": 0.0,
+"blocked": 0.0
+},
+{
+"name": "VER-8_1023_1101_H100d",
+"k": 385543,
+"level": "calm",
+"draws": {
+"turn_deg_min": 0.5,
+"scale": 0.01,
+"bias": [
+0.0,
+-0.0
+],
+"phase": 2.068137515502838,
+"loss": [],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 9.854489337045216,
+"seconds": 151.0,
+"tilt_max_deg": 24.840787887573242,
+"rate_p95_dps": 5.924660682678223,
+"smear_median_px": 0.0,
+"blocked": 0.0
+}
+]

@@ -1133,7 +1133,7 @@ Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_
 | What | Flights | Trusted | Where |
 |---|---|---|---|
 | Everything at once (wind, light, haze, water, drops, delay, sensor errors, odometry losses), matcher follows the filter: calm / day / hard | 68 / 68 / 68 | 43.1 / 30.0 / 4.7 % | `results/india_real/` |
-| The same with the second way in, open where the map does not repeat itself (all marks met, owner decides): day / hard | 68 / 68 | **47.7 / 8.3 %** | `results/second_door/` |
+| The same with the second way in, open where the map does not repeat itself (all marks met, owner decides): calm / day / hard | 68 / 68 / 68 | **64.4 / 47.7 / 8.3 %** | `results/second_door/` |
 | Height 100 / 150 / 200 / 300 / 400 m, tilt known to 0.2 deg | 380 | 60.5 / 53.6 / 54.3 / 49.2 / 37.4 % | `results/india_sets/` |
 | The same, tilt known to 0.5 deg: above 100 m the tilt error decides, not the matcher | the same | 49.5 / 23.9 / 12.1 / 3.1 / 0.1 % | the same |
 | One hour over the 21 km corridor, 100 m / 200 m (tilt 0.5 deg) | 12 / 12 | 15.9 / 0.05 % | `results/long_india/` |
@@ -1150,7 +1150,7 @@ Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_
 
 **The biggest weakness:** a flight that has drifted more than 60 m from its true place does not come back. It knows that it is lost. Half of the time in the hour-long flights, 27 % of the pictures in the hard level.
 **Lost odometry** (in use since this morning): the filter has to be told. Not told, the hour-long flights gave up to 2,450 misleading outputs per kind of fault; told, none.
-**Maps:** photos of three satellites taken within an hour at Phalodi lie 1.8 to 15.7 m apart. Every map photo has to pass a check of its position first; Sentinel-2 can do that to a few metres (`results/india_sets/sentinel.md`). All wrong matches at the 120 practice places (Functional Map of the World, non-commercial, not for the iDEX entry) came from pairs of photos taken from clearly different angles.
+**Maps:** photos of three satellites taken within an hour at Phalodi lie 1.8 to 15.7 m apart. Every map photo has to pass a check of its position first; Sentinel-2 can do that to a few metres (`results/india_sets/sentinel.md`). Part by part it can also put a photo right: two photos of the 21 km corridor up to 5.9 m apart, at most 0.9 m after it; flights with straightened maps 35.8 -> 42.4 % trusted, no harm (`results/india_sets/LOCAL_MARKS.md`; one of eight marks missed, only tested at Veraval). All wrong matches at the 120 practice places (Functional Map of the World, non-commercial, not for the iDEX entry) came from pairs of photos taken from clearly different angles.
 **Known hole:** odometry that is wrong without saying so. A false speed of 0.5 m/s for a minute over ground with 30 % water gave 4 hazardous outputs in 1 of 144 replays; up to 0.2 m/s for a minute, or 0.5 m/s for half a minute, none (branch `swarm/wave3-weather`, `results/weather/motion.md`).
 Not in any of these flights: a season gap over the monsoon, moving cars, crops and people, a real camera.
 

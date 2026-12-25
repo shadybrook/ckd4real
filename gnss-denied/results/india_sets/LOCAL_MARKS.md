@@ -42,3 +42,27 @@ Written 18:09 UTC, 2026-12-25, before the first of these flights. Program `sim/s
 
 Reported beside it: the raw flights over VER-3, the control. I expect them to be misleading now and then, as in the final. If they are not, that is said too: then these flights do not show that straightening is needed, only that it does no harm.
 **Too kind:** the photo that plays the real world is straightened by the same Sentinel-2 as the map, so Sentinel-2's own error drops out.
+
+## Part 2 judged, 18:24 UTC: three marks met, F2 missed
+
+| Map | Pair | Trusted | Hazardous / misleading / while lost | Matches over 10 m off | Match distance, median | Error while trusted, median / 95 % / largest |
+|---|---|---|---|---|---|---|
+| raw | VER-3 1023-1101 | 43.8 % | 0 / 0 / 0 | 7 of 915 | 5.49 m | 5.1 / 7.7 / 9.4 m |
+| raw | VER-3 1023-1124 | 33.9 % | 0 / 0 / 0 | 0 of 725 | 5.02 m | 5.4 / 7.2 / 7.9 m |
+| raw | VER-7 1023-1101 | 51.0 % | 0 / 0 / 0 | 0 of 960 | 4.44 m | 4.2 / 5.5 / 6.6 m |
+| raw | VER-7 1023-1124 | 15.3 % | 0 / 0 / 0 | 0 of 531 | 4.38 m | 3.9 / 5.0 / 5.6 m |
+| **straight** | VER-3 1023-1101 | **58.5 %** | 0 / 0 / 0 | 0 of 1,062 | 1.41 m | 1.2 / 2.8 / 4.8 m |
+| **straight** | VER-3 1023-1124 | **40.3 %** | 0 / 0 / 0 | 0 of 793 | 1.92 m | 2.0 / 3.7 / 5.0 m |
+| **straight** | VER-7 1023-1101 | **52.8 %** | 0 / 0 / 0 | 0 of 1,023 | 1.86 m | 1.0 / 2.8 / 4.6 m |
+| **straight** | VER-7 1023-1124 | **19.1 %** | 0 / 0 / 0 | 0 of 568 | 1.92 m | 1.7 / 2.3 / 2.8 m |
+
+| # | Result | |
+|---|---|---|
+| F1 | 0; 0; 0 | met |
+| F2 | 1.41, 1.92, 1.86, 1.92 m for at most 1.5 m | **MISSED** in three of four pairs |
+| F3 | 0 of 3,446 | met |
+| F4 | 35.8 -> 42.4 % trusted | met |
+
+- **About F2.** The mark was set too low: on this morning's flights whose photos lie only 0.1 to 1.1 m apart anyway the median distance is 1.3 to 2.6 m, because tilt error, camera delay and lens are in it too. The straightened maps are at that level. I should have looked that up before writing the mark; it stays missed.
+- **The control was not misleading.** So these flights do not show that straightening prevents an over-confident output. They show that it does no harm, makes the error while trusted less than half (95 %: 5.0 to 7.7 m raw, 2.3 to 3.7 m straightened) and gives 6.6 points more trusted time.
+- **What is missing for use:** a second place with maps that are really far off. Phalodi has them (three satellites within an hour, 1.8 to 15.7 m apart); it needs about 50 MB of Sentinel-2 pictures, a new download, so the owner's yes. Straightening is work on the map before take-off; nothing in the flying software changes.
