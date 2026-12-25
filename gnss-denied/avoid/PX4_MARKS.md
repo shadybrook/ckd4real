@@ -37,3 +37,19 @@ What item 3 is worth: on the same 60 worlds the least distance goes from 0.00 to
 Stopping, measured again with this drone in three winds: always shorter than the layer expects after 1 and 2 s, except slow drift at 2 m/s.
 
 **The judged run, fixed before it starts:** this version. X1, X2: 30,000 to 30,299. X3: 30,300 to 30,399. X4: 30,000 to 30,099 without the layer. Three PX4 at a time, nothing else of mine on the machine.
+
+## The judged run, first try: X1 and X2, 18:48 UTC, 2026-12-25
+
+300 new worlds (100 wood, 100 posts, 100 buildings), flown once, 18:23 to 18:48 UTC, nothing changed. Every flight hovered at the start and counts.
+
+| # | Result | |
+|---|---|---|
+| X1 | **0 collisions in 300** (at 95 % under 1 %) | met |
+| X2 | 299 of 300 reached the far side in time (99.7 %) | met |
+| X5, so far | PX4 stayed in OFFBOARD in all 300 | met so far |
+
+- Closest distance beyond the drone's radius: least 0.10 m, median 0.97 m. On the 100 tuning worlds the least was 0.29 m, so new worlds are harder on it than those.
+- Time: 1.16 times the planned time in the median.
+- The one that did not arrive (30,219, wood, 7.3 m/s): stood still 46 m along with 0.45 m of room and hit nothing.
+- The layer needs 10 ms per picture in the median, 26 ms in 99 %, 48 ms at most on this machine; 120 ms are reckoned.
+- Still true: ideal shapes, still things only, no wires (17 of 100 hit when unseen), no sun, dust or rain.
