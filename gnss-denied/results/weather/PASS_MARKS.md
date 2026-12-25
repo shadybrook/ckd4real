@@ -368,3 +368,23 @@ Part 2 of the order; its condition (false speeds of 0.3 m/s or more occur) is me
 - Calm: no warning on any of the 48 flights, so no cost. With the two false alarms of the gust records laid over the clear flights: -0.65 points at the 4 m map bound (40.47 to 39.82 %), -0.14 at the map check's own (28.50 to 28.36 %).
 - One false alarm of 11 s costs 21 s (4 m) or 17 s (map check) of trusted time on average. While the warning stands, as over water, waves or traffic, almost nothing is trusted (0.9 % and 0.6 % left with a warning from 20 s to the end).
 - No hazardous and no misleading output in any of these replays. They contain no moving ground: whether the warning prevents hazardous outputs over water was not flown.
+
+## Added 2026-12-25, 21:45 UTC: warning against moving ground, second and last try, and flights over wide water; marks written before the first run
+
+A new idea, not a new limit: the inertial sensor does not feel a false speed. The change of the odometry's velocity is compared with the integrated acceleration, (a) for jumps, (b) for a slow build-up over the last 5 to 10 s and longer, together with the arrows of try 1. G1 and G2 stay as they are. After this try the cause is closed, whatever comes out.
+
+**Inertial model (assumptions, no flight log behind them):** tilt error 0.2 deg (1 sigma each axis, 0.034 m/s2, the one the filter is told), changing slowly (60 s); accelerometer bias left after calibration 0.05 m/s2 (1 sigma each axis, fixed in the vehicle for the whole flight; about a quarter of the +-20 mg zero offset that the maker's table of a common flight-controller sensor, ICM-42688-P, seems to give); noise 0.005 m/s2 per root Hz calm and 0.02 in gusts, well above the sensor's own 70 ug (0.0007), for vibration. The odometry gets the simulator's own errors: 5 cm a step, 0.5 deg/min, scale 1 %. Height, relief and gyro errors are left out, as before; relief would add to the difference between odometry and inertial sensor, so false alarms may be more frequent in reality.
+
+- **Start:** the inertial sensor can only tell a change. Every record with moving ground is therefore preceded by 10 s of the same flight over still ground (the first 10 to 20 s of the still record), then all ground of the setting moves at once. That is kinder to the inertial part than a slow entry over a shore; the flights over wide water have the slow entry. The 10 s and 60 s of G1 are counted as before.
+- **Split:** choosing on everything opened so far (48 flights still, calm and gusts; 24 flights moving). Judging once, on new loops with new noise over the same photos (k + 300000): still ground on 48 flights calm and 48 in gusts (about 2.2 h each, 4.5 h in all), moving ground on 12 flights with try 1's settings. Form and numbers are added here before that part is opened.
+
+**Wide water, the question that matters more:** new flights (k + 300000), 30, 50 and 70 % of the ground under water that moves at 0.5, 1 and 2 m/s from the first second to the last. Matches: this branch's matcher on pictures with that water (standing water, same shore). Odometry: the simulator's errors plus the false shift measured on the pictures, once with the fits over 0.5 s, once with those over 2 s. Filter: branch gnss-denied at 10d6d6d, frame by frame; a match counts as absent where the filter's own prediction is over 60 m off. Without the warning, and with it told as `odo_lost` from the moment it is raised.
+
+| # | Mark | Limit |
+|---|---|---|
+| W1 | Runs with a hazardous output (error > 15 m, level < 15 m) with the warning, against the same runs without it | at least 90 % fewer |
+| - | Control: hazardous runs without the warning | at least 20, else the test shows nothing |
+
+- Counted for each kind of fit and each map bound (fixed 4 m, the map check's own); W1 must hold in every one of the four that has at least 20 hazardous runs without the warning, and at least one must have them. Misleading outputs and trusted time are reported for both, also over the same water with an odometry that is not dragged.
+- 24 flights (every other one), 216 runs per kind of fit and bound. If no cell reaches 20 hazardous runs without the warning, the other 24 are flown too; this is decided before any run with the warning is looked at.
+- Guessed as before: speeds, look of the foam. Water glint is in the matcher's pictures, not in those of the odometry.
