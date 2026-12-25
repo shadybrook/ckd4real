@@ -50,8 +50,11 @@ Told beside them: farthest distance from the path, time until trusted again.
 2. `EKF2_NOAID_TOUT` 2.5 s instead of 2 s.
 3. Our side: while PX4 is out of OFFBOARD the commanded point stands still. Afterwards it moves from where PX4 believes to be to that point at 4 m/s, and the path goes on from there.
 
-Debugged on seed 1 only (seen). **Judged on new seeds 3 and 4**, all four places, all four cases, 32 flights, marks F1 to F7 unchanged, once. One more:
+4. **Added 19:54 UTC, before the judged run, after the debugging flights showed a fault none of the marks sees.** With 1 to 3 the drone came back, but PX4's own position stayed 30 to 36 m wrong to the end of the flight, although ours was right again within 3 m. The whole path was flown that much beside its place. Cause: `EKF2_AGP0_MODE=1` forbids PX4 to jump to a fix while it hears a velocity, and a fix 30 m away is outside its 3-sigma gate, so every correct fix was thrown away. The lock is meant (it saved a drone from a stuck wrong match) and stays. New: once after a reported loss, and only when our position has been trusted for 10 s without a break and is 10 m or more from PX4's, our side sets PX4's position with its own command for this (43003, external position estimate). The path is then taken up at 4 m/s from there.
+
+Debugged on seed 1 only (6 flights, seen: three cases with 1 to 3, three 15 s flights with 1 to 4). **Judged on new seeds 3 and 4**, all four places, all four cases, 32 flights, marks F1 to F7 unchanged, once. One more:
 
 | # | Mark | Limit |
 |---|---|---|
 | F8 | 15 s, told: height lost; height at the end against the commanded one | at most 40 m; within 5 m |
+| F9 | 15 s, told, flights trusted again at least 30 s before the end: PX4's own position from 15 s after the first 10 s of unbroken trust to the end, against the truth | at most 10 m, all |

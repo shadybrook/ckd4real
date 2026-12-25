@@ -31,7 +31,7 @@ from sih import M, Sih
 from sites import GauntletSite
 
 ALERT_M, INIT_SIGMA_M, INIT_REAL_SIGMA_M = 15.0, 3.0, 2.0
-LATENCY_S, FRAME_S, BACK_S = 0.3, 0.5, 2.0
+LATENCY_S, FRAME_S, BACK_S, RESET_S, RESET_M = 0.3, 0.5, 2.0, 10.0, 10.0
 HOLD_S, SPEED, ACC, CLIMB = 300.0, 4.0, 1.0, 5.0
 VIO_SIGMA_MPS = 1.0        # told to PX4, which takes it as white: a persistent 0.1 m/s error weighs like 1-2 m/s of white noise at 25 Hz (README)
 PARAMS = dict(EKF2_AGP0_ID=1, EKF2_AGP0_CTRL=1, EKF2_AGP0_MODE=1, EKF2_AGP0_NOISE=1.0, EKF2_AGP0_DELAY=1000 * LATENCY_S, EKF2_DELAY_MAX=500,
@@ -84,7 +84,10 @@ class Flight(Sih):
         self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm, lock=lock, navigator=round18.NAME if r18 else round17.NAME if r17 else round14.NAME if r14 else NAME)
         self.vio_sigma, self.ulog, self.confirm = vio_sigma, ulog, confirm
         # vio_loss=dict(phase=, after_s=, seconds=, told=): the odometry stops, PX4 hears no velocity; told: the filter hears odo_lost. Once it is back for BACK_S, OFFBOARD is asked for again if PX4 left it
-        self.vio_loss, self.was_lost, self.asked, self.back_since = vio_loss, False, 0.0, None
+        # wait=True in it: the commanded point stands still while PX4 is out of OFFBOARD, then leads from PX4's own position back to it at SPEED, and the path goes on.
+        # reset=True: after a loss, once trusted for RESET_S without a break and RESET_M or more from PX4's own position, PX4 is given ours once by command 43003 (its lock against jumps stays shut otherwise)
+        self.may_reset, self.good_since, self.resets = False, None, []
+        self.vio_loss, self.was_lost, self.asked, self.back_since = vio_loss, False, 0.0, None; self.wait, self.held, self.detour, self.out = bool(vio_loss and vio_loss.get("wait")), 0.0, None, False
         if vio_loss:
             self.key["vio_loss"] = vio_loss
         self.site, self.f, self.nav, self.start, self.attack, self.hold_s, self.survey = GauntletSite(site), geo.SiteFrame(site), nav, start, attack, hold_s, survey
@@ -146,11 +149,11 @@ class Flight(Sih):
         x, y = self.f.to_xy(m.lat / 1e7, m.lon / 1e7)
         p = np.array([x, y, m.alt / 1e3])
         self.last_truth = (self.t, p, m.attitude_quaternion)
-        self.command_at(self.t)
+        self.hold_path(dt); self.command_at(self.t)
         odo, lost = self.vio.odo, self.lost_now(self.t)
         v = self.vio.step(dt, p, (m.vx / 100, m.vy / 100, m.vz / 100))
         if lost:                                                                # no velocity for PX4, no way flown for the filter
-            self.vio.odo, self.was_lost, self.back_since = odo, True, None
+            self.vio.odo, self.was_lost, self.back_since = odo, True, None; self.may_reset = bool(self.vio_loss.get("reset"))
         elif self.vio_loss and self.back_since is None:
             self.back_since = self.t
         if self.lock and not lost:
@@ -166,11 +169,31 @@ class Flight(Sih):
         if self.phase not in ("ground", "climb"):
             self.track.append((self.t, *p, *self.cmd_xy, *self.px4_xy, PHASES.index(self.phase)))
 
+    def set_position(self, xy, eph):
+        """MAV_CMD_EXTERNAL_POSITION_ESTIMATE, as COMMAND_INT for the full precision; the way flown since the picture is PX4's to add (param 2). The mission goes on from there at its own speed."""
+        lat, lon = self.f.to_latlon(*xy)
+        self.cmd.mav.command_int_send(self.id, 1, M.MAV_FRAME_GLOBAL, 43003, 0, 0, 0, LATENCY_S, eph, 0, int(lat * 1e7), int(lon * 1e7), float("nan"))
+        if self.wait and self.phase in ("approach", "survey") and self.mode == 6:
+            self.detour = (Path1([xy, self.cmd_xy.copy()]), self.t)
+
     def lost_now(self, t):
         a = self.vio_loss
         return bool(a) and self.phase == a["phase"] and 0 <= t - self.t_phase - a["after_s"] < a["seconds"]
 
     # ---------------------------------------------------------------- flight plan
+    def hold_path(self, dt):
+        if not (self.wait and self.phase in ("approach", "survey")):
+            return
+        if self.mode != 6 and self.was_lost:
+            self.t_route += dt; self.held += dt; self.out, self.detour = True, None
+        elif self.out and self.mode == 6:                                       # back: from where PX4 believes to be to the point that waited
+            self.out, self.detour = False, (Path1([np.array(self.px4_xy, float), self.cmd_xy.copy()]), self.t)
+        if self.detour:
+            if self.t - self.detour[1] < self.detour[0].duration:
+                self.t_route += dt; self.held += dt
+            else:
+                self.detour = None
+
     def command_at(self, t):
         self.cmd_v, self.cmd_vz = np.zeros(2), 0.0
         if self.phase == "climb":
@@ -178,8 +201,8 @@ class Flight(Sih):
             self.z0 = z
             self.cmd_z = min(z + CLIMB * (t - self.t_phase), self.alt)
             self.cmd_vz = CLIMB if self.cmd_z < self.alt else 0.0
-        if self.phase in ("approach", "survey", "confirm"):
-            q, self.cmd_v, u = self.route.at(t - self.t_route)
+        if self.phase in ("approach", "survey", "confirm") and not self.out:
+            q, self.cmd_v, u = self.detour[0].at(t - self.detour[1]) if self.detour else self.route.at(t - self.t_route)
             self.cmd_xy = q
             want = math.atan2(u[1], u[0])
             self.yaw += max(-0.03, min(0.03, (want - self.yaw + math.pi) % (2 * math.pi) - math.pi))                 # 0.03 rad per 40 ms: 43 deg/s
@@ -189,8 +212,8 @@ class Flight(Sih):
         self.events.append((round(self.t, 1), "phase " + phase))
 
     def run_for(self, seconds, until=lambda: False):
-        end, wall, last = self.t + seconds, time.time(), self.t
-        while self.t < end and not until():
+        end, wall, last, held = self.t + seconds, time.time(), self.t, self.held
+        while self.t < end + self.held - held and not until():
             self.pump()
             if self.t != last:
                 wall, last = time.time(), self.t
@@ -201,6 +224,8 @@ class Flight(Sih):
                 self.frame()
             while self.queue and self.t >= self.queue[0][0]:
                 due, lat, lon, eph = self.queue.pop(0)
+                if eph < 0:
+                    self.set_position(np.array([lat, lon]), -eph); continue
                 self.send_fix((lat, lon, self.alt), eph); self.sent += 1; self.late.append(self.t - due)
             if self.vio_loss and self.phase in ("hold", "survey") and self.mode != 6 and self.back_since is not None and self.t - self.back_since > BACK_S and self.t - self.asked > 1.0:
                 self.asked = self.t; self.command(M.MAV_CMD_DO_SET_MODE, M.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, 6)
@@ -241,9 +266,13 @@ class Flight(Sih):
             if self.lock:
                 self.past.append((f, self.odo_step)); self.follow(locked)
             healthy = o["pl"] < ALERT_M
+            self.good_since = None if not healthy else t if self.good_since is None else self.good_since
             if healthy and (self.nav == "full"):
                 eph = math.sqrt(o["sigma"] ** 2 + (self.filter.cfg.map_bias_bound_m / 3) ** 2)                     # map bound read as 3 sigma
                 self.queue.append((t + LATENCY_S, *self.f.to_latlon(o["est_x"], o["est_y"]), eph))
+                off = math.hypot(o["est_x"] - self.px4_xy[0], o["est_y"] - self.px4_xy[1])
+                if self.may_reset and t - self.good_since >= RESET_S and off >= RESET_M and self.nav == "full":
+                    self.may_reset = False; self.resets.append((round(t, 1), round(off, 1))); self.queue.append((t + LATENCY_S, o["est_x"], o["est_y"], -eph))       # < 0: PX4's position is set
             t2 = time.perf_counter()
             self.proc_s.append((t1 - t0, t2 - t1))
             fx = f["v2_est_x"]
@@ -407,6 +436,8 @@ class Flight(Sih):
             out.update(self.info_filter)
         if self.lock:
             out["renavigated"] = self.renav
+        if self.resets:
+            out["position_set"] = self.resets
         if self.proc_s:
             out["render_s"], out["navigate_s"] = np.median(np.array(self.proc_s), 0).tolist()
             out["navigate_s_p99"] = float(np.percentile(np.array(self.proc_s)[:, 1], 99))
