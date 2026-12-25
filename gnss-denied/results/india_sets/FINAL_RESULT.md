@@ -53,3 +53,40 @@ First matcher alone, all 65 places, photos up to several years apart: **0 of 3,3
 | 0.5 deg | VIS-9 | 1205-1220 | 6.7 m | 4 | 11.3 % | 1.3 % | 6.3 m | 0 / 0 | 0 | 8.7 m |
 
 **What it says:** with a map that keeps its promise of 4 m the software is not misleading and is trusted 90.6 % of the time over forest hills (0.2 deg). With a map that is 5 to 8 m off it promises too much, and nothing in flight notices. The photo of December 5 is the odd one: the two others fit each other within 2 m on all three blocks. The check of the map before take-off is therefore part of the safety of this system, not an extra.
+
+## Everything at once: day and hard, 100 m, versions A (in use) and B (second way open where the map does not repeat)
+
+Runs ended 17:53:03 UTC; written 17:53 UTC, 2026-12-25. Five blocks, 4 flights each, 20 per run, the same flights and draws for A and B. Photo pairs over 4 m apart were left out before flying: 6 of the 11 pairs (all with the photo of December 5 on VIS). So one pair per block. Counted by `india_real.py score` and once more from the raw rows with separate code; both give the same numbers.
+
+| # | Measure | Day, A | Day, B | Hard, B | Mark | |
+|---|---|---|---|---|---|---|
+| P1 | hazardous; misleading; trusted while the loss is reported | 0; 0; 0 | 0; 0; 0 | | 0; 0; 0 | **met** |
+| P2 | accepted matches over 10 m off | 0 of 5,394 | 0 of 6,008; second way alone 0 of 612 | | at most 0.1 % | **met** |
+| P3 | trusted time, B against A | 59.5 % | 63.9 %, that is 1.07 times | | at least 1.2 times | **MISSED** |
+| P4 | hard: hazardous; misleading; accepted over 10 m off | | | 0; 0; 1 of 4,606 (0.02 %) | 0; 0; at most 0.5 % | **met** |
+
+| | Day A | Day B | Hard A | Hard B |
+|---|---|---|---|---|
+| Trusted (15 m) | 59.5 % | 63.9 % | 8.7 % | 13.6 % |
+| under 10 m | 17.5 % | 20.1 % | 0.0 % | 0.9 % |
+| Pictures matched | 73.3 % | 81.6 % | 29.0 % | 43.1 % |
+| Never trusted, flights of 20 | 3 | 1 | 9 | 5 |
+| Largest error while trusted | 8.1 m | 8.1 m | 5.8 m | 5.4 m |
+| Trusted again after a loss | 13 of 13 | 15 of 15 | 1 of 8 | 2 of 10 |
+
+| Trusted per block | Ground | Day A | Day B | Hard A | Hard B |
+|---|---|---|---|---|---|
+| POR-7 | fields | 1.4 % | 16.9 % | 0.0 % | 0.0 % |
+| POR-8 | town | 60.7 % | 53.4 % | 16.2 % | 22.9 % |
+| VIS-7 | hills, half trees | 74.1 % | 81.7 % | 13.1 % | 21.9 % |
+| VIS-8 | lower hills | 75.2 % | 80.5 % | 4.6 % | 8.6 % |
+| VIS-9 | forest hills | 80.7 % | 80.8 % | 10.1 % | 15.7 % |
+
+**What it says.**
+- Safe on ground never seen before: 80 flights, no hazardous output, no misleading one, nothing trusted while the loss was reported.
+- **P3 is missed.** The second way adds little where the first matcher already works (four of five blocks at 60 to 81 %). It adds most where the first fails (fields: 1.4 to 16.9 %) and in the hard level (1.57 times, no mark was set for that). On the town it costs 7 points by day, almost all in one flight of four (63 to 30 %). Not looked into further, because this ground is not for tuning.
+- The one wrong match in the hard level came through the second way (64.7 m off, over the town); the filter did not follow it.
+- I expected forest hills to be the risk. They were the best ground; the fields were the worst.
+- Fields are the weak ground of the version in use, and the hard level is safe but hardly usable (8.7 %).
+
+**Consequence.** A mark is missed, so B is not taken into use by this result. The owner may decide otherwise.

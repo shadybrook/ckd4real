@@ -1128,7 +1128,7 @@ Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_
 ## Indian ground and weather, 2026-12-25 (simulation over satellite photos, no flight in India)
 
 "Contains Satellogic EarthView data, CC BY 4.0." Marks written and committed before each run; 15 m is the safety limit (hazardous: more than 15 m off while less is promised; misleading: further off than promised).
-**No flight below was hazardous or misleading** (none of them under an attack; lost odometry was reported to the filter).
+**No flight in the table was hazardous, and none misleading except in the row marked "map 5 to 8 m off"** (none of them under an attack; lost odometry was reported to the filter).
 
 | What | Flights | Trusted | Where |
 |---|---|---|---|
@@ -1141,10 +1141,17 @@ Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_
 | Water on 5 / 15 / 30 % of the ground | 48 each | 36.7 / 26.7 / 14.8 % | the same |
 | Drops on 5 / 15 / 30 / 55 % of the lens | 48 each | 39.9 / 37.4 / 33.2 / 19.8 % | the same |
 | Gusts up to 6 / 12 m/s with vibration | 48 each | 42.1 / 31.6 % | the same |
+| 13 wide areas, everything at once; easy / medium / difficult as set beforehand (second photo made from the first), Phalodi with real photo pairs | 88 | 20.3 / 31.7 / 20.0, 30.6 % | `results/india_wide/` |
+| Six one-date areas (second photo made from the first), clear weather: from 90 % in the Terai to 3 % in the Himalaya | 72 | 58.2 % | `results/india_sets/onedate/` |
+| **Final, five blocks never seen before, one run:** everything at once, day / hard, version in use | 20 / 20 | **59.5 / 8.7 %** | `results/india_sets/FINAL_RESULT.md` |
+| Final, the same with the second way: safe, but 1.07 times the trusted time at day where 1.2 was the mark, so not taken into use | 20 / 20 | 63.9 / 13.6 % | the same |
+| Final, forest hills, 100 m, tilt 0.2 deg: map within 4 m | 12 | 90.6 % | the same |
+| Final, the same with the map 5 to 8 m off: **654 misleading outputs**, none hazardous | 24 | 59.8 % | the same |
 
 **The biggest weakness:** a flight that has drifted more than 60 m from its true place does not come back. It knows that it is lost. Half of the time in the hour-long flights, 27 % of the pictures in the hard level.
 **Lost odometry** (in use since this morning): the filter has to be told. Not told, the hour-long flights gave up to 2,450 misleading outputs per kind of fault; told, none.
 **Maps:** photos of three satellites taken within an hour at Phalodi lie 1.8 to 15.7 m apart. Every map photo has to pass a check of its position first; Sentinel-2 can do that to a few metres (`results/india_sets/sentinel.md`). All wrong matches at the 120 practice places (Functional Map of the World, non-commercial, not for the iDEX entry) came from pairs of photos taken from clearly different angles.
+**Known hole:** odometry that is wrong without saying so. A false speed of 0.5 m/s for a minute over ground with 30 % water gave 4 hazardous outputs in 1 of 144 replays; up to 0.2 m/s for a minute, or 0.5 m/s for half a minute, none (branch `swarm/wave3-weather`, `results/weather/motion.md`).
 Not in any of these flights: a season gap over the monsoon, moving cars, crops and people, a real camera.
 
 ## Exam: attacks also mislead the strips (owner's decision 2026-12-24, re-locked `73e9f24b6cb5`)
