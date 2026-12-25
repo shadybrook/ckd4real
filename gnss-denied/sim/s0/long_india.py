@@ -277,6 +277,9 @@ def variants(name):
     import lost_score as ls
     import nav_system
     import nav_system_lost12
+    import evaluate_gauntlet as eg
+    eg.INIT_SIGMA_M = 3.0                                                       # as flown (flight.INIT_SIGMA_M), not the exam's 25 m
+    eg.VISIBLE = eg.VISIBLE | {"odo_locked"}                                    # onboard: the ground lock's own flag, as the online filter gets it
     z = dict(np.load(FLIGHTS / f"{name}.npz")); m = json.loads((FLIGHTS / f"{name}.json").read_text())
     t = z["t"]; step = np.concatenate([[0], np.hypot(np.diff(z["true_x"]), np.diff(z["true_y"]))])
     err = np.hypot(z["est_x"] - z["true_x"], z["est_y"] - z["true_y"])
