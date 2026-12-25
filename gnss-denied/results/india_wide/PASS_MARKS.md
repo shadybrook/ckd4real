@@ -31,3 +31,16 @@ No picture of these areas is shown anywhere, numbers only.
 ## Added 06:40 UTC, before the runs
 
 To see whether the program runs I tried one series of windows (Hanle: 603 windows, 0 accepted) and one pair at Phalodi (361 patches, 309 accepted by the first matcher, 0 of them 10 m or more off). No limit was changed after that. The two Phalodi photos lie about 7 m apart, more than the 4 m our map check allows. So for the flights the second photo is laid onto the first with the shift measured in test 1: these flights show another viewing angle, **not** whether the map lies at the right place. The shifts are reported.
+
+## Judged, tests 1 and 2, 2026-12-25, 11:37 UTC (`pairs.md`, `away.md`)
+
+| # | Result | |
+|---|---|---|
+| D1 | Phalodi, three satellites within an hour: 0 of 3,341 matches of the first matcher 10 m or more off (0 of 290 through "agree") | met |
+| D2 | 201 of 205,116 windows accepted = 0.098 % (first matcher 2, "agree" 199) | met |
+| D3 | largest area Delhi, 0.53 % | met |
+| **D4** | 49 repeating stories in 15 of 368 series | **missed** |
+
+**The cause of D4** is looked into in `results/second_door/PASS_MARKS.md`: 103 of the 201 matches lie within 10 m of the true place (a flaw of this control: a window moved 90 m along the diagonal ends 3.6 m beside the true place); 98 are truly wrong and make 13 stories, on ground that repeats itself (Delhi, Punjab, solar rows at Phalodi, Hanle). All but two came in through "agree", which is shut in the version in use over Indian ground. With the first matcher alone, as flown so far, there is no story: 2 windows in 205,116.
+**Photos of the same hour lie apart:** at Phalodi the three satellites' photos lie 1.8 to 15.7 m apart, over 4 m in 40 of 43 comparisons (`pairs.json`). A map photo of this kind has to pass the check against Sentinel-2 before it is flown.
+Kedarnath: only 48 patches with a second date, 23 % accepted, 1 of 11 wrong. Too few to say more than "snow and rock, do not count on it".
