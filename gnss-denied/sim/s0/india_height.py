@@ -167,7 +167,8 @@ def fly_all(which, heights, blocks, workers):
                 p = OUT / "flights" / f"{block}_{h}.npz"
                 if p.exists() or (blocks and block not in blocks):
                     continue
-                jobs, sums = build(site, block, h); t1 = time.time()
+                jobs, sums = build(site, block, h); t1 = time.time(); from india_real import LIMIT_M, measured; far = {f"{x}_{y}": m for (b, x, y), m in measured(site, block).items() if m > LIMIT_M}      # rule of FINAL_MARKS.md, forgotten in the final of 2026-12-25
+                jobs = [j for j in jobs if "_".join(j[0].split("_")[1:3]) not in far]; print(f"{block}: pairs over {LIMIT_M:g} m apart, left out: {far or 'none'}", flush=True)
                 if not jobs:
                     print(f"{block}: no pair of dates without missing pixels, left out", flush=True); break
                 with Pool(workers, initializer=cv2.setNumThreads, initargs=(1,)) as pool:
