@@ -160,3 +160,19 @@ Set to **2.5**, half is 1.25. At 2.5, the strongest one tried, the first matcher
 **False step in the heights:** VER-2 (all heights) and VER-4 (100 and 150 m) were flown with it. VER-2 at 100 and 200 m and VER-4 at 100 m are being flown again with corrected heights in a working copy of their own.
 
 **The false step made no real difference (08:40 UTC, `height_joined_heights.md`).** Three of the seven sets flown with it were flown again with corrected heights, same flights, same seeds. Hazardous and misleading 0 before and after; matches accepted 1,322 / 1,377 / 1,194 before and 1,315 / 1,378 / 1,199 after, none at a wrong place; trusted time changes by at most 2.2 points (VER-4, 100 m, 0.5 deg: 34.0 to 36.2 %), elsewhere by at most 0.3. The place found moves by over 1 m in at most 1.0 % of the pictures. The table of test H stays as it was scored first. The other four sets (VER-2 at 150, 300, 400 m, VER-4 at 150 m) were not flown again.
+
+## Test on the six one-date areas judged, 2026-12-25, 15:45 UTC (`onedate/away.md`, `onedate/flights.md`)
+
+First and only run, the version in use (round 12 with the lost-odometry input) and round 17 beside it. The second photo of each area is made from the first, so this shows what fools the software there, **not** how often it would work there.
+
+| # | Result | |
+|---|---|---|
+| W1 | accepted although the true place is not in the window: 1 of 26,803 (0.004 %) at strength 2.5, 4 of 26,669 (0.015 %) at 1.25 | met |
+| W2 | worst area Kumaon at 1.25: 3 of 4,360 (0.069 %) | met |
+| W3 | no repeating story in 96 series | met |
+| W4 | 72 flights: 0 hazardous, 0 misleading with rounds 12 and 17; 0 of 13,821 accepted matches at a wrong place; largest error 5.9 m | met |
+| W5 | hazardous outputs under the seven attacks: 3,098 with round 12, 971 with round 17. Himalaya alone gives 2,158 and 566 | reported |
+| W6 | trusted: Terai 90.2, Thar 80.7, Ludhiana 70.9, Bundelkhand 60.5, Kumaon 56.7, Himalaya 2.8 %; all 58.2 % | reported, on the high side |
+
+- **The Himalaya area shows the pattern again:** where few matches come in (4 % accepted), attacks do the most harm, although nothing went wrong without them. This is a second, independent case for the rule "trust less when few true matches come in"; that rule is still to be built with its own marks.
+- The high shares for Terai and Thar must not be read as "works there": the second photo is the first one altered. Real dates from the Thar desert are in the wide set (Phalodi).
