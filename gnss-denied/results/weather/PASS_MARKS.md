@@ -209,4 +209,21 @@ L1 met at every level (0 hazardous, 0 misleading, both bounds). L2 met at every 
 
 What stands: with ground changed this much the filter refuses and does not lie (without attacks). What does not stand: any number for how low the sun may be. Sun below 33 deg is not covered by any real photo here. Why 8 deg does better than 15 deg is not explained (its shadows are less dark, 42 against 28 %).
 
-Try 2 is not flown. It is allowed (fault of the picture model), but how to choose the standing things is a new guess that decides the limit; asked the main session first.
+Try 2 is not flown. How to choose the standing things is a new guess that would decide the limit. **Closed 2026-12-25, 17:55 UTC, by decision of the main session: no second try;** it looks at real photo pairs with known sun positions instead.
+
+## Added 2026-12-25, 17:57 UTC: level against silent odometry errors (`sim/s0/nav_system_motion1.py`), written before any form was run
+
+Ordered by the main session after M1 of "moving ground" was missed. Round 12's estimate and use of matches stay as they are; only the promised level gets `v * max(0, time since the last used match - t0)` more. A replay, no pictures (`weather_motion_fix.py`).
+
+| # | Mark | Limit |
+|---|---|---|
+| R1 | The 3,888 runs with a planted speed, each map bound, and the runs without far matches as in M1: hazardous | 0 |
+| R2 | The same with fresh starts and directions (seed 20261227), run once, only for the chosen form: hazardous | 0 |
+| R3 | Trusted time without a planted speed against round 12, each of: 48 clear Veraval flights (both bounds), `india_real/day`, `india_real/hard` (68 flights each, VER-* only, commit 10d6d6d, fixed 4 m) | at most 1.0 point lower |
+| R4 | Hazardous and misleading without a planted speed, the same sets | 0 and 0 |
+| - | Misleading outputs left of round 12's 94 (4 m) and 19 (check bound) | reported |
+
+- **Choice of v and t0** on VER-1 and VER-2 only (it holds the one bad run; a part without it could choose nothing). Grid: v 0.1, 0.2, 0.5 m/s (the speeds planted; the odometry spec's 0.05 m/s is already in round 12), t0 0, 2, 5, 10, 15, 20, 30 s. Allowed: 0 hazardous, R4 met, trusted time at most 0.8 point lower on each set of R3. Of those the one with the fewest misleading outputs (both bounds together), then the smallest loss. All 21 are reported.
+- At most two tries (a try = one kind of term). If no form meets R1 and R3 together: say so and stop.
+- Known before: round 12 on all of these flights (4 hazardous, 94 and 19 misleading; 0 and 0 without a planted speed; trusted 40.5 / 28.5 / 30.0 / 4.7 %), and which runs were bad. No output of any form with the new term.
+- VER-3 and VER-4 are therefore not unseen; only R2's starts are, on the same flights.
