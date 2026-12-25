@@ -39,6 +39,13 @@ healthy. If VIO stops, PX4's protection is gone too, so VIO loss must stop our f
 
 **Flown on 2026-12-25** (`results/vio_loss/PASS_MARKS.md`, 30 flights): also set `EKF2_NOAID_TOUT=2000000` and `EKF2_EV_QMIN=1`. When the VIO velocity stops or is marked quality 0, PX4 then leaves position holding within 2.6 s and lands.
 Not told, it follows a velocity that is running away without any warning (3 of 3, 44 m in 30 s). With 1 s it starts to land at every gap of 0.8 s as soon as no fixes come in. While landing blind it drifts with the wind.
+
+**When the odometry fails and comes back** (2026-12-25, 64 flights over Veraval, `results/vio_loss/FLIGHT_MARKS.md`). With the set-up above PX4 leaves OFFBOARD as it should, but after 15 s without odometry it **never comes back** (0 of 8) and lands blind: it refuses positions while it reckons its own position worse than 5 m, and it gets better only with a fix from us. Set, and do:
+
+1. `COM_POS_FS_EPH=-1`: how good the position is, our protection level says, not PX4. The end of OFFBOARD without a velocity hangs on `EKF2_NOAID_TOUT` and stays.
+2. `EKF2_NOAID_TOUT=2500000` instead of 2000000: a gap of 1.5 s is then flown through in OFFBOARD (8 of 8; 6 of 8 with 2 s).
+3. Our side: the commanded point waits while PX4 is out of OFFBOARD; 2 s after the odometry is back ask for OFFBOARD, lead from PX4's own position back to the point at mission speed, then go on. Back in 16 of 16, with 10 m of height lost after 15 s.
+4. `EKF2_AGP0_MODE=1` keeps PX4 from jumping to a fix outside its 3-sigma gate while it hears a velocity. After a loss that lock can shut out every correct fix for the rest of the flight (3 of 3 debugging flights, the path flown 33 to 49 m beside its place). So once after a reported loss, when our position has been trusted for 10 s without a break and is 10 m or more from PX4's, set PX4's position with command 43003 (`flight.py`, `set_position`). **Little tested:** it worked in those three flights; in the eight that counted PX4 took the fixes by itself and it was not needed.
 The VIO velocity here is ideal (0.1 m/s white noise, no bias), so the 0.1 m errors say nothing about accuracy; only the jumping does.
 
 # S1: the closed loop (2026-12-23)

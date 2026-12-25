@@ -31,3 +31,15 @@ Everything at once, day level, 100 m above ground, version in use, told a map er
 | G5 | control: raw flights with at least one misleading output | at least 1 of 36; otherwise these flights too do not show that the straightening is needed |
 
 **It cannot show** Sentinel-2's own error: it is the same for both photos and drops out. **Not shown either:** another season at this place, a real flight. No picture of this area is published.
+
+## First try judged, 20:50 UTC, 2026-12-25: **N1, N2, N3 missed**; no flights
+
+Loaded: 5 scenes, 21.3 MB of the 55 allowed. It is monsoon: 13 of the 18 passes of June to August had 40 % cloud or more. Table: `phalodi_try1.md`.
+
+| # | Result | |
+|---|---|---|
+| N1 | 12 of 36 windows (33.3 %) within 3 m; the other 24 had no answer from one of the photos | **MISSED** |
+| N2 | 24 of 36 within 3 m, 12 without an answer | **MISSED** |
+| N3 | 86 of 108 (79.6 %) | **MISSED** |
+
+**No wrong answer among those given:** the 12 windows with two answers agree with the direct comparison within 1.3 m. What fails is the number of answers. The check wants a peak of 0.45 in at least two scenes. Over desert the peaks are 0.2 to 0.4, although four or five scenes, taken weeks apart, name the same place within 2 or 3 m (looked at after judging: peaks per scene and window). One fixed peak height is the wrong question; whether the peak stands out and the scenes agree is the right one.
