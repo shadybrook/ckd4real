@@ -43,7 +43,7 @@ def main():
 
 def ready():
     """Worker: forget this branch's modules and take those of REV."""
-    for q in [q for q, m in sys.modules.items() if str(getattr(m, "__file__", "") or "").startswith(str(HERE)) and q != "__mp_main__"]:
+    for q in [q for q, m in sys.modules.items() if str(getattr(m, "__file__", "") or "").startswith(str(HERE)) and q not in ("__main__", "__mp_main__")]:
         del sys.modules[q]
     sys.path.insert(0, str(DIR / "gnss-denied" / "sim" / "s0")); import nav_system; assert str(DIR) in nav_system.__file__
 

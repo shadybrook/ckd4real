@@ -362,3 +362,9 @@ Part 2 of the order; its condition (false speeds of 0.3 m/s or more occur) is me
 - The warning also stands over waves (17 to 59 % of the time), hardly over crops (0 to 8 %), and always over traffic, also where the odometry is right (5 % of the ground): costly in trusted time there, not wrong.
 - 1.1 h is short: 2 alarms in it are compatible with a true rate of 0.2 to 6.6 an hour (with the choosing part: 2 in 2.2 h).
 - **No second try was made.** With all 48 flights opened, about 36,000 combinations of the same idea that find over 93 % were compared. The best with at most one false alarm in 2.2 h of gusts reaches 95.1 % and the best without any 94.8 %, on the very records they are picked from. On new flights that would pass only by luck.
+
+**Cost in trusted time** (reported, no mark; `sim/s0/weather_ground_cost.py`, table `results/weather/ground_warn_cost.md`): the 48 clear flights replayed with the warning told as `odo_lost` to the filter of branch gnss-denied (10d6d6d).
+
+- Calm: no warning on any of the 48 flights, so no cost. With the two false alarms of the gust records laid over the clear flights: -0.65 points at the 4 m map bound (40.47 to 39.82 %), -0.14 at the map check's own (28.50 to 28.36 %).
+- One false alarm of 11 s costs 21 s (4 m) or 17 s (map check) of trusted time on average. While the warning stands, as over water, waves or traffic, almost nothing is trusted (0.9 % and 0.6 % left with a warning from 20 s to the end).
+- No hazardous and no misleading output in any of these replays. They contain no moving ground: whether the warning prevents hazardous outputs over water was not flown.
