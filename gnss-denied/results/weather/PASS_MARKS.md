@@ -122,3 +122,17 @@ Passed on by the main session: all disturbances together over Indian ground go f
 - **After rain:** a detector for a wet lens, with marks of its own, written before its first run.
 
 Resume: `weather_fly.py fly --condition fog --places VER-1 VER-2 VER-3 VER-4 --push`, then the same with the six sites, then `weather_score.py --condition fog`; the same with `rain`, Veraval only.
+
+## Added 2026-12-25, 08:55 UTC: warning of a wet lens (`sim/s0/weather_lens.py`), written before its first run
+
+A detector that only warns. It sees the pictures and nothing else; front end and filter do not know of it. Idea: the ground moves through the picture, a drop stays put. Where the fine detail of the picture hardly changes while it changes everywhere else, something sits on the lens. At least two pictures a second, only the past is used.
+
+| # | Mark | Limit |
+|---|---|---|
+| L1 | Lenses with 15 % covered that are found: 48 Veraval flights, each with its own drops (those of rain level D15). Found = the warning comes on within the first 120 s | at least 44 of 48 (9 of 10) |
+| L2 | Clear flights with a false alarm: 48 on Veraval and 42 on 21 wave sites. False = the warning is on at any moment | under 1 %, so 0 of 90 |
+| - | Time to the warning; share of pictures with a false warning; 12 flights each (VER-1) at 5, 30 and 55 % covered, and dry lenses in gusts L3, fog 0.5 km and 30 % water | reported, no mark |
+
+- **At most two tries.** One run over the flights above is one try. Both are reported. Thresholds are set on r000, r001 and r010 only (6 flights, clear and D15); those are not in the count.
+- 0 of 90 would still allow a true rate of up to 3.3 % of flights (95 % limit), so L2 cannot prove the 1 %.
+- The drops are our own model (sharp edge, 90 % opaque, strongly smeared, never moving). A pass says that the detector finds these drops, not real ones.
