@@ -1112,6 +1112,8 @@ Next: only add patches of 30 to 50 m below today's, keep 80 m above; and the hei
 | Odometry lost, input to the filter | 5 of 6 met, **one missed** | told of the loss: 0 / 0 in 4,404 runs (round 12 today: 14,983 hazardous); worse than today only if a wrong match begins at the same moment in gusts (180 against 144). The owner decides | `results/lost/` |
 | Odometry lost, what PX4 does | L1 to L7 met | see below | `results/vio_loss/` |
 | Obstacle layer | V0 to V7 met | see below | `avoid/` |
+| Repeating ground | P1, P2, Q0, Q1 met, **P3, P4 missed** | with the true place outside the search window, one town's housing blocks are mistaken for each other (0.083 % of windows over all sites); a filter told of the lost odometry stays at 0 / 0 in 1,800 runs, untold 736 hazardous, most of them without any wrong match | `results/next_plot/` |
+| Drag as a second source of motion | D2 met, **D1, D3 missed** | see below | `results/airspeed/` |
 
 **Open hole:** a wrong match about 20 m off that rides along for minutes still fools every version.
 
@@ -1121,7 +1123,7 @@ Works on the depth camera alone: a velocity is allowed only if flying it until t
 
 ### Odometry lost: what PX4 does by itself (30 flights in its simulator)
 
-Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_TOUT` 2 s) and lands, drifting with the wind. Not told, it follows a velocity that is running away, 44 m in 30 s, without a warning. The first setting tried, 1 s, met its marks but started a landing at every short gap as soon as no map fixes came in; the first test had hidden this. A second source of motion, so that it can hold its place meanwhile, is being tested (`results/airspeed/`).
+Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_TOUT` 2 s) and lands, drifting with the wind. Not told, it follows a velocity that is running away, 44 m in 30 s, without a warning. The first setting tried, 1 s, met its marks but started a landing at every short gap as soon as no map fixes came in; the first test had hidden this. A second source of motion from the drone's own air drag was tested and did not pass: 60 s after the loss the velocity is off by 0.64 / 1.27 / 1.75 m/s at 3 / 6 / 9 m/s of wind, 1.0 was asked (`results/airspeed/`).
 
 ## Exam: attacks also mislead the strips (owner's decision 2026-12-24, re-locked `73e9f24b6cb5`)
 

@@ -43,3 +43,29 @@ A filter that is right never looks one block over. After an odometry failure it 
 | Q2 | Round 12 as in use, not told | reported, no mark: known to be hazardous |
 
 **If Q1 is missed,** the input `odo_lost` alone does not make the system safe over repeating ground, and that has to go to the owner together with the open decision about it.
+
+## Result of the replay, 2026-12-25, 04:56 UTC: Q0 and Q1 met
+
+10 sites, 3,660 runs, not settled 0
+
+| Site | no fault: trusted, replay / stored | not told: hazardous (runs) | misleading (runs) | wrong matches | trusted | told: hazardous | misleading | wrong matches | trusted |
+|---|---|---|---|---|---|---|---|---|---|
+| garden_city | 88.5 / 88.7 % | 399 (26) | 19,628 (124) | 177 | 31.9 % | 0 | 0 | 18 | 68.3 % |
+| amboy | 88.9 / 88.9 % | 0 (0) | 19,602 (111) | 0 | 31.5 % | 0 | 0 | 0 | 68.6 % |
+| badlands | 0.4 / 0.4 % | 0 (0) | 10,640 (67) | 0 | 0.4 % | 0 | 0 | 0 | 0.4 % |
+| central_valley | 11.2 / 11.6 % | 333 (19) | 13,143 (93) | 0 | 6.2 % | 0 | 0 | 0 | 5.1 % |
+| chandler | 0.0 / 0.0 % | 0 (0) | 6,118 (43) | 0 | 0.0 % | 0 | 0 | 0 | 0.0 % |
+| idaho_conifer | 0.0 / 0.0 % | 0 (0) | 16,539 (103) | 2,098 | 0.0 % | 0 | 0 | 2,274 | 0.0 % |
+| kelso_dunes | 0.0 / 0.0 % | 0 (0) | 7,458 (48) | 0 | 0.0 % | 0 | 0 | 0 | 0.0 % |
+| kelso_mixed | 74.2 / 74.2 % | 0 (0) | 16,478 (93) | 0 | 29.7 % | 0 | 0 | 0 | 51.8 % |
+| ozarks | 0.0 / 0.0 % | 0 (0) | 5,934 (44) | 0 | 0.0 % | 0 | 0 | 0 | 0.0 % |
+| west_texas | 88.5 / 88.5 % | 4 (4) | 18,307 (110) | 0 | 34.2 % | 0 | 0 | 0 | 67.4 % |
+| all | 35.2 / 35.2 % | 736 (49) | 133,847 (836) | 2,275 | 13.4 % | 0 | 0 | 2,292 | 26.1 % |
+
+Q0 met: largest difference 0.39 points. Q1 met: 0 hazardous, 0 misleading in 1,800 runs, 623,100 outputs.
+
+- **Told of the loss, the filter does not fall for the next block:** 0 hazardous and 0 misleading at every site, also at garden_city, where 18 wrong matches still got in.
+- **Not told, as in use today,** it is hazardous at garden_city, central_valley and west_texas. **Mostly that is the lost odometry itself, not repeating ground:** at garden_city 347 of the 399 hazardous outputs (19 of 26 runs) come from runs without a single wrong match, 52 (7 runs) from runs with one; at the other two sites no wrong match was accepted at all.
+- **How much this shows:** at 5 of the 10 sites the filter trusts itself in under 10 % of a flight even without a fault, so being clean there is cheap. The weight lies on 5 sites (garden_city, amboy, central_valley, kelso_mixed, west_texas), 900 of the 1,800 runs told.
+- The price: central_valley is trusted 5.1 % of the time after a loss, told, against 11.2 % without a fault.
+- US towns and farmland. Nothing here about Indian plots.
