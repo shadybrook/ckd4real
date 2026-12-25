@@ -57,3 +57,21 @@ These worlds were used for tuning, so the table shows no more than that the tuni
 | no depth picture for 2 s | 0 of 300 | 0.11 / 0.91 m | 99.7 % |
 
 **The judged run, fixed before it starts:** same code. V7 first and alone: worlds 10,000 to 10,039, each of the three cases, one at a time. V1, V2: 10,000 to 10,999. V6: the same without the layer. V4: 11,000 to 11,299. V5: 11,300 to 11,599. Every flight counts, whatever happens in it.
+
+## Result of the judged run, 2026-12-25, 01:53 UTC: V0 to V7 met, first try
+
+| # | Mark | Result |
+|---|---|---|
+| V0 | velocity unchanged in free space | unchanged in 60 of 60 decisions |
+| V1 | 0 collisions in 1,000 new worlds | **0** (true rate under 0.3 % at 95 %) |
+| V2 | at least 90 % reach the far side | **100.0 %**, median time 1.12 of the straight line |
+| V3 | same commands far away | difference 0.0 m/s, 131 km away, odometry lost on the way |
+| V4 | 0 collisions in 300, odometry lost for 10 s | **0** (under 1.0 %); 98.7 % arrived |
+| V5 | 0 collisions in 300, no picture for 2 s | **0** (under 1.0 %); 100.0 % arrived |
+| V6 | without the layer at least half collide | 832 of 1,000 |
+| V7 | 99 % of decisions under 20 ms, one core | 15.5 / 17.2 / 15.9 ms (no fault / odometry / picture) |
+
+Closest distance beyond the drone's radius, least / median: V1 0.42 / 0.96 m, V4 0.006 / 0.88 m, V5 0.31 / 0.96 m.
+
+**Read V4 with care.** World 11,290 (posts) passed at 6 mm and world 11,079 (wood) at 5 cm. No collision, so the mark is met, but the first was luck. Without odometry the hold is not good enough yet to be relied on among thin posts.
+**What the numbers do not say:** these are worlds of three kinds that I drew myself, with an ideal camera of 64 x 48 points. No wires, nothing that moves, no rain, sun or dust. Every flight is in `judged.json`.
