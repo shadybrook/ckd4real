@@ -1125,6 +1125,28 @@ Works on the depth camera alone: a velocity is allowed only if flying it until t
 
 Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_TOUT` 2 s) and lands, drifting with the wind. Not told, it follows a velocity that is running away, 44 m in 30 s, without a warning. The first setting tried, 1 s, met its marks but started a landing at every short gap as soon as no map fixes came in; the first test had hidden this. A second source of motion from the drone's own air drag was tested and did not pass: 60 s after the loss the velocity is off by 0.64 / 1.27 / 1.75 m/s at 3 / 6 / 9 m/s of wind, 1.0 was asked (`results/airspeed/`).
 
+## Indian ground and weather, 2026-12-25 (simulation over satellite photos, no flight in India)
+
+"Contains Satellogic EarthView data, CC BY 4.0." Marks written and committed before each run; 15 m is the safety limit (hazardous: more than 15 m off while less is promised; misleading: further off than promised).
+**No flight below was hazardous or misleading** (none of them under an attack; lost odometry was reported to the filter).
+
+| What | Flights | Trusted | Where |
+|---|---|---|---|
+| Everything at once (wind, light, haze, water, drops, delay, sensor errors, odometry losses), matcher follows the filter: calm / day / hard | 68 / 68 / 68 | 43.1 / 30.0 / 4.7 % | `results/india_real/` |
+| The same with the second way in, open where the map does not repeat itself (all marks met, owner decides): day / hard | 68 / 68 | **47.7 / 8.3 %** | `results/second_door/` |
+| Height 100 / 150 / 200 / 300 / 400 m, tilt known to 0.2 deg | 380 | 60.5 / 53.6 / 54.3 / 49.2 / 37.4 % | `results/india_sets/` |
+| The same, tilt known to 0.5 deg: above 100 m the tilt error decides, not the matcher | the same | 49.5 / 23.9 / 12.1 / 3.1 / 0.1 % | the same |
+| One hour over the 21 km corridor, 100 m / 200 m (tilt 0.5 deg) | 12 / 12 | 15.9 / 0.05 % | `results/long_india/` |
+| Fog at Veraval, view 1 / 0.5 / 0.3 / 0.2 km (clear 40.5 %) | 48 each | 39.9 / 32.4 / 7.4 / 0 % | branch `swarm/wave3-weather` |
+| Water on 5 / 15 / 30 % of the ground | 48 each | 36.7 / 26.7 / 14.8 % | the same |
+| Drops on 5 / 15 / 30 / 55 % of the lens | 48 each | 39.9 / 37.4 / 33.2 / 19.8 % | the same |
+| Gusts up to 6 / 12 m/s with vibration | 48 each | 42.1 / 31.6 % | the same |
+
+**The biggest weakness:** a flight that has drifted more than 60 m from its true place does not come back. It knows that it is lost. Half of the time in the hour-long flights, 27 % of the pictures in the hard level.
+**Lost odometry** (in use since this morning): the filter has to be told. Not told, the hour-long flights gave up to 2,450 misleading outputs per kind of fault; told, none.
+**Maps:** photos of three satellites taken within an hour at Phalodi lie 1.8 to 15.7 m apart. Every map photo has to pass a check of its position first; Sentinel-2 can do that to a few metres (`results/india_sets/sentinel.md`). All wrong matches at the 120 practice places (Functional Map of the World, non-commercial, not for the iDEX entry) came from pairs of photos taken from clearly different angles.
+Not in any of these flights: a season gap over the monsoon, moving cars, crops and people, a real camera.
+
 ## Exam: attacks also mislead the strips (owner's decision 2026-12-24, re-locked `73e9f24b6cb5`)
 
 Until now an attack replaced only a frame's single match. A strip adds up 400 m of pictures, and those stayed the natural ones, so the exam flattered every system that uses strips (found by us after rounds 13 and 14 had
