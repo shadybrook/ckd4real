@@ -1,0 +1,94 @@
+[
+{
+"name": "VER-3_1101_1124_H100a",
+"k": 331608,
+"level": "calm",
+"draws": {
+"turn_deg_min": 0.5,
+"scale": -0.01,
+"bias": [
+0.0,
+-0.0
+],
+"phase": 0.6334352058997909,
+"loss": [],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 9.693339654931112,
+"seconds": 155.5,
+"tilt_max_deg": 22.939781188964844,
+"rate_p95_dps": 5.158831596374512,
+"smear_median_px": 0.0,
+"blocked": 0.0
+},
+{
+"name": "VER-3_1101_1124_H100b",
+"k": 331609,
+"level": "calm",
+"draws": {
+"turn_deg_min": -0.5,
+"scale": -0.01,
+"bias": [
+-0.0,
+-0.0
+],
+"phase": 2.449212830391485,
+"loss": [],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 10.416338530839354,
+"seconds": 151.0,
+"tilt_max_deg": 28.349821090698242,
+"rate_p95_dps": 5.653198719024658,
+"smear_median_px": 0.0,
+"blocked": 0.0
+},
+{
+"name": "VER-3_1101_1124_H100c",
+"k": 331610,
+"level": "calm",
+"draws": {
+"turn_deg_min": -0.5,
+"scale": -0.01,
+"bias": [
+0.0,
+-0.0
+],
+"phase": 1.793493816272516,
+"loss": [],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 8.149199262278305,
+"seconds": 200.0,
+"tilt_max_deg": 18.347078323364258,
+"rate_p95_dps": 3.838038921356201,
+"smear_median_px": 0.0,
+"blocked": 0.0
+},
+{
+"name": "VER-3_1101_1124_H100d",
+"k": 331611,
+"level": "calm",
+"draws": {
+"turn_deg_min": 0.5,
+"scale": 0.01,
+"bias": [
+-0.0,
+-0.0
+],
+"phase": 3.7412955511823176,
+"loss": [],
+"baro_step": null,
+"fog": null
+},
+"speed_mps": 10.633453313723242,
+"seconds": 154.5,
+"tilt_max_deg": 25.833600997924805,
+"rate_p95_dps": 7.586151599884033,
+"smear_median_px": 0.0,
+"blocked": 0.0
+}
+]

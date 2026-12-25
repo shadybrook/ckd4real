@@ -15,3 +15,16 @@ Written 17:59 UTC, 2026-12-25, before the first run. Program `sim/s0/map_local.p
 
 At most two tries. All settings stand in the program and were chosen without looking at any local answer.
 **It cannot show:** Sentinel-2's own error, which is the same for both dates and so drops out (its maker promises a few metres); faults smaller than a window; other ground than Veraval. If all four hold, the next step is flights with straightened maps, with marks of their own.
+
+## Result, first try, judged 18:09 UTC (`local.md`): all four met
+
+| # | Result | |
+|---|---|---|
+| M1 | 80 of 80 windows within 3 m; median 0.68, 95 % 1.75, largest 2.04 m | met |
+| M2 | 80 of 80 within 3 m, none over 4 m; before: 68.8 % within 3 m, 13 over 4 m, largest 5.83 m | met |
+| M3 | 100 of 100 local faults found | met |
+| M4 | 0 of 256 windows called a fault | met |
+
+**The judge itself checked.** Many answers after straightening were exactly 0.0, which looked wrong. The phase correlation leans to whole pixels: a shift of 0.5 m put in comes out as 0.84 m. A second judge that does not (`map_local_judge.py`, plain correlation; 0.50 for 0.50 put in) gives for M2: before median 2.05, 95 % 5.20, largest 5.91 m, 15 over 4 m; **after: median 0.35, 95 % 0.75, largest 0.91 m.** The two judges differ by 0.37 m in the median, 1.12 m at most. So M2 stands, and better than first measured.
+
+**Still not shown:** that Sentinel-2 itself is in the right place (drops out here); ground other than Veraval; a flight.
