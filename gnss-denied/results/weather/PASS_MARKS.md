@@ -388,3 +388,10 @@ A new idea, not a new limit: the inertial sensor does not feel a false speed. Th
 - Counted for each kind of fit and each map bound (fixed 4 m, the map check's own); W1 must hold in every one of the four that has at least 20 hazardous runs without the warning, and at least one must have them. Misleading outputs and trusted time are reported for both, also over the same water with an odometry that is not dragged.
 - 24 flights (every other one), 216 runs per kind of fit and bound. If no cell reaches 20 hazardous runs without the warning, the other 24 are flown too; this is decided before any run with the warning is looked at.
 - Guessed as before: speeds, look of the foam. Water glint is in the matcher's pictures, not in those of the odometry.
+
+**Second try, form and numbers fixed before any new flight was opened** (`sim/s0/weather_inertial.py`):
+
+- Arrows as in try 1, with other numbers: normal (6 % of the points, 0.7 m/s, 10 fits, average 0.7), slow water (5 %, 0.45 m/s, 5 fits, 0.45), traffic (2.5 %, 3 m/s, 6 fits, 0.3, so two that agree instead of one).
+- Inertial part: the difference between odometry and inertial velocity, averaged over 1.5 s, is compared with its values at all earlier times without a warning, up to 60 s back. Warning if it changed by more than 0.3 m/s + 0.3 m/s2 times the time between. On still ground it changes by up to 1.4 m/s in 5 s and 2.7 m/s in 10 s, almost all of it from the assumed tilt and bias; so a slow build-up of 0.5 m/s cannot be seen this way, and water at 0.5 m/s stays with the arrows.
+- On the choosing part (all 48 + 24 flights opened before): 96.8 % and 97.8 % found, no false alarm in 2.2 h calm and 2.2 h gusts. On try 1's judging flights alone, which are part of it: 95.3 % and 96.6 %. Chosen there, so too good.
+- The same warning is used over wide water, there with each flight's own odometry errors.
