@@ -62,3 +62,24 @@ Flown by sub-session B on its own machine, `india_wide.py fly --second 2`, resul
 | D10 | trusted time per area beside that of test 3; no area with less than test 3 by more than 3 points |
 
 Reported per area and per difficulty (easy, medium, difficult as set on 2026-12-24). A miss goes into the judgement of the second way, whatever Veraval said.
+
+## Judged, test 3, 2026-12-25, 15:51 UTC (`flights.md`), the version in use
+
+88 flights over 13 areas, all of them flyable, everything at once (level day). First and only scoring.
+
+| # | Result | |
+|---|---|---|
+| D5 | 0 hazardous | met |
+| D6 | 0 misleading | met |
+| D7 | trusted per area: see `flights.md`; by difficulty below | reported |
+
+| Difficulty set beforehand | Second photo | Flights | Pictures matched | At a wrong place | Trusted (15 m) | under 10 m | Never trusted | Trusted again after the lost odometry |
+|---|---|---|---|---|---|---|---|---|
+| easy (Rayalaseema, Bundelkhand, Delhi) | made | 12 | 32.7 % | 0 of 1,416 | 20.3 % | 3.5 % | 5 flights | 3 of 5 |
+| medium (Ludhiana, Muktsar, Pilibhit, Kashmir) | made | 16 | 44.5 % | 0 of 2,469 | 31.7 % | 5.3 % | 4 | 4 of 8 |
+| difficult (Phalodi, Mundra, Rajouri, Kumaon, Kedarnath, Hanle) | made | 24 | 30.1 % | 0 of 2,922 | 20.0 % | 3.7 % | 8 | 7 of 11 |
+| difficult, Phalodi | real, three satellites within an hour | 36 | 57.4 % | 0 of 7,816 | 30.6 % | 7.7 % | 3 | 11 of 13 |
+
+- **Safe, but far too often silent:** no wrong match among 14,623, no dangerous output, and trusted for only a fifth to a third of the time. The weakness over Indian ground is availability, not safety.
+- **My difficulty classes did not hold:** even, open ground (Bundelkhand 1 %, Muktsar under 1 %) is harder than mountains with fields and paths (Kumaon 32, Rajouri 26 %). Snow and rock (Kedarnath) is refused, 0 %; cold desert (Hanle) 11 %.
+- The repaired valley search ran in every mountain flight; none stopped.
