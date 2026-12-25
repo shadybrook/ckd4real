@@ -111,3 +111,14 @@ Same 96 flights per level as the gust block, no wind and no other weather, compa
 **Guesses, all of them ours:** water a quarter as bright as the mean ground (whose reflectance is taken as 0.2), patches about 100 m across, low places first, sharp shores; 2 % mirror reflection, wave slopes after Cox and Munk for 0 to 5 m/s of wind, sun 40 to 70 deg high from any side, sparkle new in every picture. Drops 8 to 40 px in radius with sharp edges (real ones are out of focus, so this is harder), 90 % opaque, showing the picture smeared by 12 px at 0.7 to 1.3 times its brightness. The shares 5 to 55 % come from the work order: **unchecked**.
 
 **Left out:** rain streaks and the haze of rain, drops that run or are wiped off, mud, currents, reflections of clouds. The share of water is that of the whole map tile; what each flight saw is stored with it (`blocked`).
+
+## Added 2026-12-25, 06:10 UTC: smaller scope, before any fog flight was scored
+
+Passed on by the main session: all disturbances together over Indian ground go first. No mark changes.
+
+- **Fog:** Veraval in full (48 flights, all six levels). Of the wave sites only the first six of the list (`weather_fly.py sites`), 12 flights per level; the other 18 are not flown in fog. The six are fixed here by the list's order, not by results.
+- **Rain:** Veraval only, 4 levels of 48 flights. G3 then has no wave sites.
+- **Light:** not flown here. The main session flies it together with the other disturbances (`india_real.py`).
+- **After rain:** a detector for a wet lens, with marks of its own, written before its first run.
+
+Resume: `weather_fly.py fly --condition fog --places VER-1 VER-2 VER-3 VER-4 --push`, then the same with the six sites, then `weather_score.py --condition fog`; the same with `rain`, Veraval only.
