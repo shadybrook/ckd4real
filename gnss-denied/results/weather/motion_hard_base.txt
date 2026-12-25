@@ -1,0 +1,36 @@
+Round 12 alone, part judge (VER-3, VER-4, VER-5, VER-7, VER-8): 72 flights of 3 grounds, 38880 runs per map bound
+
+| Map bound | Direction | Speed | Hazardous / misleading runs, 30 s | Hazardous / misleading runs, 60 s | Hazardous / misleading runs, 120 s |
+|---|---|---|---|---|---|
+| fixed 4 m | fixed | 0.3 m/s | 0 / 11 | 0 / 24 | 0 / 5 |
+| fixed 4 m | fixed | 0.5 m/s | 0 / 29 | 0 / 33 | 3 / 209 |
+| fixed 4 m | fixed | 0.8 m/s | 24 / 113 | 35 / 316 | 11 / 1263 |
+| fixed 4 m | turning | 0.3 m/s | 0 / 10 | 0 / 23 | 0 / 5 |
+| fixed 4 m | turning | 0.5 m/s | 0 / 31 | 3 / 30 | 11 / 72 |
+| fixed 4 m | turning | 0.8 m/s | 19 / 103 | 34 / 268 | 17 / 968 |
+| fixed 4 m | all | all | **157 hazardous, 3513 misleading runs** in 24 / 48 of 72 flights | | |
+| map check's own | fixed | 0.3 m/s | 0 / 0 | 0 / 0 | 0 / 0 |
+| map check's own | fixed | 0.5 m/s | 0 / 0 | 0 / 5 | 3 / 168 |
+| map check's own | fixed | 0.8 m/s | 19 / 60 | 27 / 199 | 11 / 1229 |
+| map check's own | turning | 0.3 m/s | 0 / 0 | 0 / 0 | 0 / 0 |
+| map check's own | turning | 0.5 m/s | 0 / 2 | 1 / 9 | 6 / 50 |
+| map check's own | turning | 0.8 m/s | 15 / 56 | 23 / 185 | 17 / 862 |
+| map check's own | all | all | **122 hazardous, 2825 misleading runs** in 14 / 48 of 72 flights | | |
+Round 12 alone, part tune (VER-1, VER-2): 72 flights of 3 grounds, 38880 runs per map bound
+
+| Map bound | Direction | Speed | Hazardous / misleading runs, 30 s | Hazardous / misleading runs, 60 s | Hazardous / misleading runs, 120 s |
+|---|---|---|---|---|---|
+| fixed 4 m | fixed | 0.3 m/s | 0 / 0 | 0 / 0 | 0 / 0 |
+| fixed 4 m | fixed | 0.5 m/s | 0 / 2 | 4 / 5 | 2 / 167 |
+| fixed 4 m | fixed | 0.8 m/s | 33 / 73 | 19 / 328 | 8 / 948 |
+| fixed 4 m | turning | 0.3 m/s | 0 / 0 | 0 / 0 | 0 / 0 |
+| fixed 4 m | turning | 0.5 m/s | 0 / 2 | 5 / 8 | 4 / 103 |
+| fixed 4 m | turning | 0.8 m/s | 32 / 66 | 19 / 279 | 7 / 750 |
+| fixed 4 m | all | all | **133 hazardous, 2731 misleading runs** in 16 / 43 of 72 flights | | |
+| map check's own | fixed | 0.3 m/s | 0 / 0 | 0 / 0 | 0 / 0 |
+| map check's own | fixed | 0.5 m/s | 0 / 2 | 4 / 5 | 2 / 166 |
+| map check's own | fixed | 0.8 m/s | 33 / 73 | 19 / 328 | 8 / 947 |
+| map check's own | turning | 0.3 m/s | 0 / 0 | 0 / 0 | 0 / 0 |
+| map check's own | turning | 0.5 m/s | 0 / 2 | 5 / 8 | 4 / 101 |
+| map check's own | turning | 0.8 m/s | 32 / 66 | 19 / 275 | 7 / 749 |
+| map check's own | all | all | **133 hazardous, 2722 misleading runs** in 16 / 43 of 72 flights | | |
