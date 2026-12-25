@@ -19,7 +19,7 @@ import run_s0
 TUNE, STORE, OUT = ("r000", "r001", "r010"), wf.WORK / "lens", wf.OUT / "lens"
 WET = dict(lens_drops=0.15)
 # Set on the tuning flights only
-MEMORY, MIN_PICTURES, QUIET, REF_PCT, FLOOR, SHARE_ON, HOLD = 40, 30, 0.25, 80, 1.0, 0.06, 6
+MEMORY, MIN_PICTURES, QUIET, REF_PCT, FLOOR, SHARE_ON, HOLD = 80, 30, 0.15, 80, 1.0, 0.05, 6
 
 
 class Lens:
@@ -50,24 +50,24 @@ class Lens:
         return self.on
 
 
-def look(job, spec, see):
+def look(job, label, spec, see):
     """Every picture of the flight, as flown, goes to see(img)."""
-    name, k, height, _ = job; keep = run_s0.map_fix_both, run_s0.metrics; cv2.setNumThreads(1); run_s0.AGL_OVER_HIGHEST_M = float(height)
+    name, k, height, _ = job; root = wf.WORK / "lens_raw" / label.replace(" ", "_"); keep = run_s0.map_fix_both, run_s0.metrics; cv2.setNumThreads(1); run_s0.AGL_OVER_HIGHEST_M = float(height)
 
     def no_match(img, *a, **kw):
         see(img); return dict(est_xy=None, accepted=False, reason="", correlation=None), dict(est_xy=None, reason="")
     run_s0.map_fix_both, run_s0.metrics = no_match, lambda rows, tf: dict(max_render_residual_m=max(r["render_residual_m"] for r in rows))
     try:
         with realism.flying(spec, k):
-            st = gauntlet.task((name, k, str(wf.WORK / "lens_raw"), 2.0, None, None))
+            st = gauntlet.task((name, k, str(root), 2.0, None, None))
     finally:
         run_s0.map_fix_both, run_s0.metrics = keep
-    d = wf.WORK / "lens_raw" / name / f"loop{k:03d}"; assert st[2] == "ok", (d / "error.txt").read_text()[-900:] if (d / "error.txt").exists() else st
+    d = root / name / f"loop{k:03d}"; assert st[2] == "ok", (d / "error.txt").read_text()[-900:] if (d / "error.txt").exists() else st
     wf.shutil.rmtree(d)
 
 
 def store(a):
-    job, label, spec = a; P = []; look(job, spec, lambda img: P.append(np.round(Lens.half(img) * 64).astype(np.uint16))); STORE.mkdir(parents=True, exist_ok=True)
+    job, label, spec = a; P = []; look(job, label, spec, lambda img: P.append(np.round(Lens.half(img) * 64).astype(np.uint16))); STORE.mkdir(parents=True, exist_ok=True)
     np.save(STORE / f"{job[0]}_{job[1]}_{label}.npy", np.stack(P)); return job[1], label, len(P)
 
 
@@ -76,7 +76,7 @@ def judge(a):
 
     def see(img):
         on.append(bool(L(img))); share.append(round(L.share, 4))
-    look(job, spec, see); first = on.index(True) if any(on) else None
+    look(job, label, spec, see); first = on.index(True) if any(on) else None
     return dict(name=job[0], k=job[1], case=label, pictures=len(on), on=int(sum(on)), first_s=None if first is None else first / 2, share_max=max(share), share_median=float(np.median(share[MIN_PICTURES:])))
 
 

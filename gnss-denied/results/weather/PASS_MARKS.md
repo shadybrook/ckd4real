@@ -136,3 +136,5 @@ A detector that only warns. It sees the pictures and nothing else; front end and
 - **At most two tries.** One run over the flights above is one try. Both are reported. Thresholds are set on r000, r001 and r010 only (6 flights, clear and D15); those are not in the count.
 - 0 of 90 would still allow a true rate of up to 3.3 % of flights (95 % limit), so L2 cannot prove the 1 %.
 - The drops are our own model (sharp edge, 90 % opaque, strongly smeared, never moving). A pass says that the detector finds these drops, not real ones.
+
+Settings fixed at 10:35 UTC, before try 1, on r000, r001, r010: a spot is quiet under 0.15 of the reference, memory 80 pictures, first word after 30, warning from 5 % of the picture, held for 6 pictures. There the quiet share was at least 8.8 % with 15 % covered and at most 0.4 % when clear (after 30 pictures). A first start of the tuning stopped on an error of the runner (two cases shared one work folder); no try was used.
