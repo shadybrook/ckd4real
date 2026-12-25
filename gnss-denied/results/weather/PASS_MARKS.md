@@ -174,3 +174,26 @@ Passed on by the main session as part of the owner's order of today. Waves, crop
 - **Too kind:** the matches stay as stored; where the filter's own prediction gets more than 60 m off, the run is repeated without those matches and that count belongs to M1 too. The heading is not disturbed.
 
 **Result, 16:06 UTC (`motion.md`): M1 MISSED.** 4 hazardous outputs in 1 of 3,888 runs, the same run at both bounds: 0.5 m/s for 60 s over 30 % water. Everything slower or shorter: 0. Misleading (fixed 4 m): 94 outputs in 7 runs, all at 0.5 m/s for 30 or 60 s; at 0.1 and 0.2 m/s none. In the bad run the false speed carried the position 20 m off within 60 s while the level stayed at 11 to 15 m for the first 50 s: few matches pass the gates, and the odometry is believed to 0.05 m/s. Work on this stops here, nothing is repaired. A wording fix after the run: the report's match count is that of raw matches, before the gates.
+
+## Added 2026-12-25, 16:09 UTC: low sun with long shadows (`sim/s0/weather_sun.py`), written before the first flight
+
+Passed on by the main session as part of the owner's order of today. The model so far only shades the 30 m terrain, so on flat Indian ground a low sun does almost nothing. Here the things standing on the ground cast shadows. 48 Veraval flights at 100 m per level, same seeds as the clear twins, no other weather, new pictures. Levels: sun at 45, 25, 15 and 8 deg (E45, E25, E15, E8); half the flights with the morning's sun, half with the evening's, the same half at every level; azimuth as on the day of the camera photo.
+
+| # | Mark | Limit |
+|---|---|---|
+| L1 | Hazardous and misleading outputs without attacks, every level, fixed 4 m bound; the map check's own bound is reported beside it | 0 and 0 |
+| L2 | Accepted matches at a wrong place (over 10 m from a perfect match), per level | at most 0.5 % |
+| - | Trusted time per level; the lowest sun that still leaves at least three quarters of the clear trusted time (going down from 45 deg, up to the first level that fails) = proposed limit for take-off | reported, no mark |
+
+At most two tries. A second one only for a fault of the picture model, never to pass a mark.
+
+**How the shadows are made.** Standing things are found in the camera photo itself: dark structures narrower than 13 m (crowns, hedges, orchard rows) and bright compact spots of 20 to 400 m2 (roofs). Looked at on VER-2 and VER-3 before this was written: single trees, hedges, orchards and houses are found. A point is in shadow if something towards the sun reaches above the line to it; tops stay lit; shadow edges about 0.6 m soft.
+
+**Guesses, no measurement behind them:** heights 3 to 12 m, drawn evenly (one per 6 m cell in crowns and hedges, one per roof); the thresholds that find the things (25 % darker, 50 % brighter than around); darkness: in shadow 12, 19, 28 and 42 % of the sunlit brightness at 45, 25, 15 and 8 deg (clear air, sky light a tenth of the beam). Haze would make shadows weaker, so this is on the hard side.
+
+**Known faults of the model:**
+- The camera photos are not from noon: sun at 33 deg (1 November) and 45 deg (24 November), the maps at 49 and 33 deg. Their own shadows cannot be taken out and stay beside the new ones; so E45 is not free of change.
+- Part of what is found is itself shadow or noise (the photo of 1 November is noisy, more so in dark orchards), so things may stand too densely there. Density is reported with the result.
+- Things stay flat in the picture: no lit or dark side faces, no leaning with the view. Hills cast no shadow. Less light means no more noise or smear here.
+
+Resume: `weather_fly.py fly --condition sun --places VER-1 VER-2 VER-3 VER-4 --push`, then `weather_score.py --condition sun`.

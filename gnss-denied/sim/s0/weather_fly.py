@@ -19,6 +19,7 @@ import certify_maps
 import fetch_sites as fs
 import india
 import realism
+import weather_sun
 
 ROOT, WORK = swarm.ROOT, swarm.WORK
 OUT, WAVE1 = ROOT / "results" / "weather", ROOT / "results" / "swarm" / "wave1"
@@ -27,6 +28,7 @@ CONDITIONS = {
     "fog": {f"V{v:g}": dict(visibility_km=v) for v in (5.0, 2.0, 1.0, 0.5, 0.3, 0.2)},
     "water": {f"F{100 * v:.0f}": dict(flooded_share=v) for v in (0.05, 0.15, 0.3)},
     "rain": {f"D{100 * v:.0f}": dict(lens_drops=v) for v in (0.05, 0.15, 0.3, 0.55)},
+    "sun": {f"E{v}": dict(sun_deg=float(v)) for v in (45, 25, 15, 8)},               # weather_sun.py, Veraval only
 }
 BLOCKS = list(india.SITES["veraval"]["blocks"])
 TRAILER = "Co-Authored-By: Claude <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YZTstZDzyJfEVXiZQK3vWN"
@@ -60,13 +62,16 @@ def fly(a):
     job, spec = a; name, k = job[:2]; loop = f"loop{k:03d}"; cv2.setNumThreads(1)
     for sub in ("raw", "fused"):
         shutil.rmtree(WORK / sub / name / loop, ignore_errors=True)
-    with realism.flying(spec, k) as log:
+    low = bool(spec) and "sun_deg" in spec
+    with (weather_sun if low else realism).flying(spec, k) as log:
         r = india.fly(job)
         if r[2]:
             return r[:3], None, None
         L = np.array(log, np.float32) if spec else None; w = realism._now.get("loop")
         info = dict(name=name, k=k, spec=spec, speed_mps=w.speed, clear_speed_mps=w.p.mean_speed_mps, tilt_max_deg=float(L[:, 0].max()), rate_p95_dps=float(np.percentile(L[:, 1], 95)),
                     smear_median_px=float(np.median(L[:, 2])), smear_max_px=float(L[:, 2].max()), light_left=float(np.median(L[:, 3])), blocked=float(L[:, 4].mean()), water=realism._now.get("water")) if spec else dict(name=name, k=k)
+    if low:
+        info["sun"] = dict(weather_sun._seen)
     cols = r[3]
     if spec:
         cols.update({q: L[:, i] for i, q in enumerate(("tilt_deg", "rate_dps", "smear_px", "light_left", "blocked"))})

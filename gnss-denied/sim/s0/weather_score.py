@@ -86,6 +86,20 @@ def main():
     if a.condition in ("water", "rain"):
         B = [r for r in R if r["level"] != "clear"]; v, u = (sum(r["wrong"] for r in B if r["name"].startswith("VER") == q) for q in (True, False)); new = sum(r["wrong"] for r in B if not tw[r["name"], r["k"]]["wrong"]); cl = sum(r["wrong"] for r in tw.values())
         L += ["", f"**Mark G3, no match at a wrong place:** {'met' if not v + u else 'MISSED'} (Veraval {v}, wave sites {u}, all levels together; clear twins {cl}). In flights whose clear twin has none: {new}."]
+    if a.condition == "sun":
+        av = {q: {h: (lambda s: sum(x["available"] for x in s) / sum(x["frames"] for x in s))([r["score"][h] for r in R if r["level"] == q]) for h in ("main", "check")} for q in levels}; share = {q: (sum(r["wrong"] for r in R if r["level"] == q), sum(r["fixes"] for r in R if r["level"] == q)) for q in levels}
+        L += ["", "**Mark L2, wrong matches at most 0.5 % of the accepted ones, per level:** " + "; ".join(f"{q} {'met' if w <= 0.005 * n else 'MISSED'} ({w} of {n}, {100 * w / max(n, 1):.2f} %)" for q, (w, n) in share.items() if q != "clear") + ".", "",
+              "| Sun | Trusted time against clear, fixed 4 m | the same, map check's bound | morning / evening, fixed 4 m | Shadow, median share of the ground | Standing things, median share of the ground (roofs per ha) |", "|" + "---|" * 6]
+        for q in levels[1:]:
+            z = [r for r in R if r["level"] == q]; d = {(r["name"], r["k"]): info[r["name"], r["k"], q]["sun"] for r in z}; half = lambda side: (lambda K: sum(r["score"]["main"]["available"] for r in z if (r["name"], r["k"]) in K) / max(sum(r["score"]["main"]["available"] for r in R if r["level"] == "clear" and (r["name"], r["k"]) in K), 1))({x for x, y in d.items() if y["side"] == side}); m = lambda c: np.median([y[c] for y in d.values()])
+            L.append(f"| {q} | {100 * av[q]['main'] / av['clear']['main']:.0f} % | {100 * av[q]['check'] / av['clear']['check']:.0f} % | {100 * half('morning'):.0f} % / {100 * half('evening'):.0f} % | {100 * m('shadow_share'):.0f} % | {100 * m('crowns_and_hedges_share'):.0f} % ({m('roofs_per_ha'):.1f}) |")
+        for h in ("main", "check"):
+            good = []
+            for q in levels[1:]:                                                    # from the highest sun down, stop at the first that fails
+                if av[q][h] < 0.75 * av["clear"][h]:
+                    break
+                good.append(q)
+            L += ["", f"Lowest sun with at least three quarters of the clear trusted time, {h} bound: " + (f"{good[-1][1:]} deg" if good else "none of the levels") + "."]
     L += ["", "Five worst flights:"] + worst; md = "\n".join(L) + "\n"; print(md)
     (wf.OUT / f"{a.condition}.md").write_text(md); (wf.OUT / f"{a.condition}.json").write_text(json.dumps([dict(r, draws=info.get((r["name"], r["k"], r["level"]))) for r in R]))
 
