@@ -12,6 +12,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sim" / "s0"))
 import cv2                                                                       # noqa: E402
 import attitude                                                                  # noqa: E402
+import navfix                                                                    # noqa: E402
+import valley                                                                    # noqa: E402
 from frames import Camera as Pinhole, rot_x, rot_y, rot_z                        # noqa: E402
 from frontend import StableGround, fuse                                          # noqa: E402
 from matcher_struct import edge_channels, match_struct                           # noqa: E402
@@ -23,6 +25,7 @@ from sites import GauntletSite                                                  
 
 PATCH_SIZES, RADIUS_M = (80.0, 70.0, 60.0, 50.0), 60.0                           # as the exam flights
 cv2.setNumThreads(1)
+navfix.raycast = valley.wrap(navfix.raycast)                                     # flying below a summit nearby
 
 
 class Camera:
@@ -96,7 +99,10 @@ class FrontEnd:
 
     def fix(self, img, c_est, r_est):
         s, res = self.s, self.s.map_tex.res
-        prep = _prepare(img, self.cam, c_est, r_est, s.map_tex, s.map_dem, PATCH_SIZES[0], RADIUS_M, PATCH_SIZES)
+        try:
+            prep = _prepare(img, self.cam, c_est, r_est, s.map_tex, s.map_dem, PATCH_SIZES[0], RADIUS_M, PATCH_SIZES)
+        except (ValueError, AssertionError):                                     # the assumed place lies inside a hill of the map, or its line of sight meets no ground: no match, never a stop
+            prep = "no_ground_point"
         v2 = _v2(prep, c_est)
         self.last = (prep, c_est, r_est)                                        # for round14.LiveStrips; nothing here reads it
         xy = v2["est_xy"]

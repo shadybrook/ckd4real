@@ -22,7 +22,7 @@
   "sim/s0/realism.py": "e9d4d591586c6567",
   "sim/s0/india.py": "a05a8df029ca2676",
   "sim/s0/india_real.py": "da63afd4024603b3",
-  "sim/s0/india_height.py": "582d465115d5f180",
+  "sim/s0/india_height.py": "8aec061c19ebca2a",
   "sim/s0/india_places.py": "fd0233f5d52c9881",
   "sim/s0/india_sentinel.py": "aa6fd3bed3664d52",
   "sim/s0/tilt_spec.py": "990e24d37454e749",
@@ -31,7 +31,9 @@
   "sim/s0/swarm.py": "b141472ef912f8e4",
   "sim/s0/render.py": "5ffd126a2b7ef08f",
   "px4/online.py": "e7619106d86873d5",
-  "px4/chain.py": "34ec4823d1d5e71d",
-  "data/fetch_india_sets.py": "6b16bbcef15be0fc"
- }
+  "px4/chain.py": "a3b82e3f9b178ca9",
+  "data/fetch_india_sets.py": "6b16bbcef15be0fc",
+  "sim/s0/valley.py": "1b93cd3bff9cf008"
+ },
+ "changed": "2026-12-25, 14:12 UTC, before anything of the final was flown or scored: sim/s0/india_height.py, px4/chain.py, sim/s0/valley.py. The software stopped with an error when the drone was lower than a summit of the map (found over the first mountain area of the 13). Only cases that used to stop are changed; test_valley.py."
 }

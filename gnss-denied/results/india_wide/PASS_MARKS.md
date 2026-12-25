@@ -45,6 +45,12 @@ To see whether the program runs I tried one series of windows (Hanle: 603 window
 **Photos of the same hour lie apart:** at Phalodi the three satellites' photos lie 1.8 to 15.7 m apart, over 4 m in 40 of 43 comparisons (`pairs.json`). A map photo of this kind has to pass the check against Sentinel-2 before it is flown.
 Kedarnath: only 48 patches with a second date, 23 % accepted, 1 of 11 wrong. Too few to say more than "snow and rock, do not count on it".
 
+## Found while flying test 3, 2026-12-25, 14:12 UTC: the software stops in a valley
+
+The program ended at the first mountain area. The cause is **in the flying software, not only in the simulator**: to find the ground point under the camera it uses the renderer's ray march, and that refuses a drone lower than the highest ground of the map, with an error. In a valley, 100 m above the ground, our front end would have stopped for the whole flight. No test before had flown below a summit. The same would have happened when a lost flight believes itself inside a hillside.
+Repaired in `sim/s0/valley.py` and `px4/chain.py`: a careful walk along the ray where the march refuses; no ground point means "no match". Everything that worked before is bit-identical (`test_valley.py`, `px4/test_chain.py`, `px4/test_online.py`, a day flight flown again). **The version frozen for iDEX (76eaa82) still has the fault;** its flights over India were all above the summits. For Phayeng, which lies in a valley, it matters.
+The first six areas were flown before the repair, which does not touch them; the others after it.
+
 ## The same flights with the second way open where the map does not repeat (written 2026-12-25, 13:48 UTC, before any of them)
 
 Flown by sub-session B on its own machine, `india_wide.py fly --second 2`, results in `flights_second2/`: the same squares, draws and photos as test 3, only the front end differs (`results/second_door/PASS_MARKS.md`, second try).
