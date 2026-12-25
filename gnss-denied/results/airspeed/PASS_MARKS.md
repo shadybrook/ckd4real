@@ -17,3 +17,17 @@ Written 2026-12-25, 01:57 UTC, after the code, before its first run. Simulation 
 **Reported, no mark:** wind of 12 m/s; everything again with twice the change of wind and twice the tilt error ("hard").
 **Seeds:** tuned on flights 0 to 199 of each wind; judged once on flights 10,000 to 10,999 of each wind. At most two tries.
 **Not shown by it:** a real drone. Its drag depends on the frame, the payload and climbing; a flight log with the odometry switched off afterwards would be the next proof.
+
+## Tuning on flights 0 to 199 of each wind, frozen 02:43 UTC
+
+Three versions, every one tried is listed. Error 60 s after the loss, 68 %, in m/s:
+
+| Version | 3 m/s | 6 m/s | 9 m/s | 12 m/s | Within three times the claim |
+|---|---|---|---|---|---|
+| 1, linear drag | 0.77 | 1.29 | 1.79 | 2.34 | 97.9 to 98.5 % |
+| 2, drag with its growing part learnt too | 0.66 | 1.24 | 1.59 | 2.12 | 97.9 to 98.5 % |
+| 3, as 2, claimed error times 1.3 (1.0, 1.2, 1.3 and 1.4 looked at) | same | same | same | same | 99.7 to 99.8 % |
+
+**The limit is the wind, not the filter.** Even if everything were known exactly at the moment of the loss, the wind has changed by 0.50 / 0.98 / 1.45 / 1.95 m/s after 60 s (68 %, gusts included).
+**Expected before the judged run:** D1 missed at 6 and 9 m/s, D3 missed at 9 m/s, nothing at the 2.0 limit for dropping it. No second try is planned, since a better filter cannot get below the wind.
+**Added, no mark:** how far the drone is carried off while holding its place with this velocity.
