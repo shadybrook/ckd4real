@@ -22,6 +22,7 @@
 
 **The entry may say:** tested in simulation on real satellite photos of three Indian sites; no wrong place in 37,020 matches; no misleading position on normal photos; median error 1.8 m while a position is reported.
 **The entry must not say:** that we flew in India; "99.9 % accuracy"; that a position is always there (it was usable a quarter of the time); that the system is safe against every deception (slow, creeping false matches still get through) or on unchecked maps.
+**Known limit, found on 2026-12-25, after the test:** the photos of each site were taken 8 to 25 degrees off the vertical, all from the same side. Tall things lean the same way in the map and in the simulated camera picture. A real camera looking straight down would see the top of a 10 m tree up to 4.6 m from its place in the map. The numbers above do not contain this error. A real flight needs a map photo taken nearly straight down.
 **Credit, required:** Contains Satellogic EarthView data, CC BY 4.0. Terrain: Copernicus DEM GLO-30. No pictures of Visakhapatnam are shown.
 
 Details: [PASS_MARKS.md](PASS_MARKS.md).

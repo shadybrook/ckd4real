@@ -93,3 +93,19 @@ Over all 120 places, by how far the two photos make tall things lean apart (metr
 **What follows.** A map photo has to be taken nearly straight down, or the error bound has to grow with its tilt and with the height of what stands there. The map check now compares positions only; it should also ask for the viewing angle. A drone looks straight down, so only the map's own lean counts in flight.
 **This was found after looking,** so it is a guess until it holds on places not seen: at the 65 final places, with a lean under 0.5, at most 0.1 % of the accepted matches (first matcher and "agree" together) may be 10 m or more off. Written here before any of them is fetched.
 **For the owner, as the mark says:** "agree" is not safe on old maps by itself. It carries 3,743 of the 10,444 accepted matches here.
+
+## Added 2026-12-25, 05:31 UTC: what the viewing angle does, and what our Indian flights cannot show
+
+**Scatter of the accepted matches along and across the lean** (`sim/s0/india_places_lean.py`, 117 practice places with at least 8 matches, within 95 %):
+
+| Lean between the photos | along | across | over 5 m along | across |
+|---|---|---|---|---|
+| under 0.25 | 1.7 m | 1.0 m | 0.3 % | 0.0 % |
+| 0.25 to 0.5 | 2.2 m | 1.4 m | 0.2 % | 0.0 % |
+| 0.5 to 0.75 | 5.0 m | 1.4 m | 5.0 % | 0.0 % |
+| over 0.75 | 9.7 m | 1.3 m | 10.7 % | 0.0 % |
+
+Across the lean the matches are equally good everywhere. The large errors on these Indian photos belong to the map's viewing angle, hardly any to the matcher.
+
+**Our own Indian photos** (`view_angles.json`, from the dataset): taken 8 to 25 deg off the vertical, and at each site **all from the same side**; between two dates of a site the lean differs by at most 0.16 m per metre of height. So comparing dates cannot show the lean, and in our flights, where a photo is the truth, it is missing. For a camera looking straight down a thing 10 m tall would lie up to 4.6 m beside its place in the map. Bare ground and fields are not affected. The 4 m bound covers the lean of things up to 9 m tall in the worst of these photos.
+**For a real flight in India:** order the map photo at most about 5 deg off the vertical (0.09 m per metre of height), or let the bound grow with the angle over trees and buildings. A rule for the software needs its own marks; nothing is changed now, the iDEX version stays frozen.
