@@ -1,0 +1,19 @@
+# A second source of motion when the odometry is lost: the drone's own drag. Pass marks
+
+Written 2026-12-25, 01:57 UTC, after the code, before its first run. Simulation of sensors only, no PX4, no map. Order of the owner, point (a): "then second motion source", with the limits set then: pass at 1 m/s per axis (1 sigma), drop it at 2 m/s.
+
+**Idea.** Across its thrust, a quadrotor's accelerometer feels only the air: a = -c (velocity - wind) + offset. While the odometry works, c, the wind and the offset are learnt from the last two minutes. When it is lost, velocity = air speed + the wind last known, smoothed by acceleration and attitude.
+**Why in our software:** PX4 v1.18 does not count its own drag estimate as aiding (results/vio_loss). So this velocity would have to be computed by us and sent in.
+**What it is for:** not to navigate, but to stop the drone from drifting off with the wind, and to keep the search for a new match narrow.
+
+**Assumed** (no flight log behind them): speed 4 to 10 m/s, legs of 15 to 60 s with turns, 100 m above ground; drag 0.2 to 0.5 per second plus a part growing with speed that the filter does not know of; steady wind of 3, 6, 9 or 12 m/s that changes slowly (15 % of its strength per axis, over 300 s); gusts by MIL-F-8785C; accelerometer offset 0.05 m/s2, thrust 0.5 deg off its axis, tilt known to 0.7 deg; odometry before the loss with 1.5 % scale and 1.5 deg heading error. The odometry fails after 180 s and stays away for 120 s.
+
+| # | Measure, on flights not used for tuning | Mark |
+|---|---|---|
+| D1 | Error of the velocity per axis 60 s after the loss, 68 % of all, for each wind of 3, 6 and 9 m/s | at most 1.0 m/s. **Dropped if any is 2.0 m/s or more** |
+| D2 | Honest: error within three times what the filter claims, 5 to 120 s after the loss, each of the four winds | at least 99 % |
+| D3 | Needed: the same filter without the drag reading, 30 s after the loss, winds 3 to 9 | the drag reading at least halves its 68 % error |
+
+**Reported, no mark:** wind of 12 m/s; everything again with twice the change of wind and twice the tilt error ("hard").
+**Seeds:** tuned on flights 0 to 199 of each wind; judged once on flights 10,000 to 10,999 of each wind. At most two tries.
+**Not shown by it:** a real drone. Its drag depends on the frame, the payload and climbing; a flight log with the odometry switched off afterwards would be the next proof.
