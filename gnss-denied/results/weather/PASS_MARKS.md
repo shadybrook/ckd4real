@@ -205,7 +205,7 @@ L1 met at every level (0 hazardous, 0 misleading, both bounds). L2 met at every 
 **This is not a limit for take-off: the picture model is wrong, on the hard side.** Checked after the flights, because 45 deg should be close to clear and is not:
 - Shadows computed for the photo's own sun should already be dark in the photo. The model wants 12 to 15 % of the sunlit brightness there; the photos show 52 to 96 %, and just as much on the side facing the sun as on the side away from it (difference at most 0.04). So the shadows it draws are not where, or not as dark as, real ones.
 - Likely reason, not proven: dark fields, hedges and real shadows are taken for things 3 to 12 m high (median 16 % of the ground).
-- Real light change in the clear twins: map photo with the sun at 49 deg, camera photo at 33 deg on the other side of the day (1023 to 1101) keeps the most trusted time of the three pairs (66 to 74 %). The model at 45 deg leaves 6 to 26 % on the same pair.
+- Real sun change in the clear twins (map to camera photo, elevation / azimuth): 1023 to 1101, 49 / 220 to 33 / 235 deg, trusted 66 to 74 %; 1023 to 1124, 49 / 220 to 45 / 155 deg, 44 %; 1101 to 1124, 33 / 235 to 45 / 155 deg, 4 to 10 %. So a sun at 33 deg from the same side did no visible harm, while the model at 45 deg leaves 6 to 26 % on that first pair. The pairs with the sun from another side do worse; that may be the shadows, or the season and the camera: three photos cannot tell.
 
 What stands: with ground changed this much the filter refuses and does not lie (without attacks). What does not stand: any number for how low the sun may be. Sun below 33 deg is not covered by any real photo here. Why 8 deg does better than 15 deg is not explained (its shadows are less dark, 42 against 28 %).
 
