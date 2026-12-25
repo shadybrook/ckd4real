@@ -6,7 +6,7 @@ sees PX4's estimated velocity and attitude; the depth picture is drawn from the 
 sim.py, laid out from where the drone hovers, along the way it faces. Nothing stops the drone physically: a collision is a true distance below its radius, and ends the world.
 World axes: x ahead, y left, z up.
 Usage: python px4_fly.py step                      how PX4 follows velocity steps, against what the layer assumes
-       python px4_fly.py fly --worlds 0 20 [--layer yes|no] [--fault none|picture] [--save FILE] [--instance 0]"""
+       python px4_fly.py fly --worlds 0 20 [--layer yes|no|judged] [--fault none|picture] [--save FILE] [--instance 0]"""
 import argparse
 import json
 import math
@@ -24,9 +24,10 @@ from layer import RADIUS, Avoid                                                 
 from sih import M, R_EARTH, Sih                                                  # noqa: E402
 
 PIC_S, AGE_S, SPEED = 1 / 15, 0.12, 2.0
+VEHICLE = dict(lag=0.3, rise=6.6, rise_gain=4.0)                                # measured on tuning flights, see PX4_MARKS.md
 FLIP, CAM = np.diag([1.0, -1.0, -1.0]), np.array([[0.0, 0, 1], [1, 0, 0], [0, 1, 0]])      # NED to north-west-up; camera (right, down, ahead) to body (ahead, right, down)
 PARAMS = dict(EKF2_EV_CTRL=4, EKF2_NOAID_TOUT=2000000, COM_RC_IN_MODE=4, NAV_RCL_ACT=0, NAV_DLL_ACT=0, MIS_TAKEOFF_ALT=5, COM_DISARM_PRFLT=-1, COM_OF_LOSS_T=1.0, MPC_XY_VEL_MAX=12, MPC_XY_CRUISE=8,
-              MPC_XY_VEL_P_ACC=4, MPC_XY_VEL_I_ACC=1.5)                            # with the standard 1.8 / 0.4 PX4 needs longer to stop at low speed than the layer reckons with, see PX4_MARKS.md
+              MPC_XY_VEL_P_ACC=4, MPC_XY_VEL_I_ACC=1.5, MPC_TILTMAX_AIR=30)                            # with the standard 1.8 / 0.4 PX4 needs longer to stop at low speed than the layer reckons with, see PX4_MARKS.md
 
 
 def rot(q):
@@ -37,8 +38,8 @@ class Drone(Sih):
     """PX4 with a velocity command, its own estimates, and the truth, on simulated time."""
 
     def __init__(self, extra, instance, seed):
-        os.environ["PX4_SIM_SPEED_FACTOR"] = str(SPEED); self.t, self.home, self.v, self.q, self.z, self.new, self.odo, self.mode, self.wind, self.clock = 0.0, None, None, None, 0.0, [], [], None, None, None
-        self.rng = np.random.default_rng([6, seed]); self.bias = self.rng.normal(0, 0.1, 3); b, w = self.rng.uniform(0, 2 * math.pi), self.rng.uniform(0, 5); self.wind = (w * math.cos(b), w * math.sin(b)); super().__init__(dict(PARAMS, SIH_WIND_N=round(self.wind[0], 2), SIH_WIND_E=round(self.wind[1], 2), **extra), instance)
+        os.environ["PX4_SIM_SPEED_FACTOR"] = str(SPEED); self.t, self.home, self.v, self.q, self.z, self.new, self.odo, self.mode, self.wind, self.clock, self.qs, self.vs = 0.0, None, None, None, 0.0, [], [], None, None, None, [], []
+        self.rng = np.random.default_rng([6, seed]); self.bias = self.rng.normal(0, 0.1, 3); b, w = self.rng.uniform(0, 2 * math.pi), self.rng.uniform(0, 5); self.wind = (w * math.cos(b), w * math.sin(b)); super().__init__(dict(PARAMS, SIH_KDV=round(self.rng.uniform(0.2, 0.5), 2), SIH_WIND_N=round(self.wind[0], 2), SIH_WIND_E=round(self.wind[1], 2), **extra), instance)
         for msg in (M.MAVLINK_MSG_ID_LOCAL_POSITION_NED, M.MAVLINK_MSG_ID_ATTITUDE_QUATERNION):
             self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, msg, 1e6 / 50)
 
@@ -54,10 +55,10 @@ class Drone(Sih):
                 elif k == "LOCAL_POSITION_NED":
                     s = m.time_boot_ms / 1000; self.v, self.z = FLIP @ np.array([m.vx, m.vy, m.vz]), -m.z
                     if self.clock is not None and s > self.clock:
-                        self.odo.append((self.v, s - self.clock))
+                        self.vs = [q for q in self.vs if s - q[0] < 0.085] + [(s, self.v)]; self.odo.append((self.v, s - self.clock, (self.v - self.vs[0][1]) / max(s - self.vs[0][0], 0.02)))
                     self.clock = s
                 elif k == "ATTITUDE_QUATERNION":
-                    self.q = FLIP @ rot((m.q1, m.q2, m.q3, m.q4))
+                    self.q = FLIP @ rot((m.q1, m.q2, m.q3, m.q4)); self.qs = self.qs[-15:] + [(m.time_boot_ms / 1000, self.q)]
                 elif k == "STATUSTEXT":
                     self.texts.append((round(self.t, 1), m.text))
                 elif k == "HEARTBEAT" and m.get_srcComponent() == 1:
@@ -123,8 +124,8 @@ def step(a):
         d.close()
 
 
-def world(d, seed, use, fault):
-    w = sim.World(seed); rng = np.random.default_rng([78, seed]); settled = d.settle(w.height); n = d.new[-1]; o = n[1] * (1, 1, 0); f = n[2][:, 0]; b = math.atan2(f[1], f[0]); C = np.array([[math.cos(b), math.sin(b), 0], [-math.sin(b), math.cos(b), 0], [0, 0, 1]]); plan = sim.LONG / w.speed; start, t_f, z0 = d.t, rng.uniform(0.2, 0.6) * plan, d.z - n[1][2]; L = Avoid(); S = dict(look=0.0, near=9.9, was=C @ (n[1] - o), hit=False, done=False); pics, ms, track = [], [], []
+def world(d, seed, use, fault, vehicle=VEHICLE):
+    w = sim.World(seed); rng = np.random.default_rng([78, seed]); settled = d.settle(w.height); n = d.new[-1]; o = n[1] * (1, 1, 0); f = n[2][:, 0]; b = math.atan2(f[1], f[0]); C = np.array([[math.cos(b), math.sin(b), 0], [-math.sin(b), math.cos(b), 0], [0, 0, 1]]); plan = sim.LONG / w.speed; start, t_f, z0 = d.t, rng.uniform(0.2, 0.6) * plan, d.z - n[1][2]; L = Avoid(**(vehicle or {})); S = dict(look=0.0, near=9.9, was=C @ (n[1] - o), hit=False, done=False); pics, ms, track = [], [], []
 
     def f(t):
         for q in d.new[1:]:
@@ -132,17 +133,17 @@ def world(d, seed, use, fault):
             for x in (0.25, 0.5, 0.75, 1.0):
                 S["near"] = min(S["near"], w.gap(S["was"] + x * (p - S["was"])))
             S["was"] = p; S["hit"] |= S["near"] < RADIUS; S["done"] |= p[0] >= sim.LONG
-        for v, dt in d.odo:
-            L.tick(v, dt)
+        for v, dt, acc in d.odo:
+            L.tick(v, dt, acc if vehicle else None)
         d.odo = []; n = d.new[-1]; d.new = [n]; p, v = S["was"], C @ n[3]; want = np.array([w.speed, 0.0, np.clip(0.8 * (w.height - (d.z - z0)), -1, 1)]); cmd = want
         if use:
             if not (fault == "picture" and t_f <= t - start < t_f + 2):
-                pics.append((t, w.depth(p, C @ n[2] @ CAM, rng), d.q @ CAM))
+                pics.append((n[0], w.depth(p, C @ n[2] @ CAM, rng), min(d.qs, key=lambda q: abs(q[0] - n[0]))[1] @ CAM))      # attitude of the moment of the picture
             c0 = time.perf_counter()
-            while pics and t - pics[0][0] >= AGE_S - 1e-3:
-                q = pics.pop(0); L.see(q[1], q[2], t - q[0])
+            while pics and d.clock - pics[0][0] >= AGE_S - 1e-3:
+                q = pics.pop(0); L.see(q[1], q[2], d.clock - q[0])
             cmd, y = L.command(want); S["look"] = S["look"] if y is None else y; ms.append(round(1000 * (time.perf_counter() - c0), 2))
-        d.go(cmd, S["look"]); track.append([round(float(q), 2) for q in (t - start, *p, *v, *cmd)]); return S["hit"] or S["done"] or d.mode != 6
+        d.go(cmd, S["look"]); track.append([round(float(q), 3) for q in (t - start, *p, *v, *cmd, *(C @ d.v), *(C @ d.q[:, 2]))]); return S["hit"] or S["done"] or d.mode != 6
     d.run(3 * plan + 10, f); return dict(seed=seed, kind=w.kind, speed=round(w.speed, 2), hit=bool(S["hit"]), done=bool(S["done"]), t=round(d.t - start, 2), plan=round(plan, 2), near=round(float(S["near"]), 3), at=[round(float(q), 1) for q in S["was"]], ms=ms, track=track, settled=bool(settled), mode=d.mode)
 
 
@@ -154,7 +155,7 @@ def fly(a):
                 if d is not None:
                     d.close()
                 d, n = Drone(dict(q.split("=") for q in a.set), a.instance, s), 0; d.up()
-            r = world(d, s, a.layer == "yes", a.fault); n += 1; R.append(r); print(r["seed"], r["kind"], "HIT" if r["hit"] else "arrived" if r["done"] else "stopped", "closest", round(r["near"] - RADIUS, 2), "t", r["t"], "" if r["settled"] else "NOT SETTLED", "" if r["mode"] == 6 else f"LEFT OFFBOARD {r['mode']} {d.texts[-3:]}", flush=True)
+            r = world(d, s, a.layer != "no", a.fault, None if a.layer == "judged" else VEHICLE); n += 1; R.append(r); print(r["seed"], r["kind"], "HIT" if r["hit"] else "arrived" if r["done"] else "stopped", "closest", round(r["near"] - RADIUS, 2), "t", r["t"], "" if r["settled"] else "NOT SETTLED", "" if r["mode"] == 6 else f"LEFT OFFBOARD {r['mode']} {d.texts[-3:]}", flush=True)
             if not r["settled"] or r["mode"] != 6:
                 n = 99
     finally:

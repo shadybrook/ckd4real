@@ -16,3 +16,24 @@ Written 2026-12-25, 03:44 UTC, before any world was flown with PX4. Simulation o
 
 **Rules:** debugged and, if needed, tuned on worlds 0 to 199 only, which are tuning worlds already; what is changed gets written here. Judged once; a second try gets new worlds; at most two. Every flight counts, except where the drone did not hover at the start; those are named. Up to three PX4 at a time, nothing else on the machine.
 **Left out on purpose: lost odometry.** In `PASS_MARKS.md` the drone then held its place because the autopilot went on flying velocities. The real PX4 lands blind about 2.5 s after the velocity is gone (`../results/vio_loss`), and the layer cannot steer that. Mark V4 does not carry over to PX4. A way out would be to give PX4 the velocity that the layer measures from its depth pictures; that is a step of its own.
+
+## Debugged and tuned on worlds 0 to 99, 2026-12-25, 04:31 UTC, before the judged run
+
+Three things had to change. The marks did not.
+
+| Version | Worlds | Collisions | Closest distance beyond the drone's radius, least |
+|---|---|---|---|
+| first form, PX4's simulator as delivered | 0 to 11 | **5 of 12** | -0.11 m |
+| lean limited to 25 deg, picture and attitude paired by time | 0 to 11 | **6 of 12** | -0.25 m |
+| and the layer told the acceleration and how the drone speeds up | 0 to 11 | **6 of 12** | -0.09 m |
+| and air drag of 0.2 to 0.5 per second, lean up to 30 deg | 0 to 99 | **0 of 100** | 0.29 m |
+| the same drone, layer as judged on Dec 25 (no vehicle data) | 0 to 59 | **0 of 60** | 0.00 m |
+
+1. **The air.** PX4's simulator comes with a drag of 1.0 per second: 5 m/s of wind push with 5 m/s2, more than a drone leaning 25 deg can hold against. It was told to go left, leaned left as far as it may, and stayed where the wind kept it. No layer can steer that. Now each flight draws a drag of 0.2 to 0.5 per second, the range already assumed in `../results/airspeed`, not measured on a drone of ours. **So the layer has a wind limit: the drone needs more pull to the side than the wind takes. This has to be a check before take-off.**
+2. **The lean.** `MPC_TILTMAX_AIR=30`. PX4 leans to 45 deg by default, and a camera fixed to the drone with 30 deg of view up and down then looks into the ground or the sky.
+3. **The prediction.** PX4 goes on speeding up for about 0.3 s after a command is taken back, and it speeds up harder (up to 6.6 m/s2) than the layer reckoned (3.2). The simple drone of the first test did not show that. The layer now takes the present acceleration and separate figures for speeding up and braking as **vehicle data** (`Avoid(lag=0.3, rise=6.6, rise_gain=4.0)`). Without them it calculates bit for bit as in the judged version (checked on 4 flights).
+
+What item 3 is worth: on the same 60 worlds the least distance goes from 0.00 to 0.31 m, the median from 0.84 to 0.94 m, at the same speed. The judged version had one pass at 0.002 m; that it hit nothing was luck.
+Stopping, measured again with this drone in three winds: always shorter than the layer expects after 1 and 2 s, except slow drift at 2 m/s.
+
+**The judged run, fixed before it starts:** this version. X1, X2: 30,000 to 30,299. X3: 30,300 to 30,399. X4: 30,000 to 30,099 without the layer. Three PX4 at a time, nothing else of mine on the machine.

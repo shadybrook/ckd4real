@@ -85,11 +85,14 @@ class Picture:
 
 
 class Avoid:
-    def __init__(self):
+    def __init__(self, gain=GAIN, lag=LAG, brake=ACC, rise=ACC, rise_gain=None):
+        """Vehicle data: how the drone follows a velocity. brake and rise are different on purpose: careful means braking weaker and speeding up harder than it really does."""
+        self.gain, self.lag, self.brake, self.rise, self.rise_gain, self.acc = gain, lag, brake, rise, rise_gain or gain, None
         self.t, self.at, self.v = 0.0, np.zeros(3), np.zeros(3); self.trail, self.pics, self.raw, self.room = deque(maxlen=300), deque(), np.zeros(3), (None, None, 9.9); self.last, self.slow, self.side, self.since, self.err, self.P = np.zeros(3), 0.0, 0, 0.0, np.zeros(3), None; self.Q, self.yaw, self.mem, self.mem_t = None, None, np.zeros((0, 3)), np.zeros(0)
 
-    def tick(self, v, dt):
-        self.v = np.asarray(v, float); self.t += dt; self.at = self.at + (self.v - self.err) * dt; self.raw = self.raw + self.v * dt; self.trail.append((self.t, self.at, self.raw))
+    def tick(self, v, dt, acc=None):
+        """acc: the acceleration right now, if known. Without it the drone counts as not accelerating."""
+        self.acc = None if acc is None else np.asarray(acc, float); self.v = np.asarray(v, float); self.t += dt; self.at = self.at + (self.v - self.err) * dt; self.raw = self.raw + self.v * dt; self.trail.append((self.t, self.at, self.raw))
 
     def see(self, depth, r_wc, age):
         t = self.t - age; _, at, raw = min(self.trail, key=lambda q: abs(q[0] - t)) if self.trail else (0, self.at, self.raw); self.pics.appendleft(Picture(depth, np.asarray(r_wc, float), at, t)); self.pics[0].raw = raw; self.remember(self.pics[0])
@@ -182,9 +185,9 @@ class Avoid:
 
     def way(self, cmd):
         """Places passed when each velocity (n, 3) is flown for HOLD_S and then braked away. (n, steps, 3)"""
-        v, a, x, out = np.tile(self.v - self.err, (len(cmd), 1)), np.zeros((len(cmd), 3)), np.zeros((len(cmd), 3)), []; top = max(float(np.linalg.norm(cmd, axis=1).max()), float(np.linalg.norm(self.v)), 0.5); steps = int(math.ceil((HOLD_S + LAG + top / ACC + 1.2) / STEP_S))
+        v, a, x, out = np.tile(self.v - self.err, (len(cmd), 1)), np.zeros((len(cmd), 3)) if self.acc is None else np.tile(self.acc, (len(cmd), 1)), np.zeros((len(cmd), 3)), []; top = max(float(np.linalg.norm(cmd, axis=1).max()), float(np.linalg.norm(self.v)), 0.5); steps = int(math.ceil((HOLD_S + self.lag + top / self.brake + 1.2) / STEP_S))
         for i in range(steps):
-            w = GAIN * ((cmd if i * STEP_S < HOLD_S else 0.0) - v); n = np.linalg.norm(w, axis=1, keepdims=True); w = w * np.minimum(1.0, ACC / np.maximum(n, 1e-9)); a = a + (w - a) * min(1.0, STEP_S / LAG); v = v + a * STEP_S; x = x + v * STEP_S; out.append(x)
+            up = i * STEP_S < HOLD_S; w = (self.rise_gain if up else self.gain) * ((cmd if up else 0.0) - v); n = np.linalg.norm(w, axis=1, keepdims=True); w = w * np.minimum(1.0, (self.rise if up else self.brake) / np.maximum(n, 1e-9)); a = a + (w - a) * min(1.0, STEP_S / self.lag); v = v + a * STEP_S; x = x + v * STEP_S; out.append(x)
         k = int(np.clip(0.45 / (top * STEP_S), 1, 4)); return np.stack(out[k - 1::k] + out[-1:], 1)         # places at most 0.45 m apart
 
     def allowed(self, cmd):
