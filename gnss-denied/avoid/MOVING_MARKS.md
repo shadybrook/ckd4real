@@ -61,3 +61,22 @@ Changed: a drift that jumps is not believed (by chance once in a thousand), and 
 **Before the run, 22:35 UTC.** On tuning worlds: moving things 1 collision in 120 (21,300 to 21,419), odometry lost 0 in 90 with at least 0.31 m of room (in the morning's judged run the least was 6 mm). `layer.py` gives the same 11,220 commands to the last bit; the new part gives the same as `layer.py` in all 24 flights where nothing moves and the odometry is good. With the odometry lost it differs on purpose.
 
 **New worlds, marks unchanged except that B4 is made harder (300 worlds instead of 100, still 0):** B5 first and alone on 24,000 to 24,019; B1, B2 on 24,000 to 24,299; B6 the same with today's layer; B3 on 12,400 to 12,699; B4 on 12,700 to 12,999. Beside the marks: fast things 24,300 to 24,399, visible wires 24,400 to 24,459.
+
+## Second try, judged 2026-12-25, 22:58 UTC (version 66612cf): all six marks met
+
+| # | Mark | Result | |
+|---|---|---|---|
+| B1 | at most 9 of 300, at most a third of today's layer | **6 of 300** (2.0 %); today's layer 61 | met |
+| B2 | at least 90 % arrived | 98.0 % (today's layer 79.7 %) | met |
+| B3 | nothing moves: 0 collisions, at least 98 % arrived | 0 of 300, 100 %, least room 0.40 m | met |
+| B4 | odometry lost for 10 s: 0 collisions, made harder to 300 worlds | **0 of 300**, 98.0 % arrived, least room 0.23 m | met |
+| B5 | 99 % of decisions under 20 ms, one run alone | 16.6 ms | met |
+| B6 | today's layer at least 30 collisions | 61 | met |
+
+Beside the marks: things at 2.5 to 4.5 m/s 2 of 100; wires that the camera sees 0 of 60. All flights: `moving_judged/`.
+
+**Read with care**
+- Both tries together: 9 collisions in 600 worlds with moving things, 1.5 %. **That is far from "never".** In at least five of the six of this run the thing had been in view for 1.7 to 3 seconds and, by the plain sum of reaction and braking way, there was room (`hits.py`). So these are the layer's faults, not physics. No third try is made of it.
+- **The repair for B4 is not proven by B4.** It stepped in in 1 of the 300 worlds, and there the old layer gets through as well. It is shown in world 12,341 only, where the old layer flies into the ground and the new one does not. The old layer failed in 1 of 400 worlds; 0 of 300 cannot be told from that.
+- The emergency rule (a way on which nothing was seen, when braking means contact) was used in 7 of 300 worlds.
+- Real animals, people and birds turn and stop; these things fly straight on, through trees and houses too. A hovering drone does not give way yet. **Not flown with PX4 yet:** the 500 PX4 flights of today were with the old layer.

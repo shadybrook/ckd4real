@@ -52,6 +52,8 @@ def judge(a):
     s = np.array([o[1] for o in out], float); k = len(s)
     while k > 0 and s[k - 1:].mean() >= 0.8:
         k -= 1
+    while k < len(s) and not s[k]:
+        k += 1
     if k >= len(s):
         return dict(seed=seed, first=None)
     t, _, d, close, v = out[k]; need = max(close, 0) * (0.1 + 1 / 15 + 0.15) + v * v / 8 + RADIUS + 0.3; return dict(seed=seed, kind=r["kind"], first=round(d, 1), before=round(r["t"] - t, 2), closing=round(close, 1), need=round(need, 1), late=bool(d < need))
@@ -61,4 +63,4 @@ if __name__ == "__main__":
     kind, new = sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "new") == "new"; R = [r["seed"] for r in json.load(open(sys.argv[1])) if r["hit"] and r["what"] == "moving"]
     with Pool(4) as pool:
         for q in pool.imap(judge, [(kind, s, new) for s in R], chunksize=1):
-            print("never seen before the hit" if q["first"] is None else ("no room left" if q["late"] else "there was room"), q)
+            print("not in view at the end" if q["first"] is None else ("no room left" if q["late"] else "there was room"), q)
