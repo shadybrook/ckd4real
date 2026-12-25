@@ -318,3 +318,19 @@ Ordered by the main session. The front half of a visual odometry (corner points,
 **Guesses:** speeds of all kinds; how foam looks (dark water, 20 % soft contrast, 5 % bright flecks), waves 0.5 m to and fro every 5 s, 40 m long; crops 0.2 m at 0.7 a second; vehicles 2 to 10 m long, random grey, all one way or half against half. Where water shows nothing to follow, points stay on land and the false speed is smaller. Gusts running over a crop as a travelling pattern, foam that forms and dies, and glitter are not in it.
 
 **Limits:** camera pose, height and relief are taken as known, so only the effect of the moving ground shows (still ground 0.01 m/s). No accelerometer: a jump by 5 to 15 m/s (traffic) would be noticed by one, a current entered slowly would not. In the long version even still ground keeps only 66 % inliers (following in four steps adds up small errors), so it could be built better than here. Ground texture is a 1 m photo, softer than real ground. All four places were used, VER-3 and VER-4 included.
+
+## Added 2026-12-25, 19:31 UTC: warning against moving ground (`sim/s0/weather_ground_warn.py`), marks written before its first run
+
+Part 2 of the order; its condition (false speeds of 0.3 m/s or more occur) is met. The warning may use only what the odometry has itself: share of points thrown out, a second group of points that agree with each other, its size and its motion against the first.
+
+| # | Mark | Limit |
+|---|---|---|
+| G1 | Records of 60 s with a false speed of 0.3 m/s or more, in which the warning comes within 10 s | at least 95 % |
+| G2 | False alarms over still ground, calm; and in gusts of 6 m/s (exposure 8 ms, vibration 0.3 deg, as level L2 of the gust flights) | at most 1 per hour each |
+| - | Replay with the warning told to the filter like a lost odometry: trusted time on the 48 clear flights; which records are missed and why; alarms over waves, crops and sparse traffic | reported |
+
+- **Counting, G1:** false speed as in part 1 (summed shift over 60 s), of the version the warning belongs to. The 10 s run from the first moment at which the false speed over the last 4 s is 0.3 m/s or more to the raising of the warning; a warning that is already standing at that moment counts as found. A warning stands for 10 s after its cause is last seen. **G2:** an alarm is a new raising; hours are those of the judging part.
+- **Split:** choosing on VER-1 and VER-2 (still ground of all their 24 flights, and part 1's records there); judging on VER-3 and VER-4: still ground of all 24 flights, moving ground on 12 flights that part 1 did not use (current 0.3 to 2 m/s at 10 to 70 %, traffic at 5, 10, 20 %, waves and crops at 40 and 70 %), looked at only once the form is fixed. Part 1's table did include other flights of VER-3 and VER-4.
+- At most two tries. The form and its numbers are added here before the judging part is opened.
+- Expected weakness, said before: with nearly the whole picture moving there is no second group left to see.
+- Detection is tried in calm air only; gusts are used for false alarms.

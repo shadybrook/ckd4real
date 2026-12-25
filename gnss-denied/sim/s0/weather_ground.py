@@ -121,16 +121,16 @@ def prepared(name, k):
     s = sites.GauntletSite(name); run_s0.AGL_OVER_HIGHEST_M = 100.0; alt = float(s.world_dem.data.max()) + 100.0; return s, Loop(gauntlet.random_loop_params(np.random.default_rng([gauntlet.BASE_SEED, k]), alt))
 
 
-def job(a):
-    """Per setting, short and long: rows (time, false shift x, y, inlier share, second group's share, its shift x, y, points, share of points on moving ground, share of the picture that moves)."""
-    name, k = a; out = WORK / f"{name}_{k}.npz"
-    if out.exists():
-        return name, 0.0
-    cv2.setNumThreads(1); t0 = time.time(); site, loop = prepared(name, k); cam = Camera(); u, v = render.pixel_grid(cam); S = [Scene(site.world_tex, site.world_dem, q, s, k) for _, q, s in setting()]; prev = [None] * len(S); R = [[[], []] for _ in S]
-    for i in range(int(SECONDS * RATE) + 1):
-        t = START_S + i / RATE; c, _, r = loop.state(t); x, y, z, _ = render.raycast(site.world_dem, c, cam.rays_world(r, u, v).astype(np.float32), step_m=run_s0.REAL_RAY_STEP_M); px = float((c[2] - z[240, 320]) / cam.fx); mid = np.array([x[240, 320], y[240, 320]], np.float32)
+def record(name, k, settings, seconds=SECONDS, start=START_S, gust=None):
+    """Per setting, short and long: rows (time, false shift x, y, inlier share, second group's share, its shift x, y, points, share of points on moving ground, share of the picture that moves). gust: a spec of realism.py, only for still ground."""
+    cv2.setNumThreads(1); site, loop = prepared(name, k); cam = Camera(); u, v = render.pixel_grid(cam); S = [Scene(site.world_tex, site.world_dem, q, s, k) for _, q, s in settings]; prev = [None] * len(S); R = [[[], []] for _ in S]
+    if gust:
+        assert all(q is None for _, q, _ in settings); spec = dict(realism.SPEC, **gust); loop = realism.WeatherLoop(loop.p, spec, k); realism._now.clear(); realism._now.update(spec=spec, k=k, log=[], loop=loop)
+    for i in range(int(seconds * RATE) + 1):
+        t = start + i / RATE; c, _, r = loop.state(t); x, y, z, _ = render.raycast(site.world_dem, c, cam.rays_world(r, u, v).astype(np.float32), step_m=run_s0.REAL_RAY_STEP_M); px = float((c[2] - z[240, 320]) / cam.fx); mid = np.array([x[240, 320], y[240, 320]], np.float32)
         for j, sc in enumerate(S):
-            img, wet = sc.at(x, y, t); img = render.apply_sensor(img, cam, np.random.default_rng([SEED, k, i, j])); o = prev[j]
+            rng = np.random.default_rng([SEED, k, i, j]); img, wet = sc.at(x, y, t)
+            img = realism.render_frame(site.world_tex, site.world_dem, cam, c, r, rng=rng, step_m=run_s0.REAL_RAY_STEP_M)[0] if gust else render.apply_sensor(img, cam, rng); o = prev[j]
             if o:
                 q, ok = follow(o["img"], img, o["p"]); A, B = ground(o["M"], o["p"][ok]), ground((x, y), q[ok]); on = ground((o["wet"],), o["p"][ok])[:, 0] > 0.5; R[j][0].append([t, *fit(A, B, mid, px), ok.sum(), on.mean() if ok.any() else np.nan, wet.mean()])
                 q, ok = follow(o["img"], img, o["lp"]); L = dict(lp=q[ok], lA=o["lA"][ok], lon=o["lon"][ok])
@@ -140,7 +140,14 @@ def job(a):
             if i % LONG == 0:
                 L = dict(lp=p, lA=ground((x, y), p), lon=ground((wet,), p)[:, 0] > 0.5)
             prev[j] = dict(n, **L)
-    out.parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(out, short=np.array([q[0] for q in R], np.float32), long=np.array([q[1] for q in R], np.float32)); return name, time.time() - t0
+    return dict(short=np.array([q[0] for q in R], np.float32), long=np.array([q[1] for q in R], np.float32), speed=loop.speed if gust else loop.p.mean_speed_mps)
+
+
+def job(a):
+    name, k = a; out = WORK / f"{name}_{k}.npz"; t0 = time.time()
+    if not out.exists():
+        out.parent.mkdir(parents=True, exist_ok=True); r = record(name, k, setting()); np.savez_compressed(out, **r)
+    return name, time.time() - t0
 
 
 def places():
