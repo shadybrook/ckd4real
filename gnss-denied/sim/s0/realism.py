@@ -50,12 +50,12 @@ def _rotvec(m):
     return v if a < 1e-9 else v * a / math.sin(a)
 
 
-def apply_timing(rows, k, spec, seed=REALISM_SEED):
+def apply_timing(rows, k, spec, seed=REALISM_SEED, loop=None):
     """R2: the system pairs an image taken at t with attitude and odometry of t + d. d = offset + drift + jitter.
 
     The stored fix is moved by the attitude the vehicle changed in d (onboard sensitivities, linear), odometry and truth advance to t + d. Adds
-    imu_rate (rad/s, body rate the gyro reports). With d = 0 the rows come back unchanged."""
-    loop, rng, out = loop_of(k), np.random.default_rng([seed, 77, k]), []
+    imu_rate (rad/s, body rate the gyro reports). With d = 0 the rows come back unchanged. loop: the flown loop where it is not gauntlet loop k as is (wind)."""
+    loop, rng, out = loop or loop_of(k), np.random.default_rng([seed, 77, k]), []
     P = np.array([loop.state(r["t"])[0][:2] for r in rows]); assert np.abs(P - [[r["true_x"], r["true_y"]] for r in rows]).max() < 0.02, "wrong loop for these rows"
     odo = np.array([[r["odo_x"], r["odo_y"]] for r in rows])
     for i, f in enumerate(rows):

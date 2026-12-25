@@ -75,3 +75,17 @@ Resume: `cd sim/s0`, `../../.venv/bin/python weather_vio.py run --system round12
 State on 2026-12-24, 19:30 UTC: the odometry replay is done on the 144 Veraval gust flights (`odometry_veraval.md`): drift and scale 0 hazardous, but 4 deg/min on L3 misleading; all dropout marks missed. Paused at 75 % of the five-hour window. Next: the 24 wave sites of the gust block (`weather_fly.py fly --condition gusts --push`), its table (`weather_score.py --condition gusts`), then `weather_vio.py run` for the wave sites (rounds 12 and 17) and `weather_vio_report.py wave`.
 
 State on 2026-12-25, 02:15 UTC: all 288 gust flights flown and scored (`gusts.md`): W1 met, 0 hazardous and 0 misleading without attacks. Running: the odometry replay on the 144 wave-site gust flights, rounds 12 and 17. Next: camera delay on L2 and L3 (marks first).
+
+## Added 2026-12-25, 02:25 UTC: camera delay (`sim/s0/weather_delay.py`), written before its first run
+
+A replay of the 192 stored gust flights L2 and L3: the picture taken at t is paired with the attitude and odometry of t + d, d = 20 and 50 ms, constant, unknown to the filter; 0 ms beside it. Turning moves the fix, and the drone flies on during the delay.
+
+| # | Mark | Limit |
+|---|---|---|
+| D1 | Hazardous outputs without attacks, both delays, both levels | 0 |
+| D2 | Misleading outputs without attacks, the same | 0 |
+| - | Metres added to the fix (median / 95 %), availability, hazardous outputs under the seven attacks, round 17 beside round 12 | reported, no mark |
+
+- 20 and 50 ms come from the work order; the papers behind them were read through a summary only: **unchecked**. Body rates here come from our own gust model, whose attitude and position loops are guesses.
+- Known by then: the gust table (0 hazardous, 0 misleading) and the main session's own estimate of 0.7 / 1.4 m at L2 and 1.3 / 2.7 m at L3 for 50 ms.
+- Too kind: the search window is not moved, vibration adds nothing (the attitude estimate does not see it), and jitter and drift of the delay are left out.
