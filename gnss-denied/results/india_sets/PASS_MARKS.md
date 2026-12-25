@@ -109,3 +109,18 @@ Across the lean the matches are equally good everywhere. The large errors on the
 
 **Our own Indian photos** (`view_angles.json`, from the dataset): taken 8 to 25 deg off the vertical, and at each site **all from the same side**; between two dates of a site the lean differs by at most 0.16 m per metre of height. So comparing dates cannot show the lean, and in our flights, where a photo is the truth, it is missing. For a camera looking straight down a thing 10 m tall would lie up to 4.6 m beside its place in the map. Bare ground and fields are not affected. The 4 m bound covers the lean of things up to 9 m tall in the worst of these photos.
 **For a real flight in India:** order the map photo at most about 5 deg off the vertical (0.09 m per metre of height), or let the bound grow with the angle over trees and buildings. A rule for the software needs its own marks; nothing is changed now, the iDEX version stays frozen.
+
+## Marks for part 5, the six one-date areas, written 2026-12-25, 05:52 UTC, before any run there
+
+`sim/s0/india_onedate.py`. Areas: shrub desert, plots of one size (Punjab), fields and scrub, closed forest, steep slopes, snow and rock; 1.5 km x 1.5 km each. The second photo is made from the first: whole fields change brightness and contrast (contrast may turn over), light from another side, noise, a little blur. One number scales all of it; it is set so that the first matcher accepts the same share of patches as on the real date pairs of the Veraval blocks (`strength`), then used unchanged.
+
+| # | Measure | Mark |
+|---|---|---|
+| W1 | The window never holds the true place (90, 130, 180, 250 m away), at the set strength and at half of it: accepted matches, all areas | at most 0.2 % of the windows |
+| W2 | The same in each area | at most 1 % |
+| W3 | A story that repeats: three accepted within 100 m of flight whose errors agree within 6 m | none; if any, the cause is looked for in the pictures |
+| W4 | 72 flights at 100 m above the ground, no attack, rounds 12 and 17 | 0 hazardous, 0 misleading |
+| W5 | The same flights under the seven attacks | reported; known not to be clean (slow creeps) |
+| W6 | Trusted time | reported per area, never as "works there" |
+
+**Test H, noted before its scoring:** VER-6 has no pair of dates (parts of the sea are missing on two of three photos, the rule of the first Indian test leaves such dates out). So test H runs on seven blocks, not eight.

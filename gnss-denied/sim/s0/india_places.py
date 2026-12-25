@@ -44,16 +44,28 @@ def whole_shift(a, b, most=40.0, r=2.4):
     q = cv2.matchTemplate(b, a[m:h - m, m:w - m], cv2.TM_CCOEFF_NORMED); y, x = np.unravel_index(int(np.argmax(q)), q.shape); return (x - m) * r, (y - m) * r
 
 
+def look(A, E, B, x, y, x0, y0):
+    """Patch of B at (x, y), looked for in the window of A that starts at (x0, y0): shift found by each matcher (metres, right and down) and what the gates need."""
+    q, S = B[y:y + N, x:x + N], A[y0:y0 + SEARCH, x0:x0 + SEARCH]; at = lambda m: ((m["center_x"] - N / 2 + x0 - x) * R, (m["center_y"] - N / 2 + y0 - y) * R)
+    v = match_v2(q, S, R); s = match_struct(np.clip(np.round(q), 0, 255).astype(np.uint8), E[y0:y0 + SEARCH, x0:x0 + SEARCH], R); return [x, y, *at(v), v["ncc_best"], v["ncc_margin"], v["raw_std"], *at(s), s["margin"]]
+
+
+def patches(A, B, step, rng):
+    H, W = A.shape; E = edge_channels(A, R); out = []
+    for y in range(0, H - N + 1, step):
+        for x in range(0, W - N + 1, step):
+            ox, oy = rng.integers(20, 181, 2); out.append(look(A, E, B, x, y, min(max(x - ox, 0), W - SEARCH), min(max(y - oy, 0), H - SEARCH)))
+    return np.round(np.array(out, float), 4).tolist()
+
+
+def level(A, B):
+    """B with the shift of the whole scene taken out."""
+    sx, sy = whole_shift(A, B); return cv2.warpAffine(B, np.float32([[1, 0, -sx / R], [0, 1, -sy / R]]), (B.shape[1], B.shape[0]), borderMode=cv2.BORDER_REPLICATE), (sx, sy)
+
+
 def work(a):
-    p, seed = a; A, B, da, db = pair(p); sx, sy = whole_shift(A, B); B = cv2.warpAffine(B, np.float32([[1, 0, -sx / R], [0, 1, -sy / R]]), (B.shape[1], B.shape[0]), borderMode=cv2.BORDER_REPLICATE); rng = np.random.default_rng([20261225, seed]); H, W = A.shape; out = []
-    if min(H, W) < SEARCH:
-        return dict(p, dates=(da, db), size=(W, H), patches=[])
-    E = edge_channels(A, R)
-    for y in range(0, H - N + 1, STEP):
-        for x in range(0, W - N + 1, STEP):
-            ox, oy = rng.integers(20, 181, 2); x0, y0 = min(max(x - ox, 0), W - SEARCH), min(max(y - oy, 0), H - SEARCH); q, S = B[y:y + N, x:x + N], A[y0:y0 + SEARCH, x0:x0 + SEARCH]; at = lambda m: ((m["center_x"] - N / 2 + x0 - x) * R, (m["center_y"] - N / 2 + y0 - y) * R)
-            v = match_v2(q, S, R); s = match_struct(np.clip(np.round(q), 0, 255).astype(np.uint8), E[y0:y0 + SEARCH, x0:x0 + SEARCH], R); out.append([x, y, *at(v), v["ncc_best"], v["ncc_margin"], v["raw_std"], *at(s), s["margin"]])
-    return dict(p, dates=(da, db), size=(W, H), shift=(sx, sy), patches=np.round(np.array(out, float), 4).tolist())
+    p, seed = a; A, B, da, db = pair(p); B, shift = level(A, B); rng = np.random.default_rng([20261225, seed]); H, W = A.shape
+    return dict(p, dates=(da, db), size=(W, H), shift=shift, patches=patches(A, B, STEP, rng) if min(H, W) >= SEARCH else [])
 
 
 def judge(r):
