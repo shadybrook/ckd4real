@@ -25,3 +25,16 @@ Their matches are known since 15:50 UTC (P6, P7); their sun, viewing angles and 
 If all three hold, the rule for a flight is: **of the map photos that pass the position check, take the one whose shadows fall most like today's, before the newest one or the one of the same season.** It would still need a test in flights.
 
 **Limits:** the lowest sun in any of these photos is 36 deg, so nothing is said about low sun. Pairs differ in many things at once; a fit is not an experiment. Photos from space, not from a drone.
+
+## Result on the final places, 17:56 UTC (`sun_final.md`): the idea is NOT confirmed
+
+| # | Result | |
+|---|---|---|
+| Q1 | slope -1.17, range -3.46 to 1.33 | **MISSED** |
+| Q2 | 54.5 % against 35.0 %: 1.56 times | met |
+| Q3 | without the season 0.66 instead of 0.71 explained, lost 0.05 | **MISSED** |
+
+So the rule "closest sun first" is dropped: what looked clear on 120 places does not repeat on 65 others. **What holds in both sets, with the whole range below 0, is the viewing angle (slope -4.3 and -6.2) and the age of the photo (-0.42 and -0.57 per year).** Of several map photos take the one seen most nearly from straight above, or from the same side, then the newest. This was not the prediction, so it still needs marks of its own.
+
+**Season:** pairs more than 90 days apart in the year: 32 and 40 % accepted, and **0 of 3,337 accepted matches at a wrong place** (47 and 26 pairs). The season costs matches, it does not make the first matcher wrong. These are single pictures, not flights.
+Hardest season pairs, one photo from August to October (green), the other from March to May (dry): 14 pairs, 37 % accepted, 0 of 573 wrong; "agree" without its rule 0 of 477.
