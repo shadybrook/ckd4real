@@ -23,3 +23,28 @@ Written 2026-12-24, 23:06 UTC, before any code and any run. Simulation only. Ord
 **Reported, no mark:** closest distance; time lost against the straight line; wires (1 cm: such a camera hardly sees them, so expect collisions); things that move.
 **Seeds:** built and tuned on worlds 0 to 199. V1, V2, V4, V5, V6 judged once on worlds from 10,000 on. A second try gets new worlds. At most two.
 **Not shown by any of this:** a real camera in sun, rain, dust or at night; glass, water, thin branches, wires. Next step after these marks: the layer in the PX4 simulation, then a real depth camera carried by hand.
+
+## Built and tuned, 2026-12-25, 00:52 UTC, before the judged run
+
+`layer.py` (the layer), `sim.py` (worlds, camera, drone). On the tuning worlds 0 to 199, the version committed with this text:
+
+| Case | Collisions | Closest distance beyond the drone's radius, least / median | Reached the far side | 99 % of decisions, four runs at once |
+|---|---|---|---|---|
+| no fault | 0 of 200 | 0.42 / 0.94 m | 100 % | 19.5 ms |
+| odometry lost for 10 s | 0 of 200 | 0.31 / 0.84 m | 97.5 % | 20.4 ms |
+| no depth picture for 2 s | 0 of 200 | 0.21 / 0.93 m | 100 % | 19.6 ms |
+| without the layer | 158 of 200 | | | |
+
+These worlds were used for tuning, so the table shows no more than that the tuning is finished. What it took, because each point is a way to hit something:
+1. Braking alone is not enough. Closer than 0.4 m the camera reads nothing, so the layer keeps its distance and backs off.
+2. A place beside the drone counted as free because nothing was remembered there. Now it has to have been in view within the last second.
+3. Without odometry the drone drifts. How fast is read from pairs of depth pictures. The first form believed noise: a plain wall seemed to hold it in all directions. Surfaces are now fitted in 1/distance and the faked part is taken off; in buildings, claims wrong by more than three times fell from 14.6 % to 0.3 %.
+4. Turning in circles leaves each side unseen for five seconds. Now it looks where the danger has grown most.
+5. A post of 0.1 m can stay between two picture points during a whole straight approach. The heading now sways by about one point.
+6. Remembered readings that a newer picture looks through are dropped.
+
+**Added to the plan before the judged run, no mark changed:**
+- Rehearsal on worlds 200 to 999, never used so far (no fault: all 800; each fault: 200 to 499). They count as tuning worlds from then on. The judged worlds stay 10,000 and up, once.
+- V7 is measured with a single run at a time and nothing else of mine on the machine: judged worlds 10,000 to 10,039, all three cases together.
+- V3 is flown with the odometry lost in the middle, 131,072 m away. Places are rounded to 2^-30 m in this check, so that the simulator itself does not calculate differently there. At 100,000 m without that rounding the simulator's last digits differed, and after some seconds so did the flight.
+
