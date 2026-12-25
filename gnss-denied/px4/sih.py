@@ -77,11 +77,11 @@ class Sih:
     def send_fix(self, p, eph):
         self.cmd.mav.global_position_sensor_send(self.id, 1, 1, int(time.time() * 1e6), 0, 2, 0, int(p[0] * 1e7), int(p[1] * 1e7), float("nan"), p[2], eph, 3.0)
 
-    def send_velocity(self, v, sigma):
+    def send_velocity(self, v, sigma, quality=100):
         nan, cov = float("nan"), [float("nan")] * 21
         vc = [0.0] * 21; vc[0] = vc[6] = vc[11] = sigma ** 2
         self.cmd.mav.odometry_send(int(time.time() * 1e6), M.MAV_FRAME_LOCAL_NED, M.MAV_FRAME_LOCAL_NED, nan, nan, nan, [nan] * 4,
-                                   v[0], v[1], v[2], nan, nan, nan, cov, vc, 0, M.MAV_ESTIMATOR_TYPE_VIO, 100)
+                                   v[0], v[1], v[2], nan, nan, nan, cov, vc, 0, M.MAV_ESTIMATOR_TYPE_VIO, quality)
 
     def close(self):
         self.proc.terminate()
