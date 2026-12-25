@@ -6,7 +6,7 @@ sees PX4's estimated velocity and attitude; the depth picture is drawn from the 
 sim.py, laid out from where the drone hovers, along the way it faces. Nothing stops the drone physically: a collision is a true distance below its radius, and ends the world.
 World axes: x ahead, y left, z up.
 Usage: python px4_fly.py step                      how PX4 follows velocity steps, against what the layer assumes
-       python px4_fly.py fly --worlds 0 20 [--layer yes|no|judged] [--fault none|picture] [--save FILE] [--instance 0]"""
+       python px4_fly.py fly --worlds 0 20 [--layer yes|no|judged|moving] [--fault none|picture] [--things] [--save FILE] [--instance 0]"""
 import argparse
 import json
 import math
@@ -19,7 +19,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "px4")]
+import extra                                                                     # noqa: E402
 import sim                                                                       # noqa: E402
+from moving import Avoid2                                                        # noqa: E402
 from layer import RADIUS, Avoid                                                  # noqa: E402
 from sih import M, R_EARTH, Sih                                                  # noqa: E402
 
@@ -124,27 +126,43 @@ def step(a):
         d.close()
 
 
-def world(d, seed, use, fault, vehicle=VEHICLE):
-    w = sim.World(seed); rng = np.random.default_rng([78, seed]); settled = d.settle(w.height); n = d.new[-1]; o = n[1] * (1, 1, 0); f = n[2][:, 0]; b = math.atan2(f[1], f[0]); C = np.array([[math.cos(b), math.sin(b), 0], [-math.sin(b), math.cos(b), 0], [0, 0, 1]]); plan = sim.LONG / w.speed; start, t_f, z0 = d.t, rng.uniform(0.2, 0.6) * plan, d.z - n[1][2]; L = Avoid(**(vehicle or {})); S = dict(look=0.0, near=9.9, was=C @ (n[1] - o), hit=False, done=False); pics, ms, track = [], [], []
+class Things(extra.Moving):
+    """Twenty things that move (extra.py), on PX4's clock instead of one step per question."""
+
+    def when(self, t):
+        self.t = t; self.place()
+
+    def gap(self, p):
+        return extra.Base.gap(self, p)
+
+
+def world(d, seed, use, fault, vehicle=VEHICLE, new=False, things=False):
+    w = Things(seed) if things else sim.World(seed); rng = np.random.default_rng([78, seed]); settled = d.settle(w.height); n = d.new[-1]; o = n[1] * (1, 1, 0); f = n[2][:, 0]; b = math.atan2(f[1], f[0]); C = np.array([[math.cos(b), math.sin(b), 0], [-math.sin(b), math.cos(b), 0], [0, 0, 1]]); plan = sim.LONG / w.speed; start, t_f, z0 = d.t, rng.uniform(0.2, 0.6) * plan, d.z - n[1][2]; L = (Avoid2 if new else Avoid)(**(vehicle or {})); zero = n[0]; S = dict(at=zero, look=0.0, near=9.9, was=C @ (n[1] - o), hit=False, done=False); pics, ms, track = [], [], []
 
     def f(t):
         for q in d.new[1:]:
             p = C @ (q[1] - o)
             for x in (0.25, 0.5, 0.75, 1.0):
+                if S["hit"]:
+                    break
+                if things:
+                    w.when(S["at"] + x * (q[0] - S["at"]) - zero)
                 S["near"] = min(S["near"], w.gap(S["was"] + x * (p - S["was"])))
-            S["was"] = p; S["hit"] |= S["near"] < RADIUS; S["done"] |= p[0] >= sim.LONG
+            S["was"] = p; S["at"] = q[0]; S["what"] = S.get("what") or (("moving" if np.linalg.norm(w.ball[len(w.fixed):, :3] - p, axis=1).min() < RADIUS + 0.45 else "rest") if things and S["near"] < RADIUS else ""); S["hit"] |= S["near"] < RADIUS; S["done"] |= p[0] >= sim.LONG
         for v, dt, acc in d.odo:
             L.tick(v, dt, acc if vehicle else None)
         d.odo = []; n = d.new[-1]; d.new = [n]; p, v = S["was"], C @ n[3]; want = np.array([w.speed, 0.0, np.clip(0.8 * (w.height - (d.z - z0)), -1, 1)]); cmd = want
         if use:
             if not (fault == "picture" and t_f <= t - start < t_f + 2):
+                if things:
+                    w.when(n[0] - zero)
                 pics.append((n[0], w.depth(p, C @ n[2] @ CAM, rng), min(d.qs, key=lambda q: abs(q[0] - n[0]))[1] @ CAM))      # attitude of the moment of the picture
             c0 = time.perf_counter()
             while pics and d.clock - pics[0][0] >= AGE_S - 1e-3:
                 q = pics.pop(0); L.see(q[1], q[2], d.clock - q[0])
             cmd, y = L.command(want); S["look"] = S["look"] if y is None else y; ms.append(round(1000 * (time.perf_counter() - c0), 2))
         d.go(cmd, S["look"]); track.append([round(float(q), 3) for q in (t - start, *p, *v, *cmd, *(C @ d.v), *(C @ d.q[:, 2]))]); return S["hit"] or S["done"] or d.mode != 6
-    d.run(3 * plan + 10, f); return dict(seed=seed, kind=w.kind, speed=round(w.speed, 2), hit=bool(S["hit"]), done=bool(S["done"]), t=round(d.t - start, 2), plan=round(plan, 2), near=round(float(S["near"]), 3), at=[round(float(q), 1) for q in S["was"]], ms=ms, track=track, settled=bool(settled), mode=d.mode)
+    d.run(3 * plan + 10, f); return dict(seed=seed, kind=w.kind, speed=round(w.speed, 2), hit=bool(S["hit"]), done=bool(S["done"]), t=round(d.t - start, 2), plan=round(plan, 2), near=round(float(S["near"]), 3), at=[round(float(q), 1) for q in S["was"]], ms=ms, track=track, settled=bool(settled), mode=d.mode, **(dict(what=S.get("what", ""), turned=getattr(L, "turned", 0), risked=getattr(L, "risked", 0)) if new or things else {}))
 
 
 def fly(a):
@@ -155,7 +173,7 @@ def fly(a):
                 if d is not None:
                     d.close()
                 d, n = Drone(dict(q.split("=") for q in a.set), a.instance, s), 0; d.up()
-            r = world(d, s, a.layer != "no", a.fault, None if a.layer == "judged" else VEHICLE); n += 1; R.append(r); print(r["seed"], r["kind"], "HIT" if r["hit"] else "arrived" if r["done"] else "stopped", "closest", round(r["near"] - RADIUS, 2), "t", r["t"], "" if r["settled"] else "NOT SETTLED", "" if r["mode"] == 6 else f"LEFT OFFBOARD {r['mode']} {d.texts[-3:]}", flush=True)
+            r = world(d, s, a.layer != "no", a.fault, None if a.layer == "judged" else VEHICLE, a.layer == "moving", a.things); n += 1; R.append(r); print(r["seed"], r["kind"], "HIT " + r.get("what", "") if r["hit"] else "arrived" if r["done"] else "stopped", "closest", round(r["near"] - RADIUS, 2), "t", r["t"], "" if r["settled"] else "NOT SETTLED", "" if r["mode"] == 6 else f"LEFT OFFBOARD {r['mode']} {d.texts[-3:]}", flush=True)
             if not r["settled"] or r["mode"] != 6:
                 n = 99
     finally:
@@ -167,5 +185,5 @@ def fly(a):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("step", "fly")); ap.add_argument("--worlds", type=int, nargs=2, default=(0, 3)); ap.add_argument("--layer", default="yes"); ap.add_argument("--fault", default="none"); ap.add_argument("--save"); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--set", nargs="*", default=[]); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("step", "fly")); ap.add_argument("--worlds", type=int, nargs=2, default=(0, 3)); ap.add_argument("--layer", default="yes"); ap.add_argument("--fault", default="none"); ap.add_argument("--things", action="store_true"); ap.add_argument("--save"); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--set", nargs="*", default=[]); a = ap.parse_args()
     (step if a.what == "step" else fly)(a)
