@@ -27,7 +27,7 @@ Written 2026-12-25, 02:49 UTC, after the code, before its first run. Point 5 of 
 | P3 | **9 of 576 series repeat**, all at garden_city | **missed** |
 | P4 | 46 accepted matches more than 10 m wrong with the truth in the window, all at idaho_conifer (at most 26 m) | **missed** |
 
-**Cause of P3, seen in the pictures** (`garden_city.png`: flight picture, the place taken for it, the true place). garden_city is a town. Its housing blocks repeat every 97 m, its lots every 26 m: 32 of the 73 lie one block to the side, 13 two blocks, 10 one lot. Streets, driveways and house shapes fit; trees and cars do not, but they count for little.
+**Cause of P3, seen in the pictures** (`garden_city.png`: flight picture, the place taken for it, the true place). garden_city is a town. Its housing blocks repeat every 97 m, its lots every 26 m: 32 of the 73 lie one block to the side, 13 two blocks, 11 one lot (each within 12 m). Streets, driveways and house shapes fit; trees and cars do not, but they count for little.
 **71 of the 73 came in through the second way of the front end**, the one that takes a weak match when both matchers point to the same place. Both see the same streets, so their agreement is no independent proof here.
 **Farmland was clean:** chandler and central_valley 0 of 14,729. That says nothing about Punjab's small equal plots.
 **P4:** at idaho_conifer the exam flights are 226 to 478 m above the valley, where a small tilt error is many metres (known since 2026-12-24); it has nothing to do with repeating ground.
