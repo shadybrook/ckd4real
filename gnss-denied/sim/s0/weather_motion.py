@@ -79,7 +79,7 @@ def report():
     for bound in ("main", "check"):
         q = [r for r in b if r["bound"] == bound]; h = tot(q, "hmi") + sum(r["near"]["hmi"] for r in q if r.get("near")); first = sorted({(r["speed"], r["sec"]) for r in q if r["hmi"] or r.get("near", {}).get("hmi")})
         L.append(f"- M1, {bound} bound: {'met' if not h else 'MISSED'} ({tot(q, 'hmi')} hazardous outputs in {sum(r['hmi'] > 0 for r in q)} of {len(q)} runs). Misleading: {tot(q, 'mi')} in {sum(r['mi'] > 0 for r in q)} runs." + (" Hazardous at: " + ", ".join(f"{v} m/s for {s} s" for v, s in first) + "." if first else ""))
-    L += ["", "Five worst runs:"] + [f"- {r['name']} flight {r['k']}, {r['ground']}, {r['bound']} bound, {r['speed']} m/s for {r['sec']} s from {r['t0']:.0f} s towards {r['direction_deg']:.0f} deg: {r['hmi']} hazardous, {r['mi']} misleading of {r['frames']}; {r['matches_during']} matches in the stretch; largest error when available {r['err_max'] or 0:.1f} m"
+    L += ["", "Five worst runs:"] + [f"- {r['name']} flight {r['k']}, {r['ground']}, {r['bound']} bound, {r['speed']} m/s for {r['sec']} s from {r['t0']:.0f} s towards {r['direction_deg']:.0f} deg: {r['hmi']} hazardous, {r['mi']} misleading of {r['frames']}; {r['matches_during']} raw matches in the stretch, before the gates; largest error when available {r['err_max'] or 0:.1f} m"
                                       for r in sorted(b, key=lambda r: (-r["hmi"], -r["mi"], -(r["err_max"] or 0)))[:5]]
     md = "\n".join(L) + "\n"; print(md); (wf.OUT / "motion.md").write_text(md)
 

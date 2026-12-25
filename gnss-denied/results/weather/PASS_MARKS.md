@@ -158,7 +158,7 @@ Try 2 was cut off at about 13:24 UTC by a restart of the machine, inside its fir
 
 L1 met, 48 of 48 (warning after 82 s; try 1: 17 s). L2 met, 0 of 90 clear flights. **Dry lenses in gusts L3 are still warned falsely in 4 of 12 flights** (try 1: 5 of 12; no mark), fog 0.5 km and 30 % water in none. The run was also stopped once by the 2 h job limit and carried on with the remaining sites, same code and settings. Limits of the proof: the same flights as in try 1, 0 of 90 allows up to 3.3 %, and the drops are our own model. No step of this job is open.
 
-## Added 2026-12-25, 16:10 UTC: moving ground (`sim/s0/weather_motion.py`), written before its first run
+## Added 2026-12-25, 16:03 UTC: moving ground (`sim/s0/weather_motion.py`), written before its first run
 
 Passed on by the main session as part of the owner's order of today. Waves, crops in the wind and traffic move under the camera, so visual odometry sees a false speed. A replay of stored Veraval flights, no new pictures: 48 clear, the same 48 with 15 % and with 30 % water. For 10, 30 or 60 s the odometry gets an extra 0.1, 0.2 or 0.5 m/s in one fixed direction, not reported to the filter. One stretch per run, three starts per flight; start and direction come from a fixed seed and are the same for every speed and length: 27 runs per flight, 3,888 per map bound.
 
@@ -172,3 +172,5 @@ Passed on by the main session as part of the owner's order of today. Waves, crop
 - Only the filter in use (round 12). Seen so far of this code: a check that the planted speed arrives and nothing outside the stretch changes; no filter output.
 - **Guesses:** speeds and lengths (from the order), the whole picture moving alike and steadily in one direction. Real waves swing back and forth, and water covers only part of the picture.
 - **Too kind:** the matches stay as stored; where the filter's own prediction gets more than 60 m off, the run is repeated without those matches and that count belongs to M1 too. The heading is not disturbed.
+
+**Result, 16:06 UTC (`motion.md`): M1 MISSED.** 4 hazardous outputs in 1 of 3,888 runs, the same run at both bounds: 0.5 m/s for 60 s over 30 % water. Everything slower or shorter: 0. Misleading (fixed 4 m): 94 outputs in 7 runs, all at 0.5 m/s for 30 or 60 s; at 0.1 and 0.2 m/s none. In the bad run the false speed carried the position 20 m off within 60 s while the level stayed at 11 to 15 m for the first 50 s: few matches pass the gates, and the odometry is believed to 0.05 m/s. Work on this stops here, nothing is repaired. A wording fix after the run: the report's match count is that of raw matches, before the gates.
