@@ -43,3 +43,16 @@ Loaded: 5 scenes, 21.3 MB of the 55 allowed. It is monsoon: 13 of the 18 passes 
 | N3 | 86 of 108 (79.6 %) | **MISSED** |
 
 **No wrong answer among those given:** the 12 windows with two answers agree with the direct comparison within 1.3 m. What fails is the number of answers. The check wants a peak of 0.45 in at least two scenes. Over desert the peaks are 0.2 to 0.4, although four or five scenes, taken weeks apart, name the same place within 2 or 3 m (looked at after judging: peaks per scene and window). One fixed peak height is the wrong question; whether the peak stands out and the scenes agree is the right one.
+
+# Second and last try: does the peak stand out, and do the scenes agree?
+
+Written 20:54 UTC, 2026-12-25, before the run. **Changed, only the rule for an answer** (`map_local.standing`): the correlation surfaces of all scenes are averaged. An answer counts if the highest point stands out from the rest of the surface by at least **7 standard deviations**, if the next peak 40 m or more away reaches at most **60 %** of it (ground that repeats itself), and if at least **3 scenes by themselves** have their own highest point within 10 m of it. The offset is the median of those scenes.
+
+**Limits chosen on Veraval alone**, 192 windows in their place and 576 placed 300 to 1,500 m beside it, with 12 and with 5 scenes: in place 13.5 or more (peak), wrong 4.9 at most. I had seen the peak heights at Phalodi (first try), but not these three numbers there.
+
+Marks N1 to N3 unchanged, G1 to G5 unchanged. New, because a softer rule could begin to invent answers:
+
+| # | Measure | Mark |
+|---|---|---|
+| N4 | Phalodi, 400 windows placed 300 to 1,500 m beside their place: answers given (all false) | at most 0.5 % |
+| N5 | Veraval once more with the new rule: M1 to M4 of `LOCAL_MARKS.md` | all four still met |

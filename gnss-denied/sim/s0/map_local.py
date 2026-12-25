@@ -2,7 +2,7 @@
 Marks: results/india_sets/LOCAL_MARKS.md. Only pictures that are already here; it never fetches.
 Offsets as in india_sentinel.py: where the photo says a thing is, minus where Sentinel-2 says it is, metres east and north.
 "Contains modified Copernicus Sentinel data 2022." Pictures: Satellogic EarthView, CC BY 4.0.
-Usage: python map_local.py test > ../../results/india_sets/local.md"""
+Usage: python map_local.py test [standing] > ../../results/india_sets/local.md"""
 import math
 import sys
 
@@ -12,6 +12,7 @@ import numpy as np
 import india_sentinel as I
 
 sets = I.sets; WIN, STEP = 1024, 512                                             # metres = pixels
+RULE, OUT_SD, SECOND, AGREE = "peak", 7.0, 0.60, 3                               # "peak": india_sentinel.offset, 0.45 in two scenes; "standing": see standing(), limits chosen on Veraval (true places 13.5 and more, wrong ones 4.9 at most)
 FAULT_M = 5.0                                                                    # a window this far from the surface is a local fault
 
 
@@ -36,10 +37,45 @@ def local(photo, corner, cogs, at=None):
     """Sentinel's answer per window: rows (x, y of the window's middle in pixels, east, north, scenes); windows without an answer are left out."""
     out = []
     for x, y in at or spots(photo.shape):
-        k = I.offset(photo[y:y + WIN, x:x + WIN], (corner[0] + x, corner[1] - y), cogs)
+        k = answer(photo[y:y + WIN, x:x + WIN], (corner[0] + x, corner[1] - y), cogs)
         if k:
             out.append((x + WIN / 2, y + WIN / 2, k["east"], k["north"], k["scenes"]))
     return np.array(out).reshape(-1, 5)
+
+
+def heap(photo, corner, cog):
+    """One scene's correlation surface over 100 m each way (as india_sentinel.against, but the whole of it), or None where the scene is empty. Returns (surface, place of zero shift in it, x, y)."""
+    n = min(photo.shape) // I.PX; p = cv2.resize(photo[:n * I.PX, :n * I.PX], (n, n), interpolation=cv2.INTER_AREA); u, v = (corner[0] - cog.x0) / I.PX, (cog.y0 - corner[1]) / I.PX; c, r = math.floor(u) - I.SPARE, math.floor(v) - I.SPARE; w = cog.window(c, r, n + 2 * I.SPARE + 1)
+    return None if (w == 0).mean() > 0.01 else (cv2.matchTemplate(I.flat(w), I.flat(p), cv2.TM_CCOEFF_NORMED), u - c, v - r)
+
+
+def top(m):
+    """Highest point of a surface, to a fraction of a pixel; None on the edge."""
+    y, x = np.unravel_index(int(np.argmax(m)), m.shape)
+    if not (0 < y < m.shape[0] - 1 and 0 < x < m.shape[1] - 1):
+        return None
+    sub = lambda a, b, d: 0.5 * (a - d) / (a - 2 * b + d); return x + sub(m[y, x - 1], m[y, x], m[y, x + 1]), y + sub(m[y - 1, x], m[y, x], m[y + 1, x])
+
+
+def standing(photo, corner, cogs):
+    """Second try of the check (results/india_sets/PHALODI_MARKS.md): not how high one scene's peak is, but how far the peak of all scenes together stands out, and how many scenes name the same place by themselves.
+    dict(east, north, scenes, out: peak over the rest of the surface in its standard deviations, second: next peak 40 m or more away over the peak) or None."""
+    H = [h for h in (heap(photo, corner, c) for c in cogs) if h]
+    if len(H) < 2:
+        return None
+    m = np.mean([h[0] for h in H], 0); t = top(m)
+    if t is None:
+        return None
+    Y, X = np.mgrid[0:m.shape[0], 0:m.shape[1]]; far = np.hypot(X - t[0], Y - t[1]) >= 4; best = float(m.max()); q = [k for k in (top(h[0]) for h in H) if k and math.hypot(k[0] - t[0], k[1] - t[1]) <= 1.0]
+    if not q:
+        return None
+    x, y = np.median(np.array(q), 0); return dict(east=float((H[0][1] - x) * I.PX), north=float(-(H[0][2] - y) * I.PX), scenes=len(q), of=len(H), out=float((best - m[far].mean()) / m[far].std()), second=float(m[far].max() / best), peak=best)
+
+
+def answer(photo, corner, cogs):
+    if RULE == "peak":
+        return I.offset(photo, corner, cogs)
+    k = standing(photo, corner, cogs); return k if k and k["out"] >= OUT_SD and k["second"] <= SECOND and k["scenes"] >= AGREE else None
 
 
 class Surface:
@@ -118,4 +154,4 @@ def test():
 
 
 if __name__ == "__main__":
-    test()
+    RULE = "standing" if "standing" in sys.argv else RULE; test()

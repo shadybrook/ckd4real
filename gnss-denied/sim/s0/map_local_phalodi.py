@@ -1,5 +1,6 @@
 """The Sentinel-2 map check and the straightening on a second place: Phalodi, Thar desert, three satellites within an hour of 2022-07-20, their photos up to 12.7 m apart. Marks: results/india_sets/PHALODI_MARKS.md.
 Numbers only; no picture of this area is shown. Straightening moves a square of 1.5 km by one shift. It never fetches (data/fetch_sentinel_phalodi.py does).
+With "standing" at the end: the second try's rule for an answer (map_local.standing).
 Usage: python map_local_phalodi.py check | fly raw | fly straight | score"""
 import json
 import math
@@ -69,6 +70,15 @@ def check():
     for i in range(108):
         g, c, r, f = F[keys[i % len(keys)]]; z, u = rng.uniform(0, 2 * math.pi), rng.uniform(12, 20); e, n = u * math.sin(z), u * math.cos(z); s = cv2.warpAffine(g, np.float32([[1, 0, e], [0, 1, -n]]), g.shape[::-1], borderMode=cv2.BORDER_REPLICATE); q2 = M.local(s, c, C); w = M.Surface(q2)(0, 0) if len(q2) else (math.inf, math.inf); o = f(0, 0); off.append(math.hypot(w[0] - o[0] - e, w[1] - o[1] - n))
     off = np.array(off); print(f"| N3 | {len(off)} photos moved by 12 to 20 m: the move is found again within 3 m | at least 95 % | {100 * (off <= 3).mean():.1f} %; {q(off)} |")
+    if M.RULE == "standing":
+        yes, n = 0, 0
+        while n < 400:                                                          # the photo's window claims to be 300 to 1500 m away from its place, so any answer is false
+            (b, d), (g, c, _, _) = list(F.items())[n % len(F)]; x, y = M.spots(g.shape)[n // len(F) % 4]; a, far = rng.uniform(0, 2 * math.pi), rng.uniform(300, 1500)
+            try:
+                yes += M.answer(g[y:y + M.WIN, x:x + M.WIN], (c[0] + x + far * math.sin(a), c[1] - y + far * math.cos(a)), C) is not None; n += 1
+            except RuntimeError:                                                # outside the pictures that are here: another place
+                continue
+        print(f"| N4 | {n} windows placed 300 to 1500 m beside their place: answers given, all of them false | at most 0.5 % | {yes} ({100 * yes / n:.2f} %) |")
     print("\n| Square | Photos | Window's middle, m | Direct, east / north | After straightening | Two Sentinel answers off by |\n|" + "---|" * 6)
     for p, m, d, t, e in rows:
         print(f"| {BLOCKS.index(tuple(p['corner']))} | {p['dates'][0][9:15]}, {p['dates'][1][9:15]} | {m[0]:.0f}, {m[1]:.0f} | " + (f"{d[0]:+.1f} / {d[1]:+.1f}" if d else "-") + " | " + (f"{t[0]:+.1f} / {t[1]:+.1f}" if t else "-") + f" | {e:.1f} |")
@@ -106,4 +116,5 @@ def score():
 
 
 if __name__ == "__main__":
+    M.RULE = "standing" if sys.argv[-1] == "standing" else M.RULE
     dict(check=check, fly=lambda: fly(sys.argv[2]), score=score)[sys.argv[1]]()

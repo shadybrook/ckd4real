@@ -75,7 +75,7 @@ Debugged on seed 1 only (6 flights, seen: three cases with 1 to 3, three 15 s fl
 | F8 | 15 s: 9.5 to 10.5 m of height lost; at the end within 0.9 m of the height before | met |
 | F9 | PX4's own position: within 10 m in 7 of 8 (3.4 to 8.2 m), **15.1 m in one** (VER-7, seed 4) | **MISSED** |
 
-**About F9.** In that flight PX4 took our position at once when we trusted it again (15 m apart before, 1.3 m after). 33 s later our own position was no longer trusted, for the rest of the flight; no fixes were sent, and both drifted, ours to 21 m with a level of 50 to 60 m, so it said so. It is the ordinary case of ground without matches for five minutes, not the fault F9 was written for. The mark should have counted only the time with trust. It stays missed.
+**About F9.** In that flight PX4 took our position at once when we trusted it again (15 m apart before, 1.3 m after). Our own position was trusted for 52 s with gaps (64 of 106 outputs), then no more for the rest of the flight; no fixes were sent, and both drifted, ours to 21 m with a level of 50 to 60 m, so it said so. It is the ordinary case of ground without matches for five minutes, not the fault F9 was written for. The mark should have counted only the time with trust. It stays missed.
 
 **Command 43003 was not needed in any of the eight flights, so they do not test it.** PX4 was 13 to 28 m off after the loss, inside its gate, and took the first trusted fix by itself. In the three debugging flights (33 to 49 m off) it did not, and the command put it right within half a second. It has therefore been shown in three flights that were used to build it, no more.
 
