@@ -1,4 +1,4 @@
-"""Candidate, not in use: round 12 (nav_system.py) with two more terms in the promised level, against odometry that is wrong without saying so (waves, crops, traffic under the camera).
+"""Tried and dropped, not in use: round 12 (nav_system.py) with two more terms in the promised level, against odometry that is wrong without saying so (waves, crops, traffic under the camera).
 Estimate, matches used and alarms are round 12's own; the level is never lower. Added:
   time: V_MPS times (time since the last used match - GRACE_S);
   pull: GAIN times (size of the mean innovation of the matches of the last 10 s - FREE_M). Matches that keep pulling the same way say the odometry (or the matches) is steadily wrong, and by how much.
@@ -14,7 +14,7 @@ from estimator import J, run_filter
 from gates import stage1
 from nav_system import FILTER, GATES, map_bound
 
-FORM = None                                                                      # (V_MPS, GRACE_S, GAIN, FREE_M, ONLY_USED), set by the choice described in the marks
+FORM = None                                                                      # (V_MPS, GRACE_S, GAIN, FREE_M, ONLY_USED); none was allowed, see the result: not usable as it is
 WINDOW_S, FEWEST = 10.0, 3
 NAME = nav_system.NAME + "+motion2"
 

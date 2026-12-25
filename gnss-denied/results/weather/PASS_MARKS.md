@@ -276,3 +276,22 @@ H1 and H2 count at the fixed 4 m bound; at the map check's own bound too if roun
 - Allowed on VER-1 and VER-2: no hazardous run at either bound; misleading runs at least 85 % fewer; trusted time at most 0.7 point lower on each set of H3; H4 met.
 - Of the allowed ones: the largest gain, then the smallest free, then all matches before used ones, then the fewest misleading runs, then the smallest largest error while trusted.
 - **Why the pull comes first:** looked at on VER-1 and VER-2 with round 12 alone: in runs with a planted speed every hazardous and nearly every misleading output there comes 12 s or more after the last used match. The steady pull seen at VER-3 in try 1 does not occur. So the choosing part can show what the pull term costs, not whether it helps; it is taken as strong as the price allows, and only the judging part tells if it is worth anything.
+
+**Result, try 2 (`motion_hard_tune2.txt`): MISSED. No form is allowed, none was chosen, and work on this cause ends here.** The judging part was opened only for round 12 alone; no form was run on it, so H1 to H4 have no result there.
+
+Choosing part, 38,880 runs a bound, fixed 4 m; the check bound gives almost the same:
+
+| Form | Hazardous runs (round 12: 133) | Misleading runs (2,731) | Largest error while trusted | Largest loss of trusted time |
+|---|---|---|---|---|
+| 0.7 point of loss, best | 39 (71 % fewer) | 81 | 19.1 m | 0.70 (time term only, 1.0 m/s after 12 s) |
+| 1.0 point of loss, best | 27 (80 % fewer) | 85 | 19.1 m | 0.84 (time term only, 0.5 m/s after 10 s) |
+| cheapest that would meet H1 and H2 | 11 (92 % fewer) | 37 | 16.5 m | 1.47 (1.0 m/s after 10 s, pull 2 x over 3 m, used matches) |
+| cheapest without a hazardous run | 0 | 26 | 14.8 m | 2.01 (1.0 m/s after 8 s, the same pull) |
+
+- My rule (no hazardous run, 0.7 point) was stricter than the marks. It did not decide this: with the marks themselves, 90 % fewer hazardous runs and at most 1.0 point, no form passes on this part either.
+- **Why:** round 12 is trusted at a level of 12 to 15 m and the limit is 15 m. The position gets over the limit 12 to 25 s after the last used match (90 % of the hazardous outputs), and pauses of that kind also occur in good flights. The level cannot tell a harmless pause from a harmful one, so safety is paid for in trusted time, mostly in clear flights.
+- Misleading outputs alone are easy: every form removes over 93 % of the runs that have one.
+- The pull term helps little here for what it costs, as expected on this part; whether it helps where matches keep pulling (VER-3) is not known, because no form was allowed to go there.
+- **Try 1 (0.5 m/s after 20 s) does not hold** (`motion_hard_try1.txt`, choosing part): 123 hazardous runs instead of 133, largest error while trusted 22.2 m. Its passed marks came from too easy a test. It is no repair and should not be used as one; it only cuts the misleading runs, 2,731 to 318.
+- With the spec's 0.05 m/s all the way round 12 has no hazardous and no misleading output here, and no form has any.
+- Open: the hole itself. Round 12 at 0.8 m/s for 30 s or more can be wrong and call it safe; at 0.5 m/s only from 60 s on; at 0.3 m/s never in these runs. The three ways out are the owner's to choose: pay 1.5 to 2 points of trusted time, detect the moving ground in the picture itself, or not trust over water and moving crops.
