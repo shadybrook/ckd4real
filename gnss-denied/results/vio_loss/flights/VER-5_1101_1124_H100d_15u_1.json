@@ -1,0 +1,134 @@
+{
+ "site": "VER-5_1101_1124_H100d",
+ "seed": 1,
+ "start": "approach",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.0,
+ "hold_s": 20.0,
+ "survey": {
+  "seconds": 397.0,
+  "max_dist": 39.540566537584816,
+  "end_dist": 39.0256626936472,
+  "over_15m_s": 358.68386056820475,
+  "frames": 794,
+  "healthy": 0.09445843828715365,
+  "hmi": 28,
+  "mi": 33,
+  "pl_median": 89.16191910413758,
+  "pl_max": 100.6924588175396,
+  "err_median": 68.02533895550258,
+  "err_max": 70.69425244998843,
+  "err_healthy_max": 66.59310281373648,
+  "px4_err_max": 39.06150472164638,
+  "fixes_seen": 0.46977329974811083,
+  "fixes_used": 0.0025188916876574307
+ },
+ "vio_sigma": 1.0,
+ "params": {
+  "EKF2_NOAID_TOUT": 2000000,
+  "EKF2_EV_QMIN": 1
+ },
+ "confirm": false,
+ "lock": true,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+coast+mapcert4+refuse+confirm80",
+ "vio_loss": {
+  "phase": "survey",
+  "after_s": 20.0,
+  "seconds": 15.0,
+  "told": false
+ },
+ "wind_mps": 1.6994302752734054,
+ "gps_error_m": 2.269127368116033,
+ "alt_amsl": 113.38123607635498,
+ "centre": [
+  524.4424673381404,
+  505.1246574658011
+ ],
+ "outcome": "flown",
+ "wall_s": 272.878050327301,
+ "sim_s": 537.596,
+ "fixes_sent": 231,
+ "fix_late_s_p99": 0.011999999999972033,
+ "events": [
+  [
+   1.7,
+   "mode 4"
+  ],
+  [
+   14.7,
+   "mode 6"
+  ],
+  [
+   14.7,
+   "phase climb"
+  ],
+  [
+   36.1,
+   "phase settle"
+  ],
+  [
+   41.1,
+   "phase approach"
+  ],
+  [
+   110.6,
+   "phase wait"
+  ],
+  [
+   120.6,
+   "phase hold"
+  ],
+  [
+   140.6,
+   "phase survey"
+  ],
+  [
+   164.7,
+   "mode 4"
+  ],
+  [
+   171.7,
+   "mode 6"
+  ],
+  [
+   174.7,
+   "mode 4"
+  ],
+  [
+   177.7,
+   "mode 6"
+  ]
+ ],
+ "init_xy": [
+  337.9041506308215,
+  335.2488042507578
+ ],
+ "init_sigma_m": 3.0,
+ "map_info": {
+  "map_bias_bound_m": 4.0,
+  "status": "certified"
+ },
+ "renavigated": [],
+ "render_s": 0.07012114149256377,
+ "navigate_s": 0.05923972850723658,
+ "navigate_s_p99": 0.11148846907250107,
+ "hold": {
+  "seconds": 19.956000000000017,
+  "max_dist": 1.6010257352567616,
+  "end_dist": 0.44184613336644324,
+  "over_15m_s": 0.0,
+  "frames": 40,
+  "healthy": 1.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 12.251707862381132,
+  "pl_max": 12.367302265588648,
+  "err_median": 0.5008687430040547,
+  "err_max": 0.7056300272788409,
+  "err_healthy_max": 0.7056300272788409,
+  "px4_err_max": 0.7218933816144618,
+  "fixes_seen": 0.0,
+  "fixes_used": 0.0
+ }
+}

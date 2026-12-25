@@ -1119,7 +1119,7 @@ Next: only add patches of 30 to 50 m below today's, keep 80 m above; and the hei
 
 ### Obstacle layer (`avoid/`, simulation only)
 
-Works on the depth camera alone: a velocity is allowed only if flying it until the next decision and then braking stays in space that recent pictures showed to be free. It changes the velocity command only and knows no position, so it goes on working when navigation is lost. Judged once on worlds it had never seen: 0 collisions in 1,000 (832 without the layer), 0 in 300 with the odometry lost for 10 s, 0 in 300 without a picture for 2 s; 99 % of decisions within 17.2 ms on one core. **Weak spot:** without odometry one flight passed a post at 6 mm. **Not shown:** wires, moving things, weather on the camera, PX4, a real drone.
+Works on the depth camera alone: a velocity is allowed only if flying it until the next decision and then braking stays in space that recent pictures showed to be free. It changes the velocity command only and knows no position, so it goes on working when navigation is lost. Judged once on worlds it had never seen: 0 collisions in 1,000 (832 without the layer), 0 in 300 with the odometry lost for 10 s, 0 in 300 without a picture for 2 s; 99 % of decisions within 17.2 ms on one core. **Weak spot:** without odometry one flight passed a post at 6 mm. **With PX4 flying (2026-12-25, all five marks met at the first try, `avoid/PX4_MARKS.md`):** 0 collisions in 300 new worlds and in 100 more without a picture for 2 s, 81 of 100 without the layer; least room 0.08 m. Wires the camera never sees are hit in 17 of 100 worlds, moving things in 19 of 100. **Not shown:** weather on the camera, a real drone.
 
 ### Odometry lost: what PX4 does by itself (30 flights in its simulator)
 

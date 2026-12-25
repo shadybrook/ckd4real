@@ -53,3 +53,13 @@ Stopping, measured again with this drone in three winds: always shorter than the
 - The one that did not arrive (30,219, wood, 7.3 m/s): stood still 46 m along with 0.45 m of room and hit nothing.
 - The layer needs 10 ms per picture in the median, 26 ms in 99 %, 48 ms at most on this machine; 120 ms are reckoned.
 - Still true: ideal shapes, still things only, no wires (17 of 100 hit when unseen), no sun, dust or rain.
+
+## The judged run, X3 to X5, 19:31 UTC, 2026-12-25: every mark met at the first try
+
+| # | Result | |
+|---|---|---|
+| X3 | no depth picture for 2 s, 100 new worlds: **0 collisions** (at 95 % under 3 %), 100 of 100 arrived; least room 0.08 m, median 0.84 m | met |
+| X4 | control without the layer, the first 100 worlds of X1: **81 of 100 collide** (buildings 32, wood 28, posts 21); with the layer 0 of the same 100 | met |
+| X5 | PX4 stayed in OFFBOARD in all 500 flights | met |
+
+Raw results: `../results/avoid_px4/` (every fifth point of each track). Not covered: wires, moving things, sun, dust, rain, lost odometry (F marks in `../results/vio_loss/FLIGHT_MARKS.md`), a real camera, a real drone. Before the layer may be switched on for a drone, that drone has to show the stopping distance and the wind limit written above.
