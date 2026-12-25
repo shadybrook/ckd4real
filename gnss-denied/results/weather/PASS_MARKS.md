@@ -268,3 +268,11 @@ Ordered by the main session: the test before had one hazardous run, too few to p
 | - | What is left and why; largest error while trusted; trusted time with the spec's 0.05 m/s | reported |
 
 H1 and H2 count at the fixed 4 m bound; at the map check's own bound too if round 12 has at least 20 such runs there, else they are only reported. If a mark is missed, work on this cause ends.
+
+**Round 12 alone (`motion_hard_base.txt`): hard enough.** Judging part, 38,880 runs a bound: 157 hazardous and 3,513 misleading runs at the fixed 4 m bound (in 24 and 48 of 72 flights), 122 and 2,825 at the check bound. So H1 and H2 count at both bounds.
+
+**Forms and rule for try 2, added 18:46 UTC, before any form was run (`nav_system_motion2.py`, `weather_motion_hard2.py`).** Level = round 12's + v * max(0, time since the last used match - t0) + gain * max(0, pull - free). Pull = size of the mean innovation of the matches of the last 10 s, at least 3 of them, else the last value holds.
+- Grid: v 0.5, 0.8, 1.0 m/s; t0 5, 8, 10, 12, 15 s; gain 1 or 2; free 2 or 3 m; from all matches that pass the first gates, or only from used ones. 120 forms, and beside them the 15 without the pull term, only to compare.
+- Allowed on VER-1 and VER-2: no hazardous run at either bound; misleading runs at least 85 % fewer; trusted time at most 0.7 point lower on each set of H3; H4 met.
+- Of the allowed ones: the largest gain, then the smallest free, then all matches before used ones, then the fewest misleading runs, then the smallest largest error while trusted.
+- **Why the pull comes first:** looked at on VER-1 and VER-2 with round 12 alone: in runs with a planted speed every hazardous and nearly every misleading output there comes 12 s or more after the last used match. The steady pull seen at VER-3 in try 1 does not occur. So the choosing part can show what the pull term costs, not whether it helps; it is taken as strong as the price allows, and only the judging part tells if it is worth anything.
