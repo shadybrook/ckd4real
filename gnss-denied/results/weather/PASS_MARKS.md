@@ -334,3 +334,16 @@ Part 2 of the order; its condition (false speeds of 0.3 m/s or more occur) is me
 - At most two tries. The form and its numbers are added here before the judging part is opened.
 - Expected weakness, said before: with nearly the whole picture moving there is no second group left to see.
 - Detection is tried in calm air only; gusts are used for false alarms.
+
+**Try 1, form and numbers fixed before the judging part was opened** (`sim/s0/weather_ground_alarm.py`):
+
+- Every fit gives an arrow of length 1, the direction in which the second group of points moves against the first; none if the group is too small or too slow. The arrows of the last fits are averaged (direction doubled, because the two groups can swap roles). Warning if the average is long enough, in any one of three parts:
+
+| Part | Fits over | Second group at least | faster than the first by at least | Fits averaged | Average at least |
+|---|---|---|---|---|---|
+| normal | 0.5 s | 6 % of the points | 0.7 m/s | 10 | 0.6 |
+| slow water | 2 s | 8 % | 0.35 m/s | 4 | 0.6 |
+| traffic | 0.5 s | 3.5 % | 3 m/s | 6 | 0.15 (one is enough) |
+
+- The warning reads both kinds of fit; found or missed is counted for the false speed of each kind separately. G1 must hold for both.
+- On the choosing part, same settings as the judging part: 96.7 % and 97.1 % found; no false alarm in 1.1 h calm and 1.1 h gusts. These numbers are chosen on that part and so are too good. An earlier form, which averaged the speed itself, found 93 to 94 % and was replaced during choosing; that does not count as a try, the judging part was closed.
