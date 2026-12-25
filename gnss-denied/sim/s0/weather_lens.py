@@ -22,6 +22,16 @@ WET = dict(lens_drops=0.15)
 MEMORY, MIN_PICTURES, QUIET, REF_PCT, FLOOR, SHARE_ON, HOLD = 80, 30, 0.15, 80, 1.0, 0.05, 6
 
 
+def more_sites():
+    """Ten wave-1 sites outside the 24, for tuning only. Drawn with a fixed seed; nothing about them is looked at."""
+    pool = {}
+    for q in json.loads((wf.ROOT / "data" / "random_sites.json").read_text())["sites"]:
+        p = wf.WAVE1 / f"{q['name']}.json"; w = json.loads(p.read_text()) if q["set"] == "wave" and p.exists() else {}
+        if w.get("flights") and len(w["flights"]) >= wf.LOOPS and w["map_status"] == "certified" and q["name"] not in wf.wave_sites():
+            pool[q["name"]] = q
+    return {n: pool[n] for n in sorted(np.random.default_rng(20261225).choice(sorted(pool), 10, replace=False))}
+
+
 class Lens:
     """Feed every picture (8 bit). on: the warning. share: part of the picture where the fine detail hardly changes."""
 
@@ -107,7 +117,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["tune", "try", "report"]); ap.add_argument("--number", type=int, choices=[1, 2]); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--push", action="store_true"); a = ap.parse_args(); t0 = time.time()
     if a.what == "report":
         return report(OUT / f"try{a.number}")
-    for place in TUNE if a.what == "tune" else [*wf.BLOCKS, *(s for s in wf.wave_sites() if s not in TUNE)]:
+    if a.what == "tune":
+        every = {**wf.wave_sites(), **more_sites()}; extra = list(more_sites()); wf.wave_sites = lambda: every
+    for place in [q for q in (*TUNE, *extra) if not list(STORE.glob(f"{q}_*"))] if a.what == "tune" else [*wf.BLOCKS, *(s for s in wf.wave_sites() if s not in TUNE)]:
         d = OUT / f"try{a.number}"
         if a.what == "try" and (d / f"{place}.json").exists():
             continue

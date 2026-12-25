@@ -138,3 +138,12 @@ A detector that only warns. It sees the pictures and nothing else; front end and
 - The drops are our own model (sharp edge, 90 % opaque, strongly smeared, never moving). A pass says that the detector finds these drops, not real ones.
 
 Settings fixed at 10:35 UTC, before try 1, on r000, r001, r010: a spot is quiet under 0.15 of the reference, memory 80 pictures, first word after 30, warning from 5 % of the picture, held for 6 pictures. There the quiet share was at least 8.8 % with 15 % covered and at most 0.4 % when clear (after 30 pictures). A first start of the tuning stopped on an error of the runner (two cases shared one work folder); no try was used.
+
+## Added 2026-12-25, 12:37 UTC: wet lens, after try 1 and before try 2
+
+Try 1 (code of the commit "wet-lens settings fixed before try 1", `lens/try1.md`): L1 met, 48 of 48; **L2 MISSED, 12 of 90** clear flights with a false alarm. Marks unchanged; one try is left.
+
+- What failed: where part of the picture shows smooth ground and part shows strong detail, the smooth part looks like a spot. Most false alarms come at the first word, after 30 pictures.
+- Change of method: every picture counts the same, and a spot must be quiet in several blocks of pictures one after the other, not on average.
+- **Larger tuning set**, because r000, r001 and r010 never show the fault: ten more wave-1 sites outside the 24 (seed 20261225, first two loops), so none of them is in the count.
+- Try 2 runs over the same flights as try 1, whose false alarms are known by now. Only the kind of fault was used, no setting was fitted to those flights; still it is a weaker proof than unseen flights.
