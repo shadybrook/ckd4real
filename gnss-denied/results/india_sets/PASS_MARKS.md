@@ -124,3 +124,16 @@ Across the lean the matches are equally good everywhere. The large errors on the
 | W6 | Trusted time | reported per area, never as "works there" |
 
 **Test H, noted before its scoring:** VER-6 has no pair of dates (parts of the sea are missing on two of three photos, the rule of the first Indian test leaves such dates out). So test H runs on seven blocks, not eight.
+
+## Added 2026-12-25, 05:53 UTC: one map photo is stretched, and Sentinel-2 shows which (`sim/s0/india_stretch.py`)
+
+Sub-session B measured the camera photo (Nov 1) against the map (Oct 23) along the corridor (`results/long/india/offsets.md` on its branch): the difference to the north grows steadily from -3.0 to +4.9 m over 21 km, 0.38 m per km. **At the north end the 4 m bound no longer holds.** One check of a map in one place is not enough for a long flight.
+The offsets against Sentinel-2 at the eight blocks (18.8 km), which do not use the comparison of the two photos, give 0.40 m per km for the same pair, and say whose fault it is: Oct 23 drifts by -0.27 m per km, the two others by +0.13.
+
+| Direct comparison Oct 23 - Nov 1, eight blocks | median | largest |
+|---|---|---|
+| as they are | 2.6 m | 5.0 m |
+| each photo straightened with Sentinel-2, the block itself left out of the fit | 0.5 m | 1.2 m |
+
+Over all three pairs of dates: 95 % from 4.7 to 2.7 m. Where two photos fitted already (Nov 1 - Nov 24, 0.9 m) straightening makes it worse (1.5 m): Sentinel-2 is itself only good to about 1 m here.
+**Found after looking, so it is a lead, not a result.** To become part of the system it needs marks and ground not used here. The iDEX version stays as it is.
