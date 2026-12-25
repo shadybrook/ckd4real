@@ -197,3 +197,16 @@ At most two tries. A second one only for a fault of the picture model, never to 
 - Things stay flat in the picture: no lit or dark side faces, no leaning with the view. Hills cast no shadow. Less light means no more noise or smear here.
 
 Resume: `weather_fly.py fly --condition sun --places VER-1 VER-2 VER-3 VER-4 --push`, then `weather_score.py --condition sun`.
+
+### Result, low sun, try 1 (192 flights, `sun.md`, `sun_diag.txt`)
+
+L1 met at every level (0 hazardous, 0 misleading, both bounds). L2 met at every level (0 wrong of 4,915 accepted matches). Trusted time against clear, fixed 4 m: 19 % at 45 deg, 9 % at 25, 3 % at 15, 15 % at 8. No level keeps three quarters, so by the rule above there is no usable sun height.
+
+**This is not a limit for take-off: the picture model is wrong, on the hard side.** Checked after the flights, because 45 deg should be close to clear and is not:
+- Shadows computed for the photo's own sun should already be dark in the photo. The model wants 12 to 15 % of the sunlit brightness there; the photos show 52 to 96 %, and just as much on the side facing the sun as on the side away from it (difference at most 0.04). So the shadows it draws are not where, or not as dark as, real ones.
+- Likely reason, not proven: dark fields, hedges and real shadows are taken for things 3 to 12 m high (median 16 % of the ground).
+- Real light change in the clear twins: map photo with the sun at 49 deg, camera photo at 33 deg on the other side of the day (1023 to 1101) keeps the most trusted time of the three pairs (66 to 74 %). The model at 45 deg leaves 6 to 26 % on the same pair.
+
+What stands: with ground changed this much the filter refuses and does not lie (without attacks). What does not stand: any number for how low the sun may be. Sun below 33 deg is not covered by any real photo here. Why 8 deg does better than 15 deg is not explained (its shadows are less dark, 42 against 28 %).
+
+Try 2 is not flown. It is allowed (fault of the picture model), but how to choose the standing things is a new guess that decides the limit; asked the main session first.
