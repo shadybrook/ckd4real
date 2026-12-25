@@ -63,9 +63,11 @@ def map_date(k):
     return k.split("_")[1]
 
 
-def block_maps(site, block, s, dates):
+def block_maps(site, block, s, dates, green=True):
     im, _ = india.block_images(site, block); out = {}
     for d in dates:
+        if not green:
+            out[d] = im[d], None; continue
         f = {(r, c): india.TILES / site / f"{s['dates'][d]}_{e}_{n}.tif" for e, n, r, c in india.tile_keys(site, block)}; out[d] = im[d], colour(f)
     return out
 
@@ -85,13 +87,13 @@ def auc(p, y):
     o = np.argsort(p, kind="stable"); r = np.empty(len(p)); r[o] = np.arange(1, len(p) + 1); u, i = np.unique(p, return_inverse=True); r = (np.bincount(i, r) / np.bincount(i))[i]; n = y.sum(); return float((r[y].sum() - n * (n + 1) / 2) / max(n * (len(y) - n), 1))
 
 
-def jobs(which, level, blocks):
+def jobs(which, level, blocks, green=True):
     india.SITES.update(H.SETS[which]); J = []
     for site, s in H.SETS[which].items():
         for b in s["blocks"]:
             p = R.OUT / level / f"{b}.npz"
             if b in blocks and p.exists():
-                J.append((b, p, block_maps(site, b, s, {map_date(k) for k in np.load(p).files if k.endswith("/rows")})))
+                J.append((b, p, block_maps(site, b, s, {map_date(k) for k in np.load(p).files if k.endswith("/rows")}, green)))
     return J
 
 
@@ -115,5 +117,30 @@ def learn():
     m = fit(np.concatenate([D[q][0][:, best[2]] for q in D]), np.concatenate([D[q][1] for q in D]), np.concatenate([W[q] for q in D])); m.update(name=best[1], columns=best[2], numbers=[NAMES[i] for i in best[2]]); OUT.mkdir(exist_ok=True); (OUT / "model.json").write_text(json.dumps(m, indent=1)); print("\ntaken:", best[1], dict(zip(m["numbers"], np.round(m["weights"][1:], 2))))
 
 
+def rank(a, b):
+    r = lambda x: np.array([(np.sum(x < v) + np.sum(x <= v) + 1) / 2 for v in x]); return float(np.corrcoef(r(np.asarray(a)), r(np.asarray(b)))[0, 1])
+
+
+def judge():
+    import india_wide as W
+    m = json.loads((OUT / "model.json").read_text()); c = m["columns"]; J = [("final", *q) for q in jobs("final", "day", {"POR-7", "POR-8", "VIS-7", "VIS-8", "VIS-9"}, False)]
+    for p in sorted((W.OUT / "flights").glob("*.npz")):
+        k = json.loads(p.with_suffix(".json").read_text()); a = k["area"]
+        if k["kind"] == "made":
+            g = next(g for i, d, g in W.squares(a) if d == k["date"] and p.stem == f"{a}{i}")
+        else:
+            b = W.C[a]["blocks"][int(p.stem[len(a)])]; g = W.grey(a, b, next(d for d in W.C[a]["dates"] if d[9:15] == k["date"].split("+")[0]), 4)[0]
+        J.append(("made" if k["kind"] == "made" else "phalodi real", p.stem, p, {"map": (g, None)}))
+    with Pool(4) as pool:
+        D = [(q[0], q[1], *r) for q, (_, r) in zip(J, pool.map(_run, [q[1:] for q in J], chunksize=1))]
+    P = [(k, n, expect(m, X[:, c]), y) for k, n, X, y in D]; print("| Ground | Pictures | Expected | Accepted | Area under the curve |\n|---|---|---|---|---|")
+    for k, n, p, y in P:
+        print(f"| {n} ({k}) | {len(y)} | {100 * p.mean():.0f} % | {100 * y.mean():.0f} % | {auc(p, y):.2f} |")
+    A = [q for q in P if q[0] == "made"]; B = [q for q in P if q[0] != "made"]; j = lambda Q: (np.concatenate([q[2] for q in Q]), np.concatenate([q[3] for q in Q])); a, b = j(A), j(B); good, bad = b[0] >= 0.5, b[0] < 0.25
+    print(f"\nM1 area under the curve: (a) {auc(*a):.3f}, (b) {auc(*b):.3f}\nM2 rank correlation over {len(A)} areas: {rank([q[2].mean() for q in A], [q[3].mean() for q in A]):.2f}\nM3 real dates: good ground {100 * b[1][good].mean():.0f} % of {good.sum()} pictures accepted, bad ground {100 * b[1][bad].mean():.0f} % of {bad.sum()}\nM4 real dates: expected {100 * b[0].mean():.1f} %, accepted {100 * b[1].mean():.1f} %")
+    for lo, hi in ((0, 0.1), (0.1, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 1.01)):
+        x, z = ((q[0] >= lo) & (q[0] < hi) for q in (a, b)); print(f"  expected {100 * lo:.0f} to {min(100, 100 * hi):.0f} %: (a) {100 * a[1][x].mean() if x.any() else math.nan:.0f} % of {x.sum()}, (b) {100 * b[1][z].mean() if z.any() else math.nan:.0f} % of {z.sum()}")
+
+
 if __name__ == "__main__":
-    learn() if sys.argv[1] == "learn" else sys.exit("judge: not written yet")
+    learn() if sys.argv[1] == "learn" else judge()

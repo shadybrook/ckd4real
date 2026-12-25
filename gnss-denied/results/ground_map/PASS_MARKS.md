@@ -17,3 +17,8 @@ Written 22:13 UTC, 2026-12-25, before any calculation. No new flight, no new pic
 
 At most two tries; a second one gets no new ground, so it would be reported as a second look and prove less.
 **Not shown even if all are met:** other seasons, other satellites, other heights; that a flight over good ground is safe (that is the filter's task).
+
+## Set on Veraval, 22:37 UTC, before the judging
+
+Table: `learn.md`. Six choices, all in it. Taken: detail at three sizes, edges, likeness (`model.json`), area under the curve with the block left out 0.77 on average. Nearly all of it comes from the edges: sharp, lasting lines such as roads, walls, field borders. The town block VER-5 is the exception, 0.52: nearly everything is accepted there, so there is nothing to tell apart.
+**Changed because of a fault of mine:** the 52 and 36 flights named above under (a) and (b) had led partly over smeared picture edges (`results/india_wide/PASS_MARKS.md`, end). They are judged on the flights flown again with whole squares, which do not exist yet at this moment. Seen of the old ones: the accepted share per area and flight. Nothing else changes.
