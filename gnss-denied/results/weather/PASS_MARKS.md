@@ -295,3 +295,26 @@ Choosing part, 38,880 runs a bound, fixed 4 m; the check bound gives almost the 
 - **Try 1 (0.5 m/s after 20 s) does not hold** (`motion_hard_try1.txt`, choosing part): 123 hazardous runs instead of 133, largest error while trusted 22.2 m. Its passed marks came from too easy a test. It is no repair and should not be used as one; it only cuts the misleading runs, 2,731 to 318.
 - With the spec's 0.05 m/s all the way round 12 has no hazardous and no misleading output here, and no form has any.
 - Open: the hole itself. Round 12 at 0.8 m/s for 30 s or more can be wrong and call it safe; at 0.5 m/s only from 60 s on; at 0.3 m/s never in these runs. The three ways out are the owner's to choose: pay 1.5 to 2 points of trusted time, detect the moving ground in the picture itself, or not trust over water and moving crops.
+
+## Added 2026-12-25, 19:29 UTC: is the planted false speed real? A measurement, no marks (`sim/s0/weather_ground.py`, `ground.md`)
+
+Ordered by the main session. The front half of a visual odometry (corner points, optical flow, one motion fitted with RANSAC, inliers within 1 pixel) on rendered pictures of 12 Veraval flights at 100 m, 60 s each, 2 pictures a second, part of the ground moving. Two versions: a new fit every 0.5 s ("short"), the same points followed over 2 s ("long").
+
+**Typical false speed over 10 s by what really moves in the picture, short / long, m/s:**
+
+| Ground | 20-30 % | 40-50 % | 50-60 % | 70-80 % |
+|---|---|---|---|---|
+| current 0.3 m/s | 0.06 / 0.01 | 0.12 / 0.10 | 0.16 / 0.18 | 0.22 / 0.29 |
+| current 0.5 m/s | 0.08 / 0.01 | 0.20 / 0.20 | 0.25 / 0.30 | 0.38 / 0.50 |
+| current 1 m/s | 0.01 / 0.01 | 0.16 / 0.21 | 0.51 / 0.61 | 0.97 / 1.00 |
+| current 2 m/s | 0.01 / 0.01 | 0.03 / 0.40 | 0.91 / 1.19 | 1.99 / 2.00 |
+| waves, crops | 0.01 | 0.01 to 0.02 | 0.01 to 0.03 | 0.02 to 0.04 |
+
+- **From about half the picture on, a steady current takes the odometry with it**, up to the full speed of the water. Below about 40 % outliers are thrown out well, if the water is fast enough. Slow water (0.3 to 0.5 m/s) moves less than the 1 pixel an inlier may be off in 0.5 s, so the short version averages it in at any share: 0.05 m/s is passed from 20 to 30 % on. Following the points for 2 s cures that below 40 %.
+- **Waves and crops (to and fro, zero mean): never above 0.2 m/s, above 0.05 m/s only at the edge** (70 % moving, or 1 stretch in 10 from 50 % on).
+- **Traffic: 2 % of the ground does nothing, 5 % now and then, from 10 % on the odometry follows the vehicles at full speed.** Vehicles have the best corners: at 10 % of the ground 51 to 73 % of the points are on them. 10 % is far more than a road gives; it needs a full car park all driving the same way.
+- So the false speeds planted before (0.3 to 0.8 m/s for 30 s and more) are real over wide flowing water, not over crops, waves or roads. Planted on the clear flights and those with 15 % water they were harder than life.
+
+**Guesses:** speeds of all kinds; how foam looks (dark water, 20 % soft contrast, 5 % bright flecks), waves 0.5 m to and fro every 5 s, 40 m long; crops 0.2 m at 0.7 a second; vehicles 2 to 10 m long, random grey, all one way or half against half. Where water shows nothing to follow, points stay on land and the false speed is smaller. Gusts running over a crop as a travelling pattern, foam that forms and dies, and glitter are not in it.
+
+**Limits:** camera pose, height and relief are taken as known, so only the effect of the moving ground shows (still ground 0.01 m/s). No accelerometer: a jump by 5 to 15 m/s (traffic) would be noticed by one, a current entered slowly would not. In the long version even still ground keeps only 66 % inliers (following in four steps adds up small errors), so it could be built better than here. Ground texture is a 1 m photo, softer than real ground. All four places were used, VER-3 and VER-4 included.
