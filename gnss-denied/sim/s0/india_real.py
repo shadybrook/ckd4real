@@ -46,6 +46,7 @@ LEVELS = {
                  read_noise_gain=(2, 4), exposure_ev=(-0.5, 0.5), gamma=(0.8, 1.25), jpeg_quality=(60, 90), flooded_share=(0.05, 0.2), lens_drops=(0.05, 0.2),
                  delay_ms=(20, 50), turn_deg_min=(2, 4), scale=(0.02, 0.05), bias_mps=(0.05, 0.05), baro_drift_m=(2, 4), losses=2, loss_s=(5, 30), baro_step_m=(3, 6), fog_km=(0.3, 1), compass=True)}
 PICTURE = set(realism.SPEC)
+FINAL = {b for s in H.SETS["final"].values() for b in s["blocks"]}
 SECOND = 0                                                                       # --second [2]
 FOLDER = lambda level: level + ("", "_second", "_second2")[SECOND]
 COLS = ["t", "true_x", "true_y", "est_x", "est_y", "pl", "used", "prior_x", "prior_y", "odo_x", "odo_y", "lost", "z_err", "yaw_err", "visibility", "v2_est_x", "v2_est_y", "v2_raw_std", "v2_ncc_best", "v2_ncc_second", "v2_ncc_margin", "v2_agree_m", *attitude.FIELDS, "shot_x", "shot_y", "accepted"]
@@ -94,6 +95,12 @@ def fly(a):
     return w, np.array(rows, np.float64), np.array(seen)
 
 
+def measured(site, block):
+    """The same shift, measured here (india_sentinel.direct), for blocks that are not in that table: {(block, date, date): metres}; no answer counts as too far."""
+    import india_sentinel
+    im, _ = india.block_images(site, block); return {(block, a, c): math.hypot(*k[:2]) if (k := india_sentinel.direct(im[a], im[c])) else math.inf for a, c in H.SETS["final" if block in FINAL else "dev"][site]["pairs"] if a in im and c in im}
+
+
 def offsets():
     """Shift of the two photos of each pair against each other (results/india_sets/sentinel.md, measured without Sentinel-2)."""
     import re
@@ -111,6 +118,8 @@ def fly_all(which, level, blocks, first, workers):
             d = OUT / FOLDER(level); p = d / f"{block}.npz"
             if p.exists() or (blocks and block not in blocks):
                 continue
+            if which == "final":
+                m = measured(site, block); shift.update(m); print("shift of the photos, m:", {f"{a}-{c}": round(v, 1) for (_, a, c), v in m.items()}, flush=True)
             jobs = [j for j in H.build(site, block, 100)[0] if shift.get((block, *j[0].split("_")[1:3]), 9.9) <= LIMIT_M]
             try:
                 if not jobs:

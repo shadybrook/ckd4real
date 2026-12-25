@@ -3,8 +3,10 @@
 Photos: Functional Map of the World, NON-COMMERCIAL, share-alike. Results are for learning what breaks; they stay out of the iDEX entry, and nothing for sale is tuned on them.
 Patch test as in the document of 2026-12-25 (own code around our own matchers): grey, 0.6 m a pixel, patch 80 m, search 60 m to each side, the shift of the whole scene (up to 40 m) taken out first.
 "agree" is the second way into our front end (both matchers within AGREE_M, margins together above MARGIN_SUM), here WITHOUT its third condition, stable ground in archive photos: there are none here. So its error rate below is an upper limit.
-Usage: python india_places.py practice --save FILE [--workers 4]"""
+Since 2026-12-25 also with the rule of results/second_door/PASS_MARKS.md: "agree" only where the map does not look like itself elsewhere (repeats.py).
+Usage: python india_places.py practice|final --save FILE [--workers 4]      python india_places.py practice --load FILE --rule [--save FILE]"""
 import argparse
+import gzip
 import json
 import math
 from multiprocessing import Pool
@@ -74,6 +76,37 @@ def judge(r):
     t = np.median(q[ok, 2:4], 0) if ok.sum() >= 5 else np.median(q[np.argsort(-q[:, 5])[:8], 2:4], 0); d = np.hypot(*(q[:, 2:4] - t).T); share = ok.mean(); return dict(ok=ok, ag=ag, d=d, share=share, grade="easy" if share >= 0.6 else "medium" if share >= 0.25 else "difficult")
 
 
+def likeness(r):
+    """For every patch that comes in only through "agree": how much its place in the older photo looks like another place of the same photo."""
+    import repeats
+    q = np.array(r["patches"]).reshape(-1, 10); i = np.flatnonzero(judge(r)["ag"]) if len(q) else []; out = {}
+    if len(i):
+        A = pair(r)[0]; m = repeats.Map(A, R); H, W = A.shape
+        for k in i:
+            x, y = int(round(q[k, 0] + q[k, 2] / R)), int(round(q[k, 1] + q[k, 3] / R)); out[int(k)] = round(m.likeness(x, y, N)[0], 4) if 0 <= x <= W - N and 0 <= y <= H - N else 1.0
+    return dict(r, like=out)
+
+
+def rule_report(R_):
+    """Second way alone, without and with the rule, by the photos' age; and all accepted matches together where the two photos lean alike."""
+    import datetime as dt
+    import repeats
+    U = [r for r in R_ if r["patches"]]; X = []
+    for r in U:
+        j = judge(r); open_ = np.zeros(len(j["ag"]), bool)
+        for k, v in r["like"].items():
+            open_[int(k)] = v < repeats.LIMIT
+        J = [json.loads(q.read_text()) for _, q in sets.fmow(r) if q.suffix == ".json"]; v = [math.tan(math.radians(a["off_nadir_angle_dbl"])) * np.array([math.sin(math.radians(a["target_azimuth_dbl"])), math.cos(math.radians(a["target_azimuth_dbl"]))]) for a in J]
+        X.append((abs((dt.date.fromisoformat(r["dates"][1]) - dt.date.fromisoformat(r["dates"][0])).days), float(np.hypot(*(v[0] - v[1]))), j, open_, r))
+    f = lambda q, w: (int(sum(w(x).sum() for x in q)), int(sum((w(x) & (x[2]["d"] >= 10)).sum() for x in q))); t = lambda a: f"{a[1]} of {a[0]:,} ({100 * a[1] / max(a[0], 1):.2f} %)"
+    print("\n## With the rule: \"agree\" only where the map does not repeat (likeness under " + f"{repeats.LIMIT:.2f})\n\n| Photos | Places | Accepted, first matcher | with \"agree\" and the rule | 10 m or more off: \"agree\" alone | the same with the rule | all accepted with the rule |\n|" + "---|" * 7)
+    for name, q in (("**all**", X), ("**at most 12 months apart (K7)**", [x for x in X if x[0] <= 365]), ("over 12 months", [x for x in X if x[0] > 365]), ("**lean under 0.5, any age**", [x for x in X if x[1] < 0.5]), ("lean 0.5 and more", [x for x in X if x[1] >= 0.5]),
+                    *((g, [x for x in X if x[4].get("grade") == g]) for g in ("easy", "medium", "difficult"))):
+        if q:
+            n = sum(len(x[3]) for x in q); print(f"| {name} | {len(q)} | {100 * f(q, lambda x: x[2]['ok'])[0] / n:.0f} % | {100 * f(q, lambda x: x[2]['ok'] | x[3])[0] / n:.0f} % | {t(f(q, lambda x: x[2]['ag']))} | {t(f(q, lambda x: x[3]))} | {t(f(q, lambda x: x[2]['ok'] | x[3]))} |")
+    a = f([x for x in X if x[1] < 0.5], lambda x: x[2]["ok"] | x[2]["ag"]); print(f"\nLean under 0.5, first matcher and \"agree\" without the rule: {t(a)}.")
+
+
 def report(R_, title):
     import datetime as dt
     U = [r for r in R_ if r["patches"]]; J = [judge(r) for r in U]; age = [(dt.date.fromisoformat(r["dates"][1]) - dt.date.fromisoformat(r["dates"][0])).days / 365.25 for r in U]
@@ -98,13 +131,20 @@ def report(R_, title):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("practice", "final")); ap.add_argument("--save"); ap.add_argument("--load"); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("practice", "final")); ap.add_argument("--save"); ap.add_argument("--load"); ap.add_argument("--rule", action="store_true"); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
     if a.load:
-        D = json.load(open(a.load))
+        D = json.load(gzip.open(a.load) if a.load.endswith(".gz") else open(a.load))
     else:
         assert a.what == "practice" or (sets.OUT / "FREEZE.json").exists(), "finals are locked"
         P = json.loads((sets.OUT / "places.json").read_text())[a.what]
         with Pool(a.workers, initializer=cv2.setNumThreads, initargs=(1,)) as pool:
             D = pool.map(work, [(p, i) for i, p in enumerate(P)], chunksize=1)
         json.dump(D, open(a.save, "w"))
+    if a.rule and not all("like" in r for r in D):
+        with Pool(a.workers, initializer=cv2.setNumThreads, initargs=(1,)) as pool:
+            D = pool.map(likeness, D, chunksize=1)
+        if a.save:
+            json.dump(D, open(a.save, "w"))
     report(D, f"The front end on Indian places, {a.what}")
+    if a.rule:
+        rule_report(D)
