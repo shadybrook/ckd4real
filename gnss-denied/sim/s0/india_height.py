@@ -29,7 +29,8 @@ import frontend
 import gauntlet
 import height
 import nav_system
-import run_s0
+import navfix
+import render
 import run_struct
 import sites
 import swarm
@@ -48,6 +49,31 @@ OLD = india.SITES["veraval"]
 SETS = {"dev": {"veraval": OLD, "ver2": dict(OLD, blocks={b: sets.BLOCKS[b][2:4] for b in ("VER-5", "VER-6", "VER-7", "VER-8")})},
         "final": {"por2": dict(india.SITES["porbandar"], blocks={b: sets.BLOCKS[b][2:4] for b in ("POR-7", "POR-8")}, dates={k: v for k, v in india.SITES["porbandar"]["dates"].items() if k != "1227"}, pairs=[("1011", "1112"), ("1011", "1220")]),
                   "vis2": dict(india.SITES["visakhapatnam"], blocks={b: sets.BLOCKS[b][2:4] for b in ("VIS-7", "VIS-8", "VIS-9")})}}
+
+
+_march = render.raycast
+
+
+def raycast(dem, c_w, d_w, step_m=None, bisections=20):
+    """render.raycast, faster where it is certain that a ray meets the ground only once: steepest ground times flattest ray under 0.95, so the height above the ground falls all along the ray.
+    Then a secant search for the zero instead of a march in steps of one pixel. If any ray is not within 0.05 mm after 12 steps, the original does the picture."""
+    g = getattr(dem, "_steep", None)
+    if g is None or g[1] is not dem.data:
+        g = dem._steep = (math.hypot(float(np.abs(np.diff(dem.data, axis=0)).max()), float(np.abs(np.diff(dem.data, axis=1)).max())) / dem.res, dem.data)
+    dz = -d_w[..., 2].astype(np.float64); dx, dy = d_w[..., 0].astype(np.float64), d_w[..., 1].astype(np.float64)
+    if dz.min() <= 1e-6 or c_w[2] <= render._dem_range(dem)[1] or g[0] * float((np.hypot(dx, dy) / dz).max()) >= 0.95:
+        return _march(dem, c_w, d_w, step_m, bisections)
+    above = lambda t: c_w[2] - t * dz - dem.sample((c_w[0] + t * dx).astype(np.float32), (c_w[1] + t * dy).astype(np.float32))
+    t0 = (c_w[2] - float(np.median(dem.data))) / dz; f0 = above(t0); t1 = t0 + f0 / dz; slope = -dz
+    for _ in range(12):
+        f1 = above(t1)
+        if float(np.abs(f1).max()) < 5e-5:
+            x, y = (c_w[0] + t1 * dx).astype(np.float32), (c_w[1] + t1 * dy).astype(np.float32); z = (c_w[2] - t1 * dz).astype(np.float32); return x, y, z, z - dem.sample(x, y)
+        d = t1 - t0; far = np.abs(d) * dz > 1e-3; slope = np.where(far, (f1 - f0) / np.where(far, d, 1.0), slope); slope = np.clip(slope, -1.96 * dz, -0.04 * dz); t0, f0, t1 = t1, f1, t1 - f1 / slope
+    return _march(dem, c_w, d_w, step_m, bisections)
+
+
+render.raycast = navfix.raycast = raycast
 
 
 def link(site):
@@ -120,6 +146,8 @@ def fly_all(which, heights, blocks, workers):
                 if p.exists() or (blocks and block not in blocks):
                     continue
                 jobs, sums = build(site, block, h); t1 = time.time()
+                if not jobs:
+                    print(f"{block}: no pair of dates without missing pixels, left out", flush=True); break
                 with Pool(workers, initializer=cv2.setNumThreads, initargs=(1,)) as pool:
                     R = pool.map(fly, jobs, chunksize=1)
                 bad = [r for r in R if r[2]]; assert not bad, bad[0][:3]
