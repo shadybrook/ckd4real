@@ -4,7 +4,7 @@ Marks and result: results/weather/PASS_MARKS.md, "level against silent odometry 
 import nav_system
 from nav_system import FILTER, GATES, map_bound                                  # noqa: F401 (same interface as nav_system)
 
-V_MPS, GRACE_S = None, None                                                      # set by the choice described in the marks
+V_MPS, GRACE_S = 0.5, 20.0                                                      # chosen on VER-1 and VER-2 by the rule in the marks
 NAME = nav_system.NAME + "+motion1"
 
 
