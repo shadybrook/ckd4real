@@ -153,3 +153,7 @@ Settings of try 2, fixed 12:59 UTC on the 13 tuning sites (26 clear flights, 26 
 Resume: `weather_lens.py try --number 2 --push` (finished places are skipped), then `report --number 2`.
 
 Try 2 was cut off at about 13:24 UTC by a restart of the machine, inside its first block, before any result was written or seen. It starts again with the same code and settings; it stays the second and last try.
+
+## Added 2026-12-25, 15:46 UTC: wet lens, result of try 2 (the last)
+
+L1 met, 48 of 48 (warning after 82 s; try 1: 17 s). L2 met, 0 of 90 clear flights. **Dry lenses in gusts L3 are still warned falsely in 4 of 12 flights** (try 1: 5 of 12; no mark), fog 0.5 km and 30 % water in none. The run was also stopped once by the 2 h job limit and carried on with the remaining sites, same code and settings. Limits of the proof: the same flights as in try 1, 0 of 90 allows up to 3.3 %, and the drops are our own model. No step of this job is open.
