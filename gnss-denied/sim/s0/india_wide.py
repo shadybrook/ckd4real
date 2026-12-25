@@ -59,8 +59,8 @@ def pair_one(a):
     area, corner, side, d0, d1, seed = a; p, q = grey(area, corner, d0, side), grey(area, corner, d1, side)
     if not p or not q or max(p[1], q[1]) > 0.001:
         return None
-    A, B = O.fine(p[0]), O.fine(q[0]); B, s = I.level(A, B); r = I.judge(dict(patches=I.patches(A, B, 134, np.random.default_rng([20261225, 13, seed]))))
-    return dict(area=area, corner=list(corner), side=side, dates=[d0, d1], n=len(r["ok"]), first=int(r["ok"].sum()), agree=int(r["ag"].sum()), wrong=int((r["d"][r["ok"]] >= 10).sum()), wrong_agree=int((r["d"][r["ag"]] >= 10).sum()), coarse=list(s), d95=float(np.percentile(r["d"][r["ok"]], 95)) if r["ok"].any() else None)
+    A, B = O.fine(p[0]), O.fine(q[0]); B, s = I.level(A, B); P = I.patches(A, B, 134, np.random.default_rng([20261225, 13, seed])); r = I.judge(dict(patches=P)); left = np.median(np.array(P)[r["ok"], 2:4], 0) if r["ok"].sum() >= 5 else np.zeros(2)
+    return dict(area=area, corner=list(corner), side=side, dates=[d0, d1], n=len(r["ok"]), first=int(r["ok"].sum()), agree=int(r["ag"].sum()), wrong=int((r["d"][r["ok"]] >= 10).sum()), wrong_agree=int((r["d"][r["ag"]] >= 10).sum()), shift=[round(float(s[i] - left[i]), 2) for i in (0, 1)], d95=float(np.percentile(r["d"][r["ok"]], 95)) if r["ok"].any() else None)
 
 
 def pairs(workers):
@@ -75,7 +75,7 @@ def pairs(workers):
         Q = [r for r in pool.map(pair_one, J, chunksize=1) if r]
     (OUT / "pairs.json").write_text(json.dumps(Q, indent=0)); print("| Area | Photos | Squares | Patches | Accepted, first matcher | with \"agree\" | 10 m or more off: first, \"agree\" | Shift of the pictures, m |\n|" + "---|" * 8)
     for k in dict.fromkeys((r["area"], *r["dates"], r["side"]) for r in Q):
-        q = [r for r in Q if (r["area"], *r["dates"], r["side"]) == k]; S = lambda x: sum(r[x] for r in q); n = S("n"); print(f"| {k[0]} | {k[1][:13]}, {k[2][:13]} | {len(q)} of {k[3] * T} m | {n:,} | {100 * S('first') / n:.0f} % | {100 * (S('first') + S('agree')) / n:.0f} % | {S('wrong')} of {S('first'):,}, {S('wrong_agree')} of {S('agree'):,} | " + ", ".join(f"{math.hypot(*r['coarse']):.0f}" for r in q[:8]) + " |")
+        q = [r for r in Q if (r["area"], *r["dates"], r["side"]) == k]; S = lambda x: sum(r[x] for r in q); n = S("n"); print(f"| {k[0]} | {k[1][:13]}, {k[2][:13]} | {len(q)} of {k[3] * T} m | {n:,} | {100 * S('first') / n:.0f} % | {100 * (S('first') + S('agree')) / n:.0f} % | {S('wrong')} of {S('first'):,}, {S('wrong_agree')} of {S('agree'):,} | " + ", ".join(f"{math.hypot(*r['shift']):.1f}" for r in q[:8]) + " |")
 
 
 def away_one(a):
@@ -113,7 +113,8 @@ def fly(workers):
             i, d, g = s[0]; jobs.append((area, i, {"map": g, "cam1": O.made(g, STRENGTH, (AREAS.index(area), 77))}, d, "made"))
     for r in json.loads(real.read_text()):
         if r["side"] == 4 and r["area"] == "phalodi":
-            p, q = (grey("phalodi", r["corner"], d, 3)[0] for d in r["dates"]); sh = [math.hypot(*r["coarse"])]; jobs.append(("phalodi", C["phalodi"]["blocks"].index(r["corner"]), {"map": p, "cam1": q}, "+".join(d[9:15] for d in r["dates"]), "real")) if sh[0] <= R.LIMIT_M else print("left out, shift", round(sh[0], 1), "m:", r["corner"], r["dates"], flush=True)
+            p, q = (grey("phalodi", r["corner"], d, 3)[0] for d in r["dates"]); x, y = r["shift"]; q = cv2.warpAffine(q, np.float32([[1, 0, -x], [0, 1, -y]]), (q.shape[1], q.shape[0]), borderMode=cv2.BORDER_REPLICATE)       # laid onto the map photo
+            jobs.append(("phalodi", C["phalodi"]["blocks"].index(r["corner"]), {"map": p, "cam1": q}, "+".join(d[9:15] for d in r["dates"]), "real"))
     for area, i, im, d, kind in jobs:
         block = f"{area}{i}{'' if kind == 'made' else 'r' + d.replace('+', 'x')}"; p = OUT / "flights" / f"{block}.npz"
         if p.exists():

@@ -27,3 +27,7 @@ Flights that cannot be flown (a hillside rises through the path) are counted and
 **Expected:** D2 and D4 are most at risk on the plots of one size (Ludhiana, Muktsar) and on the rows of solar panels (Phalodi). Snow (Kedarnath) and cold desert (Hanle) should mostly be refused.
 
 No picture of these areas is shown anywhere, numbers only.
+
+## Added 06:40 UTC, before the runs
+
+To see whether the program runs I tried one series of windows (Hanle: 603 windows, 0 accepted) and one pair at Phalodi (361 patches, 309 accepted by the first matcher, 0 of them 10 m or more off). No limit was changed after that. The two Phalodi photos lie about 7 m apart, more than the 4 m our map check allows. So for the flights the second photo is laid onto the first with the shift measured in test 1: these flights show another viewing angle, **not** whether the map lies at the right place. The shifts are reported.
