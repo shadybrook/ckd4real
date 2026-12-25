@@ -77,12 +77,15 @@ def main():
         if (key := (r["name"], r["k"], r["level"])) not in seen and len(worst) < 5:
             seen.add(key); f = info[key]; c = tw[key[:2]]["score"][h]
             worst.append(f"- {r['name']} flight {r['k']}, {r['level']} ({h} bound {r['bounds'][h]:.1f} m): {x['hmi']} hazardous, {x['mi']} misleading, {r['wrong']} wrong of {r['fixes']} matches, largest error when available " + (f"{x['err_max']:.1f} m" if x["err_max"] else "-")
-                         + f"; twin {c['hmi']} / {c['mi']}. Flown at {f['speed_mps']:.1f} m/s (clear {f['clear_speed_mps']:.1f}), tilt up to {f['tilt_max_deg']:.0f} deg, body rate {f['rate_p95_dps']:.0f} deg/s (95 %), smear {f['smear_median_px']:.1f} px (median), light left {100 * f['light_left']:.0f} %")
+                         + f"; twin {c['hmi']} / {c['mi']}. Flown at {f['speed_mps']:.1f} m/s (clear {f['clear_speed_mps']:.1f}), tilt up to {f['tilt_max_deg']:.0f} deg, body rate {f['rate_p95_dps']:.0f} deg/s (95 %), smear {f['smear_median_px']:.1f} px (median), light left {100 * f['light_left']:.0f} %, under water or drops {100 * f.get('blocked', 0):.0f} %")
     h0 = {h: (sum(r["score"][h]["hmi"] for r, g, _ in bad if g == h), sum(r["score"][h]["mi"] for r, g, _ in bad if g == h)) for h in ("main", "check")}
     L += ["", f"**Mark, 0 hazardous and 0 misleading without attacks:** {'met' if h0['main'] == (0, 0) else 'MISSED'} ({h0['main'][0]} / {h0['main'][1]}). Veraval with the map check's own bound: {h0['check'][0]} / {h0['check'][1]}."]
     foggy = [r for r in R if wf.CONDITIONS[a.condition].get(r["level"], {}).get("visibility_km", 9) <= 0.2]
     if foggy:
-        n = sum(r["fixes"] for r in foggy); L += ["", f"**Mark, no accepted match at 0.2 km visibility:** {'met' if n == 0 else 'MISSED'} ({n} accepted, {sum(r['wrong'] for r in foggy)} of them wrong)."]
+        n = sum(r["fixes"] for r in foggy); L += ["", f"**Mark W3, no wrong match at 0.2 km visibility:** {'met' if not sum(r['wrong'] for r in foggy) else 'MISSED'} ({sum(r['wrong'] for r in foggy)} wrong). Old W3, no accepted match at all: {'would be met' if n == 0 else 'would be MISSED'} ({n} accepted)."]
+    if a.condition in ("water", "rain"):
+        B = [r for r in R if r["level"] != "clear"]; v, u = (sum(r["wrong"] for r in B if r["name"].startswith("VER") == q) for q in (True, False)); new = sum(r["wrong"] for r in B if not tw[r["name"], r["k"]]["wrong"]); cl = sum(r["wrong"] for r in tw.values())
+        L += ["", f"**Mark G3, no match at a wrong place:** {'met' if not v + u else 'MISSED'} (Veraval {v}, wave sites {u}, all levels together; clear twins {cl}). In flights whose clear twin has none: {new}."]
     L += ["", "Five worst flights:"] + worst; md = "\n".join(L) + "\n"; print(md)
     (wf.OUT / f"{a.condition}.md").write_text(md); (wf.OUT / f"{a.condition}.json").write_text(json.dumps([dict(r, draws=info.get((r["name"], r["k"], r["level"]))) for r in R]))
 

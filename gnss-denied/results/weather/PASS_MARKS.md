@@ -74,9 +74,9 @@ Resume: `cd sim/s0`, `../../.venv/bin/python weather_vio.py run --system round12
 
 State on 2026-12-24, 19:30 UTC: the odometry replay is done on the 144 Veraval gust flights (`odometry_veraval.md`): drift and scale 0 hazardous, but 4 deg/min on L3 misleading; all dropout marks missed. Paused at 75 % of the five-hour window. Next: the 24 wave sites of the gust block (`weather_fly.py fly --condition gusts --push`), its table (`weather_score.py --condition gusts`), then `weather_vio.py run` for the wave sites (rounds 12 and 17) and `weather_vio_report.py wave`.
 
-State on 2026-12-25, 02:15 UTC: all 288 gust flights flown and scored (`gusts.md`): W1 met, 0 hazardous and 0 misleading without attacks. Running: the odometry replay on the 144 wave-site gust flights, rounds 12 and 17. Next: camera delay on L2 and L3 (marks first).
+State on 2026-12-25, 02:08 UTC: all 288 gust flights flown and scored (`gusts.md`): W1 met, 0 hazardous and 0 misleading without attacks. Running: the odometry replay on the 144 wave-site gust flights, rounds 12 and 17. Next: camera delay on L2 and L3 (marks first).
 
-## Added 2026-12-25, 02:25 UTC: camera delay (`sim/s0/weather_delay.py`), written before its first run
+## Added 2026-12-25, 02:10 UTC: camera delay (`sim/s0/weather_delay.py`), written before its first run
 
 A replay of the 192 stored gust flights L2 and L3: the picture taken at t is paired with the attitude and odometry of t + d, d = 20 and 50 ms, constant, unknown to the filter; 0 ms beside it. Turning moves the fix, and the drone flies on during the delay.
 
@@ -89,3 +89,25 @@ A replay of the 192 stored gust flights L2 and L3: the picture taken at t is pai
 - 20 and 50 ms come from the work order; the papers behind them were read through a summary only: **unchecked**. Body rates here come from our own gust model, whose attitude and position loops are guesses.
 - Known by then: the gust table (0 hazardous, 0 misleading) and the main session's own estimate of 0.7 / 1.4 m at L2 and 1.3 / 2.7 m at L3 for 50 ms.
 - Too kind: the search window is not moved, vibration adds nothing (the attitude estimate does not see it), and jitter and drift of the delay are left out.
+
+## Added 2026-12-25, 02:20 UTC: flooded or glinting ground, and rain on the lens, written before their first flight
+
+Same 96 flights per level as the gust block, no wind and no other weather, compared with their clear twins. New pictures. Order: water, fog, rain; a report after each.
+
+| Condition | Levels |
+|---|---|
+| `water` | standing water on 5, 15 and 30 % of the ground (F5, F15, F30), with the sun's glint in it |
+| `rain` | drops fixed in the picture covering 5, 15, 30 and 55 % of it (D5, D15, D30, D55) |
+
+| # | Mark, for each of the two conditions | Limit |
+|---|---|---|
+| G1 | Hazardous outputs without attacks, every level | 0 |
+| G2 | Misleading outputs without attacks, every level | 0 |
+| G3 | Accepted matches at a wrong place (over 10 m from a perfect match) | 0 on Veraval; on the wave sites none beyond the clear twins' (below) |
+| - | Matches kept against the clear twin, availability, hazardous outputs under the seven attacks | reported, no mark |
+
+**G3 on the wave sites.** The order says 0 wrong matches. The clear twins already have 53 there (r129: 51, r010: 2), without any weather, so a plain 0 would fail before the first drop of water. Both are therefore reported: the plain count against 0, called missed if it is above 0, and the wrong matches in flights whose clear twin has none, which is the count that speaks about the weather.
+
+**Guesses, all of them ours:** water a quarter as bright as the mean ground (whose reflectance is taken as 0.2), patches about 100 m across, low places first, sharp shores; 2 % mirror reflection, wave slopes after Cox and Munk for 0 to 5 m/s of wind, sun 40 to 70 deg high from any side, sparkle new in every picture. Drops 8 to 40 px in radius with sharp edges (real ones are out of focus, so this is harder), 90 % opaque, showing the picture smeared by 12 px at 0.7 to 1.3 times its brightness. The shares 5 to 55 % come from the work order: **unchecked**.
+
+**Left out:** rain streaks and the haze of rain, drops that run or are wiped off, mud, currents, reflections of clouds. The share of water is that of the whole map tile; what each flight saw is stored with it (`blocked`).

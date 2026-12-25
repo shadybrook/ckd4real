@@ -25,6 +25,8 @@ OUT, WAVE1 = ROOT / "results" / "weather", ROOT / "results" / "swarm" / "wave1"
 CONDITIONS = {
     "gusts": {"L1": dict(wind_mps=0.0, exposure_ms=2.0, vibration_deg=0.1), "L2": dict(wind_mps=6.0, exposure_ms=8.0, vibration_deg=0.3), "L3": dict(wind_mps=12.0, exposure_ms=20.0, vibration_deg=0.5)},
     "fog": {f"V{v:g}": dict(visibility_km=v) for v in (5.0, 2.0, 1.0, 0.5, 0.3, 0.2)},
+    "water": {f"F{100 * v:.0f}": dict(flooded_share=v) for v in (0.05, 0.15, 0.3)},
+    "rain": {f"D{100 * v:.0f}": dict(lens_drops=v) for v in (0.05, 0.15, 0.3, 0.55)},
 }
 BLOCKS = list(india.SITES["veraval"]["blocks"])
 TRAILER = "Co-Authored-By: Claude <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YZTstZDzyJfEVXiZQK3vWN"
@@ -64,10 +66,10 @@ def fly(a):
             return r[:3], None, None
         L = np.array(log, np.float32) if spec else None; w = realism._now.get("loop")
         info = dict(name=name, k=k, spec=spec, speed_mps=w.speed, clear_speed_mps=w.p.mean_speed_mps, tilt_max_deg=float(L[:, 0].max()), rate_p95_dps=float(np.percentile(L[:, 1], 95)),
-                    smear_median_px=float(np.median(L[:, 2])), smear_max_px=float(L[:, 2].max()), light_left=float(np.median(L[:, 3]))) if spec else dict(name=name, k=k)
+                    smear_median_px=float(np.median(L[:, 2])), smear_max_px=float(L[:, 2].max()), light_left=float(np.median(L[:, 3])), blocked=float(L[:, 4].mean()), water=realism._now.get("water")) if spec else dict(name=name, k=k)
     cols = r[3]
     if spec:
-        cols.update({q: L[:, i] for i, q in enumerate(("tilt_deg", "rate_dps", "smear_px", "light_left"))})
+        cols.update({q: L[:, i] for i, q in enumerate(("tilt_deg", "rate_dps", "smear_px", "light_left", "blocked"))})
     return (name, k, None), cols, info
 
 

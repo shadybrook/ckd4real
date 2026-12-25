@@ -36,6 +36,12 @@ def weather():
     e = max(np.abs((W._state(t + 0.02)[0] - W._state(t - 0.02)[0]) / 0.04 - W._state(t)[1]).max() for t in np.arange(1, 100, 1.7)); check(e < 0.02, f"velocity is the derivative of position within {e:.3f} m/s")
     check(np.abs(realism._rot(np.array([0.1, -0.2, 0.3])) @ realism._rot(-np.array([0.1, -0.2, 0.3])) - np.eye(3)).max() < 1e-12, "rotations are rotations")
     L = realism.light(tex, dem, dict(realism.SPEC, cloud_cover=0.3), 5); dark = (L.data / tex.data < 0.7).mean(); check(0.2 < dark < 0.4, f"30 % of cloud darkens {100 * dark:.0f} % of the ground")
+    hill = Layer((5 * spectral_noise((n, n), 4.0, np.random.default_rng(4))).astype(np.float32), 0.6); w = [realism.flood(tex, hill, dict(realism.SPEC, flooded_share=q), 1000) for q in (0.05, 0.3)]
+    check(all(abs(a[1].data.mean() - q) < 0.002 and np.array_equal(a[0].data[a[1].data == 0], tex.data[a[1].data == 0]) for a, q in zip(w, (0.05, 0.3))) and (w[0][1].data <= w[1][1].data).all(), "water covers the named share, dry ground is untouched, more water only adds")
+    d = w[1][2]; up = np.array([-math.cos(d["el"]) * math.sin(d["az"]), -math.cos(d["el"]) * math.cos(d["az"]), math.sin(d["el"])]); seen = lambda v: float(realism.glint(d, np.tile(v, (2000, 1)), np.random.default_rng(1)).mean())
+    check(seen(up) > 10 * seen(np.array([0.0, 0.0, 1.0])), f"glint is brightest at the mirror angle: {seen(up) / d['mean']:.1f} times the ground")
+    m, t1, t2 = realism.drops(dict(lens_drops=0.3), 1000, 480, 640), shot(dict(lens_drops=0.3)), shot(dict(lens_drops=0.3), t=60.0); dry = m[0] == 0
+    check(0.3 <= (m[0] > 0).mean() < 0.33 and np.array_equal(t1[0][dry], a_clean(shot)[dry]) and t1[2][4] == t2[2][4], f"drops cover {100 * (m[0] > 0).mean():.0f} % of the picture, stay in place and leave the rest untouched")
     r = shot(dict(rolling_us_per_line=30.0, k1=0.01, read_noise_gain=2.0, gamma=0.8, exposure_ev=0.5, jpeg_quality=60, sun_azimuth_deg=60.0, sun_elevation_deg=20.0), True); check(r[0].dtype == np.uint8 and r[0].std() > 5, "rolling shutter, lens, gain, gamma, JPEG and sun run together")
 
 

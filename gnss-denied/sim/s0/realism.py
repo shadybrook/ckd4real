@@ -2,7 +2,7 @@
 
 Ranges are the owner's brief of 2026-12-23, frozen here with results/swarm/wave2/PASS_MARKS.md before any flight was scored. Every draw is in the spec, so a
 flight can be replayed. Paired re-flights keep their wave-1 loop seeds (1000-20903); new sites or loops use NEW_LOOP_SEED0 and up.
-Implemented: R2 (camera-to-IMU timing, as geometry on stored flights); R1 (camera and light) and the wind part of R2b as a switch around the
+Implemented: water on the ground and drops on the lens (see SPEC), R2 (camera-to-IMU timing, as geometry on stored flights); R1 (camera and light) and the wind part of R2b as a switch around the
 simulator's own flight: `with realism.flying(spec, k): gauntlet.task(...)`. spec None, or no `with`, changes nothing. Keys of a spec, all optional: SPEC.
 Drawn but NOT implemented yet: turn_sharpness (R2b), R3, R4.
 """
@@ -78,10 +78,14 @@ def apply_timing(rows, k, spec, seed=REALISM_SEED, loop=None):
 
 SPEC = dict(wind_mps=0.0, exposure_ms=0.0, vibration_deg=0.0, vibration_hz=140.0, rolling_us_per_line=0.0, k1=0.0,            # motion and camera
             visibility_km=math.inf, sky_glow=3.0,                                                                        # air: glow = its brightness / mean ground
-            sun_azimuth_deg=None, sun_elevation_deg=None, cloud_cover=0.0, cloud_dark=0.6, read_noise_gain=1.0, exposure_ev=0.0, gamma=1.0, jpeg_quality=None)
+            sun_azimuth_deg=None, sun_elevation_deg=None, cloud_cover=0.0, cloud_dark=0.6, read_noise_gain=1.0, exposure_ev=0.0, gamma=1.0, jpeg_quality=None,
+            flooded_share=0.0, lens_drops=0.0)                                                                            # water on the ground, drops on the lens (share covered)
 MAX_TILT_DEG, MIN_SPEED_MPS, DT = 30.0, 2.0, 0.01
 # Guesses, no flight log behind them: position loop 1 rad/s and damping 0.7, attitude loop 5 rad/s, vehicle 0.5 m across, sun of the ground photo
 HOLD_W, HOLD_Z, ATT_W, SPAN_M, PHOTO_SUN = 1.0, 0.7, 5.0, 0.5, (150.0, 50.0)
+# Water: a quarter as bright as the mean ground (taken as reflectance 0.2), 2 % mirror, wave slopes after Cox and Munk (1954) for 0-5 m/s of wind, sun 40-70 deg high
+WATER_DARK, GROUND_REFLECTANCE, FRESNEL, WATER_WIND, WATER_SUN = 0.25, 0.2, 0.02, (0.0, 5.0), (40.0, 70.0)
+DROP_PX, DROP_BLUR_PX, DROP_GAIN, DROP_OPAQUE = (8.0, 40.0), 12.0, (0.7, 1.3), 0.9
 _now, _loops = {}, {}
 
 
@@ -175,6 +179,33 @@ def light(tex, dem, spec, k):
     return tex if out is tex.data else Layer(out.astype(np.float32), tex.res)
 
 
+def flood(tex, dem, spec, k):
+    """Standing water on flooded_share of the ground, in low places first, edges drawn with a fixed seed. Returns ground, water mask, water's draws."""
+    if spec["flooded_share"] <= 0:
+        return tex, None, None
+    n = tex.data.shape; rng = np.random.default_rng([REALISM_SEED, 91, k]); g = lambda A, m: cv2.GaussianBlur(A, (0, 0), m / tex.res); f = g(rng.standard_normal(n).astype(np.float32), 25.0)   # patches about 100 m across
+    z = cv2.resize(dem.data.astype(np.float32), (n[1], n[0])); low = g(z, 10.0) - g(z, 100.0)
+    f = f / f.std() - 0.5 * low / max(float(low.std()), 1e-6); wet = (f > np.quantile(f, 1 - spec["flooded_share"])).astype(np.float32)
+    d = dict(wind=rng.uniform(*WATER_WIND), el=math.radians(rng.uniform(*WATER_SUN)), az=rng.uniform(0, 2 * math.pi), mean=float(tex.data.mean()))
+    return Layer((tex.data * (1 - wet) + wet * WATER_DARK * d["mean"]).astype(np.float32), tex.res), Layer(wet, tex.res), d
+
+
+def glint(d, view, rng):
+    """Sun mirrored by waves, in units of the ground's picture. view: unit vectors from ground to camera (..., 3). Sparkle: new in every picture."""
+    s = np.array([math.cos(d["el"]) * math.sin(d["az"]), math.cos(d["el"]) * math.cos(d["az"]), math.sin(d["el"])]); h = view + s; cb = h[..., 2] / np.linalg.norm(h, axis=-1); var = 0.003 + 0.00512 * d["wind"]
+    p = np.exp(-(1 / cb ** 2 - 1) / var) / (math.pi * var); L = math.pi * FRESNEL * p / (4 * np.maximum(view[..., 2], 0.1) * cb ** 4 * math.sin(d["el"]) * GROUND_REFLECTANCE)
+    return (L * d["mean"] * rng.exponential(1.0, L.shape)).astype(np.float32)
+
+
+def drops(spec, k, h, w):
+    """Drops that stay in place on the lens: how opaque (h x w) and how bright, covering lens_drops of the picture."""
+    rng = np.random.default_rng([REALISM_SEED, 92, k]); a, g = np.zeros((h, w), np.float32), np.ones((h, w), np.float32)
+    while (a > 0).mean() < spec["lens_drops"]:
+        r = math.exp(rng.uniform(*np.log(DROP_PX))); c = (int(rng.uniform(0, w)), int(rng.uniform(0, h))); m = np.zeros((h, w), np.uint8)
+        cv2.ellipse(m, c, (int(r), int(r * rng.uniform(0.7, 1.0))), rng.uniform(0, 180), 0, 360, 1, -1); a[m > 0] = DROP_OPAQUE; g[m > 0] = rng.uniform(*DROP_GAIN)
+    return a, g
+
+
 def sensor(img, cam, rng, spec):
     """render.apply_sensor plus exposure error, sensor gain, gamma and JPEG. Same random draws; with the defaults it IS render.apply_sensor."""
     q = spec
@@ -197,7 +228,7 @@ def render_frame(tex, dem, cam, c_w, r_wb, rng=None, effects=True, step_m=None):
     """render.render_frame through the current flight's weather. The image is stamped at mid-exposure (centre row)."""
     q, k, loop = _now["spec"], _now["k"], _now["loop"]; t = loop.t_last
     if "tex" not in _now:
-        _now["tex"] = light(tex, dem, q, k)
+        _now["tex"], _now["wet"], _now["water"] = flood(light(tex, dem, q, k), dem, q, k)
     tex = _now["tex"]; u, v = render.pixel_grid(cam); r0 = r_wb @ _rot(shake(q, k, t)) if q["vibration_deg"] else r_wb
     if q["k1"]:                                                                          # the system assumes a lens without distortion
         a, b = (u - cam.cx) / cam.fx, (v - cam.cy) / cam.fy; s = 1 + q["k1"] * (a * a + b * b); u, v = (a * s * cam.fx + cam.cx).astype(np.float32), (b * s * cam.fy + cam.cy).astype(np.float32)
@@ -222,18 +253,24 @@ def render_frame(tex, dem, cam, c_w, r_wb, rng=None, effects=True, step_m=None):
         img /= n
     else:
         img = tex.sample(x, y, border_value=0.0)
-    through = 1.0
+    through, blocked = 1.0, 0.0
+    if _now["wet"] is not None:                                                          # the sun's mirror image moves with the camera, the water does not
+        wet = _now["wet"].sample(x, y, border_value=0.0); c = np.stack([c_w[0] - x, c_w[1] - y, c_w[2] - z], -1); img = img + wet * glint(_now["water"], c / np.linalg.norm(c, axis=-1, keepdims=True), np.random.default_rng([REALISM_SEED, 93, k, int(round(t * 1000))])); blocked = float(wet.mean())
     if math.isfinite(q["visibility_km"]):                                                # Koschmieder: 3.912 / visibility along each ray, the rest is sky glow
         T = np.exp(-3.912 / q["visibility_km"] / 1000 * np.sqrt((x - c_w[0]) ** 2 + (y - c_w[1]) ** 2 + (z - c_w[2]) ** 2)).astype(np.float32)
         img = img * T + (1 - T) * np.float32(q["sky_glow"] * float(tex.data.mean())); through = float(T.mean())
+    if q["lens_drops"] > 0:                                                              # each drop shows a smeared picture; its edge stays where it is
+        if "drops" not in _now:
+            _now["drops"] = drops(q, k, cam.height, cam.width)
+        a, g = _now["drops"]; img = img * (1 - a) + a * g * cv2.GaussianBlur(img, (0, 0), DROP_BLUR_PX); blocked = float((a > 0).mean())
     ra, rb = loop._state(t - 0.005)[2], loop._state(t + 0.005)[2]
-    _now["log"].append((tilt_deg(r_wb), math.degrees(np.linalg.norm(_rotvec(ra.T @ rb)) / 0.01), blur, through))
+    _now["log"].append((tilt_deg(r_wb), math.degrees(np.linalg.norm(_rotvec(ra.T @ rb)) / 0.01), blur, through, blocked))
     return (sensor(img, cam, rng, q) if effects else img), dict(max_abs_residual_m=float(np.abs(res).max()), frac_residual_over_5cm=float((np.abs(res) > 0.05).mean()), gsd_center_m=math.nan)
 
 
 @contextlib.contextmanager
 def flying(spec, k):
-    """Inside, every module of the simulator flies loop k through this weather. Yields a log: per image tilt (deg), body rate (deg/s), smear (pixels), light left. None: no change."""
+    """Inside, every module of the simulator flies loop k through this weather. Yields a log: per image tilt (deg), body rate (deg/s), smear (pixels), light left, share of the picture under water or drops. None: no change."""
     if spec is None:
         yield None; return
     assert not set(spec) - set(SPEC), set(spec) - set(SPEC)
