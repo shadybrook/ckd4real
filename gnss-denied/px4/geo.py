@@ -59,7 +59,7 @@ class SiteFrame:
     def __init__(self, name):
         m = json.loads((SITES / name / "manifest.json").read_text())
         res, n = float(m["res_m"]), int(m["size_px"])
-        self.zone = int(m["epsg"]) - 26900
+        family, self.zone = divmod(int(m["epsg"]), 100); assert family in (269, 326) and 1 <= self.zone <= 60, "NAD83 or WGS84 UTM, northern hemisphere"      # until 2026-12-25 only the first: no flight over India
         self.e0, self.n0 = m["top_left_utm"][0] + res / 2, m["top_left_utm"][1] - n * res + res / 2
         self.gamma = convergence(*self.to_latlon(n * res / 2, n * res / 2), self.zone)   # varies by < 0.003 deg over a site
         c, s = math.cos(self.gamma), math.sin(self.gamma)
