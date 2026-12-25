@@ -9,8 +9,9 @@ from dataclasses import replace
 
 import numpy as np
 
-from estimator import FIX_FIELDS, J, Anchors, Conflict, Drift, Skeptic, confirmed
+from estimator import FIX_FIELDS, J, Anchors, Conflict, Drift, Skeptic, confirmed, hear_strip, strip_fix
 from gates import stage1
+from lost import STRIP_M, Bridge, Loss
 import nav_system
 from nav_system import FILTER, GATES
 
@@ -31,22 +32,26 @@ class OnlineFilter:
         self.s, self.P = np.concatenate([s, np.zeros(4)]), np.diag(np.concatenate([np.diag(P), self.b_var]))
         self.H = np.zeros((2, 8)); self.H[0, 0] = self.H[1, 1] = 1.0
         self.q_th, self.q_k = math.radians(cfg.theta_rw_deg_per_sqrt_s) ** 2, cfg.scale_rw_per_sqrt_s ** 2
-        self.history, self.innov, self.sigma_fix = [], [], cfg.sigma_fix_m
+        self.history, self.heard, self.innov, self.sigma_fix = [], [], [], cfg.sigma_fix_m
         self.rival, self.doubt, self.prev = Conflict(cfg), Skeptic(cfg), None
         self.anchors = Anchors(cfg) if cfg.anchor_gate > 0 else None
         self.drift = Drift(cfg, 8) if Drift.wanted(cfg) else None
+        self.bridge, self.loss, self.clean, self.pl = Bridge(), None, math.inf, None           # odometry lost (lost.py), as in run_filter
 
-    def predict_xy(self, odo_x, odo_y):
+    def predict_xy(self, odo_x, odo_y, t=None, lost=False):
+        """lost: this step of the odometry is not valid; t: the time of the frame, needed then."""
         if self.prev is None:
             return self.s[0:2].copy()
-        d = np.array([odo_x - self.prev["odo_x"], odo_y - self.prev["odo_y"]])
+        off = self.bridge.ahead(t, odo_x, odo_y, lost)[1]
+        d = np.array([odo_x + off[0] - self.prev["odo_x"], odo_y + off[1] - self.prev["odo_y"]])
         return self.s[0:2] + d - (J @ d) * self.s[2] - d * self.s[3]
 
     def step(self, f):
         cfg, s, P, H, rival, doubt = self.cfg, self.s, self.P, self.H, self.rival, self.doubt
         if not self.certified:
             f = dict(f, v2_reason="map_uncertified")
-        t, prev, dim = f["t"], self.prev, 8
+        f = self.bridge.step(f)
+        t, prev, dim, lost = f["t"], self.prev, 8, bool(f.get("odo_lost"))
         if prev is not None:
             d = np.array([f["odo_x"] - prev["odo_x"], f["odo_y"] - prev["odo_y"]])
             dt = t - prev["t"]
@@ -62,6 +67,17 @@ class OnlineFilter:
             s[4:] = a * s[4:]
             Q = np.diag(np.concatenate([np.diag(Q), (1 - a * a) * self.b_var]))
             P = F @ P @ F.T + Q
+            if lost:                                      # as in run_filter
+                self.loss = self.loss or Loss(cfg, self.pl < cfg.healthy_pl_m, math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())))
+                P[0:2, 0:2] += np.eye(2) * self.loss.step(dt, rival)
+                self.clean = 0.0
+                doubt.run, doubt.n, doubt.last = [], 0, None
+                if self.anchors:
+                    self.anchors.t, self.anchors.s, self.anchors.P = [], None, None
+            elif self.clean < math.inf:
+                if self.loss:
+                    self.loss, self.history, self.heard = None, [], []
+                self.clean += float(np.hypot(*d))
             if self.anchors:
                 self.anchors.predict(d, F, Q, a)
             if self.drift:
@@ -70,6 +86,15 @@ class OnlineFilter:
         ok, reason = stage1(f, GATES)
         used = False
         doubt.fly(t, f["odo_x"], f["odo_y"])
+        if lost:
+            if ok and self.loss:
+                sens = np.array([float(f[c]) for c in FIX_FIELDS]).reshape(2, 4)
+                nu, var = np.array([f["v2_est_x"], f["v2_est_y"]]) - s[0:2] - sens @ s[4:], self.sigma_fix ** 2 + float(np.linalg.eigvalsh(sens @ self.white @ sens.T).max())
+                gain = self.loss.weigh((t, f["v2_est_x"], f["v2_est_y"], f["odo_x"], f["odo_y"]), nu, var, rival, self.history)
+                s[0:2] = s[0:2] + gain * nu
+                if gain > 0:
+                    doubt.hit = True
+            ok, reason = False, "odometry_lost"
         if ok:
             z = np.array([f["v2_est_x"], f["v2_est_y"]])
             keep_s = max(cfg.support_window_s, cfg.confirm_window_s if cfg.confirm_step_m > 0 else 0.0)
@@ -79,6 +104,7 @@ class OnlineFilter:
                           < cfg.support_consistency_m)
             confirm_ok = cfg.confirm_step_m <= 0 or confirmed(z, (f["odo_x"], f["odo_y"]), self.history, cfg)
             self.history.append((t, z[0], z[1], f["odo_x"], f["odo_y"]))
+            self.heard.append(self.history[-1])
             confirm_ok = doubt.match(self.history[-1]) and confirm_ok
             R = np.eye(2) * self.sigma_fix ** 2
             sens = np.array([float(f[c]) for c in FIX_FIELDS]).reshape(2, 4)
@@ -124,13 +150,15 @@ class OnlineFilter:
                     self.drift.used(K, H)
                 used, reason = True, None
                 rival.accept(match)
+        elif cfg.strips and self.clean >= STRIP_M and strip_fix(f):
+            s, P, used, reason, self.heard = hear_strip(cfg, f, s, P, H, self.white, rival, self.heard, self.sigma_fix)
         if self.anchors:
             i = self.anchors.check(t, s, P, self.drift)
             if i is not None:
                 if self.drift:
                     self.drift.back_to(self.anchors.t[i])
                 (s, P), reason, used = self.anchors.back_to(i), "anchor_alarm", False
-                self.history = []
+                self.history, self.heard = [], []
                 rival.disown(t)
             elif used and cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m < cfg.healthy_pl_m:
                 self.anchors.keep(t, s, P)
@@ -147,6 +175,9 @@ class OnlineFilter:
             pl = max(pl, self.anchors.doubt(s))
         if self.drift:
             pl += sum(self.drift.reach())
+        if lost:
+            pl = max(pl, cfg.healthy_pl_m)                # no trust without odometry
+        self.pl = pl
         return dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(), used=used, reason=reason,
                     theta_deg=math.degrees(s[2]), scale=float(s[3]), sigma_fix=self.sigma_fix,
                     **(dict(anchor_stat=self.anchors.stat, anchor_age=self.anchors.age) if self.anchors else {}),

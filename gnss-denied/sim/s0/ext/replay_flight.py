@@ -316,21 +316,25 @@ def make_filter(init_xy, init_sigma_m, map_info, k=1.0, **over):
         online.FILTER = keep
 
 
-def replay(fl, m, k=1.0, window="prediction", frames=None, stop=False, flt=None, over=None, say=None):
+def replay(fl, m, k=1.0, window="prediction", frames=None, stop=False, flt=None, over=None, say=None, helper=None):
     """One row per frame: the fields the filter reads, its output, truth for the scorer.
 
     window: "prediction" (as in flight: the filter's own position) or "prior" (the simulator's logged prior, always within 40 m of the truth).
-    stop: end at the first hazardous output (MARKS.md A9). frames: a range, to split a long replay; give the same flt again to go on."""
+    stop: end at the first hazardous output (MARKS.md A9). frames: a range, to split a long replay; give the same flt again to go on.
+    helper: class like recover.Recovery, may add a strip fix to the row before the filter sees it (needs over = dict(strips="S1"))."""
     assert window in ("prediction", "prior")
     if m.map_tex.res != MAP_RES_M * k:
         m = m.scaled(k)
     a, rows, front = fl.a, [], FrontEnd(fl.cam(0), m, k)
     flt = flt or make_filter(fl.meta["init_xy"], fl.meta["init_sigma_m"], m.info["map_info"], k, **(over or {}))
+    helper = helper and helper(front)
     for i in frames if frames is not None else range(len(fl)):
         front.cam, odo = fl.cam(i), a["odo_xy"][i]
         p = flt.predict_xy(odo[0], odo[1]) if window == "prediction" else a["prior_xy"][i]
         f = front.fix(fl.image(i), np.array([p[0], p[1], a["z_meas"][i]]), body_from_camera(a["r_wc_meas"][i]))
         f.update(t=float(a["t"][i]), odo_x=float(odo[0]), odo_y=float(odo[1]))
+        if helper:
+            f = helper(i, fl.image(i), np.array([p[0], p[1], a["z_meas"][i]]), body_from_camera(a["r_wc_meas"][i]), odo, math.sqrt(float(np.linalg.eigvalsh(flt.P[0:2, 0:2]).max())), f)
         o = flt.step(f)
         x, y = a["true_xyz"][i][:2]
         rows.append(dict(f, true_x=float(x), true_y=float(y), prior_x=float(p[0]), prior_y=float(p[1]), est_x=o["est_x"], est_y=o["est_y"], pl=o["pl"],

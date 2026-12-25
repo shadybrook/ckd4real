@@ -24,11 +24,14 @@ import evaluate_gauntlet as eg                                                  
 from estimator import FIX_FIELDS
 from ground_lock import GroundLock
 from online import NAME, OnlineFilter
+import round14
+import round17
+import round18
 from sih import M, Sih
 from sites import GauntletSite
 
 ALERT_M, INIT_SIGMA_M, INIT_REAL_SIGMA_M = 15.0, 3.0, 2.0
-LATENCY_S, FRAME_S = 0.3, 0.5
+LATENCY_S, FRAME_S, BACK_S = 0.3, 0.5, 2.0
 HOLD_S, SPEED, ACC, CLIMB = 300.0, 4.0, 1.0, 5.0
 VIO_SIGMA_MPS = 1.0        # told to PX4, which takes it as white: a persistent 0.1 m/s error weighs like 1-2 m/s of white noise at 25 Hz (README)
 PARAMS = dict(EKF2_AGP0_ID=1, EKF2_AGP0_CTRL=1, EKF2_AGP0_MODE=1, EKF2_AGP0_NOISE=1.0, EKF2_AGP0_DELAY=1000 * LATENCY_S, EKF2_DELAY_MAX=500,
@@ -77,9 +80,13 @@ def confirm_lap(home, heading, lap):
 
 
 class Flight(Sih):
-    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=False, lock=True):
-        self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm, lock=lock, navigator=NAME)
+    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=False, lock=True, r14=False, r17=False, r18=False, vio_loss=None):
+        self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm, lock=lock, navigator=round18.NAME if r18 else round17.NAME if r17 else round14.NAME if r14 else NAME)
         self.vio_sigma, self.ulog, self.confirm = vio_sigma, ulog, confirm
+        # vio_loss=dict(phase=, after_s=, seconds=, told=): the odometry stops, PX4 hears no velocity; told: the filter hears odo_lost. Once it is back for BACK_S, OFFBOARD is asked for again if PX4 left it
+        self.vio_loss, self.was_lost, self.asked, self.back_since = vio_loss, False, 0.0, None
+        if vio_loss:
+            self.key["vio_loss"] = vio_loss
         self.site, self.f, self.nav, self.start, self.attack, self.hold_s, self.survey = GauntletSite(site), geo.SiteFrame(site), nav, start, attack, hold_s, survey
         r = [np.random.default_rng([4242, seed, len(site), k]) for k in range(6)]                                   # separate streams
         plan = r[0]
@@ -90,6 +97,7 @@ class Flight(Sih):
         self.init_err, self.yaw0 = plan.normal(0, INIT_REAL_SIGMA_M, 2), plan.uniform(-math.pi, math.pi)
         self.camera, self.sensors = chain.Camera(self.site, r[1]), chain.Sensors(r[2])
         self.vio, self.front = chain.Vio(self.f, r[3], bias_mps=vio_bias), chain.FrontEnd(self.site)
+        self.Filter, self.strips = (round18.Filter18 if r18 else round17.Filter17 if r17 else round14.Filter14, round14.LiveStrips.of_site(self.site)) if r14 or r17 or r18 else (OnlineFilter, None)
         self.map_info, self.alt = eg.map_info(site), float(self.site.world_dem.data.max()) + 100.0
         h0 = float(self.site.world_dem.sample(self.start_xy[:1], self.start_xy[1:])[0])
         lat, lon = self.f.to_latlon(*self.start_xy)
@@ -139,11 +147,17 @@ class Flight(Sih):
         p = np.array([x, y, m.alt / 1e3])
         self.last_truth = (self.t, p, m.attitude_quaternion)
         self.command_at(self.t)
+        odo, lost = self.vio.odo, self.lost_now(self.t)
         v = self.vio.step(dt, p, (m.vx / 100, m.vy / 100, m.vz / 100))
-        if self.lock:
+        if lost:                                                                # no velocity for PX4, no way flown for the filter
+            self.vio.odo, self.was_lost, self.back_since = odo, True, None
+        elif self.vio_loss and self.back_since is None:
+            self.back_since = self.t
+        if self.lock and not lost:
             v = v - self.f.vec_to_ned(np.array([*self.v_off, 0.0]))
             self.sent_xy = self.sent_xy + self.f.vec_from_ned(v)[:2] * dt
-        self.send_velocity(v, self.vio_sigma)
+        if not lost:
+            self.send_velocity(v, self.vio_sigma)
         if self.cmd_z is not None and self.origin:
             n, e = geo.px4_local(*self.f.to_latlon(*self.cmd_xy), *self.origin[:2])
             vn, ve, _ = self.f.vec_to_ned([*self.cmd_v, 0.0])
@@ -151,6 +165,10 @@ class Flight(Sih):
                                                             -self.cmd_vz, 0, 0, 0, self.f.yaw_to_ned(self.yaw), 0)
         if self.phase not in ("ground", "climb"):
             self.track.append((self.t, *p, *self.cmd_xy, *self.px4_xy, PHASES.index(self.phase)))
+
+    def lost_now(self, t):
+        a = self.vio_loss
+        return bool(a) and self.phase == a["phase"] and 0 <= t - self.t_phase - a["after_s"] < a["seconds"]
 
     # ---------------------------------------------------------------- flight plan
     def command_at(self, t):
@@ -184,6 +202,8 @@ class Flight(Sih):
             while self.queue and self.t >= self.queue[0][0]:
                 due, lat, lon, eph = self.queue.pop(0)
                 self.send_fix((lat, lon, self.alt), eph); self.sent += 1; self.late.append(self.t - due)
+            if self.vio_loss and self.phase in ("hold", "survey") and self.mode != 6 and self.back_since is not None and self.t - self.back_since > BACK_S and self.t - self.asked > 1.0:
+                self.asked = self.t; self.command(M.MAV_CMD_DO_SET_MODE, M.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, 6)
             if self.last_truth is not None and self.phase in ("hold", "survey", "confirm") and np.hypot(*(self.last_truth[1][:2] - self.cmd_xy)) > 100:
                 raise Lost()
             time.sleep(0.0003)
@@ -203,16 +223,20 @@ class Flight(Sih):
             # from here on: onboard quantities only
             if self.filter is None:
                 self.info_filter = dict(init_xy=(p[:2] + self.init_err).tolist(), init_sigma_m=INIT_SIGMA_M, map_info=self.map_info)
-                self.filter = OnlineFilter(p[:2] + self.init_err, INIT_SIGMA_M, self.map_info)                      # the GNSS position, 2 m wrong per axis
-            vio_xy, (ox, oy), locked = (ox, oy), *self.ground_lock(t, img, r_est, z_baro, ox, oy)
-            prior = self.filter.predict_xy(ox, oy)
-            f = dict(self.front.fix(img, np.array([prior[0], prior[1], z_baro]), r_est), t=t, odo_x=ox, odo_y=oy, **({"odo_locked": locked} if self.lock else {}))
+                self.filter = self.Filter(p[:2] + self.init_err, INIT_SIGMA_M, self.map_info)                      # the GNSS position, 2 m wrong per axis
+            lost, self.was_lost = self.was_lost, False                          # anywhere in the step into this picture
+            told = lost and self.vio_loss["told"]
+            vio_xy, (ox, oy), locked = (ox, oy), *self.ground_lock(t, img, r_est, z_baro, ox, oy, lost)
+            prior = self.filter.predict_xy(ox, oy, t, told)
+            f = dict(self.front.fix(img, np.array([prior[0], prior[1], z_baro]), r_est), t=t, odo_x=ox, odo_y=oy, **({"odo_locked": locked} if self.lock else {}), **({"odo_lost": True} if told else {}))
             attacked = self.attack_now(t)
             if attacked:                                                        # as evaluate_gauntlet.inject: truth + a fixed offset
                 a = self.attack["angle"]                                        # with "rate" (m/s) it creeps away, as evaluate_gauntlet.Creep
                 d = self.attack["offset"] + self.attack.get("rate", 0.0) * (t - self.t_phase - self.attack["after_s"])
                 f.update(v2_reason="", v2_est_x=p[0] + d * math.cos(a), v2_est_y=p[1] + d * math.sin(a),
                          v2_raw_std=20.0, v2_ncc_best=0.5, v2_ncc_second=0.2, v2_ncc_margin=0.3, v2_agree_m=0.0)
+            if self.strips:                                                    # after the attack: it changes the single match, not the pictures
+                self.strips.step(f, *self.front.last)
             o = self.filter.step(f)
             if self.lock:
                 self.past.append((f, self.odo_step)); self.follow(locked)
@@ -227,12 +251,17 @@ class Flight(Sih):
                                     used=o["used"], reason=o["reason"] or "", attacked=attacked, fix_x=math.nan if fx is None else fx,
                                     fix_y=math.nan if fx is None else f["v2_est_y"], source=f["fix_source"], v2_reason=f["v2_reason"], prior_x=prior[0], prior_y=prior[1],
                                     px4_x=self.px4_xy[0], px4_y=self.px4_xy[1], ncc=f["v2_ncc_best"] or 0.0, margin=f["v2_ncc_margin"] or 0.0,
-                                    cmd_x=self.cmd_xy[0], cmd_y=self.cmd_xy[1], vio_x=vio_xy[0], vio_y=vio_xy[1], locked=locked, **({"off_x": self.v_off[0], "off_y": self.v_off[1]} if self.lock else {}), **{k: math.nan if f.get(k) in (None, "") else float(f[k]) for k in INPUTS}))
+                                    cmd_x=self.cmd_xy[0], cmd_y=self.cmd_xy[1], vio_x=vio_xy[0], vio_y=vio_xy[1], locked=locked, **({"lost": lost, "mode": self.mode or 0} if self.vio_loss else {}), **({"off_x": self.v_off[0], "off_y": self.v_off[1]} if self.lock else {}), **(self.strip_columns(f, o) if self.strips else {}), **{k: math.nan if f.get(k) in (None, "") else float(f[k]) for k in INPUTS}))
             self.n += 1
         finally:
             os.kill(self.proc.pid, signal.SIGCONT)
 
-    def ground_lock(self, t, img, r_est, z_baro, ox, oy):
+    @staticmethod
+    def strip_columns(f, o):
+        z = f.get("reason", ""); x, y = map(float, z.split(":")[1].split()[:2]) if str(z).startswith("strip:") else (math.nan, math.nan)
+        return dict(strip_x=x, strip_y=y, **{k: o.get(k, 0.0) for k in ("witness", "creep", "memory", "start")})
+
+    def ground_lock(self, t, img, r_est, z_baro, ox, oy, lost=False):
         """Odometry for the filter: VIO's increments, replaced by the ground lock's while the mission holds position; elsewhere less the error the lock found. Returns ((x, y), locked)."""
         if self.lock is None:
             return (ox, oy), False
@@ -241,7 +270,9 @@ class Flight(Sih):
             self.odo, self.odo_step = new.copy(), None
         else:
             step, dt = new - self.vio_xy, t - self.frames[-1]["t"]
-            if self.phase in ("wait", "hold"):
+            if lost and self.phase in ("wait", "hold"):                          # nothing to compare the lock with: it starts anew afterwards
+                n = self.lock.starts; self.lock.reset()
+            elif self.phase in ("wait", "hold"):
                 e = self.filter.predict_xy(*(self.odo + step))
                 n = self.lock.starts
                 step, locked, _ = self.lock.step(t, img, r_est, z_baro - float(self.site.map_dem.sample(np.array([e[0]]), np.array([e[1]]))[0]), step)
@@ -282,7 +313,7 @@ class Flight(Sih):
         err = self.lock.vio_error()
         if np.hypot(*(err - self.vio_err)) < RENAV_MPS:
             return
-        self.vio_err, new = err, OnlineFilter(np.array(self.info_filter["init_xy"]), INIT_SIGMA_M, self.map_info)
+        self.vio_err, new = err, self.Filter(np.array(self.info_filter["init_xy"]), INIT_SIGMA_M, self.map_info)
         xy = np.array([self.past[0][0]["odo_x"], self.past[0][0]["odo_y"]])
         for k, (f, s) in enumerate(self.past):
             if s is not None:
@@ -291,6 +322,8 @@ class Flight(Sih):
             o = new.step(f)
         self.renav.append(dict(t=t, vio_error=err.tolist(), before=self.filter.s[:4].tolist(), after=new.s[:4].tolist(), pl_before=self.frames[-1]["pl"], pl_after=float(o["pl"])))
         self.filter, self.odo = new, xy
+        if self.strips:
+            self.strips.reset()
 
     def attack_now(self, t):
         a = self.attack
@@ -376,6 +409,7 @@ class Flight(Sih):
             out["renavigated"] = self.renav
         if self.proc_s:
             out["render_s"], out["navigate_s"] = np.median(np.array(self.proc_s), 0).tolist()
+            out["navigate_s_p99"] = float(np.percentile(np.array(self.proc_s)[:, 1], 99))
         if self.ulog:                                                           # PX4's own log, for diagnosis
             self.proc.terminate(); self.proc.wait(20)
             shutil.copy(sorted(Path(self.work).rglob("*.ulg"))[-1], self.ulog)

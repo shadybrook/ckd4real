@@ -98,6 +98,7 @@ class FrontEnd:
         s, res = self.s, self.s.map_tex.res
         prep = _prepare(img, self.cam, c_est, r_est, s.map_tex, s.map_dem, PATCH_SIZES[0], RADIUS_M, PATCH_SIZES)
         v2 = _v2(prep, c_est)
+        self.last = (prep, c_est, r_est)                                        # for round14.LiveStrips; nothing here reads it
         xy = v2["est_xy"]
         f = dict(v2_reason=v2["reason"] or "", v2_est_x=xy and xy[0], v2_est_y=xy and xy[1],
                  **{f"v2_{k}": v2.get(k) for k in ("raw_std", "ncc_best", "ncc_second", "ncc_margin", "agree_m")})

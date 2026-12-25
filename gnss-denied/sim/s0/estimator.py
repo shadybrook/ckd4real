@@ -34,6 +34,7 @@ import math
 
 import numpy as np
 
+from lost import STRIP_M, Loss
 from gates import GateConfig, stage1
 
 J = np.array([[0.0, -1.0], [1.0, 0.0]])
@@ -72,6 +73,7 @@ class FilterConfig:
     remember: bool = False             # unconfirmed matches count as evidence too, see Conflict.remember
     unproven_ratio: float = 0.0        # > 0: conflict_ratio as long as NO story was ever accepted. Nothing is trusted yet, so waiting is
                                        # safe; once a story was trusted and is contradicted, conflict_ratio applies, to recover fast
+    story_ages: int = 0                # 1, 2: a rival story is refused only while the odometry can tell it from the accepted one, see Conflict.tells_apart (two tries, results/stories/PASS_MARKS.md)
     skeptic: float = 0.0               # extra independent patches needed per barren patch flown, see Skeptic
     skeptic_window_s: float = 120.0
     anchor_gate: float = 0.0           # > 0: compare with copies that stopped listening to fixes, see Anchors
@@ -87,7 +89,7 @@ class FilterConfig:
     anchor_patches: int = 3            # after an alarm the disowned story needs conflict_ratio times this many patches to come back
     pl_vio_mps: float = 0.0            # > 0: a constant VIO velocity error of this size is carried through the filter into the protection level, see Drift
     pl_vio_age_mps: float = 0.0        # > 0: the simple form instead: this times the time since the last used fix
-    strips: str = ""                   # "S1" or "S2": listen to strips of ground (strip_fix). They move the position but never make it trusted; S2 ignores them while trusted
+    strips: str = ""                   # "S1" or "S2": listen to strips of ground (strip_fix). They move the position but never make it trusted; S2 ignores them while trusted; S3: nor do they prolong trust
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
     yaw_white_deg: float = 2.0
 
@@ -103,6 +105,50 @@ def strip_fix(f):
         return None
     v = np.array([float(q) for q in r[6:].split()])
     return v[:2], v[2:].reshape(2, 4)
+
+
+def hear_strip(cfg, f, s, P, H, white, rival, heard, sigma_fix):
+    """Strips help, but do not vouch: no witness for single matches, no "ground that matches" for the Skeptic, and no trust: whatever they do while
+    the system is not healthy, it stays not healthy (results/strips/PASS_MARKS.md). Shared by run_filter and px4/online.py. Returns s, P, used, reason, heard."""
+    z, sens = strip_fix(f)
+    t, odo = f["t"], (f["odo_x"], f["odo_y"])
+    match = (t, z[0], z[1], *odo)
+    heard = [h for h in heard if t - h[0] <= cfg.confirm_window_s]
+    witness = confirmed(z, odo, heard, cfg)
+    heard.append(match)
+    H[:, 4:] = sens
+    nu = z - H @ s
+    S = H @ P @ H.T + np.eye(2) * sigma_fix ** 2 + sens @ white @ sens.T
+    d2 = float(nu @ np.linalg.solve(S, nu))
+    before = float(np.linalg.eigvalsh(P[0:2, 0:2]).max())
+    unhealthy = cfg.pl_k * math.sqrt(before) + cfg.map_bias_bound_m >= cfg.healthy_pl_m
+    if cfg.strips == "S2" and not unhealthy:
+        return s, P, False, "strip_idle", heard
+    if d2 >= cfg.chi2_gate or rival.suspicious(match) or (unhealthy and rival.contradicts(match)):
+        if rival.reject(match, float(np.hypot(*nu))):
+            rival.take_over()
+            s = s.copy()
+            s[0:2] = s[0:2] + nu
+            P[0:2, :] = 0.0; P[:, 0:2] = 0.0
+            P[0, 0] = P[1, 1] = cfg.acquire_sigma_m ** 2
+        return s, P, False, "innovation_gate" if d2 >= cfg.chi2_gate else "suspect", heard
+    if unhealthy and not witness:
+        rival.remember(match)
+        return s, P, False, "unconfirmed", heard
+    K = P @ H.T @ np.linalg.inv(S)
+    s = s + K @ nu
+    P = (np.eye(len(s)) - K @ H) @ P
+    P = 0.5 * (P + P.T)
+    if unhealthy:
+        need = 1.001 * max(cfg.healthy_pl_m - cfg.map_bias_bound_m, 0.0) / cfg.pl_k
+        P[0:2, 0:2] += np.eye(2) * max(need ** 2 - float(np.linalg.eigvalsh(P[0:2, 0:2]).max()), 0.0)
+        rival.remember(match)
+    elif cfg.strips == "S3":                                      # nor does it prolong trust: the level goes on growing as if the strip had not been
+        P[0:2, 0:2] += np.eye(2) * max(before - float(np.linalg.eigvalsh(P[0:2, 0:2]).max()), 0.0)
+        rival.remember(match)
+    else:
+        rival.accept(match)
+    return s, P, True, None, heard
 
 
 def confirmed(z, odo, history, cfg):
@@ -173,6 +219,7 @@ class Conflict:
         self.cfg, self.trusted, self.suspects, self.n_t, self.n_s, self.reach = cfg, [], [], 0, 0, 0.0
         self.last_t = self.last_s = None
         self.proven = False                               # has any story been accepted?
+        self.owed, self.gap = 0, 0.0                      # cfg.story_ages: patches the new story still has to reach, metres between the two
 
     def agrees(self, m, group):
         t, zx, zy, ox, oy = m
@@ -181,16 +228,33 @@ class Conflict:
                    for h in group)
 
     def suspicious(self, m):
-        return self.agrees(m, self.suspects) and not self.agrees(m, self.trusted)
+        return self.agrees(m, self.suspects) and not self.agrees(m, self.trusted) and not (self.cfg.story_ages and self.trusted and self.tells_apart(m)[0] is False)
+
+    def tells_apart(self, m):
+        """cfg.story_ages (results/stories/PASS_MARKS.md): (can the odometry tell the rival story from the accepted one?, metres between them). The accepted one is its last confirm_window_s of matches, however old. The test and
+        its limit are the memory test's (memory.jump, LIMIT from S1's odometry spec)."""
+        from memory import BIN_S, LIMIT, jump
+        def table(group):
+            b = {}
+            for t, zx, zy, ox, oy in group:
+                b.setdefault(int(t // BIN_S), []).append((t, ox, oy, zx - ox, zy - oy))
+            return np.array([np.mean(v, axis=0) for v in b.values()])
+        chi2, metres = jump(table(self.trusted), table([h for h in self.suspects if m[0] - h[0] <= self.cfg.confirm_window_s] + [m]))
+        return bool(chi2 > LIMIT), metres
 
     def _far(self, m, last):
         return last is None or math.hypot(m[3] - last[3], m[4] - last[4]) >= self.cfg.conflict_step_m
 
     def accept(self, m):
+        if self.cfg.story_ages and self.trusted and self.agrees(m, self.suspects) and not self.agrees(m, self.trusted):
+            self.gap, self.owed = self.tells_apart(m)[1], self.n_t if self.cfg.story_ages == 1 else 0      # the new story moves the position; the level covers both places until it has the old one's ground
+            self.trusted, self.suspects, self.n_t, self.last_t, self.n_s, self.last_s = self.suspects, [], self.n_s, self.last_s, 0, None
         self.trusted = [h for h in self.trusted if m[0] - h[0] <= self.cfg.confirm_window_s] + [m]
         self.reach, self.proven = 0.0, True
         if self._far(m, self.last_t):
             self.n_t, self.last_t = min(self.n_t + 1, 10), m
+        if self.owed:
+            self.reach, self.owed = (self.gap, self.owed) if self.n_t < self.owed else (0.0, 0)
 
     def remember(self, m):
         """An unconfirmed match (cfg.remember): too little independent ground to act on, but it happened. A hovering vehicle sees the
@@ -201,7 +265,7 @@ class Conflict:
 
     def contradicts(self, m):
         """Recent evidence exists and this match agrees with none of it."""
-        return any(m[0] - h[0] <= self.cfg.confirm_window_s for h in self.trusted) and not self.agrees(m, self.trusted)
+        return any(m[0] - h[0] <= self.cfg.confirm_window_s for h in self.trusted) and not self.agrees(m, self.trusted) and not (self.cfg.story_ages == 2 and self.tells_apart(m)[0] is False)
 
     def reject(self, m, distance):
         """Returns True when the suspect story has earned a takeover."""
@@ -219,11 +283,11 @@ class Conflict:
     def disown(self, t):
         """Anchors raised the alarm: the matches trusted lately become the rival story."""
         self.suspects = [h for h in self.trusted if t - h[0] <= self.cfg.support_window_s]
-        self.trusted, self.n_t, self.last_t, self.n_s, self.last_s = [], self.cfg.anchor_patches, None, 0, None
+        self.trusted, self.n_t, self.last_t, self.n_s, self.last_s, self.owed = [], self.cfg.anchor_patches, None, 0, None, 0
 
     def take_over(self):
         self.trusted, self.suspects = self.suspects, []
-        self.n_t, self.last_t, self.n_s, self.last_s, self.reach = min(self.n_s, 10), self.last_s, 0, None, 0.0
+        self.n_t, self.last_t, self.n_s, self.last_s, self.reach, self.owed = min(self.n_s, 10), self.last_s, 0, None, 0.0, 0
 
 
 class Drift:
@@ -427,8 +491,9 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
     anchors = Anchors(cfg) if cfg.anchor_gate > 0 else None
     drift = Drift(cfg, dim) if Drift.wanted(cfg) else None
     out, prev = [], None
+    loss, clean = None, math.inf                          # odometry lost (lost.py): what is known during it, metres flown with odometry since
     for f in frames:
-        t = f["t"]
+        t, lost = f["t"], bool(f.get("odo_lost"))
         if prev is not None:
             d = np.array([f["odo_x"] - prev["odo_x"], f["odo_y"] - prev["odo_y"]])
             dt = t - prev["t"]
@@ -445,6 +510,18 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 s[4:] = a * s[4:]
                 Q = np.diag(np.concatenate([np.diag(Q), (1 - a * a) * b_var]))
             P = F @ P @ F.T + Q
+            if lost:                                      # the step is a guess (lost.bridge): widen as if no match came, let matches steer, trust nothing
+                loss = loss or Loss(cfg, out[-1]["pl"] < cfg.healthy_pl_m, math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())))
+                P[0:2, 0:2] += np.eye(2) * loss.step(dt, rival)
+                clean = 0.0
+                if doubt:
+                    doubt.run, doubt.n, doubt.last = [], 0, None
+                if anchors:
+                    anchors.t, anchors.s, anchors.P = [], None, None
+            elif clean < math.inf:
+                if loss:
+                    loss, history, heard = None, [], []   # confirmation starts anew, suspects stay
+                clean += float(np.hypot(*d))
             if anchors:
                 anchors.predict(d, F, Q, a if cfg.attitude else 1.0)
             if drift:
@@ -454,6 +531,17 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
         used = False
         if doubt:
             doubt.fly(t, f["odo_x"], f["odo_y"])
+        if lost:
+            if ok and loss:
+                nu, var = np.array([f["v2_est_x"], f["v2_est_y"]]) - s[0:2], sigma_fix ** 2
+                if cfg.attitude:
+                    sens = np.array([float(f[c]) for c in FIX_FIELDS]).reshape(2, 4)
+                    nu, var = nu - sens @ s[4:], var + float(np.linalg.eigvalsh(sens @ white @ sens.T).max())
+                gain = loss.weigh((t, f["v2_est_x"], f["v2_est_y"], f["odo_x"], f["odo_y"]), nu, var, rival, history)
+                s[0:2] = s[0:2] + gain * nu
+                if doubt and gain > 0:
+                    doubt.hit = True
+            ok, reason = False, "odometry_lost"
         if ok:
             z = np.array([f["v2_est_x"], f["v2_est_y"]])
             keep_s = max(cfg.support_window_s, cfg.confirm_window_s if cfg.confirm_step_m > 0 else 0.0)
@@ -515,44 +603,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                 used, reason = True, None
                 if rival:
                     rival.accept(match)
-        elif cfg.strips and strip_fix(f):
-            # Strips help, but do not vouch: no witness for single matches, no "ground that matches" for the Skeptic, and no trust: whatever they
-            # do while the system is not healthy, it stays not healthy (results/strips/PASS_MARKS.md).
-            z, sens = strip_fix(f)
-            match = (t, z[0], z[1], f["odo_x"], f["odo_y"])
-            heard = [h for h in heard if t - h[0] <= cfg.confirm_window_s]
-            witness = confirmed(z, (f["odo_x"], f["odo_y"]), heard, cfg)
-            heard.append(match)
-            H[:, 4:] = sens
-            nu, geo = z - H @ s, sens @ white @ sens.T
-            HPH = H @ P @ H.T
-            S = HPH + np.eye(2) * sigma_fix ** 2 + geo
-            d2 = float(nu @ np.linalg.solve(S, nu))
-            unhealthy = cfg.pl_k * math.sqrt(float(np.linalg.eigvalsh(P[0:2, 0:2]).max())) + cfg.map_bias_bound_m >= cfg.healthy_pl_m
-            if cfg.strips == "S2" and not unhealthy:
-                reason = "strip_idle"
-            elif d2 >= cfg.chi2_gate or rival.suspicious(match) or (unhealthy and rival.contradicts(match)):
-                reason = "innovation_gate" if d2 >= cfg.chi2_gate else "suspect"
-                if rival.reject(match, float(np.hypot(*nu))):
-                    rival.take_over()
-                    s[0:2] = s[0:2] + nu
-                    P[0:2, :] = 0.0; P[:, 0:2] = 0.0
-                    P[0, 0] = P[1, 1] = cfg.acquire_sigma_m ** 2
-            elif unhealthy and not witness:
-                reason = "unconfirmed"
-                rival.remember(match)
-            else:
-                K = P @ H.T @ np.linalg.inv(S)
-                s = s + K @ nu
-                P = (np.eye(dim) - K @ H) @ P
-                P = 0.5 * (P + P.T)
-                used, reason = True, None
-                if unhealthy:
-                    need = 1.001 * max(cfg.healthy_pl_m - cfg.map_bias_bound_m, 0.0) / cfg.pl_k
-                    P[0:2, 0:2] += np.eye(2) * max(need ** 2 - float(np.linalg.eigvalsh(P[0:2, 0:2]).max()), 0.0)
-                    rival.remember(match)
-                else:
-                    rival.accept(match)
+        elif cfg.strips and clean >= STRIP_M and strip_fix(f):
+            s, P, used, reason, heard = hear_strip(cfg, f, s, P, H, white, rival, heard, sigma_fix)
         if anchors:
             i = anchors.check(t, s, P, drift)
             if i is not None:
@@ -576,6 +628,8 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
             pl = max(pl, anchors.doubt(s))
         if drift:
             pl += sum(drift.reach())
+        if lost:
+            pl = max(pl, cfg.healthy_pl_m)                # no trust without odometry
         out.append(dict(est_x=float(s[0]), est_y=float(s[1]), sigma=sigma, pl=pl, bias=s[4:].tolist(),
                         used=used, reason=reason, theta_deg=math.degrees(s[2]), scale=float(s[3]),
                         sigma_fix=sigma_fix, **(dict(anchor_stat=anchors.stat, anchor_age=anchors.age) if anchors else {}),

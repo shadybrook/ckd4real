@@ -3,13 +3,16 @@ times the time since the last used match. Why: without matches a constant VIO er
 51 of 53 hazardous outputs came more than 60 s after the last used match. The estimate, the matches used and the alarms are bit-identical; the level is never lower.
 Two forms were tried (results/vio_drift/PASS_MARKS.md): the exact effect of such an error on the estimate (pl_vio_mps) removes all of it, but costs 1.9 points of availability on the 780 random
 flights, over the limit of 1.0 set before. This is the simple form (pl_vio_age_mps).
-KNOWN LIMITS: those of round 11 (anchors), and: after a hover with matches, heading and scale have taken in part of the VIO error; the level does not show that. The ground lock removes the cause.
+Since 2026-12-25 (owner's decision, results/lost/PASS_MARKS.md, five of six marks met) a frame may say odo_lost: the step into it is not valid. The filter then lays the last speed over it, widens the level at once and
+trusts nothing until matches over fresh ground confirm the position again. Without such a frame every output is bit-identical to round 12.
+KNOWN LIMITS: a wrong match that starts together with the loss can be believed afterwards (the missed mark, N4); those of round 11 (anchors), and: after a hover with matches, heading and scale have taken in part of the VIO error; the level does not show that. The ground lock removes the cause.
 """
 import math
 from dataclasses import replace
 
 from estimator import FilterConfig, run_filter
 from gates import GateConfig
+from lost import bridge
 
 NAME = "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+coast+mapcert4+refuse+confirm80"
 MAP_BOUND_MIN_M = 4.0      # owner's decision 2026-12-23; the certificate alone promised too little at 4 of 49 sites with lidar
@@ -32,10 +35,10 @@ def navigate(frames, init_xy, init_sigma_m, map_info=None):
     cfg = replace(FILTER, map_bias_bound_m=map_bound(map_info)) if map_info else FILTER
     if not map_info or map_info["status"] != "certified":
         frames = [dict(f, v2_reason="map_uncertified") for f in frames]
-    out = run_filter(frames, init_xy, init_sigma_m, cfg, GATES)
+    out = run_filter(bridge(frames), init_xy, init_sigma_m, cfg, GATES)
     return [dict(est_x=o["est_x"], est_y=o["est_y"], pl=o["pl"], used=o["used"]) for o in out]
 
 
 def describe():
     return dict(name=NAME, gates=GATES.as_dict(), filter=FILTER.as_dict(), map_term=f"certificate, at least {MAP_BOUND_MIN_M:g} m",
-                uncertified_map="no fixes used", frontend="frontend.py: matcher_v2 + matcher_struct; relevel.py: terrain height at the matched patch")
+                uncertified_map="no fixes used", lost_odometry="told by odo_lost (lost.py)", frontend="frontend.py: matcher_v2 + matcher_struct; relevel.py: terrain height at the matched patch")

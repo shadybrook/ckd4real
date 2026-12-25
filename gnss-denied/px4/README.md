@@ -36,6 +36,9 @@ switched off, good fixes for 15 s, then a wrong match stuck 40 m away for 40 s. 
 
 **Required set-up:** `EKF2_AGP0_MODE=1`, VIO velocity always fused (`EKF2_EV_CTRL=4`), and our software withholds every fix while it is not
 healthy. If VIO stops, PX4's protection is gone too, so VIO loss must stop our fixes and trigger the failsafe.
+
+**Flown on 2026-12-25** (`results/vio_loss/PASS_MARKS.md`, 30 flights): also set `EKF2_NOAID_TOUT=2000000` and `EKF2_EV_QMIN=1`. When the VIO velocity stops or is marked quality 0, PX4 then leaves position holding within 2.6 s and lands.
+Not told, it follows a velocity that is running away without any warning (3 of 3, 44 m in 30 s). With 1 s it starts to land at every gap of 0.8 s as soon as no fixes come in. While landing blind it drifts with the wind.
 The VIO velocity here is ideal (0.1 m/s white noise, no bias), so the 0.1 m errors say nothing about accuracy; only the jumping does.
 
 # S1: the closed loop (2026-12-23)

@@ -1,0 +1,80 @@
+# The second matcher over Indian ground: pass marks
+
+Written 2026-12-25, 10:24 UTC, before any flight with it.
+
+**Cause.** Over Indian fields only 42 % of the pictures give a match, and the position is trusted 30 % of the time (`results/india_real/PASS_MARKS.md`). The front end has two ways in: one matcher with a clear peak, or **both matchers pointing at the same place within 3 m** with 0.10 of margin together ("agree", `frontend.py`). The second way is open only on ground that two older photos show to have held still.
+Our Indian maps have no such older photos, so the second way has been **shut in every Indian test so far**, iDEX included. That was never a decision, it follows from an empty list in the map's certificate.
+
+**Seen before writing this** (development ground, `real_pairs.json`): 19 real pairs of dates, 5,491 patches: the first way takes 3,050 (56 %), the second 1,028 more (together 74 %). Of the 1,028, 0 are over 10 m off and 3 over 5 m. With the window at a wrong place: 1 of 3,847 taken.
+And the practice places (non-commercial, not for iDEX): taken only by the second way with the photos at most 12 months apart 0 of 782 over 10 m off; 1 to 2 years apart 54 of 1,382, nearly all in places photographed from the side.
+
+**The rule tested.** On a map that passed the map check against Sentinel-2 (`results/india_sets/sentinel.md`) and is **at most 12 months old**, the second way is open everywhere on the map. Everything else as before: `nav_system.py`, both matchers, their gates. No number is set anew except the 12 months, which come from the table above.
+Program: `india_real.py fly --level day --second`; same 68 flights, same draws as on this morning's runs. All pairs of the Veraval blocks are 9 to 32 days apart.
+
+| # | Mark | Limit |
+|---|---|---|
+| K1 | Day: hazardous; misleading; trusted while the loss is reported | 0; 0; 0 |
+| K2 | Day: accepted matches over 10 m off, all / only the second way | at most 0.1 % each |
+| K3 | Day: trusted time (15 m), now 30.0 % | at least 36.0 % |
+| K4 | Hard: hazardous; misleading; accepted matches over 10 m off | 0; 0; at most 0.5 % |
+| K5 | The seven attacks of the exam, laid over the recorded day flights with and without the second way (3 placements each): hazardous in sum | not more with it than without it |
+| K6 | Window never holds the true place, the six one-date areas and the 13 wide areas (`away`, running since 10:17 UTC, no number seen): taken only by the second way | at most 0.2 % of the windows |
+| K7 | **Prediction for the 65 locked places,** none of them fetched: photos at most 12 months apart, taken only by the second way, 10 m or more off | at most 0.2 % |
+
+Told beside them: calm level; each block; flights never trusted; under 10 m; each kind of attack.
+**At most two tries.** The exam cannot judge this: its maps have older photos and do not change. So if all marks are met it goes to the owner for a decision, as mark R3 says. The version frozen for iDEX (76eaa82) stays as it is.
+**What this cannot show:** another season (all photos are from October to December), photos taken from another side, a camera's own picture.
+
+## Added 10:32 UTC, before the first flight
+
+**A known danger.** Over a planned American town (`garden_city`, blocks repeating every 97 m) 71 of 73 wrong matches came in through this second way: two matchers that see the same repeated street agree on the wrong one. Indian colonies, plots of one size (Punjab) and rows of solar panels (Phalodi) can do the same. K6 asks exactly there. VER-1 to VER-8 have little of it, so K1 to K4 alone would not show it.
+If K6 is missed there, the second try is fixed now: the second way stays shut wherever the map repeats itself, seen from the map photo alone before the flight.
+**Looked at in replays of the recorded day flights, and dropped** (filter only, no flight): letting a match in without new proof while the level is only a little over 15 m (limit 17, 19 or 22 m instead of 15) gives 30.0 to 30.3 % trusted instead of 30.0 %. No proof at all would give 48.0 %, and 34 % more hazardous outputs under attack (10,485 for 7,801). So the proof is what costs time, and it is worth its price; more matches are the way.
+
+## First try judged, 2026-12-25, 11:34 UTC: much better, **but K2 is missed, so it is not adopted as it is**
+
+68 day flights (`results/india_real/day_second/`), one run, nothing changed in between.
+
+| # | Way shut (this morning) | Way open everywhere | |
+|---|---|---|---|
+| K1 | 0 / 0 / 0 | 0 hazardous, 0 misleading, 0 trusted while the loss is reported | met |
+| **K2** | 0 of 9,916 | 7 of 15,082 over 10 m off (0.05 %); **only the second way 7 of 5,185 = 0.135 %** (10.0 to 12.0 m, one 20.9 m; none was used by the filter) | **missed** (mark 0.1 %) |
+| K3 | 30.0 % trusted | **52.0 %** | met (mark 36) |
+| K5 | 12,443 hazardous outputs in 500,493 (23,833 frames, 7 attacks, 3 placements) | **7,958** | met |
+| K6, 13 wide areas | first way 2 | second way 199 of 205,116 windows = 0.097 % (Delhi 0.53 %) | met; the six one-date areas are still to come |
+
+Trusted per block, shut -> open: VER-1 20 -> 44, VER-2 16 -> 45, VER-3 23 -> 72, VER-4 26 -> 42, VER-5 71 -> 79, VER-7 24 -> 43, VER-8 22 -> 59 %. Never trusted: 20 flights before. Losses begun in trust and trusted again: 43 of 46.
+
+**Mark D4 of the wide areas is missed through the second way:** 49 repeating stories in 15 of 368 series, where none is allowed. Looked at one by one (`india_wide/away.json`):
+- 103 of the 201 matches taken lie **within 10 m of the true place**. My control promised a window that never holds the true place, but a window moved 90 m along the diagonal ends 3.6 m beside it. That is a flaw of the test, not of the matcher; the count above stays as it is.
+- 98 (0.048 %) are truly wrong, 13 repeating stories in 10 series: Delhi, Punjab (Ludhiana, Muktsar), Phalodi, Hanle. Their place looks like the true place in the map itself: where both can be seen, the look-alike found from the map alone is the true place to the metre.
+
+So the second try is the one fixed above at 10:32 UTC.
+
+## Second and last try: shut where the map repeats itself. Marks written 11:34 UTC, before any flight with it
+
+**Rule** (`sim/s0/repeats.py`): take the matched place of the map; score both matchers there against every other place of the same map within 200 m, 6 m around itself left out; **likeness** = the best mean of the two scores at one place. The second way counts only if the likeness is **under 0.20**. It needs the map photo only and can be a table made before the flight.
+The 0.20 was read off the 98 false matches: 87 of them lie at or above it, and 16 % of random places in the 13 areas do (21 to 31 % at Veraval). At Veraval only the maps were looked at, no flight.
+
+| # | Mark | Limit |
+|---|---|---|
+| K1 to K5 | as above | unchanged |
+| K6b | **New windows** in the 13 areas and the six one-date areas (new seeds; the true place at least 15 m outside the window): taken only by the second way with the rule | at most 0.02 % of the windows, no area above 0.1 %, no repeating story (three within 100 m, errors over 10 m and within 6 m of each other) |
+| K7 | prediction for the 65 locked places | unchanged, with this rule |
+
+If one is missed the cause is closed and the numbers go to the owner as they are.
+
+## Second try judged so far, 2026-12-25, 12:52 UTC (`results/india_real/day_second2/`, `away.md`, `attacks_second_try.md`)
+
+| # | Shut (this morning) | First try, open everywhere | **Second try, open where the map does not repeat** | |
+|---|---|---|---|---|
+| K1, day | 0 / 0 / 0 | 0 / 0 / 0 | **0 / 0 / 0** | met |
+| K2, all matches; second way alone | 0 of 9,916; - | 7 of 15,082; 7 of 5,185 (0.135 %) | **3 of 13,873 (0.02 %); 3 of 3,967 (0.076 %)** | met |
+| K3, trusted at day | 30.0 % | 52.0 % | **47.7 %** | met |
+| K5, seven attacks, 3 placements | 12,443 | 7,958 | **8,376** (10 s stuck 25 -> 26, every other kind lower) | met |
+| K6b, new windows, 19 areas | first way 10 of 218,569 | second way 96 (0.044 %), 10 repeating stories | **7 (0.0032 %), largest area Delhi 0.024 %, no repeating story** | met |
+| K4, hard | 0 / 0, 0 of 5,625 wrong | not flown | flying | open |
+
+Told beside them, day: never trusted 20 / 5 / 8 of 68 flights; under 10 m 5.8 / 10.8 / 9.7 % of the time; error while trusted, 95 %: 4.7 / 4.9 / 4.8 m, largest 7.3 / 8.0 / 8.0 m; losses begun in trust and trusted again within 60 s: 20 of 29 / 43 of 46 / 36 of 42.
+Trusted per block with the rule: VER-1 40, VER-2 38, VER-3 69, VER-4 44, VER-5 78, VER-7 37, VER-8 37 %.
+One smoke test of the window program was seen before its run (Thar, one series of 585 windows, 0 taken).

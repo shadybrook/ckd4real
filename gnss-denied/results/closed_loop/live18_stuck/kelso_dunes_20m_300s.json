@@ -1,0 +1,111 @@
+{
+ "site": "kelso_dunes",
+ "seed": 1,
+ "start": "vertical",
+ "nav": "full",
+ "attack": {
+  "phase": "survey",
+  "after_s": 60.0,
+  "seconds": 300.0,
+  "angle": 0.26363550421544635,
+  "offset": 20.0
+ },
+ "vio_bias": 0.05,
+ "hold_s": 30.0,
+ "survey": {
+  "seconds": 396.96000000000004,
+  "max_dist": 26.7884546289769,
+  "end_dist": 26.7884546289769,
+  "over_15m_s": 203.97944584382873,
+  "frames": 794,
+  "healthy": 0.190176322418136,
+  "hmi": 151,
+  "mi": 373,
+  "pl_median": 19.500099017259878,
+  "pl_max": 51.24131291540595,
+  "err_median": 19.25582280282962,
+  "err_max": 21.79298833408039,
+  "err_healthy_max": 21.222299691189907,
+  "px4_err_max": 26.645756307093894,
+  "fixes_seen": 0.0,
+  "fixes_used": 0.6473551637279596
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": false,
+ "lock": true,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+coast+mapcert4+refuse+confirm80+strips3+witness+creep+memory+start",
+ "wind_mps": 0.6386865539106112,
+ "gps_error_m": 0.4213950722931064,
+ "alt_amsl": 954.3905639648438,
+ "centre": [
+  532.8156526428327,
+  474.1369345847685
+ ],
+ "outcome": "flown",
+ "wall_s": 571.6428065299988,
+ "sim_s": 482.632,
+ "fixes_sent": 151,
+ "fix_late_s_p99": 0.011999999999943611,
+ "events": [
+  [
+   2.5,
+   "mode 4"
+  ],
+  [
+   14.4,
+   "mode 6"
+  ],
+  [
+   14.4,
+   "phase climb"
+  ],
+  [
+   40.6,
+   "phase settle"
+  ],
+  [
+   45.6,
+   "phase wait"
+  ],
+  [
+   55.6,
+   "phase hold"
+  ],
+  [
+   85.6,
+   "phase survey"
+  ]
+ ],
+ "init_xy": [
+  530.8667105669266,
+  474.8461333386078
+ ],
+ "init_sigma_m": 3.0,
+ "map_info": {
+  "map_bias_bound_m": 2.0,
+  "status": "certified"
+ },
+ "renavigated": [],
+ "render_s": 0.36519357900033356,
+ "navigate_s": 0.0913845080003739,
+ "navigate_s_p99": 0.2629582072199082,
+ "hold": {
+  "seconds": 29.96399999999999,
+  "max_dist": 2.0222087026530704,
+  "end_dist": 1.8157588365612056,
+  "over_15m_s": 0.0,
+  "frames": 60,
+  "healthy": 0.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 23.399166254007454,
+  "pl_max": 24.21537453714965,
+  "err_median": 1.21593111819001,
+  "err_max": 2.2066326667246634,
+  "err_healthy_max": null,
+  "px4_err_max": 1.8062568319705081,
+  "fixes_seen": 0.0,
+  "fixes_used": 0.0
+ }
+}

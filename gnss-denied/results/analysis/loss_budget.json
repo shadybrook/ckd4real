@@ -1,0 +1,6685 @@
+[
+{
+"site": "r002",
+"frames": 320,
+"available": 10,
+"budget": {
+"matches used, level still too high": 89,
+"right matches there, proof still asked": 61,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 39,
+"nothing to match for 160 m or more": 121
+},
+"first": 56,
+"bound": 2.9818650701558242,
+"variants": {
+"no_proof": [
+14,
+0
+],
+"known_start": [
+21,
+0
+],
+"perfect_gate": [
+176,
+0
+],
+"bound_2m": [
+80,
+0
+],
+"perfect_gate_no_proof": [
+176,
+0
+]
+},
+"passed_right": 66,
+"passed_wrong": 0,
+"refused_right": 231,
+"refused_wrong": 23,
+"no_patch": 0
+},
+{
+"site": "r003",
+"frames": 287,
+"available": 154,
+"budget": {
+"matches used, level still too high": 80,
+"right matches there, proof still asked": 25,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 21,
+"nothing to match for 160 m or more": 7
+},
+"first": 67,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+154,
+0
+],
+"known_start": [
+159,
+0
+],
+"perfect_gate": [
+185,
+0
+],
+"bound_2m": [
+192,
+0
+],
+"perfect_gate_no_proof": [
+185,
+0
+]
+},
+"passed_right": 208,
+"passed_wrong": 0,
+"refused_right": 59,
+"refused_wrong": 20,
+"no_patch": 0
+},
+{
+"site": "r000",
+"frames": 265,
+"available": 0,
+"budget": {
+"matches used, level still too high": 30,
+"right matches there, proof still asked": 99,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 28,
+"nothing to match for 160 m or more": 108
+},
+"first": null,
+"bound": 2.5935100791849535,
+"variants": {
+"no_proof": [
+53,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+110,
+0
+],
+"bound_2m": [
+8,
+0
+],
+"perfect_gate_no_proof": [
+110,
+0
+]
+},
+"passed_right": 80,
+"passed_wrong": 0,
+"refused_right": 82,
+"refused_wrong": 103,
+"no_patch": 0
+},
+{
+"site": "r001",
+"frames": 349,
+"available": 42,
+"budget": {
+"matches used, level still too high": 288,
+"right matches there, proof still asked": 19,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 175,
+"bound": 3.5669605403625178,
+"variants": {
+"no_proof": [
+42,
+0
+],
+"known_start": [
+48,
+0
+],
+"perfect_gate": [
+50,
+0
+],
+"bound_2m": [
+118,
+0
+],
+"perfect_gate_no_proof": [
+50,
+0
+]
+},
+"passed_right": 309,
+"passed_wrong": 0,
+"refused_right": 39,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r005",
+"frames": 295,
+"available": 180,
+"budget": {
+"matches used, level still too high": 29,
+"right matches there, proof still asked": 25,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 25,
+"nothing to match for 160 m or more": 36
+},
+"first": 28,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+180,
+0
+],
+"known_start": [
+184,
+0
+],
+"perfect_gate": [
+248,
+0
+],
+"bound_2m": [
+221,
+0
+],
+"perfect_gate_no_proof": [
+248,
+0
+]
+},
+"passed_right": 202,
+"passed_wrong": 0,
+"refused_right": 70,
+"refused_wrong": 23,
+"no_patch": 0
+},
+{
+"site": "r006",
+"frames": 402,
+"available": 256,
+"budget": {
+"matches used, level still too high": 128,
+"right matches there, proof still asked": 13,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 5,
+"nothing to match for 160 m or more": 0
+},
+"first": 30,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+256,
+0
+],
+"known_start": [
+261,
+0
+],
+"perfect_gate": [
+264,
+0
+],
+"bound_2m": [
+342,
+0
+],
+"perfect_gate_no_proof": [
+264,
+0
+]
+},
+"passed_right": 365,
+"passed_wrong": 0,
+"refused_right": 37,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r007",
+"frames": 270,
+"available": 204,
+"budget": {
+"matches used, level still too high": 38,
+"right matches there, proof still asked": 9,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 18,
+"nothing to match for 160 m or more": 1
+},
+"first": 52,
+"bound": 2.846660384297147,
+"variants": {
+"no_proof": [
+204,
+0
+],
+"known_start": [
+209,
+0
+],
+"perfect_gate": [
+218,
+0
+],
+"bound_2m": [
+217,
+0
+],
+"perfect_gate_no_proof": [
+218,
+0
+]
+},
+"passed_right": 182,
+"passed_wrong": 0,
+"refused_right": 84,
+"refused_wrong": 4,
+"no_patch": 0
+},
+{
+"site": "r009",
+"frames": 324,
+"available": 106,
+"budget": {
+"matches used, level still too high": 75,
+"right matches there, proof still asked": 46,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 15,
+"nothing to match for 160 m or more": 82
+},
+"first": 205,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+107,
+0
+],
+"known_start": [
+108,
+0
+],
+"perfect_gate": [
+182,
+0
+],
+"bound_2m": [
+157,
+0
+],
+"perfect_gate_no_proof": [
+182,
+0
+]
+},
+"passed_right": 127,
+"passed_wrong": 0,
+"refused_right": 169,
+"refused_wrong": 28,
+"no_patch": 0
+},
+{
+"site": "r010",
+"frames": 304,
+"available": 32,
+"budget": {
+"matches used, level still too high": 238,
+"right matches there, proof still asked": 33,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 1,
+"nothing to match for 160 m or more": 0
+},
+"first": 232,
+"bound": 7.399820988747812,
+"variants": {
+"no_proof": [
+32,
+0
+],
+"known_start": [
+33,
+0
+],
+"perfect_gate": [
+34,
+0
+],
+"bound_2m": [
+200,
+0
+],
+"perfect_gate_no_proof": [
+34,
+0
+]
+},
+"passed_right": 160,
+"passed_wrong": 25,
+"refused_right": 81,
+"refused_wrong": 38,
+"no_patch": 0
+},
+{
+"site": "r011",
+"frames": 289,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 62,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 12,
+"nothing to match for 160 m or more": 215
+},
+"first": null,
+"bound": 7.514050764587469,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+24,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+32,
+0
+]
+},
+"passed_right": 17,
+"passed_wrong": 1,
+"refused_right": 203,
+"refused_wrong": 68,
+"no_patch": 0
+},
+{
+"site": "r015",
+"frames": 277,
+"available": 160,
+"budget": {
+"matches used, level still too high": 38,
+"right matches there, proof still asked": 22,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 10,
+"nothing to match for 160 m or more": 47
+},
+"first": 117,
+"bound": 3.05761058976411,
+"variants": {
+"no_proof": [
+165,
+0
+],
+"known_start": [
+160,
+0
+],
+"perfect_gate": [
+159,
+0
+],
+"bound_2m": [
+171,
+0
+],
+"perfect_gate_no_proof": [
+159,
+0
+]
+},
+"passed_right": 109,
+"passed_wrong": 0,
+"refused_right": 120,
+"refused_wrong": 48,
+"no_patch": 0
+},
+{
+"site": "r016",
+"frames": 313,
+"available": 0,
+"budget": {
+"matches used, level still too high": 35,
+"right matches there, proof still asked": 100,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 28,
+"nothing to match for 160 m or more": 150
+},
+"first": null,
+"bound": 6.700170769293608,
+"variants": {
+"no_proof": [
+32,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+37,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+51,
+0
+]
+},
+"passed_right": 62,
+"passed_wrong": 0,
+"refused_right": 82,
+"refused_wrong": 169,
+"no_patch": 0
+},
+{
+"site": "r017",
+"frames": 296,
+"available": 0,
+"budget": {
+"matches used, level still too high": 39,
+"right matches there, proof still asked": 111,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 25,
+"nothing to match for 160 m or more": 121
+},
+"first": null,
+"bound": 4.136244804036044,
+"variants": {
+"no_proof": [
+3,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+145,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+145,
+0
+]
+},
+"passed_right": 80,
+"passed_wrong": 0,
+"refused_right": 147,
+"refused_wrong": 69,
+"no_patch": 0
+},
+{
+"site": "r018",
+"frames": 252,
+"available": 4,
+"budget": {
+"matches used, level still too high": 62,
+"right matches there, proof still asked": 23,
+"right matches there, refused as suspect": 93,
+"ground passed the matcher only in part (gap under 160 m)": 9,
+"nothing to match for 160 m or more": 61
+},
+"first": 39,
+"bound": 2.511385653071588,
+"variants": {
+"no_proof": [
+4,
+0
+],
+"known_start": [
+9,
+0
+],
+"perfect_gate": [
+73,
+0
+],
+"bound_2m": [
+28,
+0
+],
+"perfect_gate_no_proof": [
+73,
+0
+]
+},
+"passed_right": 147,
+"passed_wrong": 0,
+"refused_right": 54,
+"refused_wrong": 51,
+"no_patch": 0
+},
+{
+"site": "r012",
+"frames": 289,
+"available": 263,
+"budget": {
+"matches used, level still too high": 6,
+"right matches there, proof still asked": 17,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 3,
+"nothing to match for 160 m or more": 0
+},
+"first": 19,
+"bound": 3.1097522981102554,
+"variants": {
+"no_proof": [
+263,
+0
+],
+"known_start": [
+263,
+0
+],
+"perfect_gate": [
+271,
+0
+],
+"bound_2m": [
+270,
+0
+],
+"perfect_gate_no_proof": [
+271,
+0
+]
+},
+"passed_right": 242,
+"passed_wrong": 0,
+"refused_right": 42,
+"refused_wrong": 5,
+"no_patch": 0
+},
+{
+"site": "r013",
+"frames": 344,
+"available": 29,
+"budget": {
+"matches used, level still too high": 141,
+"right matches there, proof still asked": 117,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 14,
+"nothing to match for 160 m or more": 43
+},
+"first": 78,
+"bound": 2.3965303184714797,
+"variants": {
+"no_proof": [
+129,
+0
+],
+"known_start": [
+33,
+0
+],
+"perfect_gate": [
+192,
+0
+],
+"bound_2m": [
+52,
+0
+],
+"perfect_gate_no_proof": [
+192,
+0
+]
+},
+"passed_right": 238,
+"passed_wrong": 0,
+"refused_right": 94,
+"refused_wrong": 12,
+"no_patch": 0
+},
+{
+"site": "r019",
+"frames": 290,
+"available": 260,
+"budget": {
+"matches used, level still too high": 19,
+"right matches there, proof still asked": 11,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 30,
+"bound": 3.348019108353405,
+"variants": {
+"no_proof": [
+260,
+0
+],
+"known_start": [
+262,
+0
+],
+"perfect_gate": [
+260,
+0
+],
+"bound_2m": [
+264,
+0
+],
+"perfect_gate_no_proof": [
+260,
+0
+]
+},
+"passed_right": 277,
+"passed_wrong": 11,
+"refused_right": 2,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r020",
+"frames": 337,
+"available": 164,
+"budget": {
+"matches used, level still too high": 47,
+"right matches there, proof still asked": 78,
+"right matches there, refused as suspect": 1,
+"ground passed the matcher only in part (gap under 160 m)": 39,
+"nothing to match for 160 m or more": 8
+},
+"first": 58,
+"bound": 2.3470014790544096,
+"variants": {
+"no_proof": [
+237,
+0
+],
+"known_start": [
+167,
+0
+],
+"perfect_gate": [
+106,
+0
+],
+"bound_2m": [
+208,
+0
+],
+"perfect_gate_no_proof": [
+106,
+0
+]
+},
+"passed_right": 204,
+"passed_wrong": 0,
+"refused_right": 89,
+"refused_wrong": 44,
+"no_patch": 0
+},
+{
+"site": "r023",
+"frames": 432,
+"available": 0,
+"budget": {
+"matches used, level still too high": 54,
+"right matches there, proof still asked": 61,
+"right matches there, refused as suspect": 219,
+"ground passed the matcher only in part (gap under 160 m)": 59,
+"nothing to match for 160 m or more": 39
+},
+"first": null,
+"bound": 6.214706236577738,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+23,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+23,
+0
+]
+},
+"passed_right": 168,
+"passed_wrong": 0,
+"refused_right": 243,
+"refused_wrong": 21,
+"no_patch": 0
+},
+{
+"site": "r024",
+"frames": 296,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 78,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 29,
+"nothing to match for 160 m or more": 189
+},
+"first": null,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+21,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+44,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+99,
+0
+]
+},
+"passed_right": 29,
+"passed_wrong": 0,
+"refused_right": 101,
+"refused_wrong": 166,
+"no_patch": 0
+},
+{
+"site": "r021",
+"frames": 347,
+"available": 69,
+"budget": {
+"matches used, level still too high": 13,
+"right matches there, proof still asked": 55,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 10,
+"nothing to match for 160 m or more": 200
+},
+"first": 45,
+"bound": 2.461602014728186,
+"variants": {
+"no_proof": [
+69,
+0
+],
+"known_start": [
+69,
+0
+],
+"perfect_gate": [
+97,
+0
+],
+"bound_2m": [
+79,
+0
+],
+"perfect_gate_no_proof": [
+97,
+0
+]
+},
+"passed_right": 92,
+"passed_wrong": 0,
+"refused_right": 191,
+"refused_wrong": 64,
+"no_patch": 0
+},
+{
+"site": "r022",
+"frames": 377,
+"available": 343,
+"budget": {
+"matches used, level still too high": 22,
+"right matches there, proof still asked": 12,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 34,
+"bound": 2.209654848962138,
+"variants": {
+"no_proof": [
+343,
+0
+],
+"known_start": [
+346,
+0
+],
+"perfect_gate": [
+343,
+0
+],
+"bound_2m": [
+351,
+0
+],
+"perfect_gate_no_proof": [
+343,
+0
+]
+},
+"passed_right": 360,
+"passed_wrong": 0,
+"refused_right": 15,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r026",
+"frames": 281,
+"available": 266,
+"budget": {
+"matches used, level still too high": 4,
+"right matches there, proof still asked": 11,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 15,
+"bound": 2.46041943564038,
+"variants": {
+"no_proof": [
+266,
+0
+],
+"known_start": [
+268,
+0
+],
+"perfect_gate": [
+266,
+0
+],
+"bound_2m": [
+269,
+0
+],
+"perfect_gate_no_proof": [
+266,
+0
+]
+},
+"passed_right": 280,
+"passed_wrong": 0,
+"refused_right": 1,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r027",
+"frames": 330,
+"available": 266,
+"budget": {
+"matches used, level still too high": 6,
+"right matches there, proof still asked": 24,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 10,
+"nothing to match for 160 m or more": 24
+},
+"first": 34,
+"bound": 2.1685138806795345,
+"variants": {
+"no_proof": [
+266,
+0
+],
+"known_start": [
+269,
+0
+],
+"perfect_gate": [
+295,
+0
+],
+"bound_2m": [
+274,
+0
+],
+"perfect_gate_no_proof": [
+295,
+0
+]
+},
+"passed_right": 243,
+"passed_wrong": 0,
+"refused_right": 56,
+"refused_wrong": 31,
+"no_patch": 0
+},
+{
+"site": "r028",
+"frames": 284,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 0,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 284
+},
+"first": null,
+"bound": 2.792584305960337,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+12,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+90,
+0
+]
+},
+"passed_right": 0,
+"passed_wrong": 0,
+"refused_right": 110,
+"refused_wrong": 174,
+"no_patch": 0
+},
+{
+"site": "r029",
+"frames": 332,
+"available": 315,
+"budget": {
+"matches used, level still too high": 2,
+"right matches there, proof still asked": 15,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 17,
+"bound": 2.2011073395433494,
+"variants": {
+"no_proof": [
+315,
+0
+],
+"known_start": [
+316,
+0
+],
+"perfect_gate": [
+315,
+0
+],
+"bound_2m": [
+316,
+0
+],
+"perfect_gate_no_proof": [
+315,
+0
+]
+},
+"passed_right": 301,
+"passed_wrong": 0,
+"refused_right": 28,
+"refused_wrong": 3,
+"no_patch": 0
+},
+{
+"site": "r030",
+"frames": 300,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 26,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 15,
+"nothing to match for 160 m or more": 259
+},
+"first": null,
+"bound": 2.95824668154774,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+47,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+58,
+0
+]
+},
+"passed_right": 11,
+"passed_wrong": 0,
+"refused_right": 67,
+"refused_wrong": 222,
+"no_patch": 0
+},
+{
+"site": "r031",
+"frames": 262,
+"available": 62,
+"budget": {
+"matches used, level still too high": 49,
+"right matches there, proof still asked": 43,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 31,
+"nothing to match for 160 m or more": 77
+},
+"first": 117,
+"bound": 3.1027257204854055,
+"variants": {
+"no_proof": [
+72,
+0
+],
+"known_start": [
+69,
+0
+],
+"perfect_gate": [
+189,
+0
+],
+"bound_2m": [
+94,
+0
+],
+"perfect_gate_no_proof": [
+189,
+0
+]
+},
+"passed_right": 68,
+"passed_wrong": 0,
+"refused_right": 132,
+"refused_wrong": 62,
+"no_patch": 0
+},
+{
+"site": "r032",
+"frames": 283,
+"available": 218,
+"budget": {
+"matches used, level still too high": 36,
+"right matches there, proof still asked": 24,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 5,
+"nothing to match for 160 m or more": 0
+},
+"first": 26,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+218,
+0
+],
+"known_start": [
+224,
+0
+],
+"perfect_gate": [
+225,
+0
+],
+"bound_2m": [
+256,
+0
+],
+"perfect_gate_no_proof": [
+225,
+0
+]
+},
+"passed_right": 233,
+"passed_wrong": 0,
+"refused_right": 27,
+"refused_wrong": 23,
+"no_patch": 0
+},
+{
+"site": "r033",
+"frames": 394,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 96,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 36,
+"nothing to match for 160 m or more": 262
+},
+"first": null,
+"bound": 8.833565969931517,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+35,
+0
+]
+},
+"passed_right": 25,
+"passed_wrong": 0,
+"refused_right": 267,
+"refused_wrong": 102,
+"no_patch": 0
+},
+{
+"site": "r034",
+"frames": 285,
+"available": 49,
+"budget": {
+"matches used, level still too high": 166,
+"right matches there, proof still asked": 11,
+"right matches there, refused as suspect": 34,
+"ground passed the matcher only in part (gap under 160 m)": 14,
+"nothing to match for 160 m or more": 11
+},
+"first": 208,
+"bound": 2.4711684071269424,
+"variants": {
+"no_proof": [
+49,
+0
+],
+"known_start": [
+50,
+0
+],
+"perfect_gate": [
+50,
+0
+],
+"bound_2m": [
+78,
+0
+],
+"perfect_gate_no_proof": [
+51,
+0
+]
+},
+"passed_right": 246,
+"passed_wrong": 0,
+"refused_right": 6,
+"refused_wrong": 30,
+"no_patch": 3
+},
+{
+"site": "r035",
+"frames": 416,
+"available": 388,
+"budget": {
+"matches used, level still too high": 1,
+"right matches there, proof still asked": 27,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 28,
+"bound": 2.3304376479064532,
+"variants": {
+"no_proof": [
+388,
+0
+],
+"known_start": [
+389,
+0
+],
+"perfect_gate": [
+388,
+0
+],
+"bound_2m": [
+389,
+0
+],
+"perfect_gate_no_proof": [
+388,
+0
+]
+},
+"passed_right": 409,
+"passed_wrong": 0,
+"refused_right": 4,
+"refused_wrong": 3,
+"no_patch": 0
+},
+{
+"site": "r038",
+"frames": 292,
+"available": 113,
+"budget": {
+"matches used, level still too high": 147,
+"right matches there, proof still asked": 10,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 19,
+"nothing to match for 160 m or more": 3
+},
+"first": 90,
+"bound": 3.207401448152927,
+"variants": {
+"no_proof": [
+113,
+0
+],
+"known_start": [
+117,
+0
+],
+"perfect_gate": [
+131,
+0
+],
+"bound_2m": [
+137,
+0
+],
+"perfect_gate_no_proof": [
+131,
+0
+]
+},
+"passed_right": 202,
+"passed_wrong": 0,
+"refused_right": 59,
+"refused_wrong": 31,
+"no_patch": 0
+},
+{
+"site": "r039",
+"frames": 318,
+"available": 209,
+"budget": {
+"matches used, level still too high": 87,
+"right matches there, proof still asked": 22,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 27,
+"bound": 2.150054512079343,
+"variants": {
+"no_proof": [
+209,
+0
+],
+"known_start": [
+214,
+0
+],
+"perfect_gate": [
+223,
+0
+],
+"bound_2m": [
+258,
+0
+],
+"perfect_gate_no_proof": [
+223,
+0
+]
+},
+"passed_right": 265,
+"passed_wrong": 0,
+"refused_right": 48,
+"refused_wrong": 5,
+"no_patch": 0
+},
+{
+"site": "r040",
+"frames": 306,
+"available": 185,
+"budget": {
+"matches used, level still too high": 63,
+"right matches there, proof still asked": 21,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 30,
+"nothing to match for 160 m or more": 7
+},
+"first": 31,
+"bound": 4.208768127283081,
+"variants": {
+"no_proof": [
+185,
+0
+],
+"known_start": [
+187,
+0
+],
+"perfect_gate": [
+232,
+0
+],
+"bound_2m": [
+222,
+0
+],
+"perfect_gate_no_proof": [
+232,
+0
+]
+},
+"passed_right": 175,
+"passed_wrong": 0,
+"refused_right": 113,
+"refused_wrong": 18,
+"no_patch": 0
+},
+{
+"site": "r042",
+"frames": 300,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 25,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 24,
+"nothing to match for 160 m or more": 251
+},
+"first": null,
+"bound": 7.489324576326645,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 0,
+"passed_wrong": 2,
+"refused_right": 102,
+"refused_wrong": 196,
+"no_patch": 0
+},
+{
+"site": "r036",
+"frames": 314,
+"available": 269,
+"budget": {
+"matches used, level still too high": 32,
+"right matches there, proof still asked": 13,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 45,
+"bound": 4.115004646684634,
+"variants": {
+"no_proof": [
+269,
+0
+],
+"known_start": [
+275,
+0
+],
+"perfect_gate": [
+269,
+0
+],
+"bound_2m": [
+285,
+0
+],
+"perfect_gate_no_proof": [
+269,
+0
+]
+},
+"passed_right": 300,
+"passed_wrong": 0,
+"refused_right": 11,
+"refused_wrong": 3,
+"no_patch": 0
+},
+{
+"site": "r037",
+"frames": 271,
+"available": 227,
+"budget": {
+"matches used, level still too high": 30,
+"right matches there, proof still asked": 14,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 44,
+"bound": 2.732785954518899,
+"variants": {
+"no_proof": [
+227,
+0
+],
+"known_start": [
+230,
+0
+],
+"perfect_gate": [
+227,
+0
+],
+"bound_2m": [
+236,
+0
+],
+"perfect_gate_no_proof": [
+227,
+0
+]
+},
+"passed_right": 266,
+"passed_wrong": 0,
+"refused_right": 5,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r043",
+"frames": 311,
+"available": 237,
+"budget": {
+"matches used, level still too high": 57,
+"right matches there, proof still asked": 17,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 74,
+"bound": 5.827736295542699,
+"variants": {
+"no_proof": [
+237,
+0
+],
+"known_start": [
+240,
+0
+],
+"perfect_gate": [
+237,
+0
+],
+"bound_2m": [
+292,
+0
+],
+"perfect_gate_no_proof": [
+237,
+0
+]
+},
+"passed_right": 296,
+"passed_wrong": 1,
+"refused_right": 14,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r044",
+"frames": 248,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 92,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 38,
+"nothing to match for 160 m or more": 118
+},
+"first": null,
+"bound": 6.3882485373667866,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 41,
+"passed_wrong": 0,
+"refused_right": 101,
+"refused_wrong": 106,
+"no_patch": 0
+},
+{
+"site": "r049",
+"frames": 354,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 22,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 16,
+"nothing to match for 160 m or more": 316
+},
+"first": null,
+"bound": 13.585529330047038,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 0,
+"passed_wrong": 3,
+"refused_right": 147,
+"refused_wrong": 204,
+"no_patch": 0
+},
+{
+"site": "r050",
+"frames": 282,
+"available": 190,
+"budget": {
+"matches used, level still too high": 76,
+"right matches there, proof still asked": 16,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 63,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+190,
+0
+],
+"known_start": [
+197,
+0
+],
+"perfect_gate": [
+189,
+0
+],
+"bound_2m": [
+224,
+0
+],
+"perfect_gate_no_proof": [
+189,
+0
+]
+},
+"passed_right": 256,
+"passed_wrong": 10,
+"refused_right": 12,
+"refused_wrong": 4,
+"no_patch": 0
+},
+{
+"site": "r051",
+"frames": 330,
+"available": 155,
+"budget": {
+"matches used, level still too high": 81,
+"right matches there, proof still asked": 28,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 37,
+"nothing to match for 160 m or more": 29
+},
+"first": 174,
+"bound": 2.4932307748881053,
+"variants": {
+"no_proof": [
+155,
+0
+],
+"known_start": [
+155,
+0
+],
+"perfect_gate": [
+273,
+0
+],
+"bound_2m": [
+169,
+0
+],
+"perfect_gate_no_proof": [
+273,
+0
+]
+},
+"passed_right": 101,
+"passed_wrong": 0,
+"refused_right": 172,
+"refused_wrong": 57,
+"no_patch": 0
+},
+{
+"site": "r052",
+"frames": 313,
+"available": 15,
+"budget": {
+"matches used, level still too high": 211,
+"right matches there, proof still asked": 12,
+"right matches there, refused as suspect": 29,
+"ground passed the matcher only in part (gap under 160 m)": 44,
+"nothing to match for 160 m or more": 2
+},
+"first": 39,
+"bound": 5.990441653957549,
+"variants": {
+"no_proof": [
+15,
+0
+],
+"known_start": [
+19,
+0
+],
+"perfect_gate": [
+54,
+0
+],
+"bound_2m": [
+135,
+0
+],
+"perfect_gate_no_proof": [
+54,
+0
+]
+},
+"passed_right": 140,
+"passed_wrong": 6,
+"refused_right": 141,
+"refused_wrong": 26,
+"no_patch": 0
+},
+{
+"site": "r047",
+"frames": 404,
+"available": 127,
+"budget": {
+"matches used, level still too high": 253,
+"right matches there, proof still asked": 24,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 99,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+127,
+0
+],
+"known_start": [
+129,
+0
+],
+"perfect_gate": [
+127,
+0
+],
+"bound_2m": [
+189,
+0
+],
+"perfect_gate_no_proof": [
+127,
+0
+]
+},
+"passed_right": 402,
+"passed_wrong": 0,
+"refused_right": 1,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r048",
+"frames": 332,
+"available": 225,
+"budget": {
+"matches used, level still too high": 62,
+"right matches there, proof still asked": 31,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 5,
+"nothing to match for 160 m or more": 9
+},
+"first": 43,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+225,
+0
+],
+"known_start": [
+229,
+0
+],
+"perfect_gate": [
+263,
+0
+],
+"bound_2m": [
+244,
+0
+],
+"perfect_gate_no_proof": [
+263,
+0
+]
+},
+"passed_right": 178,
+"passed_wrong": 0,
+"refused_right": 149,
+"refused_wrong": 5,
+"no_patch": 0
+},
+{
+"site": "r053",
+"frames": 328,
+"available": 288,
+"budget": {
+"matches used, level still too high": 25,
+"right matches there, proof still asked": 15,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 40,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+288,
+0
+],
+"known_start": [
+292,
+0
+],
+"perfect_gate": [
+288,
+0
+],
+"bound_2m": [
+299,
+0
+],
+"perfect_gate_no_proof": [
+288,
+0
+]
+},
+"passed_right": 308,
+"passed_wrong": 0,
+"refused_right": 18,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r055",
+"frames": 310,
+"available": 57,
+"budget": {
+"matches used, level still too high": 135,
+"right matches there, proof still asked": 36,
+"right matches there, refused as suspect": 52,
+"ground passed the matcher only in part (gap under 160 m)": 26,
+"nothing to match for 160 m or more": 4
+},
+"first": 81,
+"bound": 8.517005749671762,
+"variants": {
+"no_proof": [
+59,
+0
+],
+"known_start": [
+58,
+0
+],
+"perfect_gate": [
+33,
+0
+],
+"bound_2m": [
+139,
+0
+],
+"perfect_gate_no_proof": [
+33,
+0
+]
+},
+"passed_right": 175,
+"passed_wrong": 6,
+"refused_right": 117,
+"refused_wrong": 12,
+"no_patch": 0
+},
+{
+"site": "r056",
+"frames": 310,
+"available": 228,
+"budget": {
+"matches used, level still too high": 45,
+"right matches there, proof still asked": 37,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 82,
+"bound": 3.481062304902707,
+"variants": {
+"no_proof": [
+228,
+0
+],
+"known_start": [
+232,
+0
+],
+"perfect_gate": [
+228,
+0
+],
+"bound_2m": [
+233,
+0
+],
+"perfect_gate_no_proof": [
+228,
+0
+]
+},
+"passed_right": 302,
+"passed_wrong": 0,
+"refused_right": 6,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r059",
+"frames": 303,
+"available": 211,
+"budget": {
+"matches used, level still too high": 70,
+"right matches there, proof still asked": 22,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 23,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+211,
+0
+],
+"known_start": [
+212,
+0
+],
+"perfect_gate": [
+215,
+0
+],
+"bound_2m": [
+232,
+0
+],
+"perfect_gate_no_proof": [
+215,
+0
+]
+},
+"passed_right": 261,
+"passed_wrong": 0,
+"refused_right": 32,
+"refused_wrong": 10,
+"no_patch": 0
+},
+{
+"site": "r060",
+"frames": 362,
+"available": 280,
+"budget": {
+"matches used, level still too high": 39,
+"right matches there, proof still asked": 43,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 82,
+"bound": 2.9949960108134706,
+"variants": {
+"no_proof": [
+280,
+0
+],
+"known_start": [
+287,
+0
+],
+"perfect_gate": [
+280,
+0
+],
+"bound_2m": [
+317,
+0
+],
+"perfect_gate_no_proof": [
+280,
+0
+]
+},
+"passed_right": 360,
+"passed_wrong": 0,
+"refused_right": 2,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r061",
+"frames": 269,
+"available": 177,
+"budget": {
+"matches used, level still too high": 78,
+"right matches there, proof still asked": 14,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 77,
+"bound": 2.27198547554892,
+"variants": {
+"no_proof": [
+177,
+0
+],
+"known_start": [
+182,
+0
+],
+"perfect_gate": [
+177,
+0
+],
+"bound_2m": [
+197,
+0
+],
+"perfect_gate_no_proof": [
+177,
+0
+]
+},
+"passed_right": 267,
+"passed_wrong": 0,
+"refused_right": 1,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r062",
+"frames": 430,
+"available": 150,
+"budget": {
+"matches used, level still too high": 265,
+"right matches there, proof still asked": 15,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 59,
+"bound": 2.1619718087065847,
+"variants": {
+"no_proof": [
+150,
+0
+],
+"known_start": [
+175,
+0
+],
+"perfect_gate": [
+150,
+0
+],
+"bound_2m": [
+358,
+0
+],
+"perfect_gate_no_proof": [
+150,
+0
+]
+},
+"passed_right": 429,
+"passed_wrong": 0,
+"refused_right": 1,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r063",
+"frames": 291,
+"available": 171,
+"budget": {
+"matches used, level still too high": 55,
+"right matches there, proof still asked": 25,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 11,
+"nothing to match for 160 m or more": 29
+},
+"first": 43,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+171,
+0
+],
+"known_start": [
+177,
+0
+],
+"perfect_gate": [
+241,
+0
+],
+"bound_2m": [
+208,
+0
+],
+"perfect_gate_no_proof": [
+241,
+0
+]
+},
+"passed_right": 158,
+"passed_wrong": 0,
+"refused_right": 96,
+"refused_wrong": 37,
+"no_patch": 0
+},
+{
+"site": "r065",
+"frames": 281,
+"available": 0,
+"budget": {
+"matches used, level still too high": 122,
+"right matches there, proof still asked": 42,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 30,
+"nothing to match for 160 m or more": 87
+},
+"first": null,
+"bound": 9.636710782584682,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+100,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 49,
+"passed_wrong": 30,
+"refused_right": 46,
+"refused_wrong": 156,
+"no_patch": 0
+},
+{
+"site": "r066",
+"frames": 306,
+"available": 220,
+"budget": {
+"matches used, level still too high": 36,
+"right matches there, proof still asked": 50,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 86,
+"bound": 2.2009648604479257,
+"variants": {
+"no_proof": [
+220,
+0
+],
+"known_start": [
+223,
+0
+],
+"perfect_gate": [
+220,
+0
+],
+"bound_2m": [
+225,
+0
+],
+"perfect_gate_no_proof": [
+220,
+0
+]
+},
+"passed_right": 303,
+"passed_wrong": 0,
+"refused_right": 3,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r067",
+"frames": 302,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 29,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 36,
+"nothing to match for 160 m or more": 237
+},
+"first": null,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+155,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+156,
+0
+]
+},
+"passed_right": 6,
+"passed_wrong": 0,
+"refused_right": 179,
+"refused_wrong": 117,
+"no_patch": 0
+},
+{
+"site": "r069",
+"frames": 362,
+"available": 76,
+"budget": {
+"matches used, level still too high": 37,
+"right matches there, proof still asked": 88,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 45,
+"nothing to match for 160 m or more": 116
+},
+"first": 93,
+"bound": 2.90892134169742,
+"variants": {
+"no_proof": [
+76,
+0
+],
+"known_start": [
+78,
+0
+],
+"perfect_gate": [
+210,
+0
+],
+"bound_2m": [
+94,
+0
+],
+"perfect_gate_no_proof": [
+210,
+0
+]
+},
+"passed_right": 77,
+"passed_wrong": 0,
+"refused_right": 280,
+"refused_wrong": 5,
+"no_patch": 0
+},
+{
+"site": "r070",
+"frames": 270,
+"available": 213,
+"budget": {
+"matches used, level still too high": 44,
+"right matches there, proof still asked": 13,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 31,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+213,
+0
+],
+"known_start": [
+227,
+0
+],
+"perfect_gate": [
+217,
+0
+],
+"bound_2m": [
+253,
+0
+],
+"perfect_gate_no_proof": [
+217,
+0
+]
+},
+"passed_right": 254,
+"passed_wrong": 0,
+"refused_right": 15,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r071",
+"frames": 307,
+"available": 157,
+"budget": {
+"matches used, level still too high": 132,
+"right matches there, proof still asked": 18,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 95,
+"bound": 2.713911238326178,
+"variants": {
+"no_proof": [
+157,
+0
+],
+"known_start": [
+161,
+0
+],
+"perfect_gate": [
+157,
+0
+],
+"bound_2m": [
+185,
+0
+],
+"perfect_gate_no_proof": [
+157,
+0
+]
+},
+"passed_right": 307,
+"passed_wrong": 0,
+"refused_right": 0,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r072",
+"frames": 312,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 63,
+"right matches there, refused as suspect": 133,
+"ground passed the matcher only in part (gap under 160 m)": 66,
+"nothing to match for 160 m or more": 50
+},
+"first": null,
+"bound": 2.198503758430106,
+"variants": {
+"no_proof": [
+39,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+152,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+187,
+0
+]
+},
+"passed_right": 74,
+"passed_wrong": 3,
+"refused_right": 189,
+"refused_wrong": 46,
+"no_patch": 0
+},
+{
+"site": "r073",
+"frames": 381,
+"available": 309,
+"budget": {
+"matches used, level still too high": 54,
+"right matches there, proof still asked": 18,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 72,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+309,
+0
+],
+"known_start": [
+311,
+0
+],
+"perfect_gate": [
+309,
+0
+],
+"bound_2m": [
+339,
+0
+],
+"perfect_gate_no_proof": [
+309,
+0
+]
+},
+"passed_right": 376,
+"passed_wrong": 0,
+"refused_right": 4,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r078",
+"frames": 295,
+"available": 237,
+"budget": {
+"matches used, level still too high": 42,
+"right matches there, proof still asked": 10,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 6,
+"nothing to match for 160 m or more": 0
+},
+"first": 39,
+"bound": 2.6042156371623504,
+"variants": {
+"no_proof": [
+237,
+0
+],
+"known_start": [
+238,
+0
+],
+"perfect_gate": [
+243,
+0
+],
+"bound_2m": [
+258,
+0
+],
+"perfect_gate_no_proof": [
+243,
+0
+]
+},
+"passed_right": 258,
+"passed_wrong": 4,
+"refused_right": 19,
+"refused_wrong": 14,
+"no_patch": 0
+},
+{
+"site": "r079",
+"frames": 297,
+"available": 0,
+"budget": {
+"matches used, level still too high": 89,
+"right matches there, proof still asked": 20,
+"right matches there, refused as suspect": 116,
+"ground passed the matcher only in part (gap under 160 m)": 41,
+"nothing to match for 160 m or more": 31
+},
+"first": null,
+"bound": 9.099780867991637,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 105,
+"passed_wrong": 13,
+"refused_right": 143,
+"refused_wrong": 36,
+"no_patch": 0
+},
+{
+"site": "r076",
+"frames": 313,
+"available": 136,
+"budget": {
+"matches used, level still too high": 25,
+"right matches there, proof still asked": 15,
+"right matches there, refused as suspect": 90,
+"ground passed the matcher only in part (gap under 160 m)": 41,
+"nothing to match for 160 m or more": 6
+},
+"first": 16,
+"bound": 2.409564873560373,
+"variants": {
+"no_proof": [
+136,
+0
+],
+"known_start": [
+138,
+0
+],
+"perfect_gate": [
+274,
+0
+],
+"bound_2m": [
+164,
+0
+],
+"perfect_gate_no_proof": [
+274,
+0
+]
+},
+"passed_right": 202,
+"passed_wrong": 0,
+"refused_right": 50,
+"refused_wrong": 61,
+"no_patch": 0
+},
+{
+"site": "r077",
+"frames": 321,
+"available": 306,
+"budget": {
+"matches used, level still too high": 2,
+"right matches there, proof still asked": 13,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 15,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+306,
+0
+],
+"known_start": [
+307,
+0
+],
+"perfect_gate": [
+306,
+0
+],
+"bound_2m": [
+307,
+0
+],
+"perfect_gate_no_proof": [
+306,
+0
+]
+},
+"passed_right": 299,
+"passed_wrong": 0,
+"refused_right": 18,
+"refused_wrong": 4,
+"no_patch": 0
+},
+{
+"site": "r082",
+"frames": 317,
+"available": 0,
+"budget": {
+"matches used, level still too high": 93,
+"right matches there, proof still asked": 66,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 39,
+"nothing to match for 160 m or more": 119
+},
+"first": null,
+"bound": 6.340261790355853,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+29,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 32,
+"passed_wrong": 50,
+"refused_right": 64,
+"refused_wrong": 171,
+"no_patch": 0
+},
+{
+"site": "r084",
+"frames": 296,
+"available": 14,
+"budget": {
+"matches used, level still too high": 52,
+"right matches there, proof still asked": 54,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 15,
+"nothing to match for 160 m or more": 161
+},
+"first": 21,
+"bound": 3.41084553973793,
+"variants": {
+"no_proof": [
+28,
+0
+],
+"known_start": [
+14,
+0
+],
+"perfect_gate": [
+159,
+0
+],
+"bound_2m": [
+34,
+0
+],
+"perfect_gate_no_proof": [
+159,
+0
+]
+},
+"passed_right": 82,
+"passed_wrong": 0,
+"refused_right": 109,
+"refused_wrong": 105,
+"no_patch": 0
+},
+{
+"site": "r080",
+"frames": 347,
+"available": 265,
+"budget": {
+"matches used, level still too high": 37,
+"right matches there, proof still asked": 31,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 13,
+"nothing to match for 160 m or more": 1
+},
+"first": 60,
+"bound": 2.2059913427388063,
+"variants": {
+"no_proof": [
+265,
+0
+],
+"known_start": [
+270,
+0
+],
+"perfect_gate": [
+284,
+0
+],
+"bound_2m": [
+302,
+0
+],
+"perfect_gate_no_proof": [
+286,
+0
+]
+},
+"passed_right": 300,
+"passed_wrong": 0,
+"refused_right": 20,
+"refused_wrong": 27,
+"no_patch": 0
+},
+{
+"site": "r081",
+"frames": 303,
+"available": 232,
+"budget": {
+"matches used, level still too high": 55,
+"right matches there, proof still asked": 16,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 71,
+"bound": 2.226644867875147,
+"variants": {
+"no_proof": [
+232,
+0
+],
+"known_start": [
+238,
+0
+],
+"perfect_gate": [
+232,
+0
+],
+"bound_2m": [
+243,
+0
+],
+"perfect_gate_no_proof": [
+232,
+0
+]
+},
+"passed_right": 290,
+"passed_wrong": 0,
+"refused_right": 12,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r086",
+"frames": 413,
+"available": 50,
+"budget": {
+"matches used, level still too high": 146,
+"right matches there, proof still asked": 16,
+"right matches there, refused as suspect": 156,
+"ground passed the matcher only in part (gap under 160 m)": 15,
+"nothing to match for 160 m or more": 30
+},
+"first": 83,
+"bound": 8.52257821547384,
+"variants": {
+"no_proof": [
+50,
+0
+],
+"known_start": [
+56,
+0
+],
+"perfect_gate": [
+125,
+0
+],
+"bound_2m": [
+190,
+0
+],
+"perfect_gate_no_proof": [
+125,
+0
+]
+},
+"passed_right": 225,
+"passed_wrong": 0,
+"refused_right": 163,
+"refused_wrong": 25,
+"no_patch": 0
+},
+{
+"site": "r088",
+"frames": 440,
+"available": 418,
+"budget": {
+"matches used, level still too high": 6,
+"right matches there, proof still asked": 16,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 22,
+"bound": 2.4932649261725386,
+"variants": {
+"no_proof": [
+418,
+0
+],
+"known_start": [
+421,
+0
+],
+"perfect_gate": [
+418,
+0
+],
+"bound_2m": [
+423,
+0
+],
+"perfect_gate_no_proof": [
+418,
+0
+]
+},
+"passed_right": 431,
+"passed_wrong": 0,
+"refused_right": 7,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r092",
+"frames": 307,
+"available": 2,
+"budget": {
+"matches used, level still too high": 44,
+"right matches there, proof still asked": 54,
+"right matches there, refused as suspect": 27,
+"ground passed the matcher only in part (gap under 160 m)": 37,
+"nothing to match for 160 m or more": 143
+},
+"first": 115,
+"bound": 3.730903052476606,
+"variants": {
+"no_proof": [
+32,
+0
+],
+"known_start": [
+7,
+0
+],
+"perfect_gate": [
+65,
+0
+],
+"bound_2m": [
+27,
+0
+],
+"perfect_gate_no_proof": [
+65,
+0
+]
+},
+"passed_right": 67,
+"passed_wrong": 0,
+"refused_right": 213,
+"refused_wrong": 27,
+"no_patch": 0
+},
+{
+"site": "r093",
+"frames": 370,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 0,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 370
+},
+"first": null,
+"bound": 5.67412953078698,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+19,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+14,
+0
+]
+},
+"passed_right": 0,
+"passed_wrong": 0,
+"refused_right": 79,
+"refused_wrong": 291,
+"no_patch": 0
+},
+{
+"site": "r090",
+"frames": 293,
+"available": 203,
+"budget": {
+"matches used, level still too high": 75,
+"right matches there, proof still asked": 15,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 69,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+203,
+0
+],
+"known_start": [
+203,
+0
+],
+"perfect_gate": [
+204,
+0
+],
+"bound_2m": [
+238,
+0
+],
+"perfect_gate_no_proof": [
+204,
+0
+]
+},
+"passed_right": 269,
+"passed_wrong": 0,
+"refused_right": 24,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r091",
+"frames": 353,
+"available": 277,
+"budget": {
+"matches used, level still too high": 62,
+"right matches there, proof still asked": 12,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 2,
+"nothing to match for 160 m or more": 0
+},
+"first": 76,
+"bound": 2.4905865278246786,
+"variants": {
+"no_proof": [
+277,
+0
+],
+"known_start": [
+301,
+0
+],
+"perfect_gate": [
+304,
+0
+],
+"bound_2m": [
+326,
+0
+],
+"perfect_gate_no_proof": [
+304,
+0
+]
+},
+"passed_right": 303,
+"passed_wrong": 0,
+"refused_right": 43,
+"refused_wrong": 7,
+"no_patch": 0
+},
+{
+"site": "r101",
+"frames": 349,
+"available": 22,
+"budget": {
+"matches used, level still too high": 42,
+"right matches there, proof still asked": 45,
+"right matches there, refused as suspect": 110,
+"ground passed the matcher only in part (gap under 160 m)": 57,
+"nothing to match for 160 m or more": 73
+},
+"first": 27,
+"bound": 2.264439271556183,
+"variants": {
+"no_proof": [
+22,
+0
+],
+"known_start": [
+100,
+0
+],
+"perfect_gate": [
+330,
+0
+],
+"bound_2m": [
+37,
+0
+],
+"perfect_gate_no_proof": [
+330,
+0
+]
+},
+"passed_right": 92,
+"passed_wrong": 0,
+"refused_right": 237,
+"refused_wrong": 20,
+"no_patch": 0
+},
+{
+"site": "r102",
+"frames": 296,
+"available": 123,
+"budget": {
+"matches used, level still too high": 48,
+"right matches there, proof still asked": 12,
+"right matches there, refused as suspect": 113,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 22,
+"bound": 2.4498566854750456,
+"variants": {
+"no_proof": [
+123,
+0
+],
+"known_start": [
+123,
+0
+],
+"perfect_gate": [
+140,
+0
+],
+"bound_2m": [
+281,
+0
+],
+"perfect_gate_no_proof": [
+140,
+0
+]
+},
+"passed_right": 208,
+"passed_wrong": 0,
+"refused_right": 86,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r094",
+"frames": 380,
+"available": 357,
+"budget": {
+"matches used, level still too high": 4,
+"right matches there, proof still asked": 19,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 23,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+357,
+0
+],
+"known_start": [
+359,
+0
+],
+"perfect_gate": [
+357,
+0
+],
+"bound_2m": [
+360,
+0
+],
+"perfect_gate_no_proof": [
+357,
+0
+]
+},
+"passed_right": 375,
+"passed_wrong": 0,
+"refused_right": 5,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r097",
+"frames": 361,
+"available": 0,
+"budget": {
+"matches used, level still too high": 30,
+"right matches there, proof still asked": 135,
+"right matches there, refused as suspect": 58,
+"ground passed the matcher only in part (gap under 160 m)": 38,
+"nothing to match for 160 m or more": 100
+},
+"first": null,
+"bound": 8.41567500922113,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 103,
+"passed_wrong": 0,
+"refused_right": 232,
+"refused_wrong": 26,
+"no_patch": 0
+},
+{
+"site": "r103",
+"frames": 279,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 0,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 279
+},
+"first": null,
+"bound": 2.041138879411374,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 0,
+"passed_wrong": 0,
+"refused_right": 21,
+"refused_wrong": 258,
+"no_patch": 0
+},
+{
+"site": "r104",
+"frames": 256,
+"available": 79,
+"budget": {
+"matches used, level still too high": 154,
+"right matches there, proof still asked": 11,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 12,
+"nothing to match for 160 m or more": 0
+},
+"first": 29,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+79,
+0
+],
+"known_start": [
+83,
+0
+],
+"perfect_gate": [
+142,
+0
+],
+"bound_2m": [
+178,
+0
+],
+"perfect_gate_no_proof": [
+142,
+0
+]
+},
+"passed_right": 178,
+"passed_wrong": 0,
+"refused_right": 66,
+"refused_wrong": 12,
+"no_patch": 0
+},
+{
+"site": "r107",
+"frames": 365,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 4,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 361
+},
+"first": null,
+"bound": 2.287561676539868,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+87,
+0
+]
+},
+"passed_right": 1,
+"passed_wrong": 0,
+"refused_right": 105,
+"refused_wrong": 259,
+"no_patch": 0
+},
+{
+"site": "r109",
+"frames": 344,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 39,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 14,
+"nothing to match for 160 m or more": 291
+},
+"first": null,
+"bound": 2.642107833871636,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+1,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+188,
+0
+]
+},
+"passed_right": 13,
+"passed_wrong": 0,
+"refused_right": 145,
+"refused_wrong": 186,
+"no_patch": 0
+},
+{
+"site": "r105",
+"frames": 350,
+"available": 277,
+"budget": {
+"matches used, level still too high": 47,
+"right matches there, proof still asked": 26,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 29,
+"bound": 2.0728548558411424,
+"variants": {
+"no_proof": [
+277,
+0
+],
+"known_start": [
+296,
+0
+],
+"perfect_gate": [
+310,
+0
+],
+"bound_2m": [
+323,
+0
+],
+"perfect_gate_no_proof": [
+310,
+0
+]
+},
+"passed_right": 282,
+"passed_wrong": 0,
+"refused_right": 68,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r106",
+"frames": 271,
+"available": 37,
+"budget": {
+"matches used, level still too high": 222,
+"right matches there, proof still asked": 12,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 150,
+"bound": 7.422631253874389,
+"variants": {
+"no_proof": [
+37,
+0
+],
+"known_start": [
+38,
+0
+],
+"perfect_gate": [
+37,
+0
+],
+"bound_2m": [
+214,
+0
+],
+"perfect_gate_no_proof": [
+37,
+0
+]
+},
+"passed_right": 224,
+"passed_wrong": 29,
+"refused_right": 10,
+"refused_wrong": 8,
+"no_patch": 0
+},
+{
+"site": "r110",
+"frames": 264,
+"available": 172,
+"budget": {
+"matches used, level still too high": 61,
+"right matches there, proof still asked": 12,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 19,
+"nothing to match for 160 m or more": 0
+},
+"first": 49,
+"bound": 2.471082062045264,
+"variants": {
+"no_proof": [
+172,
+0
+],
+"known_start": [
+175,
+0
+],
+"perfect_gate": [
+217,
+0
+],
+"bound_2m": [
+204,
+0
+],
+"perfect_gate_no_proof": [
+217,
+0
+]
+},
+"passed_right": 177,
+"passed_wrong": 0,
+"refused_right": 86,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r111",
+"frames": 306,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 113,
+"right matches there, refused as suspect": 16,
+"ground passed the matcher only in part (gap under 160 m)": 16,
+"nothing to match for 160 m or more": 161
+},
+"first": null,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+58,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+198,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+228,
+0
+]
+},
+"passed_right": 56,
+"passed_wrong": 5,
+"refused_right": 171,
+"refused_wrong": 74,
+"no_patch": 0
+},
+{
+"site": "r112",
+"frames": 301,
+"available": 69,
+"budget": {
+"matches used, level still too high": 214,
+"right matches there, proof still asked": 18,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 100,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+69,
+0
+],
+"known_start": [
+73,
+0
+],
+"perfect_gate": [
+71,
+0
+],
+"bound_2m": [
+114,
+0
+],
+"perfect_gate_no_proof": [
+71,
+0
+]
+},
+"passed_right": 279,
+"passed_wrong": 0,
+"refused_right": 19,
+"refused_wrong": 3,
+"no_patch": 0
+},
+{
+"site": "r113",
+"frames": 349,
+"available": 77,
+"budget": {
+"matches used, level still too high": 12,
+"right matches there, proof still asked": 118,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 39,
+"nothing to match for 160 m or more": 103
+},
+"first": 115,
+"bound": 3.219158112539186,
+"variants": {
+"no_proof": [
+173,
+0
+],
+"known_start": [
+85,
+0
+],
+"perfect_gate": [
+285,
+0
+],
+"bound_2m": [
+98,
+0
+],
+"perfect_gate_no_proof": [
+285,
+0
+]
+},
+"passed_right": 131,
+"passed_wrong": 1,
+"refused_right": 165,
+"refused_wrong": 52,
+"no_patch": 0
+},
+{
+"site": "r116",
+"frames": 345,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 0,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 345
+},
+"first": null,
+"bound": 2.3295629109469784,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+15,
+0
+]
+},
+"passed_right": 0,
+"passed_wrong": 0,
+"refused_right": 54,
+"refused_wrong": 291,
+"no_patch": 0
+},
+{
+"site": "r117",
+"frames": 267,
+"available": 186,
+"budget": {
+"matches used, level still too high": 57,
+"right matches there, proof still asked": 24,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 81,
+"bound": 2.599617811955062,
+"variants": {
+"no_proof": [
+186,
+0
+],
+"known_start": [
+189,
+0
+],
+"perfect_gate": [
+186,
+0
+],
+"bound_2m": [
+208,
+0
+],
+"perfect_gate_no_proof": [
+186,
+0
+]
+},
+"passed_right": 264,
+"passed_wrong": 0,
+"refused_right": 3,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r114",
+"frames": 341,
+"available": 323,
+"budget": {
+"matches used, level still too high": 3,
+"right matches there, proof still asked": 15,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 18,
+"bound": 3.4874833559713734,
+"variants": {
+"no_proof": [
+323,
+0
+],
+"known_start": [
+325,
+0
+],
+"perfect_gate": [
+323,
+0
+],
+"bound_2m": [
+325,
+0
+],
+"perfect_gate_no_proof": [
+323,
+0
+]
+},
+"passed_right": 325,
+"passed_wrong": 0,
+"refused_right": 14,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r115",
+"frames": 303,
+"available": 109,
+"budget": {
+"matches used, level still too high": 83,
+"right matches there, proof still asked": 22,
+"right matches there, refused as suspect": 80,
+"ground passed the matcher only in part (gap under 160 m)": 3,
+"nothing to match for 160 m or more": 6
+},
+"first": 29,
+"bound": 2.60325248849229,
+"variants": {
+"no_proof": [
+109,
+0
+],
+"known_start": [
+110,
+0
+],
+"perfect_gate": [
+117,
+0
+],
+"bound_2m": [
+125,
+0
+],
+"perfect_gate_no_proof": [
+117,
+0
+]
+},
+"passed_right": 254,
+"passed_wrong": 0,
+"refused_right": 42,
+"refused_wrong": 7,
+"no_patch": 0
+},
+{
+"site": "r118",
+"frames": 420,
+"available": 0,
+"budget": {
+"matches used, level still too high": 22,
+"right matches there, proof still asked": 201,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 30,
+"nothing to match for 160 m or more": 167
+},
+"first": null,
+"bound": 2.943436137493576,
+"variants": {
+"no_proof": [
+85,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+72,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+192,
+0
+]
+},
+"passed_right": 130,
+"passed_wrong": 0,
+"refused_right": 161,
+"refused_wrong": 129,
+"no_patch": 0
+},
+{
+"site": "r119",
+"frames": 302,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 41,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 13,
+"nothing to match for 160 m or more": 248
+},
+"first": null,
+"bound": 8.893043841014737,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+3,
+0
+]
+},
+"passed_right": 9,
+"passed_wrong": 0,
+"refused_right": 207,
+"refused_wrong": 86,
+"no_patch": 0
+},
+{
+"site": "r120",
+"frames": 323,
+"available": 263,
+"budget": {
+"matches used, level still too high": 39,
+"right matches there, proof still asked": 21,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 24,
+"bound": 2.782418189131258,
+"variants": {
+"no_proof": [
+263,
+0
+],
+"known_start": [
+277,
+0
+],
+"perfect_gate": [
+263,
+0
+],
+"bound_2m": [
+301,
+0
+],
+"perfect_gate_no_proof": [
+263,
+0
+]
+},
+"passed_right": 314,
+"passed_wrong": 0,
+"refused_right": 9,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r121",
+"frames": 324,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 112,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 29,
+"nothing to match for 160 m or more": 183
+},
+"first": null,
+"bound": 2.3862765984173606,
+"variants": {
+"no_proof": [
+23,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+108,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+144,
+0
+]
+},
+"passed_right": 72,
+"passed_wrong": 0,
+"refused_right": 73,
+"refused_wrong": 179,
+"no_patch": 0
+},
+{
+"site": "r122",
+"frames": 311,
+"available": 255,
+"budget": {
+"matches used, level still too high": 40,
+"right matches there, proof still asked": 13,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 3,
+"nothing to match for 160 m or more": 0
+},
+"first": 50,
+"bound": 2.0770057354111158,
+"variants": {
+"no_proof": [
+255,
+0
+],
+"known_start": [
+260,
+0
+],
+"perfect_gate": [
+62,
+0
+],
+"bound_2m": [
+266,
+0
+],
+"perfect_gate_no_proof": [
+62,
+0
+]
+},
+"passed_right": 214,
+"passed_wrong": 0,
+"refused_right": 60,
+"refused_wrong": 37,
+"no_patch": 0
+},
+{
+"site": "r123",
+"frames": 279,
+"available": 149,
+"budget": {
+"matches used, level still too high": 65,
+"right matches there, proof still asked": 28,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 37
+},
+"first": 130,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+154,
+0
+],
+"known_start": [
+179,
+0
+],
+"perfect_gate": [
+198,
+0
+],
+"bound_2m": [
+200,
+0
+],
+"perfect_gate_no_proof": [
+198,
+0
+]
+},
+"passed_right": 223,
+"passed_wrong": 0,
+"refused_right": 49,
+"refused_wrong": 7,
+"no_patch": 0
+},
+{
+"site": "r125",
+"frames": 373,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 108,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 35,
+"nothing to match for 160 m or more": 230
+},
+"first": null,
+"bound": 3.0993498060835156,
+"variants": {
+"no_proof": [
+53,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+67,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+133,
+0
+]
+},
+"passed_right": 34,
+"passed_wrong": 0,
+"refused_right": 205,
+"refused_wrong": 134,
+"no_patch": 0
+},
+{
+"site": "r126",
+"frames": 398,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 33,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 18,
+"nothing to match for 160 m or more": 347
+},
+"first": null,
+"bound": 7.72272544817655,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+24,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+25,
+0
+]
+},
+"passed_right": 7,
+"passed_wrong": 0,
+"refused_right": 267,
+"refused_wrong": 124,
+"no_patch": 0
+},
+{
+"site": "r127",
+"frames": 328,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 0,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 328
+},
+"first": null,
+"bound": 2.6595390172867326,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+93,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+133,
+0
+]
+},
+"passed_right": 0,
+"passed_wrong": 0,
+"refused_right": 130,
+"refused_wrong": 198,
+"no_patch": 0
+},
+{
+"site": "r128",
+"frames": 297,
+"available": 82,
+"budget": {
+"matches used, level still too high": 4,
+"right matches there, proof still asked": 63,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 10,
+"nothing to match for 160 m or more": 138
+},
+"first": 205,
+"bound": 2.6881637334984365,
+"variants": {
+"no_proof": [
+89,
+0
+],
+"known_start": [
+84,
+0
+],
+"perfect_gate": [
+95,
+0
+],
+"bound_2m": [
+95,
+0
+],
+"perfect_gate_no_proof": [
+128,
+0
+]
+},
+"passed_right": 134,
+"passed_wrong": 0,
+"refused_right": 23,
+"refused_wrong": 140,
+"no_patch": 0
+},
+{
+"site": "r129",
+"frames": 317,
+"available": 27,
+"budget": {
+"matches used, level still too high": 33,
+"right matches there, proof still asked": 28,
+"right matches there, refused as suspect": 126,
+"ground passed the matcher only in part (gap under 160 m)": 59,
+"nothing to match for 160 m or more": 44
+},
+"first": 224,
+"bound": 2.482816272038744,
+"variants": {
+"no_proof": [
+27,
+0
+],
+"known_start": [
+27,
+0
+],
+"perfect_gate": [
+102,
+0
+],
+"bound_2m": [
+55,
+0
+],
+"perfect_gate_no_proof": [
+25,
+0
+]
+},
+"passed_right": 103,
+"passed_wrong": 9,
+"refused_right": 117,
+"refused_wrong": 88,
+"no_patch": 0
+},
+{
+"site": "r130",
+"frames": 378,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 28,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 27,
+"nothing to match for 160 m or more": 323
+},
+"first": null,
+"bound": 2.0221418351348293,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+173,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+230,
+0
+]
+},
+"passed_right": 7,
+"passed_wrong": 0,
+"refused_right": 222,
+"refused_wrong": 149,
+"no_patch": 0
+},
+{
+"site": "r133",
+"frames": 297,
+"available": 165,
+"budget": {
+"matches used, level still too high": 93,
+"right matches there, proof still asked": 18,
+"right matches there, refused as suspect": 5,
+"ground passed the matcher only in part (gap under 160 m)": 13,
+"nothing to match for 160 m or more": 3
+},
+"first": 20,
+"bound": 2.362200749057377,
+"variants": {
+"no_proof": [
+168,
+0
+],
+"known_start": [
+169,
+0
+],
+"perfect_gate": [
+131,
+0
+],
+"bound_2m": [
+206,
+0
+],
+"perfect_gate_no_proof": [
+131,
+0
+]
+},
+"passed_right": 182,
+"passed_wrong": 12,
+"refused_right": 58,
+"refused_wrong": 45,
+"no_patch": 0
+},
+{
+"site": "r135",
+"frames": 313,
+"available": 223,
+"budget": {
+"matches used, level still too high": 58,
+"right matches there, proof still asked": 20,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 12,
+"nothing to match for 160 m or more": 0
+},
+"first": 21,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+223,
+0
+],
+"known_start": [
+226,
+0
+],
+"perfect_gate": [
+290,
+0
+],
+"bound_2m": [
+259,
+0
+],
+"perfect_gate_no_proof": [
+290,
+0
+]
+},
+"passed_right": 168,
+"passed_wrong": 0,
+"refused_right": 136,
+"refused_wrong": 9,
+"no_patch": 0
+},
+{
+"site": "r131",
+"frames": 325,
+"available": 305,
+"budget": {
+"matches used, level still too high": 6,
+"right matches there, proof still asked": 14,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 20,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+305,
+0
+],
+"known_start": [
+307,
+0
+],
+"perfect_gate": [
+305,
+0
+],
+"bound_2m": [
+309,
+0
+],
+"perfect_gate_no_proof": [
+305,
+0
+]
+},
+"passed_right": 324,
+"passed_wrong": 0,
+"refused_right": 1,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r132",
+"frames": 399,
+"available": 230,
+"budget": {
+"matches used, level still too high": 146,
+"right matches there, proof still asked": 23,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 119,
+"bound": 2.238069824103631,
+"variants": {
+"no_proof": [
+230,
+0
+],
+"known_start": [
+232,
+0
+],
+"perfect_gate": [
+230,
+0
+],
+"bound_2m": [
+279,
+0
+],
+"perfect_gate_no_proof": [
+230,
+0
+]
+},
+"passed_right": 392,
+"passed_wrong": 0,
+"refused_right": 5,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r136",
+"frames": 340,
+"available": 7,
+"budget": {
+"matches used, level still too high": 14,
+"right matches there, proof still asked": 73,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 31,
+"nothing to match for 160 m or more": 215
+},
+"first": 96,
+"bound": 3.588496454420298,
+"variants": {
+"no_proof": [
+42,
+0
+],
+"known_start": [
+12,
+0
+],
+"perfect_gate": [
+316,
+0
+],
+"bound_2m": [
+11,
+0
+],
+"perfect_gate_no_proof": [
+316,
+0
+]
+},
+"passed_right": 46,
+"passed_wrong": 0,
+"refused_right": 190,
+"refused_wrong": 104,
+"no_patch": 0
+},
+{
+"site": "r138",
+"frames": 305,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 70,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 40,
+"nothing to match for 160 m or more": 195
+},
+"first": null,
+"bound": 3.7536921827769483,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+20,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+20,
+0
+]
+},
+"passed_right": 29,
+"passed_wrong": 0,
+"refused_right": 157,
+"refused_wrong": 119,
+"no_patch": 0
+},
+{
+"site": "r142",
+"frames": 341,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 43,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 17,
+"nothing to match for 160 m or more": 281
+},
+"first": null,
+"bound": 2.8171875696409465,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+47,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+78,
+0
+]
+},
+"passed_right": 12,
+"passed_wrong": 0,
+"refused_right": 119,
+"refused_wrong": 210,
+"no_patch": 0
+},
+{
+"site": "r143",
+"frames": 345,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 35,
+"right matches there, refused as suspect": 37,
+"ground passed the matcher only in part (gap under 160 m)": 50,
+"nothing to match for 160 m or more": 223
+},
+"first": null,
+"bound": 3.5317830939352524,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+118,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+118,
+0
+]
+},
+"passed_right": 22,
+"passed_wrong": 0,
+"refused_right": 272,
+"refused_wrong": 51,
+"no_patch": 0
+},
+{
+"site": "r140",
+"frames": 289,
+"available": 261,
+"budget": {
+"matches used, level still too high": 17,
+"right matches there, proof still asked": 11,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 28,
+"bound": 2.972450565121407,
+"variants": {
+"no_proof": [
+261,
+0
+],
+"known_start": [
+263,
+0
+],
+"perfect_gate": [
+261,
+0
+],
+"bound_2m": [
+269,
+0
+],
+"perfect_gate_no_proof": [
+261,
+0
+]
+},
+"passed_right": 287,
+"passed_wrong": 0,
+"refused_right": 2,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r141",
+"frames": 356,
+"available": 336,
+"budget": {
+"matches used, level still too high": 7,
+"right matches there, proof still asked": 13,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 20,
+"bound": 2.130947893021789,
+"variants": {
+"no_proof": [
+336,
+0
+],
+"known_start": [
+338,
+0
+],
+"perfect_gate": [
+336,
+0
+],
+"bound_2m": [
+341,
+0
+],
+"perfect_gate_no_proof": [
+336,
+0
+]
+},
+"passed_right": 356,
+"passed_wrong": 0,
+"refused_right": 0,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r145",
+"frames": 333,
+"available": 256,
+"budget": {
+"matches used, level still too high": 31,
+"right matches there, proof still asked": 11,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 19,
+"nothing to match for 160 m or more": 16
+},
+"first": 15,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+256,
+0
+],
+"known_start": [
+257,
+0
+],
+"perfect_gate": [
+319,
+0
+],
+"bound_2m": [
+301,
+0
+],
+"perfect_gate_no_proof": [
+319,
+0
+]
+},
+"passed_right": 189,
+"passed_wrong": 0,
+"refused_right": 114,
+"refused_wrong": 30,
+"no_patch": 0
+},
+{
+"site": "r146",
+"frames": 371,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 0,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 371
+},
+"first": null,
+"bound": 6.423029455887917,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+60,
+0
+]
+},
+"passed_right": 0,
+"passed_wrong": 0,
+"refused_right": 101,
+"refused_wrong": 270,
+"no_patch": 0
+},
+{
+"site": "r150",
+"frames": 310,
+"available": 33,
+"budget": {
+"matches used, level still too high": 99,
+"right matches there, proof still asked": 20,
+"right matches there, refused as suspect": 103,
+"ground passed the matcher only in part (gap under 160 m)": 45,
+"nothing to match for 160 m or more": 10
+},
+"first": 251,
+"bound": 4.633355937251499,
+"variants": {
+"no_proof": [
+33,
+0
+],
+"known_start": [
+33,
+0
+],
+"perfect_gate": [
+112,
+0
+],
+"bound_2m": [
+48,
+0
+],
+"perfect_gate_no_proof": [
+112,
+0
+]
+},
+"passed_right": 129,
+"passed_wrong": 4,
+"refused_right": 135,
+"refused_wrong": 42,
+"no_patch": 0
+},
+{
+"site": "r151",
+"frames": 254,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 33,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 22,
+"nothing to match for 160 m or more": 199
+},
+"first": null,
+"bound": 2.652705305005729,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+50,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+82,
+0
+]
+},
+"passed_right": 7,
+"passed_wrong": 0,
+"refused_right": 33,
+"refused_wrong": 214,
+"no_patch": 0
+},
+{
+"site": "r148",
+"frames": 280,
+"available": 65,
+"budget": {
+"matches used, level still too high": 204,
+"right matches there, proof still asked": 11,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 143,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+65,
+0
+],
+"known_start": [
+66,
+0
+],
+"perfect_gate": [
+65,
+0
+],
+"bound_2m": [
+99,
+0
+],
+"perfect_gate_no_proof": [
+65,
+0
+]
+},
+"passed_right": 272,
+"passed_wrong": 0,
+"refused_right": 5,
+"refused_wrong": 3,
+"no_patch": 0
+},
+{
+"site": "r149",
+"frames": 336,
+"available": 206,
+"budget": {
+"matches used, level still too high": 65,
+"right matches there, proof still asked": 16,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 33,
+"nothing to match for 160 m or more": 16
+},
+"first": 19,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+206,
+0
+],
+"known_start": [
+214,
+0
+],
+"perfect_gate": [
+317,
+0
+],
+"bound_2m": [
+266,
+0
+],
+"perfect_gate_no_proof": [
+317,
+0
+]
+},
+"passed_right": 116,
+"passed_wrong": 0,
+"refused_right": 200,
+"refused_wrong": 20,
+"no_patch": 0
+},
+{
+"site": "r152",
+"frames": 312,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 39,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 21,
+"nothing to match for 160 m or more": 252
+},
+"first": null,
+"bound": 2.2090281465600126,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+261,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+261,
+0
+]
+},
+"passed_right": 6,
+"passed_wrong": 0,
+"refused_right": 256,
+"refused_wrong": 50,
+"no_patch": 0
+},
+{
+"site": "r153",
+"frames": 318,
+"available": 49,
+"budget": {
+"matches used, level still too high": 78,
+"right matches there, proof still asked": 29,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 71,
+"nothing to match for 160 m or more": 91
+},
+"first": 30,
+"bound": 3.9857729047103905,
+"variants": {
+"no_proof": [
+49,
+0
+],
+"known_start": [
+52,
+0
+],
+"perfect_gate": [
+266,
+0
+],
+"bound_2m": [
+98,
+0
+],
+"perfect_gate_no_proof": [
+266,
+0
+]
+},
+"passed_right": 42,
+"passed_wrong": 0,
+"refused_right": 229,
+"refused_wrong": 47,
+"no_patch": 0
+},
+{
+"site": "r154",
+"frames": 274,
+"available": 164,
+"budget": {
+"matches used, level still too high": 19,
+"right matches there, proof still asked": 18,
+"right matches there, refused as suspect": 19,
+"ground passed the matcher only in part (gap under 160 m)": 25,
+"nothing to match for 160 m or more": 29
+},
+"first": 19,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+164,
+0
+],
+"known_start": [
+164,
+0
+],
+"perfect_gate": [
+150,
+0
+],
+"bound_2m": [
+191,
+0
+],
+"perfect_gate_no_proof": [
+150,
+0
+]
+},
+"passed_right": 132,
+"passed_wrong": 0,
+"refused_right": 122,
+"refused_wrong": 20,
+"no_patch": 0
+},
+{
+"site": "r155",
+"frames": 298,
+"available": 0,
+"budget": {
+"matches used, level still too high": 29,
+"right matches there, proof still asked": 116,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 15,
+"nothing to match for 160 m or more": 138
+},
+"first": null,
+"bound": 9.372334281179393,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 105,
+"passed_wrong": 0,
+"refused_right": 71,
+"refused_wrong": 122,
+"no_patch": 0
+},
+{
+"site": "r156",
+"frames": 284,
+"available": 264,
+"budget": {
+"matches used, level still too high": 10,
+"right matches there, proof still asked": 10,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 20,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+264,
+0
+],
+"known_start": [
+265,
+0
+],
+"perfect_gate": [
+264,
+0
+],
+"bound_2m": [
+271,
+0
+],
+"perfect_gate_no_proof": [
+264,
+0
+]
+},
+"passed_right": 282,
+"passed_wrong": 0,
+"refused_right": 1,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r157",
+"frames": 266,
+"available": 7,
+"budget": {
+"matches used, level still too high": 12,
+"right matches there, proof still asked": 26,
+"right matches there, refused as suspect": 29,
+"ground passed the matcher only in part (gap under 160 m)": 48,
+"nothing to match for 160 m or more": 144
+},
+"first": 19,
+"bound": 3.2046193661683495,
+"variants": {
+"no_proof": [
+7,
+0
+],
+"known_start": [
+8,
+0
+],
+"perfect_gate": [
+125,
+0
+],
+"bound_2m": [
+10,
+0
+],
+"perfect_gate_no_proof": [
+125,
+0
+]
+},
+"passed_right": 8,
+"passed_wrong": 3,
+"refused_right": 172,
+"refused_wrong": 83,
+"no_patch": 0
+},
+{
+"site": "r159",
+"frames": 391,
+"available": 209,
+"budget": {
+"matches used, level still too high": 166,
+"right matches there, proof still asked": 16,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 138,
+"bound": 2.088627767941964,
+"variants": {
+"no_proof": [
+209,
+0
+],
+"known_start": [
+211,
+0
+],
+"perfect_gate": [
+209,
+0
+],
+"bound_2m": [
+259,
+0
+],
+"perfect_gate_no_proof": [
+209,
+0
+]
+},
+"passed_right": 386,
+"passed_wrong": 0,
+"refused_right": 3,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r160",
+"frames": 351,
+"available": 332,
+"budget": {
+"matches used, level still too high": 3,
+"right matches there, proof still asked": 16,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 19,
+"bound": 3.6207807645150023,
+"variants": {
+"no_proof": [
+332,
+0
+],
+"known_start": [
+333,
+0
+],
+"perfect_gate": [
+332,
+0
+],
+"bound_2m": [
+334,
+0
+],
+"perfect_gate_no_proof": [
+332,
+0
+]
+},
+"passed_right": 326,
+"passed_wrong": 0,
+"refused_right": 24,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r162",
+"frames": 296,
+"available": 252,
+"budget": {
+"matches used, level still too high": 30,
+"right matches there, proof still asked": 14,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 44,
+"bound": 2.11508014768308,
+"variants": {
+"no_proof": [
+252,
+0
+],
+"known_start": [
+254,
+0
+],
+"perfect_gate": [
+252,
+0
+],
+"bound_2m": [
+263,
+0
+],
+"perfect_gate_no_proof": [
+252,
+0
+]
+},
+"passed_right": 281,
+"passed_wrong": 0,
+"refused_right": 13,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r163",
+"frames": 405,
+"available": 112,
+"budget": {
+"matches used, level still too high": 281,
+"right matches there, proof still asked": 12,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 131,
+"bound": 2.6009972089671076,
+"variants": {
+"no_proof": [
+112,
+0
+],
+"known_start": [
+132,
+0
+],
+"perfect_gate": [
+112,
+0
+],
+"bound_2m": [
+263,
+0
+],
+"perfect_gate_no_proof": [
+112,
+0
+]
+},
+"passed_right": 400,
+"passed_wrong": 3,
+"refused_right": 2,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r164",
+"frames": 357,
+"available": 115,
+"budget": {
+"matches used, level still too high": 129,
+"right matches there, proof still asked": 16,
+"right matches there, refused as suspect": 80,
+"ground passed the matcher only in part (gap under 160 m)": 13,
+"nothing to match for 160 m or more": 4
+},
+"first": 37,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+115,
+0
+],
+"known_start": [
+118,
+0
+],
+"perfect_gate": [
+198,
+0
+],
+"bound_2m": [
+166,
+0
+],
+"perfect_gate_no_proof": [
+198,
+0
+]
+},
+"passed_right": 217,
+"passed_wrong": 22,
+"refused_right": 111,
+"refused_wrong": 7,
+"no_patch": 0
+},
+{
+"site": "r165",
+"frames": 376,
+"available": 0,
+"budget": {
+"matches used, level still too high": 23,
+"right matches there, proof still asked": 95,
+"right matches there, refused as suspect": 148,
+"ground passed the matcher only in part (gap under 160 m)": 50,
+"nothing to match for 160 m or more": 60
+},
+"first": null,
+"bound": 2.5950952896243855,
+"variants": {
+"no_proof": [
+24,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+68,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+68,
+0
+]
+},
+"passed_right": 107,
+"passed_wrong": 0,
+"refused_right": 255,
+"refused_wrong": 14,
+"no_patch": 0
+},
+{
+"site": "r166",
+"frames": 272,
+"available": 0,
+"budget": {
+"matches used, level still too high": 42,
+"right matches there, proof still asked": 59,
+"right matches there, refused as suspect": 62,
+"ground passed the matcher only in part (gap under 160 m)": 47,
+"nothing to match for 160 m or more": 62
+},
+"first": null,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+6,
+0
+],
+"known_start": [
+7,
+0
+],
+"perfect_gate": [
+37,
+0
+],
+"bound_2m": [
+34,
+0
+],
+"perfect_gate_no_proof": [
+37,
+0
+]
+},
+"passed_right": 90,
+"passed_wrong": 0,
+"refused_right": 104,
+"refused_wrong": 78,
+"no_patch": 0
+},
+{
+"site": "r167",
+"frames": 354,
+"available": 327,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 27,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 27,
+"bound": 2.0648826137751826,
+"variants": {
+"no_proof": [
+327,
+0
+],
+"known_start": [
+327,
+0
+],
+"perfect_gate": [
+327,
+0
+],
+"bound_2m": [
+327,
+0
+],
+"perfect_gate_no_proof": [
+327,
+0
+]
+},
+"passed_right": 354,
+"passed_wrong": 0,
+"refused_right": 0,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r168",
+"frames": 301,
+"available": 2,
+"budget": {
+"matches used, level still too high": 29,
+"right matches there, proof still asked": 54,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 37,
+"nothing to match for 160 m or more": 179
+},
+"first": 42,
+"bound": 3.3721212844328066,
+"variants": {
+"no_proof": [
+2,
+0
+],
+"known_start": [
+4,
+0
+],
+"perfect_gate": [
+82,
+0
+],
+"bound_2m": [
+12,
+0
+],
+"perfect_gate_no_proof": [
+82,
+0
+]
+},
+"passed_right": 22,
+"passed_wrong": 0,
+"refused_right": 193,
+"refused_wrong": 86,
+"no_patch": 0
+},
+{
+"site": "r169",
+"frames": 380,
+"available": 3,
+"budget": {
+"matches used, level still too high": 62,
+"right matches there, proof still asked": 150,
+"right matches there, refused as suspect": 79,
+"ground passed the matcher only in part (gap under 160 m)": 48,
+"nothing to match for 160 m or more": 38
+},
+"first": 377,
+"bound": 7.195441255313989,
+"variants": {
+"no_proof": [
+30,
+0
+],
+"known_start": [
+3,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+38,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 38,
+"passed_wrong": 96,
+"refused_right": 59,
+"refused_wrong": 187,
+"no_patch": 0
+},
+{
+"site": "r172",
+"frames": 349,
+"available": 327,
+"budget": {
+"matches used, level still too high": 7,
+"right matches there, proof still asked": 15,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 22,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+327,
+0
+],
+"known_start": [
+329,
+0
+],
+"perfect_gate": [
+327,
+0
+],
+"bound_2m": [
+332,
+0
+],
+"perfect_gate_no_proof": [
+327,
+0
+]
+},
+"passed_right": 342,
+"passed_wrong": 0,
+"refused_right": 5,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r173",
+"frames": 275,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 17,
+"right matches there, refused as suspect": 47,
+"ground passed the matcher only in part (gap under 160 m)": 32,
+"nothing to match for 160 m or more": 179
+},
+"first": null,
+"bound": 3.4497585237134074,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+82,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+151,
+0
+]
+},
+"passed_right": 20,
+"passed_wrong": 0,
+"refused_right": 169,
+"refused_wrong": 86,
+"no_patch": 0
+},
+{
+"site": "r170",
+"frames": 338,
+"available": 268,
+"budget": {
+"matches used, level still too high": 55,
+"right matches there, proof still asked": 15,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 37,
+"bound": 2.7987731715322752,
+"variants": {
+"no_proof": [
+268,
+0
+],
+"known_start": [
+274,
+0
+],
+"perfect_gate": [
+269,
+0
+],
+"bound_2m": [
+292,
+0
+],
+"perfect_gate_no_proof": [
+269,
+0
+]
+},
+"passed_right": 320,
+"passed_wrong": 0,
+"refused_right": 17,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r171",
+"frames": 365,
+"available": 193,
+"budget": {
+"matches used, level still too high": 42,
+"right matches there, proof still asked": 30,
+"right matches there, refused as suspect": 59,
+"ground passed the matcher only in part (gap under 160 m)": 17,
+"nothing to match for 160 m or more": 24
+},
+"first": 68,
+"bound": 2.6486964420759493,
+"variants": {
+"no_proof": [
+193,
+0
+],
+"known_start": [
+192,
+0
+],
+"perfect_gate": [
+194,
+0
+],
+"bound_2m": [
+201,
+0
+],
+"perfect_gate_no_proof": [
+194,
+0
+]
+},
+"passed_right": 260,
+"passed_wrong": 0,
+"refused_right": 79,
+"refused_wrong": 26,
+"no_patch": 0
+},
+{
+"site": "r174",
+"frames": 282,
+"available": 178,
+"budget": {
+"matches used, level still too high": 80,
+"right matches there, proof still asked": 23,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 1
+},
+"first": 103,
+"bound": 3.0796031941605806,
+"variants": {
+"no_proof": [
+178,
+0
+],
+"known_start": [
+193,
+0
+],
+"perfect_gate": [
+189,
+0
+],
+"bound_2m": [
+235,
+0
+],
+"perfect_gate_no_proof": [
+189,
+0
+]
+},
+"passed_right": 221,
+"passed_wrong": 0,
+"refused_right": 59,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r176",
+"frames": 333,
+"available": 0,
+"budget": {
+"matches used, level still too high": 305,
+"right matches there, proof still asked": 17,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 11,
+"nothing to match for 160 m or more": 0
+},
+"first": null,
+"bound": 10.498097191932617,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+314,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 264,
+"passed_wrong": 0,
+"refused_right": 49,
+"refused_wrong": 20,
+"no_patch": 0
+},
+{
+"site": "r177",
+"frames": 321,
+"available": 271,
+"budget": {
+"matches used, level still too high": 38,
+"right matches there, proof still asked": 12,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 50,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+271,
+0
+],
+"known_start": [
+276,
+0
+],
+"perfect_gate": [
+271,
+0
+],
+"bound_2m": [
+278,
+0
+],
+"perfect_gate_no_proof": [
+271,
+0
+]
+},
+"passed_right": 321,
+"passed_wrong": 0,
+"refused_right": 0,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r178",
+"frames": 385,
+"available": 333,
+"budget": {
+"matches used, level still too high": 38,
+"right matches there, proof still asked": 14,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 52,
+"bound": 2.3784958198766635,
+"variants": {
+"no_proof": [
+333,
+0
+],
+"known_start": [
+341,
+0
+],
+"perfect_gate": [
+333,
+0
+],
+"bound_2m": [
+349,
+0
+],
+"perfect_gate_no_proof": [
+333,
+0
+]
+},
+"passed_right": 382,
+"passed_wrong": 0,
+"refused_right": 3,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r180",
+"frames": 296,
+"available": 239,
+"budget": {
+"matches used, level still too high": 38,
+"right matches there, proof still asked": 15,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 4,
+"nothing to match for 160 m or more": 0
+},
+"first": 40,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+239,
+0
+],
+"known_start": [
+242,
+0
+],
+"perfect_gate": [
+256,
+0
+],
+"bound_2m": [
+262,
+0
+],
+"perfect_gate_no_proof": [
+256,
+0
+]
+},
+"passed_right": 253,
+"passed_wrong": 0,
+"refused_right": 39,
+"refused_wrong": 4,
+"no_patch": 0
+},
+{
+"site": "r181",
+"frames": 336,
+"available": 315,
+"budget": {
+"matches used, level still too high": 5,
+"right matches there, proof still asked": 16,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 21,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+315,
+0
+],
+"known_start": [
+317,
+0
+],
+"perfect_gate": [
+315,
+0
+],
+"bound_2m": [
+319,
+0
+],
+"perfect_gate_no_proof": [
+315,
+0
+]
+},
+"passed_right": 302,
+"passed_wrong": 0,
+"refused_right": 33,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r184",
+"frames": 350,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 55,
+"right matches there, refused as suspect": 44,
+"ground passed the matcher only in part (gap under 160 m)": 35,
+"nothing to match for 160 m or more": 216
+},
+"first": null,
+"bound": 2.116986871527243,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+123,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+67,
+0
+]
+},
+"passed_right": 11,
+"passed_wrong": 10,
+"refused_right": 194,
+"refused_wrong": 135,
+"no_patch": 0
+},
+{
+"site": "r185",
+"frames": 441,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 79,
+"right matches there, refused as suspect": 180,
+"ground passed the matcher only in part (gap under 160 m)": 75,
+"nothing to match for 160 m or more": 107
+},
+"first": null,
+"bound": 3.077904115184847,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+58,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+60,
+0
+]
+},
+"passed_right": 79,
+"passed_wrong": 7,
+"refused_right": 307,
+"refused_wrong": 48,
+"no_patch": 0
+},
+{
+"site": "r182",
+"frames": 267,
+"available": 194,
+"budget": {
+"matches used, level still too high": 59,
+"right matches there, proof still asked": 14,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 35,
+"bound": 3.455258021831689,
+"variants": {
+"no_proof": [
+194,
+0
+],
+"known_start": [
+205,
+0
+],
+"perfect_gate": [
+194,
+0
+],
+"bound_2m": [
+220,
+0
+],
+"perfect_gate_no_proof": [
+194,
+0
+]
+},
+"passed_right": 261,
+"passed_wrong": 0,
+"refused_right": 6,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r183",
+"frames": 277,
+"available": 183,
+"budget": {
+"matches used, level still too high": 58,
+"right matches there, proof still asked": 19,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 7,
+"nothing to match for 160 m or more": 10
+},
+"first": 60,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+183,
+0
+],
+"known_start": [
+186,
+0
+],
+"perfect_gate": [
+198,
+0
+],
+"bound_2m": [
+206,
+0
+],
+"perfect_gate_no_proof": [
+198,
+0
+]
+},
+"passed_right": 215,
+"passed_wrong": 0,
+"refused_right": 51,
+"refused_wrong": 11,
+"no_patch": 0
+},
+{
+"site": "r186",
+"frames": 328,
+"available": 0,
+"budget": {
+"matches used, level still too high": 305,
+"right matches there, proof still asked": 23,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": null,
+"bound": 16.30451326953567,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+261,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 293,
+"passed_wrong": 0,
+"refused_right": 35,
+"refused_wrong": 0,
+"no_patch": 0
+},
+{
+"site": "r187",
+"frames": 278,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 0,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 278
+},
+"first": null,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+10,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+10,
+0
+]
+},
+"passed_right": 0,
+"passed_wrong": 0,
+"refused_right": 45,
+"refused_wrong": 233,
+"no_patch": 0
+},
+{
+"site": "r189",
+"frames": 348,
+"available": 92,
+"budget": {
+"matches used, level still too high": 70,
+"right matches there, proof still asked": 90,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 37,
+"nothing to match for 160 m or more": 59
+},
+"first": 46,
+"bound": 5.37968877218068,
+"variants": {
+"no_proof": [
+119,
+0
+],
+"known_start": [
+99,
+0
+],
+"perfect_gate": [
+175,
+0
+],
+"bound_2m": [
+143,
+0
+],
+"perfect_gate_no_proof": [
+175,
+0
+]
+},
+"passed_right": 127,
+"passed_wrong": 0,
+"refused_right": 169,
+"refused_wrong": 52,
+"no_patch": 0
+},
+{
+"site": "r190",
+"frames": 321,
+"available": 224,
+"budget": {
+"matches used, level still too high": 73,
+"right matches there, proof still asked": 21,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 3,
+"nothing to match for 160 m or more": 0
+},
+"first": 96,
+"bound": 2.984020504524919,
+"variants": {
+"no_proof": [
+224,
+0
+],
+"known_start": [
+226,
+0
+],
+"perfect_gate": [
+224,
+0
+],
+"bound_2m": [
+231,
+0
+],
+"perfect_gate_no_proof": [
+224,
+0
+]
+},
+"passed_right": 235,
+"passed_wrong": 0,
+"refused_right": 71,
+"refused_wrong": 15,
+"no_patch": 0
+},
+{
+"site": "r191",
+"frames": 335,
+"available": 120,
+"budget": {
+"matches used, level still too high": 164,
+"right matches there, proof still asked": 27,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 12,
+"nothing to match for 160 m or more": 12
+},
+"first": 105,
+"bound": 5.935644433188097,
+"variants": {
+"no_proof": [
+120,
+0
+],
+"known_start": [
+121,
+0
+],
+"perfect_gate": [
+124,
+0
+],
+"bound_2m": [
+222,
+0
+],
+"perfect_gate_no_proof": [
+124,
+0
+]
+},
+"passed_right": 286,
+"passed_wrong": 0,
+"refused_right": 18,
+"refused_wrong": 31,
+"no_patch": 0
+},
+{
+"site": "r192",
+"frames": 275,
+"available": 214,
+"budget": {
+"matches used, level still too high": 41,
+"right matches there, proof still asked": 20,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 61,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+214,
+0
+],
+"known_start": [
+217,
+0
+],
+"perfect_gate": [
+214,
+0
+],
+"bound_2m": [
+219,
+0
+],
+"perfect_gate_no_proof": [
+214,
+0
+]
+},
+"passed_right": 260,
+"passed_wrong": 0,
+"refused_right": 13,
+"refused_wrong": 2,
+"no_patch": 0
+},
+{
+"site": "r193",
+"frames": 307,
+"available": 204,
+"budget": {
+"matches used, level still too high": 80,
+"right matches there, proof still asked": 23,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 0,
+"nothing to match for 160 m or more": 0
+},
+"first": 103,
+"bound": 2.9886098831270758,
+"variants": {
+"no_proof": [
+204,
+0
+],
+"known_start": [
+206,
+0
+],
+"perfect_gate": [
+204,
+0
+],
+"bound_2m": [
+243,
+0
+],
+"perfect_gate_no_proof": [
+204,
+0
+]
+},
+"passed_right": 303,
+"passed_wrong": 0,
+"refused_right": 3,
+"refused_wrong": 1,
+"no_patch": 0
+},
+{
+"site": "r194",
+"frames": 317,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 102,
+"right matches there, refused as suspect": 54,
+"ground passed the matcher only in part (gap under 160 m)": 32,
+"nothing to match for 160 m or more": 129
+},
+"first": null,
+"bound": 4.3673642036858755,
+"variants": {
+"no_proof": [
+10,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 20,
+"passed_wrong": 38,
+"refused_right": 31,
+"refused_wrong": 228,
+"no_patch": 0
+},
+{
+"site": "r198",
+"frames": 356,
+"available": 0,
+"budget": {
+"matches used, level still too high": 0,
+"right matches there, proof still asked": 34,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 35,
+"nothing to match for 160 m or more": 287
+},
+"first": null,
+"bound": 12.739367659365797,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 3,
+"passed_wrong": 0,
+"refused_right": 224,
+"refused_wrong": 129,
+"no_patch": 0
+},
+{
+"site": "r196",
+"frames": 357,
+"available": 299,
+"budget": {
+"matches used, level still too high": 35,
+"right matches there, proof still asked": 19,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 4,
+"nothing to match for 160 m or more": 0
+},
+"first": 22,
+"bound": 2.0,
+"variants": {
+"no_proof": [
+299,
+0
+],
+"known_start": [
+302,
+0
+],
+"perfect_gate": [
+319,
+0
+],
+"bound_2m": [
+329,
+0
+],
+"perfect_gate_no_proof": [
+319,
+0
+]
+},
+"passed_right": 285,
+"passed_wrong": 0,
+"refused_right": 68,
+"refused_wrong": 4,
+"no_patch": 0
+},
+{
+"site": "r197",
+"frames": 267,
+"available": 0,
+"budget": {
+"matches used, level still too high": 31,
+"right matches there, proof still asked": 102,
+"right matches there, refused as suspect": 0,
+"ground passed the matcher only in part (gap under 160 m)": 41,
+"nothing to match for 160 m or more": 93
+},
+"first": null,
+"bound": 9.684426722673786,
+"variants": {
+"no_proof": [
+0,
+0
+],
+"known_start": [
+0,
+0
+],
+"perfect_gate": [
+0,
+0
+],
+"bound_2m": [
+0,
+0
+],
+"perfect_gate_no_proof": [
+0,
+0
+]
+},
+"passed_right": 67,
+"passed_wrong": 0,
+"refused_right": 170,
+"refused_wrong": 30,
+"no_patch": 0
+}
+]
