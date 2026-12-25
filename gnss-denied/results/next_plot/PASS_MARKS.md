@@ -15,3 +15,31 @@ Written 2026-12-25, 02:49 UTC, after the code, before its first run. Point 5 of 
 
 **If P3 is missed,** the cause is looked for in the pictures of that series, and the filter's reaction is checked in a replay before anything is changed.
 **Known limits:** only two of the 12 sites are farmland (chandler, central_valley), none has the tiny identical plots of Punjab. A clean result here does not clear Punjab; that needs the Indian set (`results/india_wide/`).
+
+## Result, 2026-12-25, 03:15 UTC: P1 and P2 met, P3 and P4 missed. It does happen
+
+72 loops, 87,477 windows without the true place, 12,443 with it (`dev.json`, scored by `next_plot_score.py`, written before the result).
+
+| # | Result | |
+|---|---|---|
+| P1 | 73 accepted of 87,477 = 0.083 % | met |
+| P2 | worst site garden_city, 73 of 7,324 = 1.00 % (0.997); all other sites 0 | met, by a hair |
+| P3 | **9 of 576 series repeat**, all at garden_city | **missed** |
+| P4 | 46 accepted matches more than 10 m wrong with the truth in the window, all at idaho_conifer (at most 26 m) | **missed** |
+
+**Cause of P3, seen in the pictures** (`garden_city.png`: flight picture, the place taken for it, the true place). garden_city is a town. Its housing blocks repeat every 97 m, its lots every 26 m: 32 of the 73 lie one block to the side, 13 two blocks, 10 one lot. Streets, driveways and house shapes fit; trees and cars do not, but they count for little.
+**71 of the 73 came in through the second way of the front end**, the one that takes a weak match when both matchers point to the same place. Both see the same streets, so their agreement is no independent proof here.
+**Farmland was clean:** chandler and central_valley 0 of 14,729. That says nothing about Punjab's small equal plots.
+**P4:** at idaho_conifer the exam flights are 226 to 478 m above the valley, where a small tilt error is many metres (known since 2026-12-24); it has nothing to do with repeating ground.
+
+## Next: does the filter fall for it? Marks written 2026-12-25, 03:15 UTC, before the first run
+
+A filter that is right never looks one block over. After an odometry failure it may be off by exactly that much. All replays so far left out matches when the filter was more than 60 m off, so this has never been tested. `sim/s0/next_plot_replay.py`: the ten certified dev sites, 6 loops, the odometry lost (frozen, or the last velocity carried on) for 5, 10, 15, 20 and 30 s at three times per loop, 180 runs per site and system; both matchers really search where the filter believes it is.
+
+| # | Measure | Mark |
+|---|---|---|
+| Q0 | Without a fault the replay gives the stored flights | available within 0.5 points at every site |
+| Q1 | Round 12 told of the loss (`nav_system_lost12.py`) | 0 hazardous, 0 misleading |
+| Q2 | Round 12 as in use, not told | reported, no mark: known to be hazardous |
+
+**If Q1 is missed,** the input `odo_lost` alone does not make the system safe over repeating ground, and that has to go to the owner together with the open decision about it.
