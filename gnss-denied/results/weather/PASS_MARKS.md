@@ -151,3 +151,5 @@ Try 1 (code of the commit "wet-lens settings fixed before try 1", `lens/try1.md`
 Settings of try 2, fixed 12:59 UTC on the 13 tuning sites (26 clear flights, 26 with 15 % covered): a spot counts if it showed under 0.3 of the picture's own detail in each of the last 16 blocks of 10 pictures (80 s); sensor noise is taken off; warning from 1.5 % of the picture. There: 0 false alarms (largest share 0.02 %), 26 of 26 found, the latest after 82 s (smallest share 3.7 %). The old rule gave 3 false alarms on the same 26 clear flights. The price: the warning comes about 65 s later than in try 1.
 
 Resume: `weather_lens.py try --number 2 --push` (finished places are skipped), then `report --number 2`.
+
+Try 2 was cut off at about 13:24 UTC by a restart of the machine, inside its first block, before any result was written or seen. It starts again with the same code and settings; it stays the second and last try.
