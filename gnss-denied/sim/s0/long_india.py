@@ -43,6 +43,7 @@ DT, HOVER_S, SPEED, ACC, BOUND_M, ALERT_M = 0.5, 90.0, 10.0, 1.0, 4.0, 15.0
 SEG_M, STEP_M = 4608, 1536
 HEIGHTS, NUMBER, FAULTS = (100, 200), 12, (10, 30)
 SEED = 20261225
+SOUTH_M = 17000                                                              # the two photos differ by under 4 m south of here
 
 
 def urls():
@@ -273,6 +274,26 @@ def judged(t, pl, err, alarm, good, step):
     return k
 
 
+def south(t, y, pl, err, alarm, good, step):
+    """The same counts for the southern SOUTH_M alone (asked for beside the full strip: there the two photos differ by under 4 m). A loss counts where it begins."""
+    m, ok, n, dist = y < SOUTH_M, pl < ALERT_M, len(t), np.cumsum(step * good)
+    q = lambda k: 100 * float(ok[n * (k - 1) // 4:n * k // 4][m[n * (k - 1) // 4:n * k // 4]].mean())
+    c, i, had = [0, 0, 0], 0, False
+    while i < n:
+        if ok[i]:
+            had = True; i += 1; continue
+        j = i
+        while j < n and not ok[j]:
+            j += 1
+        if had and m[i] and t[j - 1] - t[i] + DT >= long_flight.LOSS_MIN_S:
+            flown = dist[min(j, n - 1)] - dist[i]
+            c[0 if j < n and flown <= long_flight.RECOVER_M else 1 if flown > long_flight.RECOVER_M else 2] += 1
+        i = j
+    return dict(frames=int(m.sum()), trusted_s=int((ok & m).sum()), under10=int((ok & m & (err < 10)).sum()), q2=q(2), q4=q(4), alarms=int((alarm & m).sum()),
+                hazardous=int((ok & m & (err > ALERT_M)).sum()), misleading=int((m & (err > pl)).sum()), trusted=c[0], failed=c[1], open=c[2],
+                worst_m=float(err[m].max()), worst_healthy_m=float(err[ok & m].max()) if (ok & m).any() else 0.0)
+
+
 def variants(name):
     import lost_score as ls
     import nav_system
@@ -284,6 +305,7 @@ def variants(name):
     t = z["t"]; step = np.concatenate([[0], np.hypot(np.diff(z["true_x"]), np.diff(z["true_y"]))])
     err = np.hypot(z["est_x"] - z["true_x"], z["est_y"] - z["true_y"])
     base = judged(t, z["pl"], err, z["reason"] == "anchor_alarm", z["good"], step)
+    base["south"] = south(t, z["true_y"], z["pl"], err, z["reason"] == "anchor_alarm", z["good"], step)
     out = [dict(flight=name, height=m["height"], fault=0, filter=q, settled=True, **base) for q in ("round 12", "told")]
     rows = rows_of(z)
     for sec in FAULTS:
@@ -295,7 +317,7 @@ def variants(name):
             R = ls.fault(R, i0, int(sec / DT), "frozen" if m["n"] % 2 == 0 else "carried on", "kept", 0, rng)
         for who, system, tell in (("round 12", nav_system, False), ("told", nav_system_lost12, True)):
             e, pl, ok = ls.fly(system, R, m["map_info"], tell)
-            out.append(dict(flight=name, height=m["height"], fault=sec, filter=who, settled=ok, **judged(t, pl, e, np.zeros(len(t), bool), z["good"], step)))
+            out.append(dict(flight=name, height=m["height"], fault=sec, filter=who, settled=ok, south=south(t, z["true_y"], pl, e, np.zeros(len(t), bool), z["good"], step), **judged(t, pl, e, np.zeros(len(t), bool), z["good"], step)))
     return out
 
 
@@ -338,6 +360,18 @@ def report(workers):
                 met = lambda c: "met" if c else "**missed**"
                 marks.append(f"| {h} m, {f'{sec} s' if sec else 'no'} failure, {who} | {s('hazardous')} / {s('misleading')}: {met(s('hazardous') + s('misleading') == 0)} | {mean('q4') - mean('q2'):+.1f} points: {met(mean('q4') - mean('q2') >= -5)} | {tr} of {tr + fa}: {met(tr >= 0.9 * (tr + fa)) if tr + fa else 'no loss to judge'} |")
     L += ["", "## Marks", "", "| Group | L1 hazardous / misleading 0 | L2 quarter 4 at most 5 points under quarter 2 | L3 trusted again within 1.5 km, 9 in 10 |", "|---|---|---|---|"] + marks
+    L += ["", f"## The southern {SOUTH_M // 1000} km alone (extra, not instead of the full strip)", "",
+          "| Height | Failure | Filter | Trusted % | Trusted and under 10 m, % of trusted | Quarter 2 / 4 % | Hazardous / misleading | Alarms | Trusted again within 1.5 km | Worst / worst trusted m |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for h in HEIGHTS:
+        for sec in (0,) + FAULTS:
+            for who in ("round 12", "told"):
+                q = [r["south"] for r in R if r["height"] == h and r["fault"] == sec and r["filter"] == who]
+                if not q:
+                    continue
+                s = lambda k: sum(r[k] for r in q)
+                L.append(f"| {h} m | {f'{sec} s' if sec else 'none'} | {who} | {100 * s('trusted_s') / s('frames'):.1f} | {100 * s('under10') / max(s('trusted_s'), 1):.1f} | "
+                         f"{np.mean([r['q2'] for r in q]):.1f} / {np.mean([r['q4'] for r in q]):.1f} | {s('hazardous')} / {s('misleading')} | {s('alarms') if sec == 0 else '-'} | "
+                         f"{s('trusted')} of {s('trusted') + s('failed')}, {s('open')} open | {max(r['worst_m'] for r in q):.0f} / {max(r['worst_healthy_m'] for r in q):.1f} |")
     off = {h: [] for h in HEIGHTS}
     for name in names:
         z = np.load(FLIGHTS / f"{name}.npz"); u = z["used"].astype(bool) & np.isfinite(z["v2_est_x"])
