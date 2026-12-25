@@ -35,3 +35,17 @@ The filter was built for the odometry of calm and day. **The hard level is outsi
 Told beside them: 10 m as the limit; hard level's trusted time; how often the search centre was over 60 m off; the worst flights with their cause.
 **What decides what.** A miss of E1 or E2 at day comes before all other work. At hard it shows which disturbance the level does not cover: then the same flights are flown with one disturbance left out at a time, only for the flights that failed. At most two tries per cause. After that one version is frozen and flown once over the locked photos (POR-7, POR-8, VIS-7 to VIS-9).
 **Not in it:** moving cars, people and crops; shadows of buildings and trees; a season gap over the monsoon (all photos are from October to December); night; heat; a wrong match made by an attacker. Ranges come from the document above, not from our drone.
+
+## Judged, level day, 2026-12-25, 09:00 UTC
+
+68 flights, 3.3 hours, seven blocks; first scoring, nothing changed. 41.6 % of the pictures matched, 30.0 % of the time trusted, 5.8 % under 10 m. Trusted per block: VER-1 20 %, VER-2 16 %, VER-3 23 %, VER-4 26 %, VER-5 71 %, VER-7 24 %, VER-8 22 %. 20 of the 68 flights were never trusted.
+
+| # | Result at day | |
+|---|---|---|
+| E1 | 0 hazardous (also 0 with 10 m as the limit) | met |
+| E2 | 0 misleading | met |
+| E3 | 0 trusted while the loss is reported | met |
+| E4 | 0 of 9,916 accepted matches over 10 m off | met |
+| E5 | needs the calm level | open |
+| E6 | 95 % of the errors while trusted under 4.7 m; largest 7.3 m | met |
+| E7 | 20 of 29 losses begun in trust are trusted again within 60 s; 2 later (62 and 74 s); 7 not before the flight ended, 31 to 95 s after the loss | met |
