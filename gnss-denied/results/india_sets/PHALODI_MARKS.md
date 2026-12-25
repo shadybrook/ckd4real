@@ -56,3 +56,18 @@ Marks N1 to N3 unchanged, G1 to G5 unchanged. New, because a softer rule could b
 |---|---|---|
 | N4 | Phalodi, 400 windows placed 300 to 1,500 m beside their place: answers given (all false) | at most 0.5 % |
 | N5 | Veraval once more with the new rule: M1 to M4 of `LOCAL_MARKS.md` | all four still met |
+
+## Second try judged, 21:01 UTC, 2026-12-25: N2 to N5 met, **N1 missed; so no flights**
+
+Tables: `phalodi_try2.md`, `local_try2_rule.md`.
+
+| # | Result | |
+|---|---|---|
+| N1 | 32 of 36 windows (88.9 %) within 3 m, largest 2.1 m; **4 had no answer from one of the photos**, all in square 1 | **MISSED** (95 %) |
+| N2 | after moving: 36 of 36 within 3 m, largest 1.82 m; before: 29 of 36 over 3 m, 27 over 4 m, largest 12.6 m | met |
+| N3 | 108 of 108 moves found again, largest error 2.58 m | met |
+| N4 | 0 answers in 400 windows placed beside their place | met |
+| N5 | Veraval with the new rule: M1 80 of 80, M2 80 of 80 (largest 1.15 m), M3 100 of 100, M4 0 of 256 | met |
+
+**What it says.** The new rule answers in 38 of 40 windows instead of 21, still without a wrong answer. Four of the ten photos lie more than 8 m off by Sentinel-2 and would be refused as they are; moved by the answer they fit each other within 2 m. With five scenes from the monsoon two windows remain without an answer. The dry months would give more scenes (not looked at, not loaded).
+**Both tries are used, and my condition for the flights was N1 and N2.** N1 is missed, so they are not flown. Whether to fly them all the same is the owner's decision. The rule in use for the check stays the old one until then.
