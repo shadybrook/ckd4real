@@ -9,6 +9,7 @@ from multiprocessing import Pool
 import numpy as np
 
 import extra
+import moving
 import sim
 
 
@@ -24,7 +25,7 @@ class Part(extra.Wires):
 
 
 def one(a):
-    kind, share, seed = a; Part.share, Part.whole = share, kind == "pictures"; extra.KINDS["part"] = Part; r = extra.one(("part", seed, True)); r.pop("track", None); return r
+    kind, share, seed = a; Part.share, Part.whole = share, kind == "pictures"; extra.KINDS["part"] = Part; sim.Avoid = moving.Avoid2; r = extra.one(("part", seed, True)); r.pop("track", None); return r
 
 
 if __name__ == "__main__":

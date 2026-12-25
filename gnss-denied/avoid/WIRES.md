@@ -1,0 +1,5 @@
+# How much of a wire must the camera report? A measurement, no pass mark
+
+Written 22:37 UTC, 2026-12-25, before the run. **Why:** wires that the depth picture never shows were hit in 17 of 100 worlds, wires it always shows in none (`PASS_MARKS.md`, end). A real camera lies in between. This says how good it has to be, as a requirement for choosing it; it does not make the layer see better.
+**How** (`wire_share.py`): worlds with three lines of 6 to 12 mm wires across the way, the layer with moving things (`moving.py`). Of every wire point only a share is reported: "points", each on its own; or "pictures", the whole wire in that share of the pictures and not at all in between (light, background). What is not reported shows what lies behind. 60 worlds each (21,300 to 21,359), shares 30, 10, 3, 1 % of the points and 50, 20, 10, 5 % of the pictures.
+**Read with care:** the picture has 64 x 48 points; a wire of 1 cm at 10 m fills a fiftieth of a point's width. "Reported" here means the camera gives a distance for the point it crosses. Only a real camera in front of a real wire tells which share that is.
