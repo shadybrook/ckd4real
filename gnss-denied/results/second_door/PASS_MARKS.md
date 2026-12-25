@@ -63,3 +63,18 @@ The 0.20 was read off the 98 false matches: 87 of them lie at or above it, and 1
 | K7 | prediction for the 65 locked places | unchanged, with this rule |
 
 If one is missed the cause is closed and the numbers go to the owner as they are.
+
+## Second try judged so far, 2026-12-25, 12:52 UTC (`results/india_real/day_second2/`, `away.md`, `attacks_second_try.md`)
+
+| # | Shut (this morning) | First try, open everywhere | **Second try, open where the map does not repeat** | |
+|---|---|---|---|---|
+| K1, day | 0 / 0 / 0 | 0 / 0 / 0 | **0 / 0 / 0** | met |
+| K2, all matches; second way alone | 0 of 9,916; - | 7 of 15,082; 7 of 5,185 (0.135 %) | **3 of 13,873 (0.02 %); 3 of 3,967 (0.076 %)** | met |
+| K3, trusted at day | 30.0 % | 52.0 % | **47.7 %** | met |
+| K5, seven attacks, 3 placements | 12,443 | 7,958 | **8,376** (10 s stuck 25 -> 26, every other kind lower) | met |
+| K6b, new windows, 19 areas | first way 10 of 218,569 | second way 96 (0.044 %), 10 repeating stories | **7 (0.0032 %), largest area Delhi 0.024 %, no repeating story** | met |
+| K4, hard | 0 / 0, 0 of 5,625 wrong | not flown | flying | open |
+
+Told beside them, day: never trusted 20 / 5 / 8 of 68 flights; under 10 m 5.8 / 10.8 / 9.7 % of the time; error while trusted, 95 %: 4.7 / 4.9 / 4.8 m, largest 7.3 / 8.0 / 8.0 m; losses begun in trust and trusted again within 60 s: 20 of 29 / 43 of 46 / 36 of 42.
+Trusted per block with the rule: VER-1 40, VER-2 38, VER-3 69, VER-4 44, VER-5 78, VER-7 37, VER-8 37 %.
+One smoke test of the window program was seen before its run (Thar, one series of 585 windows, 0 taken).

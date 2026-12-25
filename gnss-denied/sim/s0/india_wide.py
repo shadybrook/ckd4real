@@ -116,7 +116,7 @@ def fly(workers):
             p, q = (grey("phalodi", r["corner"], d, 3)[0] for d in r["dates"]); x, y = r["shift"]; q = cv2.warpAffine(q, np.float32([[1, 0, -x], [0, 1, -y]]), (q.shape[1], q.shape[0]), borderMode=cv2.BORDER_REPLICATE)       # laid onto the map photo
             jobs.append(("phalodi", C["phalodi"]["blocks"].index(r["corner"]), {"map": p, "cam1": q}, "+".join(d[9:15] for d in r["dates"]), "real"))
     for area, i, im, d, kind in jobs:
-        block = f"{area}{i}{'' if kind == 'made' else 'r' + d.replace('+', 'x')}"; p = OUT / "flights" / f"{block}.npz"
+        block = f"{area}{i}{'' if kind == 'made' else 'r' + d.replace('+', 'x')}"; p = OUT / R.FOLDER("flights") / f"{block}.npz"
         if p.exists():
             continue
         e, n = C[area]["blocks"][i]; india.SITES["wide"] = dict(zone=C[area]["zone"], split="dev", blocks={block: (e, n - 2 * T)}, dates=dict(map=d, cam1=d), pairs=[("map", "cam1")]); india.block_images = lambda *_: (im, {})
@@ -131,7 +131,7 @@ def fly(workers):
 
 def score():
     print("| Area | Difficulty set beforehand | Second photo | Flights (not flyable) | Pictures matched | At a wrong place | Trusted (15 m) | under 10 m | Hazardous | Misleading | Error while trusted, median / largest |\n|" + "---|" * 11); M = []
-    for p in sorted((OUT / "flights").glob("*.json"), key=lambda p: AREAS.index(json.loads(p.read_text())["area"])):
+    for p in sorted((OUT / R.FOLDER("flights")).glob("*.json"), key=lambda p: AREAS.index(json.loads(p.read_text())["area"])):
         j = json.loads(p.read_text()); z = np.load(p.with_suffix(".npz")); M += [dict(R.measure(z[k]), area=j["area"], kind=j["kind"]) for k in z.files if k.endswith("/rows")] + [dict(area=j["area"], kind=j["kind"], failed=1) for _ in j["not_flown"]]
     for kind in ("made", "real"):
         for a in AREAS + ["all"]:
@@ -143,5 +143,5 @@ def score():
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("pairs", "away", "fly", "score")); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("pairs", "away", "fly", "score")); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--second", type=int, default=0, choices=(0, 2)); a = ap.parse_args(); R.SECOND = a.second
     score() if a.what == "score" else dict(pairs=pairs, away=away, fly=fly)[a.what](a.workers)
