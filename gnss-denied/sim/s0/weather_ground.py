@@ -89,11 +89,15 @@ def corners(img):
 
 def follow(a, b, p):
     """Points p of picture a in picture b, and which of them come back to where they started."""
+    if not len(p):
+        return p, np.zeros(0, bool)
     q, s, _ = cv2.calcOpticalFlowPyrLK(a, b, p[:, None], None, **LK); r, s2, _ = cv2.calcOpticalFlowPyrLK(b, a, q, None, **LK); q, r = q[:, 0], r[:, 0]; h, w = a.shape
     return q, (s[:, 0] > 0) & (s2[:, 0] > 0) & (np.hypot(*(r - p).T) < BACK_PX) & (q[:, 0] > 2) & (q[:, 1] > 2) & (q[:, 0] < w - 3) & (q[:, 1] < h - 3)
 
 
 def ground(M, p):
+    if not len(p):                                                              # no point left: an empty list, the fit then counts as failed
+        return np.zeros((0, len(M)), np.float32)
     return np.stack([cv2.remap(m, p[:, :1], p[:, 1:], cv2.INTER_LINEAR)[:, 0] for m in M], 1)
 
 
