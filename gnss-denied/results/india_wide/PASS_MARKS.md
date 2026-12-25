@@ -44,3 +44,15 @@ To see whether the program runs I tried one series of windows (Hanle: 603 window
 **The cause of D4** is looked into in `results/second_door/PASS_MARKS.md`: 103 of the 201 matches lie within 10 m of the true place (a flaw of this control: a window moved 90 m along the diagonal ends 3.6 m beside the true place); 98 are truly wrong and make 13 stories, on ground that repeats itself (Delhi, Punjab, solar rows at Phalodi, Hanle). All but two came in through "agree", which is shut in the version in use over Indian ground. With the first matcher alone, as flown so far, there is no story: 2 windows in 205,116.
 **Photos of the same hour lie apart:** at Phalodi the three satellites' photos lie 1.8 to 15.7 m apart, over 4 m in 40 of 43 comparisons (`pairs.json`). A map photo of this kind has to pass the check against Sentinel-2 before it is flown.
 Kedarnath: only 48 patches with a second date, 23 % accepted, 1 of 11 wrong. Too few to say more than "snow and rock, do not count on it".
+
+## The same flights with the second way open where the map does not repeat (written 2026-12-25, 13:48 UTC, before any of them)
+
+Flown by sub-session B on its own machine, `india_wide.py fly --second 2`, results in `flights_second2/`: the same squares, draws and photos as test 3, only the front end differs (`results/second_door/PASS_MARKS.md`, second try).
+
+| | Mark |
+|---|---|
+| D8 | 0 hazardous, 0 misleading |
+| D9 | matches taken over 10 m off: at most 0.1 % of all, at most 0.1 % of those of the second way alone |
+| D10 | trusted time per area beside that of test 3; no area with less than test 3 by more than 3 points |
+
+Reported per area and per difficulty (easy, medium, difficult as set on 2026-12-24). A miss goes into the judgement of the second way, whatever Veraval said.
