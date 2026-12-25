@@ -75,3 +75,16 @@ Closest distance beyond the drone's radius, least / median: V1 0.42 / 0.96 m, V4
 
 **Read V4 with care.** World 11,290 (posts) passed at 6 mm and world 11,079 (wood) at 5 cm. No collision, so the mark is met, but the first was luck. Without odometry the hold is not good enough yet to be relied on among thin posts.
 **What the numbers do not say:** these are worlds of three kinds that I drew myself, with an ideal camera of 64 x 48 points. No wires, nothing that moves, no rain, sun or dust. Every flight is in `judged.json`.
+
+## Beside the marks: wires and moving things, 2026-12-25, 02:58 UTC
+
+Not judged and never a pass. 100 new worlds each (20,000 to 20,099, `extra.py`, `extra.json`), the judged version of the layer.
+
+| 100 worlds with | Collisions with the layer | without | Reached the far side with it |
+|---|---|---|---|
+| Wires, seen where a picture point hits them | **0** | 85 | 99 |
+| The same wires, never in the picture, only their poles | **17** | 85 | 83 |
+| Twenty things of 0.6 m, 1 to 3 m/s, straight on | **19** | 88 | 81 |
+
+- **Wires of 6 to 12 mm:** as long as single picture points catch them, the layer steers clear. That is kinder than reality: a stereo camera often gives no distance for such a wire. If it never sees them, it hits them. So near power lines this layer is no protection; that takes a detector for wires in the colour picture, or a map of the lines.
+- **Moving things:** the layer takes everything for standing still. About one flight in five is hit. The next step would be to estimate the speed of what is near and to plan with that; marks first.
