@@ -247,3 +247,24 @@ Ordered by the main session after M1 of "moving ground" was missed. Round 12's e
 - The level is never lower and the estimate is the same, so hazardous outputs under attack cannot rise; whether they fall was not counted.
 
 Try 2 not used. `nav_system_motion1.py` is a candidate only; round 12 is unchanged and in use.
+
+## Added 2026-12-25, 18:13 UTC: harder test, and second and last try against silent odometry errors, written before its first run
+
+Ordered by the main session: the test before had one hazardous run, too few to prove a repair.
+
+**The test (`sim/s0/weather_motion_hard.py`).** The same 144 stored Veraval flights (48 clear, 48 with 15 %, 48 with 30 % water), both map bounds. False speed 0.3, 0.5, 0.8 m/s for 30, 60, 120 s, in a fixed direction or one turning by 1 deg/s to either side; 30 starts per flight (seed 20261228), shared by all speeds and lengths: 540 runs per flight and bound, 77,760 per bound. Beside them each flight as it is, and with the spec's 0.05 m/s all the way in 4 directions.
+- New against the test before: a match is absent whenever the filter's own prediction is over 60 m from the truth, frame by frame, as in a real flight. The flights last 130 to 202 s, so the 120 s stretches start at almost the same moment and are partly cut short: many runs are alike, run counts are not independent tests. Flights with a bad run are therefore counted too.
+- **Split by place, before looking:** VER-1 and VER-2 for choosing; VER-3 and VER-4 only for judging. `india_real` day and hard: VER-1, -2 for choosing, VER-3, -4, -5, -7, -8 for judging. VER-3 and VER-4 are not wholly unseen: their 63 misleading outputs of try 1 gave the idea for this try.
+- Round 12 alone first. Fewer than 20 hazardous runs on the judging part at the fixed 4 m bound: the test is made harder once (0.8, 1.2, 1.6 m/s); if that is not enough either, stop.
+
+**Try 2 (level only; estimate and use of matches as in round 12).** To the time term of try 1 comes a term that grows with a steady pull of the matches: the innovations (match minus the filter's prediction) keep pointing the same way. Which forms are looked at, and the rule that picks one, are added here after round 12's result and before any form is run. The rule will ask for a margin, not for the cheapest form.
+
+| # | Mark, on the judging part, against round 12 | Limit |
+|---|---|---|
+| H1 | Runs with a hazardous output | at least 90 % fewer |
+| H2 | Runs with a misleading output | at least 75 % fewer |
+| H3 | Trusted time without a planted speed: clear (both bounds), day, hard | at most 1.0 point lower each |
+| H4 | Hazardous and misleading without a planted speed, the same sets | 0 and 0 |
+| - | What is left and why; largest error while trusted; trusted time with the spec's 0.05 m/s | reported |
+
+H1 and H2 count at the fixed 4 m bound; at the map check's own bound too if round 12 has at least 20 such runs there, else they are only reported. If a mark is missed, work on this cause ends.
