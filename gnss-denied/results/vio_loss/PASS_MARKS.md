@@ -52,3 +52,14 @@ From the source, 2 s should give 1.4 to 1.9 s. New case `alone`: our fixes stop,
 | L7 | control: `alone` with 1 s, seeds 11 to 13 | set off in at least 2 of 3; otherwise the explanation above is wrong |
 
 One try. If L5 and L6 are met, 2 s becomes the setting we ask for; a VIO that misses more than 0.8 s at a time still sets it off.
+
+### Result of the follow-up, 02:40 UTC: L5, L6 and L7 met. The setting is 2 s
+
+| # | Result (`flights2.jsonl`, 11 flights) | |
+|---|---|---|
+| L5 | 2 s, gaps of 0.8 s without fixes: nothing set off in 3 of 3; at most 2.0 m from its place after a minute | met |
+| L6 | 2 s, silent: invalid after 1.81 to 1.95 s, out of position holding after 2.41 to 2.62 s, 5 of 5. The margin on the first is small (1.95 of 2 s) | met |
+| L7 | control, 1 s: set off in 3 of 3, at every gap: 12 landings begun in a minute, 64 to 96 m carried off | met |
+
+**Required set-up from now on:** `EKF2_NOAID_TOUT` = 2000000, `EKF2_EV_QMIN` = 1, and our software marks the velocity with quality 0 or stops it when it is not sure of it. A VIO that misses clearly more than 0.8 s at a time makes PX4 land; seen from the source, the limit is about 1.4 s.
+**Still open:** the drone does not hold its place while landing blind.

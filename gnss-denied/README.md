@@ -1099,6 +1099,30 @@ Use VIO's velocity, not its position output (10.3 alarms per hour). Limits: one 
 **Not adopted as it is.** It gains only at 50 m, and with a wrong match held for 60 s it gives 13 hazardous outputs at 250 m and 3 at 400 m where today's gives none (perhaps because the filter counts ground 80 m apart as independent, which is false for bigger patches; not tested).
 Next: only add patches of 30 to 50 m below today's, keep 80 m above; and the height faults (H4: a baro step and a baro drift), not flown yet. Limits: 6 draws of the attitude error, loops shrunk to 0.7 and ground mirrored beyond the 1 km window, no trees or buildings.
 
+## Results from the evening of 2026-12-24 and the night to the 25th (marks were always written and committed before the first run)
+
+| What | Verdict | In short | Where |
+|---|---|---|---|
+| Round 17 live in PX4 | V1 to V4 met | 8 flights without attack 0 / 0; under a creep 4 hazardous outputs instead of 53 | `results/live17/` |
+| Start as evidence, third try, live | **missed** (2 of 4) | wrong match 30 m off for 225 s: 945 -> 0; 20 m off for 300 s still fools 6 of 8 flights | `results/live18/` |
+| Letting old stories age | **missed**, closed | German pictures 28.0 -> 32.6 % trusted (mark 35 %) | `results/stories/` |
+| Second opinion on refused matches | **missed**, closed | random US sites +3.5 points, but 54 misleading outputs in one flight | `results/second_opinion/` |
+| Coverage rule (predict trusted time) | **missed** | Veraval 49.2 points off: no predictions for Indian tiles | `results/coverage/` |
+| 76 real drone photos, Ohio | O1 to O5 met | 478 matches accepted, 0 over 10 m wrong, median 0.43 m; one small site, no proof of a rate | `results/ohio/` |
+| Odometry lost, input to the filter | 5 of 6 met, **one missed** | told of the loss: 0 / 0 in 4,404 runs (round 12 today: 14,983 hazardous); worse than today only if a wrong match begins at the same moment in gusts (180 against 144). The owner decides | `results/lost/` |
+| Odometry lost, what PX4 does | L1 to L7 met | see below | `results/vio_loss/` |
+| Obstacle layer | V0 to V7 met | see below | `avoid/` |
+
+**Open hole:** a wrong match about 20 m off that rides along for minutes still fools every version.
+
+### Obstacle layer (`avoid/`, simulation only)
+
+Works on the depth camera alone: a velocity is allowed only if flying it until the next decision and then braking stays in space that recent pictures showed to be free. It changes the velocity command only and knows no position, so it goes on working when navigation is lost. Judged once on worlds it had never seen: 0 collisions in 1,000 (832 without the layer), 0 in 300 with the odometry lost for 10 s, 0 in 300 without a picture for 2 s; 99 % of decisions within 17.2 ms on one core. **Weak spot:** without odometry one flight passed a post at 6 mm. **Not shown:** wires, moving things, weather on the camera, PX4, a real drone.
+
+### Odometry lost: what PX4 does by itself (30 flights in its simulator)
+
+Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_TOUT` 2 s) and lands, drifting with the wind. Not told, it follows a velocity that is running away, 44 m in 30 s, without a warning. The first setting tried, 1 s, met its marks but started a landing at every short gap as soon as no map fixes came in; the first test had hidden this. A second source of motion, so that it can hold its place meanwhile, is being tested (`results/airspeed/`).
+
 ## Exam: attacks also mislead the strips (owner's decision 2026-12-24, re-locked `73e9f24b6cb5`)
 
 Until now an attack replaced only a frame's single match. A strip adds up 400 m of pictures, and those stayed the natural ones, so the exam flattered every system that uses strips (found by us after rounds 13 and 14 had
