@@ -147,3 +147,7 @@ Try 1 (code of the commit "wet-lens settings fixed before try 1", `lens/try1.md`
 - Change of method: every picture counts the same, and a spot must be quiet in several blocks of pictures one after the other, not on average.
 - **Larger tuning set**, because r000, r001 and r010 never show the fault: ten more wave-1 sites outside the 24 (seed 20261225, first two loops), so none of them is in the count.
 - Try 2 runs over the same flights as try 1, whose false alarms are known by now. Only the kind of fault was used, no setting was fitted to those flights; still it is a weaker proof than unseen flights.
+
+Settings of try 2, fixed 12:59 UTC on the 13 tuning sites (26 clear flights, 26 with 15 % covered): a spot counts if it showed under 0.3 of the picture's own detail in each of the last 16 blocks of 10 pictures (80 s); sensor noise is taken off; warning from 1.5 % of the picture. There: 0 false alarms (largest share 0.02 %), 26 of 26 found, the latest after 82 s (smallest share 3.7 %). The old rule gave 3 false alarms on the same 26 clear flights. The price: the warning comes about 65 s later than in try 1.
+
+Resume: `weather_lens.py try --number 2 --push` (finished places are skipped), then `report --number 2`.

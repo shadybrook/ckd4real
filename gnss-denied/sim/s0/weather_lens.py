@@ -1,7 +1,7 @@
 """Warning of a wet lens: spots that stay put while the ground moves. It only warns; front end and filter do not know of it. Marks: results/weather/PASS_MARKS.md.
 
 The pictures are those of the flights: the simulator runs again with the same seeds, only the matcher is left out (it draws no random numbers).
-Usage: python weather_lens.py tune   (stores r000, r001, r010, clear and 15 %)  |  python weather_lens.py try --number 1 [--push]  |  python weather_lens.py report --number 1"""
+Usage: python weather_lens.py tune   (stores r000, r001, r010, clear and 15 %)  |  python weather_lens.py try --number 2 [--places ...] [--push]  |  python weather_lens.py report --number 1"""
 import argparse
 import json
 import time
@@ -18,8 +18,9 @@ import run_s0
 
 TUNE, STORE, OUT = ("r000", "r001", "r010"), wf.WORK / "lens", wf.OUT / "lens"
 WET = dict(lens_drops=0.15)
-# Set on the tuning flights only
-MEMORY, MIN_PICTURES, QUIET, REF_PCT, FLOOR, SHARE_ON, HOLD = 80, 30, 0.15, 80, 1.0, 0.05, 6
+# Set on the tuning flights only. Try 1 used another rule (an average over 80 pictures): commit "wet-lens settings fixed before try 1"
+START, BLOCK, BLOCKS, QUIET, REF_PCT, FLOOR, SHARE_ON, MEAN = 5, 10, 16, 0.3, 80, 0.3, 0.015, 80
+NOISE = 65025 / 4 * 0.0659                                                      # sensor noise left at half size in the band of detail, times (2e-5 + 2e-4 x brightness)
 
 
 def more_sites():
@@ -33,30 +34,30 @@ def more_sites():
 
 
 class Lens:
-    """Feed every picture (8 bit). on: the warning. share: part of the picture where the fine detail hardly changes."""
+    """Feed every picture (8 bit). on: the warning. share: part of the picture that showed no fine detail in any of the last BLOCKS blocks of BLOCK pictures.
 
-    def __init__(self, memory=MEMORY, quiet=QUIET, ref_pct=REF_PCT, floor=FLOOR, share_on=SHARE_ON, hold=HOLD, min_pictures=MIN_PICTURES):
-        self.q = dict(memory=memory, quiet=quiet, ref=ref_pct, floor=floor, on=share_on, hold=hold, least=min_pictures); self.n = self.run = 0; self.share, self.on = 0.0, False; self.m = self.s = None
+    Every picture is measured against its own detail, so one strong picture cannot make the rest look quiet; smooth ground moves on, a drop does not."""
+
+    def __init__(self):
+        self.i, self.n, self.sum, self.m, self.quiet, self.share, self.on = 0, 0, 0.0, None, [], 0.0, False
 
     @staticmethod
     def half(img):
         return cv2.resize(img.astype(np.float32), None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
 
     def __call__(self, img):
-        q, h = self.q, img if img.dtype == np.float32 else self.half(img); d = cv2.GaussianBlur(h, (0, 0), 1.0) - cv2.GaussianBlur(h, (0, 0), 4.0)   # drop: nothing this fine passes it
-        self.n += 1; a = max(1 / self.n, 1 / q["memory"])
-        if self.m is None:
-            self.m, self.s = np.zeros_like(d), np.zeros_like(d)
-        self.m += a * (d - self.m); self.s += a * (d * d - self.s)
-        if self.n < q["least"]:
+        h = img if img.dtype == np.float32 else self.half(img); g = lambda x, s: cv2.GaussianBlur(x, (0, 0), s); d = g(h, 1.0) - g(h, 4.0); self.i += 1   # drop: nothing this fine passes it
+        self.m = d.copy() if self.m is None else self.m + max(1 / self.i, 1 / MEAN) * (d - self.m)                                                         # what never moves: edges of drops
+        if self.i <= START:
             return self.on
-        v = cv2.GaussianBlur(np.maximum(self.s - self.m ** 2, 0), (0, 0), 2.0); ref = float(np.percentile(v, q["ref"]))
-        if ref < q["floor"]:                                                    # no detail or no motion: nothing can be said, keep the last word
+        e = np.maximum(g((d - self.m) ** 2, 2.0) - NOISE * (2e-5 + 2e-4 * g(h, 2.0) / 255), 0); ref = float(np.percentile(e, REF_PCT))
+        if ref < FLOOR:                                                         # no detail or no motion: nothing can be said, keep the last word
             return self.on
-        w = cv2.morphologyEx((v < q["quiet"] * ref).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)); self.share = float(w.mean())
-        up = self.share >= q["on"]; self.run = self.run + 1 if up != self.on else 0
-        if self.run >= q["hold"]:
-            self.on, self.run = up, 0
+        self.sum = self.sum + np.minimum(e / ref, 1); self.n += 1
+        if self.n == BLOCK:
+            self.quiet = (self.quiet + [self.sum / BLOCK < QUIET])[-BLOCKS:]; self.sum, self.n = 0.0, 0
+            if len(self.quiet) == BLOCKS:
+                self.share = float(cv2.morphologyEx(np.logical_and.reduce(self.quiet).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)).mean()); self.on = self.share >= SHARE_ON
         return self.on
 
 
@@ -87,7 +88,7 @@ def judge(a):
     def see(img):
         on.append(bool(L(img))); share.append(round(L.share, 4))
     look(job, label, spec, see); first = on.index(True) if any(on) else None
-    return dict(name=job[0], k=job[1], case=label, pictures=len(on), on=int(sum(on)), first_s=None if first is None else first / 2, share_max=max(share), share_median=float(np.median(share[MIN_PICTURES:])))
+    return dict(name=job[0], k=job[1], case=label, pictures=len(on), on=int(sum(on)), first_s=None if first is None else first / 2, share_max=max(share), share_median=float(np.median(share[START + BLOCK * BLOCKS:] or [0])))
 
 
 def cases(place):
@@ -102,7 +103,7 @@ def cases(place):
 def report(d):
     R = [r for p in sorted(d.glob("*.json")) for r in json.loads(p.read_text())]; n = lambda c, f: [r for r in R if r["case"] == c and f(r)]; soon = lambda r: r["first_s"] is not None and r["first_s"] <= 120
     wet, clear = n("D15", lambda r: 1), n("clear", lambda r: 1); f1, f2 = n("D15", soon), n("clear", lambda r: r["on"])
-    L = [f"# Wet lens, {d.name}", "", "Settings: " + ", ".join(f"{q} {globals()[q]}" for q in ("MEMORY", "MIN_PICTURES", "QUIET", "REF_PCT", "FLOOR", "SHARE_ON", "HOLD")) + ".", "",
+    L = [f"# Wet lens, {d.name}", "", "Settings: " + ", ".join(f"{q} {globals()[q]}" for q in ("START", "BLOCK", "BLOCKS", "QUIET", "REF_PCT", "FLOOR", "SHARE_ON", "MEAN")) + ".", "",
          f"**L1, lenses 15 % covered found within 120 s:** {len(f1)} of {len(wet)}, {'met' if len(wet) == 48 and len(f1) >= 44 else 'MISSED' if len(wet) == 48 else 'not complete'}.", "",
          f"**L2, clear flights with a false alarm:** {len(f2)} of {len(clear)}, {'not complete' if len(clear) < 90 else 'met' if not f2 else 'MISSED'}. Pictures with a false warning: {sum(r['on'] for r in clear)} of {sum(r['pictures'] for r in clear)}.", "",
          "| Case | Flights | Warned within 120 s | Warned at all | Time to the warning, median / longest (s) | Quiet share of the picture, median / largest |", "|---|---|---|---|---|---|"]
@@ -114,12 +115,12 @@ def report(d):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["tune", "try", "report"]); ap.add_argument("--number", type=int, choices=[1, 2]); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--push", action="store_true"); a = ap.parse_args(); t0 = time.time()
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["tune", "try", "report"]); ap.add_argument("--number", type=int, choices=[1, 2]); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--places", nargs="+"); ap.add_argument("--push", action="store_true"); a = ap.parse_args(); t0 = time.time()
     if a.what == "report":
         return report(OUT / f"try{a.number}")
     if a.what == "tune":
         every = {**wf.wave_sites(), **more_sites()}; extra = list(more_sites()); wf.wave_sites = lambda: every
-    for place in [q for q in (*TUNE, *extra) if not list(STORE.glob(f"{q}_*"))] if a.what == "tune" else [*wf.BLOCKS, *(s for s in wf.wave_sites() if s not in TUNE)]:
+    for place in [q for q in (*TUNE, *extra) if not list(STORE.glob(f"{q}_*"))] if a.what == "tune" else a.places or [*wf.BLOCKS, *(s for s in wf.wave_sites() if s not in TUNE)]:
         d = OUT / f"try{a.number}"
         if a.what == "try" and (d / f"{place}.json").exists():
             continue
@@ -131,7 +132,7 @@ def main():
             d.mkdir(parents=True, exist_ok=True); (d / f"{place}.json").write_text(json.dumps(R, indent=0))
             if a.push:
                 wf.push(f"gnss-denied weather: wet lens, try {a.number}, {place}")
-    if a.what == "try":
+    if a.what == "try" and not a.places:
         report(OUT / f"try{a.number}")
 
 
