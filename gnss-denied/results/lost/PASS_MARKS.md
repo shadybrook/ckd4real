@@ -164,3 +164,17 @@ Reported 1 s late, the random flights have 12 hazardous outputs in 12 of 1,956 r
 ## More evidence for the owner's decision, not a third try (written 2026-12-25, 03:01 UTC, before the run)
 
 Sub-session A has flown 144 further gust flights over 24 random US sites (`swarm/wave3-weather` 7add6e6). The second try, unchanged (`nav_system_lost12.py`, `nav_system_lost17.py`), is replayed on them once with the same faults as before (`lost_score.py wave`). The verdict above stays: closed, N4 missed. What this can add: whether the disadvantage when a wrong match begins together with the fault in gusts (180 against 144 on Veraval) shows on other ground too. Reported as it comes out, both ways.
+
+### Result, 2026-12-25, 03:25 UTC (`wave.json`): on this ground the disadvantage does not show
+
+144 gust flights over 24 US sites, 864 runs per line of the table, both systems identical to today without a fault.
+
+| | Told of the loss, hazardous outputs (runs) | Today | 
+|---|---|---|
+| No wrong match, round 12 and 17 | **0** in 3,456 runs, 0 misleading | 5,827 in 240 of 1,728 runs (round 12) |
+| Wrong match beginning with the fault, round 12 | **30 (2)** | 191 (18) |
+| the same, round 17 | **30 (2)** | 130 (16) |
+| Reported 1 s late, round 12 | 6 (6) of 1,728 runs | - |
+
+Trust from 60 s after the fault on, against the flight without a fault (round 12, no wrong match): 91 % instead of 49 %.
+**For the decision:** the only case in which the input was worse than today is Veraval in gusts (180 against 144). On the 144 flights here it is 30 against 191, on dev 26 against 100, on the random flights 26 against 273. The mark stays missed.
