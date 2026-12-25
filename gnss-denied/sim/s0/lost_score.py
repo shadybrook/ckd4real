@@ -1,4 +1,4 @@
-"""Odometry faults with and without the input odo_lost (results/lost/PASS_MARKS.md). Usage: python lost_score.py dev | random | gusts [--gusts DIR] [--workers 2] [--first N]"""
+"""Odometry faults with and without the input odo_lost (results/lost/PASS_MARKS.md). Usage: python lost_score.py dev | random | gusts | wave [--gusts DIR] [--workers 2] [--first N]"""
 import argparse
 import json
 import math
@@ -77,8 +77,10 @@ def jobs(what, gusts):
                 z, w = (np.load(SWARM / x / f"{d['site']}.npz") for x in ("wave2_strips", "wave1")); k = sorted({x.split("/")[0] for x in z.files})[0]; J.append(((int(k),), [dict(f, reason=f.get("reason") or "") for f in to_channel(npz_rows(w, k), npz_rows(z, k))], dict(status="certified", map_bias_bound_m=d["map_bound_m"])))
         return J
     chk, J = json.loads((Path(gusts) / "veraval_map_check.json").read_text()), []
+    if what == "wave":                                                           # sub-session A's other gust flights: random US sites, bound from the site's certificate
+        chk = {r["name"]: dict(status="certified", map_bias_bound_m=r["bounds"]["main"]) for r in json.loads((Path(gusts) / "gusts.json").read_text()) if r["name"].startswith("r")}
     for l, lv in enumerate(("L1", "L2", "L3")):
-        for p in sorted((Path(gusts) / "gusts" / lv).glob("VER-*.npz")):
+        for p in sorted((Path(gusts) / "gusts" / lv).glob("r*.npz" if what == "wave" else "VER-*.npz")):
             z = np.load(p)
             for f in json.loads(p.with_suffix(".json").read_text()):
                 q = f"{f['name']}/{f['k']}/"; c = {x[len(q):]: z[x] for x in z.files if x.startswith(q)}
@@ -87,7 +89,7 @@ def jobs(what, gusts):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["dev", "random", "gusts"]); ap.add_argument("--gusts"); ap.add_argument("--workers", type=int, default=2); ap.add_argument("--first", type=int); ap.add_argument("--save"); a = ap.parse_args(); J = jobs(a.what, a.gusts)[:a.first]
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["dev", "random", "gusts", "wave"]); ap.add_argument("--gusts"); ap.add_argument("--workers", type=int, default=2); ap.add_argument("--first", type=int); ap.add_argument("--save"); a = ap.parse_args(); J = jobs(a.what, a.gusts)[:a.first]
     with Pool(a.workers) as p:
         R = [r for q in p.imap(job, J) for r in q]
     if a.save:

@@ -160,3 +160,7 @@ random: 163 flights. N0, identical without a fault: True. Runs not settled: 0
 For it: without a wrong match at the same moment 14,983 hazardous outputs of round 12 become 0 in 4,404 runs, and later trust is won back (from 60 s after the fault 83 to 90 % instead of 13 to 48 %). It changes nothing as long as no loss is reported.
 Against it: when the odometry fails for 5 or 10 s and a wrong match begins at the same moment and stays for 30 s, 14 of 864 runs in gusts were hazardous (180 outputs) instead of 12 (144); after a loss of 30 s none. Round 17 stands better today in this case (7 runs, 49 outputs).
 Reported 1 s late, the random flights have 12 hazardous outputs in 12 of 1,956 runs (one each): the report has to come within a second, or that second is a gap.
+
+## More evidence for the owner's decision, not a third try (written 2026-12-25, 03:01 UTC, before the run)
+
+Sub-session A has flown 144 further gust flights over 24 random US sites (`swarm/wave3-weather` 7add6e6). The second try, unchanged (`nav_system_lost12.py`, `nav_system_lost17.py`), is replayed on them once with the same faults as before (`lost_score.py wave`). The verdict above stays: closed, N4 missed. What this can add: whether the disadvantage when a wrong match begins together with the fault in gusts (180 against 144 on Veraval) shows on other ground too. Reported as it comes out, both ways.
