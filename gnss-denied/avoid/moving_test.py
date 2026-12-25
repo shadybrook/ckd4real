@@ -37,7 +37,7 @@ def one(a):
             sim.World = extra.Base; r = sim.fly((seed, True, "odometry" if kind == "lost" else "none", None)); r["what"] = "rest" if r["hit"] else ""
     finally:
         sim.camera, sim.Avoid, sim.World = cam, old, extra.Base
-    r["turned"] = getattr(L[0], "turned", 0)
+    r["turned"] = getattr(L[0], "turned", 0); r["risked"] = getattr(L[0], "risked", 0); r["jumps"] = getattr(L[0], "jumps", 0)
     if r["what"] == "moving":                                                    # how long the thing had been in view in the last four seconds, and where it was
         w = extra.KINDS[kind](seed); T, P = r["t"], np.array(r["at"][:2]); i = int(np.argmin(np.linalg.norm((w.start + w.vel * T)[:, :2] - P, axis=1))); S = []
         for q, y in zip(r["track"], yaws):
@@ -55,6 +55,6 @@ if __name__ == "__main__":
     hit = [r for r in R if r["hit"]]; ms = np.concatenate([r["ms"] for r in R]); print(f"{a.kind}, {a.layer} layer, worlds {a.worlds[0]} to {a.worlds[1] - 1}: collisions {len(hit)} of {len(R)} (moving {sum(r['what'] == 'moving' for r in hit)}), arrived {100 * np.mean([r['done'] for r in R]):.1f} %, least room {min(r['near'] for r in R) - sim.RADIUS:.3f} m, "
           f"decisions 99 % {np.percentile(ms, 99):.1f} ms, largest {ms.max():.0f}; the new part decided {sum(r['turned'] for r in R)} times in {sum(r['turned'] > 0 for r in R)} worlds; {time.time() - t0:.0f} s")
     for r in hit:
-        print("  ", r["seed"], r["kind"], r["speed"], r["what"], {k: r[k] for k in ("thing", "view", "last", "turned") if k in r})
+        print("  ", r["seed"], r["kind"], r["speed"], r["what"], {k: r[k] for k in ("thing", "view", "last", "turned", "risked") if k in r})
     if a.save:
         json.dump(R, open(a.save, "w"))

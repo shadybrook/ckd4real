@@ -36,3 +36,28 @@ What it took, each point a way to hit something:
 Tuning worlds, this version: moving things 1 collision in 120 (old layer: 15 in 100); things of 2.5 to 4.5 m/s 2 in 60. The same with a slightly earlier version: nothing moving 0 in 120, odometry lost 0 in 30. Same commands as the old layer in 30 flights where nothing moves. These worlds were used for tuning, so this shows no more than that the tuning is finished.
 
 **The judged run, fixed before it starts:** B5 first and alone, worlds 23,000 to 23,019. Then B1 and B2 on 23,000 to 23,299, B6 the same with the old layer, B3 on 12,000 to 12,299, B4 on 12,300 to 12,399; beside the marks: fast things on 23,300 to 23,399, visible wires on 23,400 to 23,459.
+
+## First try, judged 2026-12-25, 22:28 UTC (version 9ca0333): B1, B2, B3, B6 met, **B4 and B5 missed**
+
+| # | Mark | Result | |
+|---|---|---|---|
+| B1 | at most 9 of 300, at most a third of today's layer | **3 of 300** (1.0 %); today's layer 56 | met |
+| B2 | at least 90 % arrived | 99.0 % (today's layer 81.3 %) | met |
+| B3 | nothing moves: 0 collisions, at least 98 % arrived | 0 of 300, 100 %; nothing was taken for moving | met |
+| B4 | odometry lost for 10 s: 0 collisions in 100 | **1** (world 12,341, 98 % arrived) | **missed** |
+| B5 | 99 % of decisions under 20 ms, one run alone | **20.8 ms** | **missed** |
+| B6 | today's layer at least 30 collisions | 56 | met |
+
+Beside the marks: things at 2.5 to 4.5 m/s 4 of 100. (The part with wires was not flown with this version.)
+
+**B4:** the judged layer of the morning (`layer.py`) hits the same wall in the same world, so this is its weakness, not one of the new part: 0 of 300 then, now 1 of 100. Cause: two depth pictures in front of a wall were laid over each other wrongly; within 0.2 s the believed drift jumped from +0.3 to -1.2 m/s upwards (true: 0.3), and the layer "corrected" it by flying into the ground.
+**B1, the three hits looked at:** in all three there would have been room. Two had two moving things close together: each was painted over with the distance of the other, so there stood a wall that does not exist and every way out was closed. In all three it braked at the end although braking meant a certain hit.
+**B5:** measured while I fetched from git once; the mark stays missed all the same.
+
+## Second and last try
+
+Changed: a drift that jumps is not believed (by chance once in a thousand), and upwards it may run away only at 0.3 of the pace sideways (barometer); all moving things are painted over together; if no way is proven free and braking means contact, a way is taken on which no picture of the last 0.7 s shows anything.
+
+**Before the run, 22:35 UTC.** On tuning worlds: moving things 1 collision in 120 (21,300 to 21,419), odometry lost 0 in 90 with at least 0.31 m of room (in the morning's judged run the least was 6 mm). `layer.py` gives the same 11,220 commands to the last bit; the new part gives the same as `layer.py` in all 24 flights where nothing moves and the odometry is good. With the odometry lost it differs on purpose.
+
+**New worlds, marks unchanged except that B4 is made harder (300 worlds instead of 100, still 0):** B5 first and alone on 24,000 to 24,019; B1, B2 on 24,000 to 24,299; B6 the same with today's layer; B3 on 12,400 to 12,699; B4 on 12,700 to 12,999. Beside the marks: fast things 24,300 to 24,399, visible wires 24,400 to 24,459.

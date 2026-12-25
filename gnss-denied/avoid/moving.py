@@ -9,10 +9,11 @@ import math
 import cv2
 import numpy as np
 
-from layer import CX, CY, ENDS, FAR, FX, FY, H, NOISE, RADIUS, RAYS, W, Avoid, Picture, Z0
+from layer import CX, CY, ENDS, FAR, FX, FY, H, NOISE, RADIUS, RAYS, W, Avoid, OLD_S, Picture, RUNS_AWAY, SEEN_S, Z0
 
 REFS, FAR_M, LAST_S, KEEP_S, SLOWEST = (0.27, 0.5, 0.75), 12.0, 0.8, 1.5, 0.5     # ages of the pictures compared; how far away things are followed; seconds a velocity is fitted over; seconds a thing out of view is still counted on; m/s
 AHEAD_S, STEP, ROOM, GROWS = 3.0, 0.15, 0.30, 0.20                                # looking ahead; room kept beyond both radii now, and how it grows, m/s
+UP, JUMP = 0.3, 16.3                                                             # drift upwards against sideways; squared jump in 3 directions that happens by chance once in a thousand
 AROUND = np.radians(np.arange(0, 360, 15)); UPDOWN = np.radians([0, 22, -22])
 
 
@@ -32,8 +33,10 @@ def leave_out(k, m):
         if not (m & ~k.mask).any():
             return
     else:
-        k.__class__ = Without; k.mask, k.bare = np.zeros((H, W), bool), k.d.copy()
-    k.mask = k.mask | m; wide = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; ring = k.bare[wide & ~k.mask]; ring = ring[ring > 0]; k.bare[wide & (k.mask | (np.abs(k.d - np.median(k.d[m])) < 0.6))] = ring.min() if len(ring) else 0; k.low = {}
+        k.__class__ = Without; k.mask = np.zeros((H, W), bool)
+    k.mask = k.mask | m; k.bare, k.low = k.d.copy(), {}; n, lab = cv2.connectedComponents(cv2.dilate(k.mask.astype(np.uint8), np.ones((3, 3), np.uint8)), connectivity=4)
+    for i in range(1, n):                                                        # each time anew for all of them: one thing must not be painted over with the distance of the next one
+        w = lab == i; ring = k.d[(cv2.dilate(w.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & ~w]; ring = ring[ring > 0]; k.bare[w] = min(ring.min(), k.d[w & ~k.mask & (k.d > 0) & (np.abs(k.d - np.median(k.d[w & k.mask])) > 0.6)].min(initial=99.0)) if len(ring) else 0
 
 
 def cut(m):
@@ -71,7 +74,7 @@ class Thing:
 
 class Avoid2(Avoid):
     def __init__(self, *a, **k):
-        super().__init__(*a, **k); self.things, self.turned, self.dodge = [], 0, (-9.0, np.zeros(3))
+        super().__init__(*a, **k); self.things, self.turned, self.risked, self.jumps, self.dodge = [], 0, 0, 0, (-9.0, np.zeros(3))
 
     def see(self, depth, r_wc, age):
         super().see(depth, r_wc, age); self.follow(self.pics[0])
@@ -140,6 +143,33 @@ class Avoid2(Avoid):
                     if len(self.mem):
                         a = np.abs(self.mem_t - o.t) < 1e-6; a[a] = ((self.mem[a] - x.at(o.t)) ** 2).sum(1) < (x.r + 0.35) ** 2; self.mem, self.mem_t = self.mem[~a], self.mem_t[~a]
 
+    def unseen_or_free(self, w):
+        """Ways on which no picture of the last SEEN_S shows anything, and which keep the drone's radius and a hand's breadth from every remembered reading."""
+        p = w.reshape(-1, 3); g = p + self.at; hit = self.dist(p) < RADIUS + 0.1
+        for n, k in enumerate(self.pics):
+            if self.t - k.t > SEEN_S:
+                break
+            if n % 2 == 0:
+                hit |= k.judge(g, RADIUS + 0.1) == -2
+        return ~hit.reshape(w.shape[:2]).any(1)
+
+    def measure(self, runs):
+        """As in layer.py, but a drift that jumps is not believed: the autopilot's velocity runs away slowly, and upwards slower still, because it has a barometer. One pair of pictures laid over each other wrongly drove the drone into the ground otherwise."""
+        if runs != RUNS_AWAY:                                                    # odometry good: as in layer.py
+            return super().measure(runs)
+        new = self.pics[0] if self.pics else None
+        if self.Q is None:
+            self.Q, self.used_t = np.eye(3) * 0.1 ** 2, self.t
+        self.Q = self.Q + np.diag([1.0, 1.0, UP ** 2]) * runs ** 2 * (self.t - self.used_t); self.used_t = self.t; old = next((k for k in self.pics if new and new.t - k.t >= 0.58), None)
+        if old is None or self.t - new.t > OLD_S or new.t - old.t > 1.0:
+            return
+        got = self.motion(old, new, new.raw - old.raw - self.err * (new.t - old.t))
+        if got is not None:
+            T = new.t - old.t; e = (new.raw - old.raw - got[0]) / T - self.err; val, vec = np.linalg.eigh(got[1]); R = (vec * (0.05 ** 2 + runs ** 2 * T / 3 + 15 / np.maximum(val, 1e-9) / T ** 2)) @ vec.T; S = self.Q + R
+            if e @ np.linalg.solve(S, e) > JUMP:
+                self.jumps += 1; return
+            K = self.Q @ np.linalg.inv(S); self.err = self.err + K @ e; self.Q = (np.eye(3) - K) @ self.Q; self.Q = (self.Q + self.Q.T) / 2
+
     # ---- where it will be
     def meets(self, cmd):
         """For each velocity (n, 3), kept for AHEAD_S: how badly it meets a moving thing, 0 not at all. The sooner the worse."""
@@ -162,8 +192,13 @@ class Avoid2(Avoid):
             return v0, yaw
         speed = max(float(np.linalg.norm(want)), 2.5); D = np.array([[math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)] for e in UPDOWN for a in AROUND] + [[0, 0, 1.0], [0, 0, -1.0]]); C = np.concatenate([D * speed, D * speed * 0.6, c0 * np.array([1.0, 0.75, 0.5, 0.25, 0.0])[:, None], self.dodge[1][None]]); on = self.t - self.dodge[0] < 0.4     # a dodge begun is kept up if nothing speaks against it
         bad = self.meets(C); cost = 4.0 * bad + np.linalg.norm(C - c0, axis=1) / speed + (1.0 * np.linalg.norm(C - self.dodge[1], axis=1) if on else 0.3 * np.linalg.norm(C - self.last, axis=1)) / speed; o = np.argsort(cost, kind="stable")[:45]; w = self.way(C[o]); good = self.free(w.reshape(-1, 3), rows=len(w)).reshape(w.shape[:2]).all(1) & (self.dist(w[:, -1]) >= min(RADIUS + ENDS, self.room[2] - 0.02))
-        if not good.any():
-            return v0, yaw
+        if not good.any():                                                       # nothing proven free is left. Braking into a certain hit is worse than a way on which nothing was seen
+            if b0 < 1.0:
+                return v0, yaw
+            good = self.unseen_or_free(w) & (bad[o] < 0.6 * b0)
+            if not good.any():
+                return v0, yaw
+            self.risked += 1
         i = o[good][0]; self.turned += 1
         if bad[i] >= b0:
             return v0, yaw

@@ -193,7 +193,7 @@ class Avoid:
         """Places passed when each velocity (n, 3) is flown for HOLD_S and then braked away. (n, steps, 3)"""
         v, a, x, out = np.tile(self.v - self.err, (len(cmd), 1)), np.zeros((len(cmd), 3)) if self.acc is None else np.tile(self.acc, (len(cmd), 1)), np.zeros((len(cmd), 3)), []; top = max(float(np.linalg.norm(cmd, axis=1).max()), float(np.linalg.norm(self.v)), 0.5); steps = int(math.ceil((HOLD_S + self.lag + top / self.brake + 1.2) / STEP_S))
         for i in range(steps):
-            up = i * STEP_S < HOLD_S; w = (self.rise_gain if up else self.gain) * ((cmd if up else 0.0) - v); n = np.linalg.norm(w, axis=1, keepdims=True); w = w * np.minimum(1.0, (self.rise if up else self.brake) / np.maximum(n, 1e-9)); a = a + (w - a) * min(1.0, STEP_S / self.lag); v = v + a * STEP_S; x = x + v * STEP_S; out.append(x)
+            up = i * STEP_S < HOLD_S; w = (self.rise_gain if up else self.gain) * ((cmd if up else 0.0) - v); n = np.sqrt((w * w).sum(1, keepdims=True)); w = w * np.minimum(1.0, (self.rise if up else self.brake) / np.maximum(n, 1e-9)); a = a + (w - a) * min(1.0, STEP_S / self.lag); v = v + a * STEP_S; x = x + v * STEP_S; out.append(x)
         k = int(np.clip(0.45 / (top * STEP_S), 1, 4)); return np.stack(out[k - 1::k] + out[-1:], 1)         # places at most 0.45 m apart
 
     def allowed(self, cmd):

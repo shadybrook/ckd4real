@@ -42,11 +42,13 @@ def judge(a):
     w = extra.KINDS[kind](seed); tr = np.array([q[:7] for q in box["r"]["track"]]); out = []
     for t, depth, R in rows:
         j = int(np.argmin(np.abs(tr[:, 0] - t))); p, v = tr[j, 1:4], tr[j, 4:7]; m = w.start[i] + w.vel[i] * t - p; q = m @ R; seen = False
-        if q[2] > 0.4:
+        if 0.4 < q[2] < 15:
             u, x = int(round(q[0] / q[2] * FX + CX)), int(round(q[1] / q[2] * FY + CY))
             if 0 <= u < W and 0 <= x < H:
                 b = depth[max(0, x - 1):x + 2, max(0, u - 1):u + 2]; seen = bool((np.abs(b - (q[2] - 0.2)) < 0.5 + 0.006 * q[2] ** 2).any())
         d = float(np.linalg.norm(m)); out.append((t, seen, d, float(-(w.vel[i] - v) @ m / max(d, 1e-6)), float(np.linalg.norm(v))))
+    while out and out[-1][2] < 1.2:                                              # so close that the camera reads nothing
+        out.pop()
     s = np.array([o[1] for o in out], float); k = len(s)
     while k > 0 and s[k - 1:].mean() >= 0.8:
         k -= 1
