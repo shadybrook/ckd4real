@@ -15,6 +15,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import time
@@ -398,6 +399,8 @@ def report2():
     """The corridor at 100 m with the second way, beside test L, marks L4 to L7."""
     step_of = lambda z: np.concatenate([[0], np.hypot(np.diff(z["true_x"]), np.diff(z["true_y"]))])
     L = ["# The corridor at 100 m with the second way (long_india.py fly --second)", "", "Marks: results/long_india/PASS_MARKS.md. Same 12 flights and draws as test L, one hour each, no failures injected. Simulation over satellite photos; no flight in India. \"Contains Satellogic EarthView data, CC BY 4.0.\"", ""]
+    off = np.array([[float(x) for x in m] for m in re.findall(r"^\| (\d+) to \d+ \| \d+ \| ([-+\d.]+) \| ([-+\d.]+) \|", (OUT / "offsets.md").read_text(), re.M)])   # the two photos, per km (offsets.md)
+    local = lambda y: [np.interp(y, 1000 * off[:, 0] + 500, off[:, i]) for i in (1, 2)]   # a match on the map lies at truth minus this
     T = {}
     for who, d in (("test L", OUT / "flights"), ("second way", OUT / "flights_second")):
         R = []
@@ -407,7 +410,8 @@ def report2():
             k["far"] = int((np.hypot(z["prior_x"] - z["true_x"], z["prior_y"] - z["true_y"]) > 60).sum())
             if "accepted" in z:
                 m = np.hypot(z["v2_est_x"] - z["true_x"], z["v2_est_y"] - z["true_y"]); a = z["accepted"] > 0; q = a & (z["second"] > 0)
-                k.update(acc=int(a.sum()), wrong=int((m[a] > 10).sum()), acc2=int(q.sum()), wrong2=int((m[q] > 10).sum()))
+                e, n_ = local(z["true_y"]); ml = np.hypot(z["v2_est_x"] - z["true_x"] + e, z["v2_est_y"] - z["true_y"] + n_)
+                k.update(acc=int(a.sum()), wrong=int((m[a] > 10).sum()), acc2=int(q.sum()), wrong2=int((m[q] > 10).sum()), wrongl=int((ml[a] > 10).sum()), wrong2l=int((ml[q] > 10).sum()))
             R.append(k)
         s = lambda key: sum(r[key] for r in R)
         T[who] = dict(trusted=100 * s("trusted_s") / s("frames"), far=100 * s("far") / s("frames"), q=np.mean([r["q4"] for r in R]) - np.mean([r["q2"] for r in R]), R=R, s=s)
@@ -421,6 +425,7 @@ def report2():
           f"| L5: matches taken over 10 m off at most 0.1 % of all and of the second way alone | all {s('wrong')} of {s('acc')} ({share('wrong', 'acc'):.3f} %), second way {s('wrong2')} of {s('acc2')} ({share('wrong2', 'acc2'):.3f} %): {met(share('wrong', 'acc') <= 0.1 and share('wrong2', 'acc2') <= 0.1)} |",
           f"| L6: trusted time at least 1.2 times test L | {q['trusted']:.1f} % against {T['test L']['trusted']:.1f} %, {ratio:.2f} times: {met(ratio >= 1.2)} |",
           f"| L7 (reported): search over 60 m off; L2 and L3 again | {q['far']:.1f} %; L2 {q['q']:+.1f} points: {met(q['q'] >= -5)}; L3 {s('trusted')} of {s('trusted') + s('failed')}: {met(s('trusted') >= 0.9 * (s('trusted') + s('failed')))} |"]
+    L += ["", f"Not part of the mark (asked for by the main session): with the photos' local offset taken out (offsets.md, between kilometre middles), matches over 10 m off: all {s('wrongl')} of {s('acc')} ({share('wrongl', 'acc'):.3f} %), second way {s('wrong2l')} of {s('acc2')} ({share('wrong2l', 'acc2'):.3f} %)."]
     (OUT / "second.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
 
 
