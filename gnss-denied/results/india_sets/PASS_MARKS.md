@@ -141,3 +141,20 @@ Over all three pairs of dates: 95 % from 4.7 to 2.7 m. Where two photos fitted a
 ## Part 5, strength of the made photos, 2026-12-25, 06:07 UTC (`onedate/strength.md`)
 
 Set to **2.5**, half is 1.25. At 2.5, the strongest one tried, the first matcher accepts 68 % on the made photos and 53 % on the 19 real pairs of dates (with "agree" 81 and 72 %; median margin 0.22 and 0.20). So the made photos are still somewhat easier than real ones: trusted time from them (W6) is on the high side. The marks W1 to W6 stay.
+
+## Test H judged on the development blocks, 2026-12-25, 08:21 UTC (`height_dev.md`)
+
+380 flights over seven blocks, five heights, each scored with two tilt errors; first and only scoring, nothing was changed for it. No weather and no attacks in this test.
+
+| # | Result | |
+|---|---|---|
+| H1 | 0 hazardous and 0 misleading at every height and both tilt errors; 0 of 55,899 accepted matches at a wrong place; largest error while trusted 8.7 m | **met** |
+| H2 | 200 m, 0.2 deg: 76.5 % (VER-3) and 93.2 % (VER-5) trusted; 54.3 % over all seven blocks | **met, with a flaw in the mark** |
+| H3 | belongs to the finals | open |
+| H4 | under 10 m with 0.2 deg: 44.3 / 28.9 / 15.8 / 4.3 / 0.6 % at 100 / 150 / 200 / 300 / 400 m; with 0.5 deg 9.7 % at 100 m, at most 0.5 % above | reported |
+
+**The flaw in H2:** the mark says "easy ground" and never says which blocks that is. The rule used here (at least 60 % of pictures accepted) was committed for the practice places two minutes after the marks and before these flights, but not for this test. VER-3 passes it narrowly (61 % at 100 m). One by one, VER-1, VER-2, VER-4 and VER-7 stay under 50 % (22.6, 43.5, 37.1, 49.0 %).
+
+**What limits the height is the tilt error, not the matching.** At 200 m, 12.1 % of the time is trusted with 0.5 deg and 54.3 % with 0.2 deg, from the same matches. The error while trusted hardly grows with height; the promised bound does.
+
+**False step in the heights:** VER-2 (all heights) and VER-4 (100 and 150 m) were flown with it. VER-2 at 100 and 200 m and VER-4 at 100 m are being flown again with corrected heights in a working copy of their own.
