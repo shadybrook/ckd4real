@@ -48,3 +48,12 @@ These worlds were used for tuning, so the table shows no more than that the tuni
 - V7 is measured with a single run at a time and nothing else of mine on the machine: judged worlds 10,000 to 10,039, all three cases together.
 - V3 is flown with the odometry lost in the middle, 131,072 m away. Places are rounded to 2^-30 m in this check, so that the simulator itself does not calculate differently there. At 100,000 m without that rounding the simulator's last digits differed, and after some seconds so did the flight.
 
+**Rehearsal, worlds 200 to 999, 01:18 UTC, code unchanged since 4fab4a6:**
+
+| Case | Collisions | Closest distance beyond the drone's radius, least / median | Reached the far side |
+|---|---|---|---|
+| no fault | 0 of 800 | 0.13 / 0.96 m | 99.8 % |
+| odometry lost for 10 s | 0 of 300 | 0.16 / 0.86 m | 98.3 % |
+| no depth picture for 2 s | 0 of 300 | 0.11 / 0.91 m | 99.7 % |
+
+**The judged run, fixed before it starts:** same code. V7 first and alone: worlds 10,000 to 10,039, each of the three cases, one at a time. V1, V2: 10,000 to 10,999. V6: the same without the layer. V4: 11,000 to 11,299. V5: 11,300 to 11,599. Every flight counts, whatever happens in it.
