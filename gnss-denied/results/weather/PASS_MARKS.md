@@ -227,3 +227,23 @@ Ordered by the main session after M1 of "moving ground" was missed. Round 12's e
 - At most two tries (a try = one kind of term). If no form meets R1 and R3 together: say so and stop.
 - Known before: round 12 on all of these flights (4 hazardous, 94 and 19 misleading; 0 and 0 without a planted speed; trusted 40.5 / 28.5 / 30.0 / 4.7 %), and which runs were bad. No output of any form with the new term.
 - VER-3 and VER-4 are therefore not unseen; only R2's starts are, on the same flights.
+
+### Result, try 1: v 0.5 m/s after 20 s (`motion_fix_tune1.txt`, `motion_fix_final1.txt`, `motion_fix_fresh1.txt`, `motion_fix_left1.txt`)
+
+8 of the 21 forms passed on VER-1 and VER-2; the rule chose v 0.5 m/s, t0 20 s.
+
+| # | Mark | Result |
+|---|---|---|
+| R1 | 0 hazardous, 3,888 runs a bound | met: 0 / 0 (round 12: 4 / 4, one run) |
+| R2 | 0 hazardous, fresh starts, run once | met: 0 / 0, **but round 12 without the term has 0 / 0 there too: this run says nothing about the repair** |
+| R3 | at most 1.0 point of trusted time | met: clear 0.01 and 0.01, day 0.03, hard 0.03 |
+| R4 | 0 hazardous, 0 misleading without a planted speed | met on all sets |
+| - | misleading left | 63 of 94 in 5 of 7 runs (4 m), 0 of 19 (check bound); fresh starts 53 of 53 (4 m), nothing gained |
+
+**All marks are met, yet the hole is only partly closed.**
+- The proof rests on one single hazardous run, and that run was in the part used for choosing.
+- The margin is thin: largest error while trusted 14.1 m (alert limit 15 m). The rule asked for the smallest loss among equals and so took the longest grace that still worked; t0 30 s fails. Forms with more margin were allowed too, for example 0.2 m/s after 10 s: 11.3 m, 0.1 to 0.4 points lost on the tuning part. Not taken: the rule was fixed before.
+- All misleading outputs left have a last used match 0 to 7 s old: matches are being used while the false speed pulls the position 9 to 14 m off. No term that waits for missing matches can see that. They stayed under 15 m here, by no rule that guarantees it.
+- The level is never lower and the estimate is the same, so hazardous outputs under attack cannot rise; whether they fall was not counted.
+
+Try 2 not used. `nav_system_motion1.py` is a candidate only; round 12 is unchanged and in use.
