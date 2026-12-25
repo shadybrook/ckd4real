@@ -123,7 +123,7 @@ Passed on by the main session: all disturbances together over Indian ground go f
 
 Resume: `weather_fly.py fly --condition fog --places VER-1 VER-2 VER-3 VER-4 --push`, then the same with the six sites, then `weather_score.py --condition fog`; the same with `rain`, Veraval only.
 
-## Added 2026-12-25, 08:55 UTC: warning of a wet lens (`sim/s0/weather_lens.py`), written before its first run
+## Added 2026-12-25, 08:51 UTC: warning of a wet lens (`sim/s0/weather_lens.py`), written before its first run
 
 A detector that only warns. It sees the pictures and nothing else; front end and filter do not know of it. Idea: the ground moves through the picture, a drop stays put. Where the fine detail of the picture hardly changes while it changes everywhere else, something sits on the lens. At least two pictures a second, only the past is used.
 
