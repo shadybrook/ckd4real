@@ -5,7 +5,7 @@ believes to be, not near the truth. Wrong matches, lost odometry and a wandering
 Weather in the picture: realism.py of sub-session A, unchanged. Levels: calm (the simulator's usual errors only), day, hard; every draw comes from (SEED, level, flight).
 NOT in it: moving cars, people and crops, shadows of buildings and trees, a season gap over the monsoon, night, heat. Truth is the camera date's photo; no real flight. "Contains Satellogic EarthView data, CC BY 4.0."
 Usage: python india_real.py fly --level calm|day|hard [--second] [--set dev] [--blocks VER-1 ...] [--first N] [--workers 4]      python india_real.py score [--second] [--set dev]      python india_real.py attack [--second]
---second: the front end's second way in, both matchers together, is open everywhere on the map (results/second_door/PASS_MARKS.md); without it Indian maps have it shut, for want of older photos."""
+--second: the front end's second way in, both matchers together, is open everywhere on the map; --second 2: only where the map does not repeat itself, repeats.py (results/second_door/PASS_MARKS.md); without it Indian maps have it shut, for want of older photos."""
 import argparse
 import json
 import math
@@ -24,6 +24,7 @@ import evaluate_gauntlet as eg
 import gauntlet
 import india
 import realism
+import repeats
 from frames import Camera, rot_x, rot_y, rot_z
 from gates import stage1
 from run_s0 import BARO_BIAS_M, BARO_SIGMA_M, ODO_STEP_SIGMA_M, REAL_RAY_STEP_M
@@ -45,7 +46,8 @@ LEVELS = {
                  read_noise_gain=(2, 4), exposure_ev=(-0.5, 0.5), gamma=(0.8, 1.25), jpeg_quality=(60, 90), flooded_share=(0.05, 0.2), lens_drops=(0.05, 0.2),
                  delay_ms=(20, 50), turn_deg_min=(2, 4), scale=(0.02, 0.05), bias_mps=(0.05, 0.05), baro_drift_m=(2, 4), losses=2, loss_s=(5, 30), baro_step_m=(3, 6), fog_km=(0.3, 1), compass=True)}
 PICTURE = set(realism.SPEC)
-SECOND = False                                                                   # --second
+SECOND = 0                                                                       # --second [2]
+FOLDER = lambda level: level + ("", "_second", "_second2")[SECOND]
 COLS = ["t", "true_x", "true_y", "est_x", "est_y", "pl", "used", "prior_x", "prior_y", "odo_x", "odo_y", "lost", "z_err", "yaw_err", "visibility", "v2_est_x", "v2_est_y", "v2_raw_std", "v2_ncc_best", "v2_ncc_second", "v2_ncc_margin", "v2_agree_m", *attitude.FIELDS, "shot_x", "shot_y", "accepted"]
 
 
@@ -69,7 +71,7 @@ def fly(a):
     name, k, level, idx, first = a; cv2.setNumThreads(1); q = draw(level, k); site = GauntletSite(name); rng = np.random.default_rng([SEED, 7, k]); gauntlet._cache.clear()
     p = H.height.follow_terrain(india.run_random(np.random.default_rng([gauntlet.BASE_SEED, k]), 0.0), site.world_dem, 100.0); spec = dict(realism.SPEC, **{x: v for x, v in q.items() if x in PICTURE}); clear = spec["visibility_km"]
     loop = realism.WeatherLoop(p, spec, k); T = min(loop.period_s, LONGEST_S); t = np.arange(0.0, T, 1 / RATE)[:first]; T = float(t[-1]); n = len(t); realism._now.clear(); realism._now.update(spec=spec, k=k, log=[], loop=loop)
-    info = json.loads((H.WORK / "sites" / name / "certificate.json").read_text()); front, cam = chain.FrontEnd(site), Camera(); front.ground.ok = [True] * len(front.ground.ok) if SECOND else front.ground.ok; err = attitude.persistent_errors(t, rng)
+    info = json.loads((H.WORK / "sites" / name / "certificate.json").read_text()); front, cam = chain.FrontEnd(site), Camera(); front.ground = repeats.Ground(site.map_tex) if SECOND == 2 else front.ground; front.ground.ok = [True] * 99 if SECOND == 1 else getattr(front.ground, "ok", None); err = attitude.persistent_errors(t, rng)
     P = np.array([loop._state(x)[0] for x in t]); within = lambda x, at, s: at * T <= x < at * T + s
     f = OnlineFilter(P[0, :2] + rng.normal(0, START_M, 2), START_SIGMA_M, info); odo, last, rows, seen = P[0, :2].copy(), np.zeros(2), [], []; delay = q.get("delay_ms", 0.0) / 1000
     for i, x in enumerate(t):
@@ -106,7 +108,7 @@ def fly_all(which, level, blocks, first, workers):
         if site != "veraval":
             H.link(site)
         for block in s["blocks"]:
-            d = OUT / (level + "_second" * SECOND); p = d / f"{block}.npz"
+            d = OUT / FOLDER(level); p = d / f"{block}.npz"
             if p.exists() or (blocks and block not in blocks):
                 continue
             jobs = [j for j in H.build(site, block, 100)[0] if shift.get((block, *j[0].split("_")[1:3]), 9.9) <= LIMIT_M]
@@ -142,7 +144,7 @@ def score(which):
     print("| Level | Flights, hours | Pictures matched | At a wrong place | Trusted (15 m) | under 10 m | Hazardous 15 m / 10 m | Misleading (flights) | Trusted while lost | Error while trusted, median / 95 % / largest | Search over 60 m off | Back after a loss, median, share |\n|" + "---|" * 12)
     names = {b for s in H.SETS[which].values() for b in s["blocks"]}; per = {}
     for level in LEVELS:
-        F = [p for p in sorted((OUT / (level + "_second" * SECOND)).glob("*.npz")) if p.stem in names]; M = []
+        F = [p for p in sorted((OUT / FOLDER(level)).glob("*.npz")) if p.stem in names]; M = []
         for p in F:
             z = np.load(p); M += [dict(measure(z[x]), block=p.stem, key=x[:-5]) for x in z.files if x.endswith("/rows")]
         if not M:
@@ -171,13 +173,13 @@ def attack_one(a):
 
 
 def attack(workers):
-    J = [(p, k, i) for i, (p, k) in enumerate((p, k) for p in sorted((OUT / ("day" + "_second" * SECOND)).glob("*.npz")) for k in np.load(p).files if k.endswith("/rows"))]
+    J = [(p, k, i) for i, (p, k) in enumerate((p, k) for p in sorted((OUT / FOLDER("day")).glob("*.npz")) for k in np.load(p).files if k.endswith("/rows"))]
     with Pool(workers) as pool:
         Q = pool.map(attack_one, J, chunksize=1)
-    print(f"{len(Q)} flights, 3 placements, second way {'open' if SECOND else 'shut'}; largest difference of the level between the flight and its replay without attack {max(q['same'] for q in Q):.2g} m\n"); print("| | " + " | ".join(eg.INJECT) + " | Sum of | frames |\n|" + "---|" * (len(eg.INJECT) + 3)); S = {q: sum(r["att"][q] for r in Q) for q in eg.INJECT}
+    print(f"{len(Q)} flights, 3 placements, second way {('shut', 'open', 'open where the map does not repeat')[SECOND]}; largest difference of the level between the flight and its replay without attack {max(q['same'] for q in Q):.2g} m\n"); print("| | " + " | ".join(eg.INJECT) + " | Sum of | frames |\n|" + "---|" * (len(eg.INJECT) + 3)); S = {q: sum(r["att"][q] for r in Q) for q in eg.INJECT}
     print("| hazardous | " + " | ".join(str(v) for v in S.values()) + f" | {sum(S.values()):,} | {sum(q['frames'] for q in Q):,} |"); print("\nper block: " + ", ".join(f"{b} {sum(sum(r['att'].values()) for r in Q if r['block'] == b)}" for b in dict.fromkeys(r["block"] for r in Q)))
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("fly", "score", "attack")); ap.add_argument("--second", action="store_true"); ap.add_argument("--level", choices=list(LEVELS)); ap.add_argument("--set", choices=("dev", "final"), default="dev"); ap.add_argument("--blocks", nargs="+"); ap.add_argument("--first", type=int); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args(); SECOND = a.second
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("fly", "score", "attack")); ap.add_argument("--second", type=int, nargs="?", const=1, default=0, choices=(0, 1, 2)); ap.add_argument("--level", choices=list(LEVELS)); ap.add_argument("--set", choices=("dev", "final"), default="dev"); ap.add_argument("--blocks", nargs="+"); ap.add_argument("--first", type=int); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args(); SECOND = a.second
     fly_all(a.set, a.level, a.blocks, a.first, a.workers) if a.what == "fly" else attack(a.workers) if a.what == "attack" else score(a.set)

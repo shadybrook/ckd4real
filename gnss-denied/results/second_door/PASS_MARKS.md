@@ -30,3 +30,36 @@ Told beside them: calm level; each block; flights never trusted; under 10 m; eac
 **A known danger.** Over a planned American town (`garden_city`, blocks repeating every 97 m) 71 of 73 wrong matches came in through this second way: two matchers that see the same repeated street agree on the wrong one. Indian colonies, plots of one size (Punjab) and rows of solar panels (Phalodi) can do the same. K6 asks exactly there. VER-1 to VER-8 have little of it, so K1 to K4 alone would not show it.
 If K6 is missed there, the second try is fixed now: the second way stays shut wherever the map repeats itself, seen from the map photo alone before the flight.
 **Looked at in replays of the recorded day flights, and dropped** (filter only, no flight): letting a match in without new proof while the level is only a little over 15 m (limit 17, 19 or 22 m instead of 15) gives 30.0 to 30.3 % trusted instead of 30.0 %. No proof at all would give 48.0 %, and 34 % more hazardous outputs under attack (10,485 for 7,801). So the proof is what costs time, and it is worth its price; more matches are the way.
+
+## First try judged, 2026-12-25, 11:34 UTC: much better, **but K2 is missed, so it is not adopted as it is**
+
+68 day flights (`results/india_real/day_second/`), one run, nothing changed in between.
+
+| # | Way shut (this morning) | Way open everywhere | |
+|---|---|---|---|
+| K1 | 0 / 0 / 0 | 0 hazardous, 0 misleading, 0 trusted while the loss is reported | met |
+| **K2** | 0 of 9,916 | 7 of 15,082 over 10 m off (0.05 %); **only the second way 7 of 5,185 = 0.135 %** (10.0 to 12.0 m, one 20.9 m; none was used by the filter) | **missed** (mark 0.1 %) |
+| K3 | 30.0 % trusted | **52.0 %** | met (mark 36) |
+| K5 | 12,443 hazardous outputs in 500,493 (23,833 frames, 7 attacks, 3 placements) | **7,958** | met |
+| K6, 13 wide areas | first way 2 | second way 199 of 205,116 windows = 0.097 % (Delhi 0.53 %) | met; the six one-date areas are still to come |
+
+Trusted per block, shut -> open: VER-1 20 -> 44, VER-2 16 -> 45, VER-3 23 -> 72, VER-4 26 -> 42, VER-5 71 -> 79, VER-7 24 -> 43, VER-8 22 -> 59 %. Never trusted: 20 flights before. Losses begun in trust and trusted again: 43 of 46.
+
+**Mark D4 of the wide areas is missed through the second way:** 49 repeating stories in 15 of 368 series, where none is allowed. Looked at one by one (`india_wide/away.json`):
+- 103 of the 201 matches taken lie **within 10 m of the true place**. My control promised a window that never holds the true place, but a window moved 90 m along the diagonal ends 3.6 m beside it. That is a flaw of the test, not of the matcher; the count above stays as it is.
+- 98 (0.048 %) are truly wrong, 13 repeating stories in 10 series: Delhi, Punjab (Ludhiana, Muktsar), Phalodi, Hanle. Their place looks like the true place in the map itself: where both can be seen, the look-alike found from the map alone is the true place to the metre.
+
+So the second try is the one fixed above at 10:32 UTC.
+
+## Second and last try: shut where the map repeats itself. Marks written 11:34 UTC, before any flight with it
+
+**Rule** (`sim/s0/repeats.py`): take the matched place of the map; score both matchers there against every other place of the same map within 200 m, 6 m around itself left out; **likeness** = the best mean of the two scores at one place. The second way counts only if the likeness is **under 0.20**. It needs the map photo only and can be a table made before the flight.
+The 0.20 was read off the 98 false matches: 87 of them lie at or above it, and 16 % of random places in the 13 areas do (21 to 31 % at Veraval). At Veraval only the maps were looked at, no flight.
+
+| # | Mark | Limit |
+|---|---|---|
+| K1 to K5 | as above | unchanged |
+| K6b | **New windows** in the 13 areas and the six one-date areas (new seeds; the true place at least 15 m outside the window): taken only by the second way with the rule | at most 0.02 % of the windows, no area above 0.1 %, no repeating story (three within 100 m, errors over 10 m and within 6 m of each other) |
+| K7 | prediction for the 65 locked places | unchanged, with this rule |
+
+If one is missed the cause is closed and the numbers go to the owner as they are.
