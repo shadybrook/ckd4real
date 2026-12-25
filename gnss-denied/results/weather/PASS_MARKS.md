@@ -347,3 +347,18 @@ Part 2 of the order; its condition (false speeds of 0.3 m/s or more occur) is me
 
 - The warning reads both kinds of fit; found or missed is counted for the false speed of each kind separately. G1 must hold for both.
 - On the choosing part, same settings as the judging part: 96.7 % and 97.1 % found; no false alarm in 1.1 h calm and 1.1 h gusts. These numbers are chosen on that part and so are too good. An earlier form, which averaged the speed itself, found 93 to 94 % and was replaced during choosing; that does not count as a try, the judging part was closed.
+
+**Try 1, result on the judging part (VER-3, VER-4): MISSED.** Tables: `results/weather/ground_warn.md`.
+
+| Mark | Fits over 0.5 s | Fits over 2 s |
+|---|---|---|
+| G1, at least 95 % found within 10 s | **90.6 %** (155 of 171): missed | 95.2 % (197 of 207): met |
+
+| Mark | Calm | Gusts |
+|---|---|---|
+| G2, at most 1 false alarm an hour | 0 in 1.10 h: met | **2 in 1.10 h, 1.8 an hour**: missed |
+
+- Missed records: mostly water at 0.5 m/s over 60 to 70 % of the ground (the still points left are few and move only a little against the rest), and one-way traffic of 15 m/s over 20 % of the ground. Water of 1 m/s and more: 82 of 83 records found (0.5 s), 94 of 94 (2 s).
+- The warning also stands over waves (17 to 59 % of the time), hardly over crops (0 to 8 %), and always over traffic, also where the odometry is right (5 % of the ground): costly in trusted time there, not wrong.
+- 1.1 h is short: 2 alarms in it are compatible with a true rate of 0.2 to 6.6 an hour (with the choosing part: 2 in 2.2 h).
+- **No second try was made.** With all 48 flights opened, about 36,000 combinations of the same idea that find over 93 % were compared. The best with at most one false alarm in 2.2 h of gusts reaches 95.1 % and the best without any 94.8 %, on the very records they are picked from. On new flights that would pass only by luck.
