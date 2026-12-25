@@ -5,6 +5,7 @@ Hover at 30 m in steady wind, GNSS off, good fixes and VIO velocity for 15 s. Th
   quality      goes on in the same way, marked quality 0, with EKF2_EV_QMIN = 1
   silent       stops
   gaps         stays good, with a gap of 0.4 s every 5 s, and our fixes go on (must NOT set anything off)
+  alone        stays good, with a gap of 0.8 s every 5 s, without our fixes
 Usage: python vio_loss.py --case silent --tout 1.0 --seed 1 [--instance 0]      prints one line of JSON"""
 import argparse
 import json
@@ -38,7 +39,7 @@ class Watch(Sih):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--case", choices=("running", "quality", "silent", "gaps"), required=True); ap.add_argument("--tout", type=float, default=5.0); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--instance", type=int, default=0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--case", choices=("running", "quality", "silent", "gaps", "alone"), required=True); ap.add_argument("--tout", type=float, default=5.0); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--instance", type=int, default=0); a = ap.parse_args()
     rng = np.random.default_rng(a.seed); b = rng.uniform(0, 2 * math.pi); w = rng.uniform(2, 5); wind = (w * math.cos(b), w * math.sin(b)); side = rng.uniform(0, 2 * math.pi)
     s = Watch(dict(EKF2_AGP0_ID=1, EKF2_AGP0_CTRL=1, EKF2_AGP0_MODE=1, EKF2_AGP0_NOISE=1.0, EKF2_EV_CTRL=4, EKF2_EV_QMIN=1 if a.case == "quality" else 0, EKF2_NOAID_TOUT=int(a.tout * 1e6), COM_RC_IN_MODE=4, NAV_RCL_ACT=0, NAV_DLL_ACT=0,
                    MIS_TAKEOFF_ALT=30, COM_DISARM_PRFLT=-1, SIH_WIND_N=round(wind[0], 2), SIH_WIND_E=round(wind[1], 2)), a.instance)
@@ -54,11 +55,11 @@ def main():
                 last["fix"] = t; s.send_fix(s.shift(s.truth, *rng.normal(0, 1, 2)), 1.0)
             if t - last["vel"] >= 1 / 30:
                 last["vel"] = t; v = np.array(s.vel) + rng.normal(0, 0.1, 3)
-                if lost:
+                if lost and a.case != "alone":
                     if a.case == "silent":
                         return
                     v += 0.1 * (t - cut[0]) * np.array([math.cos(side), math.sin(side), 0])
-                elif cut[0] is not None and (t - cut[0]) % 5 < 0.4:
+                elif cut[0] is not None and (t - cut[0]) % 5 < (0.8 if a.case == "alone" else 0.4):
                     return
                 s.send_velocity(v, 0.15, 0 if lost and a.case == "quality" else 100)
         for _ in range(20):
@@ -71,9 +72,9 @@ def main():
             out["error"] = "did not arm: " + str(s.texts[-4:]); return
         s.spin(20, feed); s.param("EKF2_GPS_CTRL", 0); s.spin(15, feed); out["before"] = dict(error=round(math.hypot(*s.offset()), 2), valid=(s.flags or 0) & VALID == VALID, mode=(s.mode >> 16 & 255, s.mode >> 24 & 255))
         p0, n = s.truth, len(s.seen); cut[0] = time.time(); track = []
-        for k in range(60 if a.case == "gaps" else 30):
+        for k in range(60 if a.case in ("gaps", "alone") else 30):
             s.spin(1, feed); g = s.truth; track.append([k + 1, round(math.hypot(math.radians(g[0] - p0[0]) * 6378137, math.radians(g[1] - p0[1]) * 6378137 * math.cos(math.radians(p0[0]))), 1), round(g[2] - p0[2], 1)])
-        after = [(round(t - cut[0], 2), k, v) for t, k, v in s.seen[n:]]; out["invalid_after"] = next((t for t, k, v in after if k == "flags" and v & VALID != VALID), None); out["left_mode_after"] = next((t for t, k, v in after if k == "mode"), None); out["modes"] = [q for q in after if q[1] == "mode"]; out["track"] = track[4::5]; out["texts"] = [(round(t + s.t0 - cut[0], 1), x) for t, x in s.texts if t + s.t0 > cut[0]][:8]
+        after = [(round(t - cut[0], 2), k, v) for t, k, v in s.seen[n:]]; out["invalid_after"] = next((t for t, k, v in after if k == "flags" and v & VALID != VALID), None); out["left_mode_after"] = next((t for t, k, v in after if k == "mode"), None); out["modes"] = [q for q in after if q[1] == "mode"]; out["track"] = track[4::5]; out["error_end"] = round(math.hypot(*s.offset()), 2); out["texts"] = [(round(t + s.t0 - cut[0], 1), x) for t, x in s.texts if t + s.t0 > cut[0]][:8]
     finally:
         s.close(); print(json.dumps(out))
 

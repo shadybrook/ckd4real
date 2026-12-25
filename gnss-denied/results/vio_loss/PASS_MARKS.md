@@ -24,3 +24,31 @@ Written 2026-12-25, 01:27 UTC, before the first run. Simulation (PX4 v1.18, SIH)
 **Ruled out** if any flight of L1 or L2 goes on navigating: then telling PX4 is not enough and our software has to command the mode itself.
 **Reported, no mark:** the same times with the default 5 s; how far the drone drifts and what it does in the 30 s after the loss.
 **Not shown by it:** a real autopilot, a real VIO, what a pilot should do then.
+
+## Result, 2026-12-25, 02:23 UTC: L1 to L4 met, but the 1 s setting is not good enough yet
+
+19 flights, one after the other, nothing else on the machine, all in `flights.jsonl`.
+
+| # | Mark | Result |
+|---|---|---|
+| L1 | invalid within 2 s, 10 flights | **10 of 10**, after 0.54 to 0.94 s |
+| L2 | leaves position holding within 3 s | **10 of 10**, after 1.44 to 1.61 s; it changes to AUTO.LAND by itself |
+| L3 | control: goes on holding when not told | 3 of 3; pulled 44 to 44 m away in 30 s without any warning |
+| L4 | short gaps set nothing off | 3 of 3 |
+
+**With PX4's default of 5 s:** invalid after 4.83 to 4.92 s, out of the mode after 5.64 to 5.74 s.
+**What the drone does then:** it comes down blind and drifts with the wind: 68 to 138 m in 30 s at 2 to 5 m/s of wind, while sinking 18 to 20 m. Correct as an emergency reaction, not good as a behaviour. It needs a second source of motion (`results/airspeed/`).
+
+**Hole in L4, found because one flight reacted after 0.54 s although 1 s was set.** While PX4 is aided it writes "last aided" one second into the past (`ekf_helper.cpp`, `updateHorizontalDeadReckoningstatus`), and it stops counting the VIO velocity as a source 0.4 s after the last sample (`ev_control.cpp`). So the real time is the setting minus 1 s, plus the time until both sources are dropped. At 1 s a gap of a little over 0.4 s is enough, **if no fix has come in just before**. In the gap flights the fixes went on and hid this. Without fixes for a while is our normal case.
+
+## Follow-up: which setting. Marks written 02:23 UTC, before its first flight
+
+From the source, 2 s should give 1.4 to 1.9 s. New case `alone`: our fixes stop, the VIO velocity stays good but 0.8 s are missing every 5 s, for a minute.
+
+| # | Measure | Mark |
+|---|---|---|
+| L5 | `alone`, `EKF2_NOAID_TOUT` 2 s, seeds 11 to 13 | nothing is set off in 3 of 3 |
+| L6 | `silent`, 2 s, seeds 11 to 15 | invalid within 2 s, out of the position-holding mode within 3 s, 5 of 5 |
+| L7 | control: `alone` with 1 s, seeds 11 to 13 | set off in at least 2 of 3; otherwise the explanation above is wrong |
+
+One try. If L5 and L6 are met, 2 s becomes the setting we ask for; a VIO that misses more than 0.8 s at a time still sets it off.
