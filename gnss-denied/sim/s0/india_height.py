@@ -94,6 +94,27 @@ def _careful(dem, c_w, dx, dy, dz, steep, least=0.05):
 render.raycast = navfix.raycast = raycast
 
 
+def ground_height(zone, e0, n1, res, n):
+    """india.ground_height with the height files joined before the interpolation. The original repeats a file's last row and column over the 30 m to the next one: where a window crosses a full degree this left a step
+    (21 deg north, through VER-2 and VER-4: nearly everywhere under 0.2 m, at worst 5.5 m; found 2026-12-25). Elsewhere the same within 1 mm. india.py stays as frozen for iDEX."""
+    seen = {}; old = cv2.remap
+
+    def remap(d, u, v, *a, **k):                                                 # the original's own call: catches each file with the window's places in it
+        seen[len(seen)] = (d, u, v); return old(d, u, v, *a, **k)
+    cv2.remap = remap
+    try:
+        out = india.ground_height(zone, e0, n1, res, n)
+    finally:
+        cv2.remap = old
+    if len(seen) == 1:
+        return out
+    top, left = max(float(v.min()) for _, _, v in seen.values()), max(float(u.min()) for _, u, _ in seen.values()); d0, u0, v0 = next(q for q in seen.values() if float(q[2].min()) == top and float(q[1].min()) == left)
+    rows, cols = {round(float((v0 - v).mean())) // 3600 for _, _, v in seen.values()}, {round(float((u0 - u).mean())) // 3600 for _, u, _ in seen.values()}; big = np.zeros((3600 * len(rows), 3600 * len(cols)), np.float32)
+    for d, u, v in seen.values():
+        i, j = round(float((v0 - v).mean())), round(float((u0 - u).mean())); big[i:i + 3600, j:j + 3600] = d
+    y, x = max(0, int(v0.min()) - 4), max(0, int(u0.min()) - 4); return cv2.remap(big[y:int(v0.max()) + 6, x:int(u0.max()) + 6], u0 - np.float32(x), v0 - np.float32(y), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
 def link(site):
     """The set's photos under the names india.block_images looks for."""
     s = india.SITES[site]
@@ -109,7 +130,7 @@ def build(site, block, h):
     """One folder per window and pair of dates. Returns the flights (name, k, height, number)."""
     im, sums = india.block_images(site, block); s = india.SITES[site]; e0, n0 = s["blocks"][block]; n1 = n0 + 3 * india.N; res, n = (0.6, 1666) if h == 100 else (1.0, india.BLOCK_M); jobs = []; bi = int(hashlib.sha256(block.encode()).hexdigest()[:6], 16) % 9000
     for wi, (ox, oy) in enumerate(india.windows(100 if h == 100 else 167)):
-        dem = india.ground_height(s["zone"], e0 + ox, n1 - oy, res, n); c = ((np.arange(n) + 0.5) * res - 0.5).astype(np.float32); U, V = np.meshgrid(c + ox, c + oy)
+        dem = ground_height(s["zone"], e0 + ox, n1 - oy, res, n); c = ((np.arange(n) + 0.5) * res - 0.5).astype(np.float32); U, V = np.meshgrid(c + ox, c + oy)
         cut = {d: np.clip(np.round(cv2.remap(g, U, V, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)), 0, 255).astype(np.uint8) for d, g in im.items()}
         for pi, (mp, cam) in enumerate(s["pairs"]):
             if mp not in cut or cam not in cut:
