@@ -49,3 +49,26 @@ Told beside them: 10 m as the limit; hard level's trusted time; how often the se
 | E5 | needs the calm level | open |
 | E6 | 95 % of the errors while trusted under 4.7 m; largest 7.3 m | met |
 | E7 | 20 of 29 losses begun in trust are trusted again within 60 s; 2 later (62 and 74 s); 7 not before the flight ended, 31 to 95 s after the loss | met |
+
+## Judged, levels calm and hard, 2026-12-25, 10:22 UTC
+
+The same 68 flights at each level; first scoring, nothing changed in between.
+
+| Level | Hours | Pictures matched | Trusted (15 m) | under 10 m | Never trusted | 95 % / largest error while trusted |
+|---|---|---|---|---|---|---|
+| calm | 3.1 | 44.4 % | 43.1 % | 9.1 % | 15 of 68 | 4.6 / 6.0 m |
+| day | 3.3 | 41.6 % | 30.0 % | 5.8 % | 20 of 68 | 4.7 / 7.3 m |
+| hard | 4.7 | 16.8 % | 4.7 % | 0.1 % | 44 of 68 | 5.2 / 7.8 m |
+
+| # | calm | day | hard |
+|---|---|---|---|
+| E1 hazardous | 0 | 0 | 0: met |
+| E2 misleading | 0 | 0 | 0: met |
+| E3 trusted while the loss is reported | - | 0 | 0: met |
+| E4 accepted matches over 10 m off | 0 of 9,824 | 0 of 9,916 | 0 of 5,625: met |
+| **E5** trusted at day against calm | | 30.04 / 43.11 % = **0.697** | **missed, narrowly** (mark 0.7; the mark is not moved) |
+
+E6 and E7 were judged above. At the hard level 4 of the 10 losses begun in trust are trusted again within 60 s, 6 not before the flight ended.
+**What it says.** Outside of what the filter was built for (four to eight times the heading drift, compass jumps, fog, a second loss with the camera gone) it does not lie, it goes silent. No flight failed E1 or E2, so nothing has to be flown again with one disturbance left out.
+**The price is silence.** At the hard level the search centre is over 60 m off in 9,205 of 33,516 pictures (27 %): the matcher then cannot see the right place any more, and nothing in the version in use brings it back.
+**Why so little is trusted (looked at afterwards, no mark).** At day a match is accepted within the last 15 s in 68 % of the time, but trust is there only 30 % of the time: every time the level passes 15 m, the filter asks for fresh proof over 80 m of new ground, more after barren ground. And of the pictures the gates refuse at day, 66 % (9,212 of 13,917) had the right place on top, within 5 m (49 % at VER-7 to 84 % at VER-5).
