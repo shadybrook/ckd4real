@@ -21,3 +21,17 @@ Written 2026-12-25, 15:58 UTC, before the rule was run on any of the flights tha
 | F5 | weather flights of sub-session A over Veraval, fog 0.3 km and drops 30 % | hazardous under attack at least 25 % fewer than round 17 |
 
 One run each. If a mark is missed there is one more try. Then the candidate waits for the first round of the loop (Dec 27); the locked exam once, and only if F1 to F5 are met. Not for the version in use, and not for iDEX.
+
+## First try, 2026-12-25, 16:08 UTC: F1 missed
+
+| Group | Flights | Trusted, round 17 -> with the rule | Hazardous under attack |
+|---|---|---|---|
+| day, VER-5, 7, 8 | 28 | 35.67 -> 35.41 % (-0.26) | 424 -> 383 |
+| hard, VER-5, 7, 8 | 28 | 5.57 -> 5.48 % (-0.09) | 130 -> 95 |
+| six one-date areas | 72 | 58.23 -> 56.63 % (**-1.60**) | 971 -> 618 |
+| 13 wide areas | 88 | 21.40 -> 19.74 % (**-1.66**) | 1,748 -> 1,288 |
+
+**F1 missed** (at most 1.0 point in each group). F2 met: 3,273 -> 2,384, 27.2 % fewer. The time goes where a flight comes from barren onto good ground: a few flights lose a lot (up to 35 points), because trust waits until the good ground is over a minute old.
+F3 to F5 were **not** run with this form (stopped before their first table), so those flights stay unseen for the second and last try.
+
+**No second try, 16:18 UTC.** After the judgement 24 forms of the same rule were looked at on these flights (`forms.md`). Of those that cost at most 1.0 point in every group, the best takes away 17 % of the hazardous outputs; the mark was 25 %. No form of this family meets both marks even on the flights it could be fitted to, so a second try would only be spent. The reason is in the matter itself: seen from the filter, a minute of good ground after barren ground and a minute of attack look the same. **The rule is not used.** What it could buy at the price of 1.6 points stays written here, should the owner want that trade. A repair needs another signal than the number of matches.
