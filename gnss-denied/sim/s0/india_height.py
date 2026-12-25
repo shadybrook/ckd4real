@@ -56,7 +56,7 @@ def link(site):
     for b in s["blocks"]:
         for d, st in s["dates"].items():
             for e, n, _, _ in india.tile_keys(site, b):
-                p = india.TILES / site / f"{d}_{e}_{n}.tif"; q = sets.ev(s["zone"], e, n, st)[1]; assert q.exists(), q
+                p = india.TILES / site / f"{st}_{e}_{n}.tif"; q = sets.ev(s["zone"], e, n, st)[1]; assert q.exists(), q
                 if not p.exists():
                     p.parent.mkdir(parents=True, exist_ok=True); os.link(q, p)
 

@@ -66,3 +66,30 @@ Given to the session that does long flights. One hour at 10 m/s, map of Oct 23, 
 The second photo is made from the first: tone changed field by field, light turned, noise. Its strength is set on Veraval's real date pairs. Whatever comes out says how the system **refuses** or **is fooled**, not that it works there. Marks are written when the strength is set, before the first flight.
 
 **Order:** 1, 2, 3, 5, then freeze and the finals once. 4 runs beside it. A miss is written down as a miss. At most two tries per cause.
+
+
+# Results
+
+## Part 1, Sentinel-2, 2026-12-25, 05:15 UTC: S1, S2, S3 met (`sentinel.md`)
+
+100 % of 320 known shifts found within 2 m, 95.8 % of 24 date pairs within 3 m, 99.1 % of 320 maps moved by 12 to 20 m refused; no photo refused as it is, 5 of 24 warned (over 5 m). So it may refuse a map in India. It does not replace the comparison of two photos: it cannot confirm 4 m.
+Before the first counted run two things were put right: a file name, and the sign of the direct comparison (`SIGN`, settled by a shift put in on purpose). My own limit in that sign test was 1 m, the offset came out 1.2 m from the shift put in, so the test now uses 2 m, the limit of S1.
+**Open question:** all 24 photos lie west of Sentinel-2, on average 3.6 m, 12 of 24 by more than 4 m in all. A shift that every photo shares is invisible when photos are compared with each other, and in our flights, where a photo is the truth. Whether it belongs to the photos or to Sentinel-2 is not known; the same check on US sites, whose maps were measured against lidar, can tell.
+
+## Part 2, practice places, 2026-12-25, 05:15 UTC: R1, R2 met, **R3 missed** (`places_practice.md`, non-commercial pictures, not for iDEX)
+
+R1: 114 of 120 grades as in the document (mark 110). R2: 24 of 6,701 = 0.36 % (mark 0.5). **R3: 58 of 3,743 = 1.55 % (mark 0.5), missed.** R4 is in the table.
+
+**Cause, looked for afterwards:** not confused places. 45 of the 58 (and 23 of the 24 of R2) lie at one place, wooded, whose two photos were taken 25 deg off the vertical from almost opposite sides (from 346 and 188 deg). Whatever is tall leans apart by 0.92 m per metre of height, north to south. The far matches are all off to the north, by 10.3 m on average: 11 m of height. Both matchers found the right trees; the photo shows them in the wrong place.
+Over all 120 places, by how far the two photos make tall things lean apart (metres per metre of height):
+
+| Lean between the photos | Places | Accepted | 10 m or more off | 5 m or more | 95 % within |
+|---|---|---|---|---|---|
+| under 0.25 | 32 | 3,637 | 0 | 0.4 % | 2.0 m |
+| 0.25 to 0.5 | 42 | 2,895 | 0 | 0.3 % | 2.6 m |
+| 0.5 to 0.75 | 30 | 2,421 | 7 (0.29 %) | 5.2 % | 5.1 m |
+| over 0.75 | 16 | 1,491 | 75 (5.03 %) | 11.7 % | 10.0 m |
+
+**What follows.** A map photo has to be taken nearly straight down, or the error bound has to grow with its tilt and with the height of what stands there. The map check now compares positions only; it should also ask for the viewing angle. A drone looks straight down, so only the map's own lean counts in flight.
+**This was found after looking,** so it is a guess until it holds on places not seen: at the 65 final places, with a lean under 0.5, at most 0.1 % of the accepted matches (first matcher and "agree" together) may be 10 m or more off. Written here before any of them is fetched.
+**For the owner, as the mark says:** "agree" is not safe on old maps by itself. It carries 3,743 of the 10,444 accepted matches here.

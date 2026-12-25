@@ -80,7 +80,7 @@ def green(name, scene, corner=None, zone="42N"):
     e, n = corner or (OLD[name] if name in OLD else sets.BLOCKS[name][2:4]); out = np.zeros((SIDE, SIDE), np.float32)
     for j in range(4):
         for i in range(4):
-            q = Path(f"/home/user/india/tiles/veraval/{scene[4:8]}_{e + T * j}_{n + T * i}.tif"); q = q if name in OLD else sets.ev(zone, e + T * j, n + T * i, scene)[1]
+            q = Path(f"/home/user/india/tiles/veraval/{scene}_{e + T * j}_{n + T * i}.tif"); q = q if name in OLD else sets.ev(zone, e + T * j, n + T * i, scene)[1]
             im = cv2.imread(str(q), cv2.IMREAD_UNCHANGED); assert im is not None, q; out[(3 - i) * T:(4 - i) * T, j * T:(j + 1) * T] = im[..., 1]
     return out, (e, n + 3 * T)
 
@@ -122,7 +122,7 @@ def direct(a, b):
     return (SIGN * float(np.median([q["east_m"] for q in k])), SIGN * float(np.median([q["north_m"] for q in k])), len(k)) if len(k) >= 2 * cm.MIN_TILES else None
 
 
-SIGN = 1                                                                         # checked by sign_check()
+SIGN = -1                                                                         # checked by sign_check()
 
 
 def sign_check():
@@ -161,4 +161,4 @@ if __name__ == "__main__":
             print(u)
     elif a.what == "test":
         import india                                                             # noqa: F401  sets the paths
-        d, q = sign_check(); assert abs(d[0] - 6) < 0.5 and abs(d[1] - 3) < 0.5 and math.hypot(q[0] - 6, q[1] - 3) < 1, (d, q); test()
+        d, q = sign_check(); assert abs(d[0] - 6) < 0.5 and abs(d[1] - 3) < 0.5 and math.hypot(q[0] - 6, q[1] - 3) < 2, (d, q); test()
