@@ -161,10 +161,39 @@ def look(path):
     cv2.imwrite(path, np.vstack([np.hstack(P[:3]), np.hstack(P[3:])]))
 
 
+def stretches(r, sec, step):
+    """False speed, share of the picture moving, share of inliers, of stretches of sec seconds, end to end. r: (flights, rows, columns)."""
+    n = int(sec / step); m = r.shape[1] // n; q = r[:, :m * n].reshape(len(r), m, n, -1); return np.hypot(np.nansum(q[..., 1], 2), np.nansum(q[..., 2], 2)).ravel() / sec, np.nanmean(q[..., 9], 2).ravel(), np.nanmean(q[..., 3], 2).ravel()
+
+
+def report():
+    F = sorted(WORK.glob("*.npz")); Z = {"short": [], "long": []}; S = setting()
+    for p in F:
+        z = np.load(p); [Z[m].append(z[m]) for m in Z]
+    Z = {m: np.stack(v) for m, v in Z.items()}; L = ["# Moving ground in the picture: the false speed of a visual odometry", "", f"{len(F)} Veraval flights at 100 m, 60 s each, 2 pictures a second. False speed = size of the summed false shift divided by the time; median / 9 of 10 stay below. No marks. Method and guesses: `sim/s0/weather_ground.py` and PASS_MARKS.md."]
+    for m, step, title in (("short", 0.5, "Short: a new fit every 0.5 s"), ("long", 2.0, "Long: the same points followed over 2 s")):
+        L += ["", f"## {title}", "", "| Ground | Share moving, set | in the picture, mean | Points on it | Inliers | False speed over 10 s, m/s | over 60 s, m/s | Fits that failed |", "|" + "---|" * 8]
+        for j, (n, _, s) in enumerate(S):
+            r = Z[m][:, j]; a, b = stretches(r, 10, step)[0], stretches(r, 60, step)[0]; L.append(f"| {n} | {100 * s:.0f} % | {100 * np.nanmean(r[..., 9]):.0f} % | {100 * np.nanmean(r[..., 8]):.0f} % | {100 * np.nanmean(r[..., 3]):.0f} % | {np.median(a):.3f} / {np.percentile(a, 90):.3f} | {np.median(b):.3f} / {np.percentile(b, 90):.3f} | {100 * np.isnan(r[..., 1]).mean():.1f} % |")
+        L += ["", "Smallest share set from which on (at every larger one too) the false speed is above 0.05 / 0.2 / 0.5 m/s, -: never up to 70 %:", "", "| Ground | typical (median), 10 s | typical, 60 s | 1 stretch in 10, 10 s | 1 flight in 10, 60 s |", "|" + "---|" * 5]
+        for n in KINDS:
+            J = [(s, j) for j, (q, _, s) in enumerate(S) if q == n]; c = []
+            for pc in (50, 90):
+                for sec in (10, 60):
+                    v = [np.percentile(stretches(Z[m][:, j], sec, step)[0], pc) for _, j in J]; c.append(" / ".join(next((f"{100 * s:.0f} %" for i, (s, _) in enumerate(J) if min(v[i:]) > lim), "-") for lim in (0.05, 0.2, 0.5)))
+            L.append(f"| {n} | {c[0]} | {c[1]} | {c[2]} | {c[3]} |")
+        L += ["", "By the share that really moves in the picture during 10 s, all levels together: median false speed, m/s (stretches)", "", "| Ground | " + " | ".join(f"{a}-{a + 10} %" for a in range(0, 100, 10)) + " |", "|" + "---|" * 11]
+        for n in KINDS:
+            Q = [stretches(Z[m][:, j], 10, step) for j, (q, _, s) in enumerate(S) if q == n]; v, w = np.concatenate([q[0] for q in Q]), np.concatenate([q[1] for q in Q]); L.append(f"| {n} | " + " | ".join((lambda i: f"{np.median(v[i]):.2f} ({i.sum()})" if i.sum() > 2 else "-")((w >= a / 100) & (w < (a + 10) / 100 + (a == 90))) for a in range(0, 100, 10)) + " |")
+    md = "\n".join(L) + "\n"; print(md); (wf.OUT / f"{FILE}.md").write_text(md)
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["look", "run"]); ap.add_argument("out", nargs="?"); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["look", "run", "report"]); ap.add_argument("out", nargs="?"); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
     if a.what == "look":
         look(a.out)
+    elif a.what == "report":
+        report()
     else:
         with Pool(a.workers) as pool:
             for n, s in pool.imap_unordered(job, places()):
