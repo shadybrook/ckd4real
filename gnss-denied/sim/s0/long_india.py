@@ -6,7 +6,8 @@ and the one told of the loss (nav_system_lost12): a match more than 60 m from a 
 Photos: "Contains Satellogic EarthView data, CC BY 4.0." Height: Copernicus GLO-30. No picture goes into the repository.
 
 Code under test: the checkout named by GNSS_CODE (default: this one); it needs nav_system_lost12.py and lost_score.py.
-Usage: python long_india.py fetch | build | fly [--workers 4] [--minutes 60] [--only 100_00 ...] [--limit 4] | offsets | report
+--second: the second way open where the map does not repeat (repeats.Ground), 100 m only, the same flights and draws; marks L4 to L7: results/long_india/PASS_MARKS.md.
+Usage: python long_india.py fetch | build | fly [--second] [--workers 4] [--minutes 60] [--only 100_00 ...] [--limit 4] | offsets | report | report2
 """
 import argparse
 import concurrent.futures as cf
@@ -32,7 +33,8 @@ import cv2                                                                      
 import numpy as np                                                              # noqa: E402
 
 OUT = ROOT / "results" / "long" / "india"
-FLIGHTS = OUT / "flights"
+FLIGHTS = Path(os.environ.get("LONG_FLIGHTS", OUT / "flights"))
+SECOND = False                                                               # --second
 STORE = Path("/home/user/india")
 TILES, MOSAIC = STORE / "tiles" / "corridor", STORE / "corridor"
 ZONE, WEST, FIRST_NORTH, ACROSS, UP, T = "42N", 643522, 2312223, 4, 55, 384
@@ -157,6 +159,7 @@ def fly(job):
     from frontend import V2
     from gates import stage1
     from ground_lock import GroundLock
+    import nav_system
     from online import NAME, OnlineFilter
 
     height, n, minutes = job
@@ -187,7 +190,11 @@ def fly(job):
         k = int(np.clip(y // STEP_M - 1, 0, (LENGTH - SEG_M) // STEP_M + 1))
         if k not in cache:
             seg = Segment(mos, k, res)
-            cache[k] = (seg, chain.Camera(seg, r[1]), Front(seg))
+            front = Front(seg)
+            if SECOND:
+                import repeats
+                front.ground = repeats.Ground(seg.map_tex)
+            cache[k] = (seg, chain.Camera(seg, r[1]), front)
             for old in list(cache)[:-2]:
                 del cache[old]
         return cache[k]
@@ -212,7 +219,7 @@ def fly(job):
     vio = chain.Vio(rf._Grid, r[3], bias_mps=0.05)
     o_.info_filter = dict(init_xy=(p[0] + init_err).tolist())
     o_.filter = OnlineFilter(p[0] + init_err, 3.0, map_info)
-    cols = {q: np.zeros(frames) for q in ("est_x", "est_y", "pl", "prior_x", "prior_y", "good", "used")}
+    cols = {q: np.zeros(frames) for q in ("est_x", "est_y", "pl", "prior_x", "prior_y", "good", "used", "accepted", "second")}
     why, t0 = [], time.time()
 
     def match(front, seg, img, c, r_est):
@@ -237,6 +244,7 @@ def fly(job):
         prior = o_.filter.predict_xy(*xy)
         f = dict(match(front, seg, img, np.array([prior[0], prior[1], z_baro]), r_est), t=float(t[i]), odo_x=xy[0], odo_y=xy[1], odo_locked=locked)
         o = o_.filter.step(f)
+        cols["accepted"][i], cols["second"][i] = stage1(f, nav_system.GATES)[0], f["fix_source"] == "agree"
         o_.past.append((f, o_.odo_step)); o_.frames.append(dict(t=float(t[i]), pl=o["pl"]))
         good = stage1(f, V2)[0]
         if o["pl"] >= ALERT_M:                                                   # in a loss: is this good ground? Match again from the true position
@@ -254,7 +262,7 @@ def fly(job):
                         odo_locked=np.array([bool(d["odo_locked"]) for d in inputs]), **cols, **arr)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=CODE, capture_output=True, text=True).stdout.strip()
     (FLIGHTS / f"{name}.json").write_text(json.dumps(dict(height=height, n=n, minutes=minutes, seed=SEED, map_info=map_info, navigator=NAME, code=commit, wind_mps=ws,
-                                                          vio_error_learned=[float(q) for q in o_.vio_err], lock_s=float(o_.lock.locked_s), wall_s=time.time() - t0)))
+                                                          second_way=SECOND, vio_error_learned=[float(q) for q in o_.vio_err], lock_s=float(o_.lock.locked_s), wall_s=time.time() - t0)))
     os.replace(FLIGHTS / f"{name}.tmp.npz", FLIGHTS / f"{name}.npz")
     return name, f"{(time.time() - t0) / 60:.0f} min"
 
@@ -386,10 +394,44 @@ def report(workers):
     (OUT / "test_l.md").write_text("\n".join(L) + "\n"); print("\n".join(L[:30]))
 
 
+def report2():
+    """The corridor at 100 m with the second way, beside test L, marks L4 to L7."""
+    step_of = lambda z: np.concatenate([[0], np.hypot(np.diff(z["true_x"]), np.diff(z["true_y"]))])
+    L = ["# The corridor at 100 m with the second way (long_india.py fly --second)", "", "Marks: results/long_india/PASS_MARKS.md. Same 12 flights and draws as test L, one hour each, no failures injected. Simulation over satellite photos; no flight in India. \"Contains Satellogic EarthView data, CC BY 4.0.\"", ""]
+    T = {}
+    for who, d in (("test L", OUT / "flights"), ("second way", OUT / "flights_second")):
+        R = []
+        for n in range(NUMBER):
+            z = np.load(d / f"100_{n:02d}_60min.npz"); err = np.hypot(z["est_x"] - z["true_x"], z["est_y"] - z["true_y"])
+            k = judged(z["t"], z["pl"], err, z["reason"] == "anchor_alarm", z["good"], step_of(z))
+            k["far"] = int((np.hypot(z["prior_x"] - z["true_x"], z["prior_y"] - z["true_y"]) > 60).sum())
+            if "accepted" in z:
+                m = np.hypot(z["v2_est_x"] - z["true_x"], z["v2_est_y"] - z["true_y"]); a = z["accepted"] > 0; q = a & (z["second"] > 0)
+                k.update(acc=int(a.sum()), wrong=int((m[a] > 10).sum()), acc2=int(q.sum()), wrong2=int((m[q] > 10).sum()))
+            R.append(k)
+        s = lambda key: sum(r[key] for r in R)
+        T[who] = dict(trusted=100 * s("trusted_s") / s("frames"), far=100 * s("far") / s("frames"), q=np.mean([r["q4"] for r in R]) - np.mean([r["q2"] for r in R]), R=R, s=s)
+    L += ["| | Trusted % | Search centre over 60 m off, % | Quarter 4 less quarter 2, points | Trusted again within 1.5 km | Hazardous / misleading | Anchor alarms | Worst / worst trusted m |", "|---|---|---|---|---|---|---|---|"]
+    for who, q in T.items():
+        s, R = q["s"], q["R"]
+        L.append(f"| {who} | {q['trusted']:.1f} | {q['far']:.1f} | {q['q']:+.1f} | {s('trusted')} of {s('trusted') + s('failed')}, {s('open')} open | {s('hazardous')} / {s('misleading')} | {s('alarms')} | {max(r['worst_m'] for r in R):.0f} / {max(r['worst_healthy_m'] for r in R):.1f} |")
+    s, q = T["second way"]["s"], T["second way"]; ratio = q["trusted"] / T["test L"]["trusted"]; met = lambda c: "met" if c else "**missed**"
+    share = lambda w, a: 100 * s(w) / max(s(a), 1)
+    L += ["", "| Mark | Result |", "|---|---|", f"| L4: 0 hazardous, 0 misleading | {s('hazardous')} / {s('misleading')}: {met(s('hazardous') + s('misleading') == 0)} |",
+          f"| L5: matches taken over 10 m off at most 0.1 % of all and of the second way alone | all {s('wrong')} of {s('acc')} ({share('wrong', 'acc'):.3f} %), second way {s('wrong2')} of {s('acc2')} ({share('wrong2', 'acc2'):.3f} %): {met(share('wrong', 'acc') <= 0.1 and share('wrong2', 'acc2') <= 0.1)} |",
+          f"| L6: trusted time at least 1.2 times test L | {q['trusted']:.1f} % against {T['test L']['trusted']:.1f} %, {ratio:.2f} times: {met(ratio >= 1.2)} |",
+          f"| L7 (reported): search over 60 m off; L2 and L3 again | {q['far']:.1f} %; L2 {q['q']:+.1f} points: {met(q['q'] >= -5)}; L3 {s('trusted')} of {s('trusted') + s('failed')}: {met(s('trusted') >= 0.9 * (s('trusted') + s('failed')))} |"]
+    (OUT / "second.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["fetch", "build", "fly", "offsets", "report"]); ap.add_argument("--workers", type=int, default=4)
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["fetch", "build", "fly", "offsets", "report", "report2"]); ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--minutes", type=int, default=60); ap.add_argument("--only", nargs="+"); ap.add_argument("--limit", type=int, default=1000)
+    ap.add_argument("--second", action="store_true")
     a = ap.parse_args()
+    if a.second:
+        SECOND, HEIGHTS = True, (100,)
+        FLIGHTS = Path(os.environ.get("LONG_FLIGHTS", OUT / "flights_second"))
     if a.what == "fly":
         J = [(h, n, a.minutes) for n in range(NUMBER) for h in HEIGHTS if a.only is None or f"{h}_{n:02d}" in a.only]
         J = [j for j in J if not (FLIGHTS / f"{j[0]}_{j[1]:02d}_{j[2]:02d}min.npz").exists()][:a.limit]
@@ -398,4 +440,4 @@ if __name__ == "__main__":
                 print(name, how, flush=True)
         print("FLIGHTS FINISHED", flush=True)
     else:
-        dict(fetch=fetch, build=build, offsets=offsets, report=lambda: report(a.workers))[a.what]()
+        dict(fetch=fetch, build=build, offsets=offsets, report2=report2, report=lambda: report(a.workers))[a.what]()
