@@ -73,8 +73,23 @@ If one is missed the cause is closed and the numbers go to the owner as they are
 | K3, trusted at day | 30.0 % | 52.0 % | **47.7 %** | met |
 | K5, seven attacks, 3 placements | 12,443 | 7,958 | **8,376** (10 s stuck 25 -> 26, every other kind lower) | met |
 | K6b, new windows, 19 areas | first way 10 of 218,569 | second way 96 (0.044 %), 10 repeating stories | **7 (0.0032 %), largest area Delhi 0.024 %, no repeating story** | met |
-| K4, hard | 0 / 0, 0 of 5,625 wrong | not flown | flying | open |
+| K4, hard | 0 / 0; 0 of 5,625 wrong | not flown | **0 / 0; 10 of 9,598 (0.10 %)** | met |
 
 Told beside them, day: never trusted 20 / 5 / 8 of 68 flights; under 10 m 5.8 / 10.8 / 9.7 % of the time; error while trusted, 95 %: 4.7 / 4.9 / 4.8 m, largest 7.3 / 8.0 / 8.0 m; losses begun in trust and trusted again within 60 s: 20 of 29 / 43 of 46 / 36 of 42.
 Trusted per block with the rule: VER-1 40, VER-2 38, VER-3 69, VER-4 44, VER-5 78, VER-7 37, VER-8 37 %.
 One smoke test of the window program was seen before its run (Thar, one series of 585 windows, 0 taken).
+
+## Hard level flown, 2026-12-25, 13:57 UTC (`results/india_real/hard_second2/`): all marks of the second try met
+
+| Hard, 68 flights | Shut | With the rule |
+|---|---|---|
+| Trusted | 4.7 % | **8.3 %** |
+| Never trusted | 44 of 68 | 30 of 68 |
+| Hazardous / misleading / trusted while lost | 0 / 0 / 0 | 0 / 0 / 0 |
+| Pictures matched | 16.8 % | 28.6 % |
+| Search centre over 60 m off | 9,205 of 33,516 pictures | 8,833 |
+| Losses begun in trust, trusted again within 60 s | 4 of 10 | 4 of 16 |
+| Matches over 10 m off, second way alone | - | 10 of 3,738 (0.27 %); no limit was set for it at this level; the filter used none of them |
+
+**Every mark of the second and last try is met. It is not adopted by that: the owner decides,** after the finals (`results/india_sets/FINAL_MARKS.md`) and the 13 areas have been flown with it. It never goes into the frozen iDEX version.
+**What it does not repair:** in hard weather a flight that is lost stays lost (4 of 16). That is the next cause, not this one.
