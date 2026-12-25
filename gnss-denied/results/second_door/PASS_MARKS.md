@@ -96,6 +96,8 @@ One smoke test of the window program was seen before its run (Thar, one series o
 
 ## The 13 wide areas with the second way (D8 to D10), 16:21 UTC, 2026-12-25
 
+**Withdrawn in the night: 39 % of the pictures lay outside the photo, a fault of the test set-up (`results/india_wide/PASS_MARKS.md`, end). Being flown again.**
+
 Flown by sub-session B (branch `swarm/wave3-long`, b44b68e, `results/india_wide/flights_second2/`), recounted here from its raw flights: all numbers equal. The same 88 flights as test 3.
 
 | # | Result | |

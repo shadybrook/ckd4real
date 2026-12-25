@@ -71,3 +71,5 @@ Tables: `phalodi_try2.md`, `local_try2_rule.md`.
 
 **What it says.** The new rule answers in 38 of 40 windows instead of 21, still without a wrong answer. Four of the ten photos lie more than 8 m off by Sentinel-2 and would be refused as they are; moved by the answer they fit each other within 2 m. With five scenes from the monsoon two windows remain without an answer. The dry months would give more scenes (not looked at, not loaded).
 **Both tries are used, and my condition for the flights was N1 and N2.** N1 is missed, so they are not flown. Whether to fly them all the same is the owner's decision. The rule in use for the check stays the old one until then.
+
+**Night of Dec 25:** the 36 reference flights of the morning are withdrawn (a fault of the test set-up, `results/india_wide/PASS_MARKS.md`, end). The map check itself used whole squares and stands. `map_local_phalodi.py fly` had the same fault and is repaired; it had not been flown.

@@ -1142,7 +1142,7 @@ Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_
 | Water on 5 / 15 / 30 % of the ground | 48 each | 36.7 / 26.7 / 14.8 % | the same |
 | Drops on 5 / 15 / 30 / 55 % of the lens | 48 each | 39.9 / 37.4 / 33.2 / 19.8 % | the same |
 | Gusts up to 6 / 12 m/s with vibration | 48 each | 42.1 / 31.6 % | the same |
-| 13 wide areas, everything at once; easy / medium / difficult as set beforehand (second photo made from the first), Phalodi with real photo pairs | 88 | 20.3 / 31.7 / 20.0, 30.6 % | `results/india_wide/` |
+| 13 wide areas, everything at once | 88 | **withdrawn, being flown again:** 39 % of the pictures lay outside the photo by a fault of the test set-up | `results/india_wide/PASS_MARKS.md`, end |
 | Six one-date areas (second photo made from the first), clear weather: from 90 % in the Terai to 3 % in the Himalaya | 72 | 58.2 % | `results/india_sets/onedate/` |
 | **Final, five blocks never seen before, one run:** everything at once, day / hard, version in use | 20 / 20 | **59.5 / 8.7 %** | `results/india_sets/FINAL_RESULT.md` |
 | Final, the same with the second way: safe, but 1.07 times the trusted time at day where 1.2 was the mark, so not taken into use | 20 / 20 | 63.9 / 13.6 % | the same |

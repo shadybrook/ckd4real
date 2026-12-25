@@ -111,7 +111,8 @@ def link(site):
 
 def build(site, block, h):
     """One folder per window and pair of dates. Returns the flights (name, k, height, number)."""
-    im, sums = india.block_images(site, block); s = india.SITES[site]; e0, n0 = s["blocks"][block]; n1 = n0 + 3 * india.N; res, n = (0.6, 1666) if h == 100 else (1.0, india.BLOCK_M); jobs = []; bi = int(hashlib.sha256(block.encode()).hexdigest()[:6], 16) % 9000
+    im, sums = india.block_images(site, block); assert all(g.shape == (india.BLOCK_M,) * 2 for g in im.values()), "the four windows need the whole block, 4 x 4 tiles"
+    s = india.SITES[site]; e0, n0 = s["blocks"][block]; n1 = n0 + 3 * india.N; res, n = (0.6, 1666) if h == 100 else (1.0, india.BLOCK_M); jobs = []; bi = int(hashlib.sha256(block.encode()).hexdigest()[:6], 16) % 9000
     for wi, (ox, oy) in enumerate(india.windows(100 if h == 100 else 167)):
         dem = ground_height(s["zone"], e0 + ox, n1 - oy, res, n); c = ((np.arange(n) + 0.5) * res - 0.5).astype(np.float32); U, V = np.meshgrid(c + ox, c + oy)
         cut = {d: np.clip(np.round(cv2.remap(g, U, V, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)), 0, 255).astype(np.uint8) for d, g in im.items()}

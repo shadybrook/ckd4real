@@ -83,3 +83,14 @@ Reported per area and per difficulty (easy, medium, difficult as set on 2026-12-
 - **Safe, but far too often silent:** no wrong match among 14,623, no dangerous output, and trusted for only a fifth to a third of the time. The weakness over Indian ground is availability, not safety.
 - **My difficulty classes did not hold:** even, open ground (Bundelkhand 1 %, Muktsar under 1 %) is harder than mountains with fields and paths (Kumaon 32, Rajouri 26 %). Snow and rock (Kedarnath) is refused, 0 %; cold desert (Hanle) 11 %.
 - The repaired valley search ran in every mountain flight; none stopped.
+
+## The 88 flights of test 3 are withdrawn: my set-up was wrong. 22:16 UTC, 2026-12-25
+
+Found while preparing the ground map (`results/ground_map/`). **The flying software is not touched by this; the test set-up was wrong,** and it made the result too bad.
+
+- `india_wide.py fly` cut squares of 3 x 3 tiles (1,152 m). The four windows of 1,000 m that are flown need 4 x 4 (1,536 m). What was missing was filled by drawing out the last row of picture points. So in three of four flights part of the way led over smeared edges, where nothing can be matched: **38.8 % of all pictures** (made and real photos alike). There 8 % (made) and 15 % (real) were matched, on true ground 52 % and 84 %.
+- The heights were taken 384 m too far north, because the corner was counted for four tiles. In the mountains that is a different slope.
+- In the first windows, whole within the photo, the filter was trusted 41 % (13 flights, made) and 52 % (9 flights, real) of the time, not 23 and 31 %. Their heights were wrong too, so these are no results either.
+- **Withdrawn:** D5 to D7 and the table by difficulty above, the sentence that flat open ground is harder than mountains, D8 to D10 (the same flights with the second way), the 16 matches 10 to 10.9 m off that belong to them, the reference for Phalodi in `PHALODI_MARKS.md`. The files stay in `flights_edge_fault/`.
+- **Not affected:** tests 1 and 2 (pairs, away: 4 x 4), all Veraval flights, the finals (POR, VIS), the look-alike rule, the iDEX version and its numbers, the map check at Phalodi. Checked: every other program that builds flights uses whole blocks; `india_height.build` now refuses a picture that is not 1,536 m.
+- **Flown again:** all 88, the same names and draws, whole squares (Ludhiana and Kedarnath: another square, since the first has no whole one), marks D5 to D7 unchanged; then the 88 with the second way, D8 to D10 unchanged. The earlier flights did not lead to any change of the software, except the valley repair, so the ground is as new as it was. What I had seen: the numbers above.

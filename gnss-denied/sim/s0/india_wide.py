@@ -108,18 +108,18 @@ def fly(workers):
             os.link(f, D / f.name)
     jobs = []
     for area in AREAS:
-        s = squares(area, 3)
+        s = squares(area)
         if s:
             i, d, g = s[0]; jobs.append((area, i, {"map": g, "cam1": O.made(g, STRENGTH, (AREAS.index(area), 77))}, d, "made"))
     for r in json.loads(real.read_text()):
         if r["side"] == 4 and r["area"] == "phalodi":
-            p, q = (grey("phalodi", r["corner"], d, 3)[0] for d in r["dates"]); x, y = r["shift"]; q = cv2.warpAffine(q, np.float32([[1, 0, -x], [0, 1, -y]]), (q.shape[1], q.shape[0]), borderMode=cv2.BORDER_REPLICATE)       # laid onto the map photo
+            p, q = (grey("phalodi", r["corner"], d, 4)[0] for d in r["dates"]); x, y = r["shift"]; q = cv2.warpAffine(q, np.float32([[1, 0, -x], [0, 1, -y]]), (q.shape[1], q.shape[0]), borderMode=cv2.BORDER_REPLICATE)       # laid onto the map photo
             jobs.append(("phalodi", C["phalodi"]["blocks"].index(r["corner"]), {"map": p, "cam1": q}, "+".join(d[9:15] for d in r["dates"]), "real"))
     for area, i, im, d, kind in jobs:
         block = f"{area}{i}{'' if kind == 'made' else 'r' + d.replace('+', 'x')}"; p = OUT / R.FOLDER("flights") / f"{block}.npz"
         if p.exists():
             continue
-        e, n = C[area]["blocks"][i]; india.SITES["wide"] = dict(zone=C[area]["zone"], split="dev", blocks={block: (e, n - 2 * T)}, dates=dict(map=d, cam1=d), pairs=[("map", "cam1")]); india.block_images = lambda *_: (im, {})
+        e, n = C[area]["blocks"][i]; india.SITES["wide"] = dict(zone=C[area]["zone"], split="dev", blocks={block: (e, n - 3 * T)}, dates=dict(map=d, cam1=d), pairs=[("map", "cam1")]); india.block_images = lambda *_: (im, {})
         J = H.build("wide", block, 100)[0]
         with Pool(workers) as pool:
             Q = pool.map(one, [(x, k, "day", b, None) for x, k, _, b in J], chunksize=1)

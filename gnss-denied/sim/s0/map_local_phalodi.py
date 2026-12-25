@@ -90,10 +90,10 @@ def fly(kind):
         b = tuple(p["corner"]); i = BLOCKS.index(b); d = p["dates"]; block = f"phalodi{i}r{d[0][9:15]}x{d[1][9:15]}"; f = out / f"{block}.npz"      # the names of india_wide.py, so the same draws as its flights
         if f.exists():
             continue
-        im = [W.grey("phalodi", b, x, 3)[0] for x in d]
+        im = [W.grey("phalodi", b, x, 4)[0] for x in d]
         if kind == "straight":
             assert all(F[b, x][3] for x in d), "Sentinel gives no answer here"; im = [M.straight(g.astype(np.float32), F[b, x][3]) for g, x in zip(im, d)]
-        pic = {"map": im[0], "cam1": im[1]}; W.india.SITES["wide"] = dict(zone=W.C["phalodi"]["zone"], split="dev", blocks={block: (b[0], b[1] - 2 * T)}, dates=dict(map=d[0], cam1=d[1]), pairs=[("map", "cam1")]); W.india.block_images = lambda *_: (pic, {}); J = H.build("wide", block, 100)[0]
+        pic = {"map": im[0], "cam1": im[1]}; W.india.SITES["wide"] = dict(zone=W.C["phalodi"]["zone"], split="dev", blocks={block: (b[0], b[1] - 3 * T)}, dates=dict(map=d[0], cam1=d[1]), pairs=[("map", "cam1")]); W.india.block_images = lambda *_: (pic, {}); J = H.build("wide", block, 100)[0]
         try:
             with Pool(4) as pool:
                 Q = pool.map(W.one, [(x, k, "day", bi, None) for x, k, _, bi in J], chunksize=1)
