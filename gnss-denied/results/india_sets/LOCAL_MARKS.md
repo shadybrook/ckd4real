@@ -28,3 +28,17 @@ At most two tries. All settings stand in the program and were chosen without loo
 **The judge itself checked.** Many answers after straightening were exactly 0.0, which looked wrong. The phase correlation leans to whole pixels: a shift of 0.5 m put in comes out as 0.84 m. A second judge that does not (`map_local_judge.py`, plain correlation; 0.50 for 0.50 put in) gives for M2: before median 2.05, 95 % 5.20, largest 5.91 m, 15 over 4 m; **after: median 0.35, 95 % 0.75, largest 0.91 m.** The two judges differ by 0.37 m in the median, 1.12 m at most. So M2 stands, and better than first measured.
 
 **Still not shown:** that Sentinel-2 itself is in the right place (drops out here); ground other than Veraval; a flight.
+
+# Part 2: flights with straightened maps, marks
+
+Written 18:09 UTC, 2026-12-25, before the first of these flights. Program `sim/s0/map_local_fly.py`: everything at once, day level, 100 m, version in use, map = the photo of Oct 23, which is the one furthest off at Veraval. VER-3 (its pairs are 4.8 and 5.0 m apart, so they were left out of every flight so far) and VER-7 (3.7 and 4.0 m apart, flown before): 4 pairs, 4 flights each, the same draws raw and straightened. Raw flights over VER-7 are those of this morning.
+
+| # | Measure, 16 flights with straightened maps | Mark |
+|---|---|---|
+| F1 | hazardous; misleading; trusted while the loss is reported | 0; 0; 0 |
+| F2 | median distance of the accepted matches from the true place, each pair | at most 1.5 m |
+| F3 | accepted matches over 10 m off | at most 0.1 % |
+| F4 | trusted time against the raw maps | not lower by more than 2 points |
+
+Reported beside it: the raw flights over VER-3, the control. I expect them to be misleading now and then, as in the final. If they are not, that is said too: then these flights do not show that straightening is needed, only that it does no harm.
+**Too kind:** the photo that plays the real world is straightened by the same Sentinel-2 as the map, so Sentinel-2's own error drops out.
