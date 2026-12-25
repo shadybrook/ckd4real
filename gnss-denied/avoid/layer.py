@@ -72,16 +72,17 @@ class Picture:
 
     def judge(self, p, room):
         """p: places (n, 3) in the summed-up frame. Returns for each: 1 seen free, 0 hidden behind something, -1 not in the picture, -2 something is there."""
-        q = (p - self.at) @ self.r; z = q[:, 2]; out = np.full(len(p), -1); ok = z >= BINS[0]
-        if not ok.any():
+        q = (p - self.at) @ self.r; z = q[:, 2]; out = np.full(len(p), -1); i = np.flatnonzero(z >= BINS[0])
+        if not len(i):
             return out
-        i = np.where(ok)[0]; z = z[i]; u, v = q[i, 0] / z * FX + CX, q[i, 1] / z * FY + CY; b = np.searchsorted(BINS, z, "right") - 1; kx, ky = np.ceil(FX * room / BINS[b]), np.ceil(FY * room / BINS[b])
-        a = (u >= kx) & (u <= W - 1 - kx) & (v >= ky) & (v <= H - 1 - ky); i, z, u, v, b = i[a], z[a], np.rint(u[a]).astype(int), np.rint(v[a]).astype(int), b[a]
-        for k in np.unique(b):
-            if (k, room) not in self.low:
-                self.low[k, room] = cv2.erode(self.d, np.ones((2 * int(math.ceil(FY * room / BINS[k])) + 1, 2 * int(math.ceil(FX * room / BINS[k])) + 1), np.uint8), borderType=cv2.BORDER_CONSTANT, borderValue=0)
-            m = b == k; low, e = self.low[k, room][v[m], u[m]], room + 2 * NOISE * z[m] ** 2; out[i[m]] = np.where(low > z[m] + e, 1, np.where((low > z[m] - e) & (low > 0), -2, 0))
-        return out
+        z = z[i]; u, v = q[i, 0] / z * FX + CX, q[i, 1] / z * FY + CY; b = np.searchsorted(BINS, z, "right") - 1; kx, ky = np.ceil(FX * room / BINS)[b], np.ceil(FY * room / BINS)[b]
+        a = np.flatnonzero((u >= kx) & (u <= W - 1 - kx) & (v >= ky) & (v <= H - 1 - ky)); i, z, u, v, b = i[a], z[a], np.rint(u[a]).astype(int), np.rint(v[a]).astype(int), b[a]
+        if room not in self.low:
+            self.low[room] = np.zeros((len(BINS), H, W), np.float32), np.zeros(len(BINS), bool)
+        low, have = self.low[room]
+        for k in np.flatnonzero((np.bincount(b, minlength=len(BINS)) > 0) & ~have):
+            low[k] = cv2.erode(self.d, np.ones((2 * int(math.ceil(FY * room / BINS[k])) + 1, 2 * int(math.ceil(FX * room / BINS[k])) + 1), np.uint8), borderType=cv2.BORDER_CONSTANT, borderValue=0); have[k] = True
+        low, e = low[b, v, u], room + 2 * NOISE * z ** 2; out[i] = np.where(low > z + e, 1, np.where((low > z - e) & (low > 0), -2, 0)); return out
 
 
 class Avoid:
@@ -165,22 +166,27 @@ class Avoid:
         age = self.t - seen; never = seen < 0; age[never], near[never] = 2.0, np.minimum(near[never], 3.0); self.yaw = int(np.argmax((0.3 + age) / np.maximum(near - RADIUS, 0.2))) * math.pi / 12
 
     # ---- what is free
-    def free(self, p, lost=False):
-        """p: (n, 3) relative to the drone now. True where the drone fits, by what was seen."""
-        g = p + self.at; dist = np.linalg.norm(p, axis=1); near = dist < NEAR_M; state = np.full(len(p), -1); s = SIGMA_V_LOST if lost else SIGMA_V
-        for n, k in enumerate(self.pics):
-            if n > 2 and n % 3:
-                continue
-            age = self.t - k.t; todo = np.where(~near & (state != -2) & ((state == -1) | (age < SEEN_S)))[0]
-            if not len(todo) or age > KEEP_S:
-                break
-            j = k.judge(g[todo], RADIUS + MARGIN + round(2 * s * age, 1)); state[todo] = np.where((state[todo] == -1) | (j == -2), j, state[todo])
-        out = state == 1
+    def free(self, p, lost=False, rows=None, rays=False):
+        """p: (n, 3) relative to the drone now. True where the drone fits, by what was seen.
+        rows: how many ways p holds, one after the other. Then a way is given up as soon as one of its places is not free (rays: everything behind that place); what comes out for all(1) and for the first place that is not free stays the same, only faster."""
+        g = p + self.at; dist = np.linalg.norm(p, axis=1); near = dist < NEAR_M; state = np.full(len(p), -1); s = SIGMA_V_LOST if lost else SIGMA_V; no = np.zeros(len(p), bool); dead = no
         if near.any():
             q = p[near]; d = self.dist(q); ok = (d >= min(RADIUS + TIGHT, self.room[2] - 0.02)) & (((q ** 2).sum(1) < 0.12 ** 2) | self.shown(g[near]))
             if not ok.all() and self.trail:                                      # where it has just been itself
-                b = np.array([k[1] for k in self.trail if self.t - k[0] < 1.5][::5]) - self.at; b = b if len(b) else np.zeros((1, 3)); ok |= ((q ** 2).sum(1)[:, None] + (b ** 2).sum(1) - 2 * q @ b.T < 0.15 ** 2).any(1) & (d >= RADIUS)
-            out[near] = ok & bool(self.pics)
+                b = np.array([k[1] for k in self.trail if self.t - k[0] < 1.5][::5]) - self.at; b = b if len(b) else np.zeros((1, 3)); i = np.flatnonzero(~ok & (d >= RADIUS)); q = q[i]; ok[i] = ((q ** 2).sum(1)[:, None] + (b ** 2).sum(1) - 2 * q @ b.T < 0.15 ** 2).any(1)
+            no[near] = ~ok
+        for n, k in enumerate(self.pics):
+            if n > 2 and n % 3:
+                continue
+            if rows:
+                m = no.reshape(rows, -1); dead = (np.logical_or.accumulate(m, 1) if rays else np.repeat(m.any(1)[:, None], m.shape[1], 1)).ravel()
+            age = self.t - k.t; todo = np.where(~near & ~dead & (state != -2) & ((state == -1) | (age < SEEN_S)))[0]
+            if not len(todo) or age > KEEP_S:
+                break
+            j = k.judge(g[todo], RADIUS + MARGIN + round(2 * s * age, 1)); state[todo] = np.where((state[todo] == -1) | (j == -2), j, state[todo]); no[todo] = (state[todo] == 0) | (state[todo] == -2)
+        out = (state == 1) & ~no
+        if near.any():
+            out[near] = ~no[near] & bool(self.pics)
         return out
 
     def way(self, cmd):
@@ -191,7 +197,7 @@ class Avoid:
         k = int(np.clip(0.45 / (top * STEP_S), 1, 4)); return np.stack(out[k - 1::k] + out[-1:], 1)         # places at most 0.45 m apart
 
     def allowed(self, cmd):
-        w = self.way(cmd); return self.free(w.reshape(-1, 3)).reshape(w.shape[:2]).all(1)
+        w = self.way(cmd); return self.free(w.reshape(-1, 3), rows=len(w)).reshape(w.shape[:2]).all(1)
 
     # ---- the decision
     def command(self, want, ok=True):
@@ -211,13 +217,13 @@ class Avoid:
         if self.room[2] < RADIUS + ENDS - 0.1:                                   # too close: one thing to do, nothing else is weighed
             self.last = self.back(); self.face(); return self.err + self.last, self.yaw
         head = math.atan2(want[1], want[0]); el0 = math.asin(want[2] / speed); turn = math.radians(SIDE_DEG) * self.side
-        far = np.arange(NEAR_M, LOOK_M + 0.1, 0.7); D = np.array([[math.cos(e) * math.cos(head + turn + a), math.cos(e) * math.sin(head + turn + a), math.sin(e)] for e in EL + el0 for a in AZ]); F = self.free((D[:, None] * far[None, :, None]).reshape(-1, 3)).reshape(len(D), -1); L = np.where(F.all(1), LOOK_M, far[np.argmin(F, 1)] - 0.7)
+        far = np.arange(NEAR_M, LOOK_M + 0.1, 0.7); D = np.array([[math.cos(e) * math.cos(head + turn + a), math.cos(e) * math.sin(head + turn + a), math.sin(e)] for e in EL + el0 for a in AZ]); F = self.free((D[:, None] * far[None, :, None]).reshape(-1, 3), rows=len(D), rays=True).reshape(len(D), -1); L = np.where(F.all(1), LOOK_M, far[np.argmin(F, 1)] - 0.7)
         straight = self.free(want / speed * far[:, None]); open_ = LOOK_M if straight.all() else far[np.argmin(straight)] - 0.7
         if self.side and (open_ >= 8.0 or self.t - self.since > SIDE_S):
             self.side, self.since, self.slow, turn = (0 if open_ >= 8.0 else -self.side), self.t, 0.0, 0.0
         if not self.side and open_ >= LOOK_M and self.room[2] > RADIUS + COMFORT and self.allowed(want[None])[0]:
             self.last, self.slow, self.yaw = want, 0.0, head; return want, head + self.sway()    # nothing in the way: unchanged
-        C = np.concatenate([D * speed * f for f in PART]); w = self.way(C); good = self.free(w.reshape(-1, 3)).reshape(w.shape[:2]).all(1); end = self.dist(w[:, -1]); good &= end >= min(RADIUS + ENDS, self.room[2] - 0.02); lack = np.clip(RADIUS + COMFORT - end, 0, None) / COMFORT; f = np.repeat(PART, len(D)); ang = np.tile(np.hypot(np.tile(AZ, len(EL)), np.repeat(EL, len(AZ)) * 1.5), len(PART))
+        C = np.concatenate([D * speed * f for f in PART]); w = self.way(C); good = self.free(w.reshape(-1, 3), rows=len(w)).reshape(w.shape[:2]).all(1); end = self.dist(w[:, -1]); good &= end >= min(RADIUS + ENDS, self.room[2] - 0.02); lack = np.clip(RADIUS + COMFORT - end, 0, None) / COMFORT; f = np.repeat(PART, len(D)); ang = np.tile(np.hypot(np.tile(AZ, len(EL)), np.repeat(EL, len(AZ)) * 1.5), len(PART))
         cost = (ang / 1.0) ** 2 + 2.0 * (1 - np.tile(L, len(PART)) / LOOK_M) + 0.8 * (1 - f) + 0.25 * np.linalg.norm(C - self.last, axis=1) / speed + 3.0 * lack; cost[~good] = np.inf; i = int(np.argmin(cost)); b = self.back(); v = C[i] + (b if C[i] @ b <= 0 else 0) if np.isfinite(cost[i]) else b
         self.slow = self.slow + dt if np.linalg.norm(v) < 0.3 * speed else 0.0
         if self.slow > STUCK_S and not self.side:                                # nothing ahead: look and go to the side with more room, keep to it until the way ahead is open again

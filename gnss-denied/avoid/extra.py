@@ -76,7 +76,7 @@ def one(a):
     sim.World = KINDS[a[0]]; r = sim.fly((a[1], a[2], "none", None)); w = KINDS[a[0]](a[1]); r["what"] = ""
     if r["hit"]:                                                                 # what it was: the drone's last place is written down every 1/15 s only, so look for what is closest there
         p = np.array(r["at"]); d = dict(rest=Base.gap(w, p))
-        if a[0] != "moving":
+        if not issubclass(KINDS[a[0]], Moving):
             d["wire"] = Wires.gap(w, p); r["what"] = "wire" if d["wire"] < d["rest"] - 1e-9 else "rest"
         else:
             w.t = r["t"]; w.place(); m = np.linalg.norm(w.ball[len(w.fixed):, :3] - p, axis=1).min() - 0.3; keep = w.ball; w.ball = w.fixed; rest = Base.gap(w, p); w.ball = keep; r["what"] = "moving" if m < rest else "rest"
