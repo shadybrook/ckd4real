@@ -16,6 +16,8 @@ WORK = wf.WORK / "ground_new"
 
 
 def job(a):
+    if isinstance(a[1], tuple):                                                    # the shares of one flight one after another: they use the same files in the work folder
+        return [job((a[0], s, a[2])) for s in a[1]][-1][:1] + ("all shares",) + (a[2][0], 0.0)
     what, share, j = a; name, k = j[0], j[1] + NEW; out = WORK / (f"{what}{100 * share:.0f}" if share else what) / f"{name}_{k}.npz"; t0 = time.time()
     if not out.exists():
         out.parent.mkdir(parents=True, exist_ok=True); T = int(wg.prepared(name, k)[1].period_s); still = [("still", None, 0.0)]
@@ -29,7 +31,7 @@ def job(a):
 
 def jobs(what):
     B = {b: wf.prepare(b) for b in wf.BLOCKS}; F = [j for b in B for j in B[b]]; W = F[1::2] if HALF == 2 else F[::2]
-    return dict(still=[(w, 0, j) for j in F for w in ("calm", "gust")], moving=[("moving", 0, B[b][i]) for b in B for i in PICK], water=[("water", 0, j) for j in W], matches=[("matches", s, j) for j in W for s in (0.3, 0.5, 0.7)])[what]
+    return dict(still=[(w, 0, j) for j in F for w in ("calm", "gust")], moving=[("moving", 0, B[b][i]) for b in B for i in PICK], water=[("water", 0, j) for j in W], matches=[("matches", (0.3, 0.5, 0.7), j) for j in W])[what]
 
 
 def check():
