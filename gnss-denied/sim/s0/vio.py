@@ -1,0 +1,99 @@
+"""Motion from camera, gyro and accelerometer: pic_odo.py extended (results/motion/MARKS.md). The gyro turns and the accelerometer drives a position, speed and attitude; two pictures, one now and one before, give the way between them (Pair, below), which corrects the speed in an error-state filter. Pairs of pictures only: no point is followed over more than two, no earlier camera position is kept in the state (patent US9766074).
+It says itself when it is lost: speed not known well enough, or the pictures contradict gyro and accelerometer several times in a row. Meanwhile it goes on with gyro and accelerometer and says how wrong it may be (sigma).
+What goes in: pictures, gyro, accelerometer, barometer, compass, the terrain map's height below the position the navigator believes. Nothing true, except as today's version has it too: heading and tilt at the start are those of the attitude system, speed at the start from GNSS.
+
+State (error, 1 sigma at the start in START): 0 position, 3 speed, 6 attitude (world axes), 9 gyro offset, 12 accelerometer offset, 15 camera delay, 16 scale (height error), 17 compass error, 18 pointing error of the picture before, 20 of the picture now."""
+import math
+
+import cv2
+import numpy as np
+
+import pic_odo as po
+from realism import _rot
+from trajectory import G
+
+DEG, N = math.pi / 180, 22
+START = dict(pos=(0.01, 0.01, 1.0), vel=0.2, tilt=0.5 * DEG, yaw=0.2 * DEG, gyro=1.0 * DEG / 60, acc=0.03, delay=0.012, scale=0.02, compass=2.0 * DEG)
+DELAY_S = 0.012                                                                  # first guess of the camera's delay; the rest is estimated
+NOISE = dict(gyro=0.014 * DEG, acc=0.018, gyro_walk=5e-4 * DEG, acc_walk=2e-3)    # per sqrt(Hz), per sqrt(s); the accelerometer with shaking (imu.py)
+SCALE_S, COMPASS_S = 120.0, 120.0                                                # how long height error and compass error persist
+POINT, FIT_M, BARO_M, YAW_M = 0.0008, 0.05, 0.3, 0.7 * DEG                       # pointing of a picture (rad: shaking, jitter), noise of a pair (m), of the barometer (m), of the compass, fresh each time
+GATE, WRONG, LOST_MPS = 13.8, 4, 0.35                                            # chi-square of a pair (99.9 %); pairs refused in a row until it says lost; 1 sigma of the speed above which it says lost
+J2 = np.array([[0.0, -1.0], [1.0, 0.0]])
+
+
+def cross(a):
+    return np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0.0]])
+
+
+class Pair(po.PictureOdometry):
+    """pic_odo.PictureOdometry between two given pictures, with one difference: every point stands on the terrain map at its own height, and in the second picture it is as much lower as the camera has climbed. The original takes the ground as flat, at the height below
+    the drone, and looks that height up anew for each picture: a drone that flies tilted over a rise of 1 m then seems to move by up to 0.3 m."""
+
+    def between(self, a, ra, za, g, r, climb, guess, ground):
+        """a, g: pictures before and now; ra, r: attitudes; za: height of the camera then; climb: since then; guess: way expected (2); ground(dx, dy): map height there, metres from the place of picture a. Way (2) or None."""
+        K, L, d, n, share = po.LK, po.LEAST, None, 0, 0.0; p = self.corners(a); c = self.cam; edge = lambda q: (q > 2).all(1) & (q[:, 0] < g.shape[1] - 3) & (q[:, 1] < g.shape[0] - 3); self.dirt *= po.FADE
+        if len(p) >= L:
+            w = self.rays(p, ra); k = w[:, 2] < -0.2; p, w = p[k], w[k]; h = np.full(len(p), za - float(ground(np.zeros(1), np.zeros(1))[0]))
+            for _ in range(3):
+                h = za - ground(*(w[:, :2] * (h / -w[:, 2])[:, None]).T)
+            A = w[:, :2] * (h / -w[:, 2])[:, None]; x = np.c_[A - guess, -h - climb] @ (r @ po.R_BC); q0 = np.stack([x[:, 0] / x[:, 2] * c.fx + c.cx, x[:, 1] / x[:, 2] * c.fy + c.cy], 1).astype(np.float32); k = (x[:, 2] > 1) & edge(q0); p, A, h, q0 = p[k].astype(np.float32), A[k], h[k], q0[k]
+            if len(p) >= L:
+                q, s, _ = cv2.calcOpticalFlowPyrLK(a, g, p[:, None], q0[:, None].copy(), flags=cv2.OPTFLOW_USE_INITIAL_FLOW, **K); b, s2, _ = cv2.calcOpticalFlowPyrLK(g, a, q, p[:, None].copy(), flags=cv2.OPTFLOW_USE_INITIAL_FLOW, **K)
+                q = q[:, 0]; stay = (s[:, 0] > 0) & (np.hypot(*(q - p).T) < po.STILL_PX) & (np.hypot(*(q0 - p).T) > po.MOVED_PX)
+                for x, y in p[stay]:
+                    cv2.circle(self.dirt, (int(x), int(y)), po.SPOT_PX, 1.0, -1)
+                w = self.rays(q, r); ok = ~stay & (s[:, 0] > 0) & (s2[:, 0] > 0) & (np.hypot(*(b[:, 0] - p).T) < po.BACK_PX) & edge(q) & (w[:, 2] < -0.2)
+                if ok.sum() >= L:
+                    B = w[ok, :2] * ((h[ok] + climb) / -w[ok, 2])[:, None]; M, e = cv2.estimateAffinePartial2D(B.astype(np.float32), A[ok].astype(np.float32), method=cv2.RANSAC, ransacReprojThreshold=po.FIT_PX * float(np.median(h)) / c.fx, maxIters=1000, confidence=0.999, refineIters=10)
+                    if M is not None:
+                        n = int(e.sum()); share = n / max(len(p) - int(stay.sum()), 1); d = M[:, 2].astype(float) if n >= L and share >= po.SHARE and abs(math.hypot(M[0, 0], M[1, 0]) - 1) < 0.1 else None
+        self.log.append((n, share)); return d
+
+
+class Motion:
+    def __init__(self, cam, pos, vel, r, start=None):
+        s = dict(START, **(start or {})); self.eye = Pair(cam); self.p, self.v, self.r = np.array(pos, float), np.array(vel, float), np.array(r, float); self.bg, self.ba, self.delay, self.scale, self.compass = np.zeros(3), np.zeros(3), DELAY_S, 0.0, 0.0
+        self.P = np.diag(np.r_[s["pos"], [s["vel"]] * 3, s["tilt"], s["tilt"], s["yaw"], [s["gyro"]] * 3, [s["acc"]] * 3, s["delay"], s["scale"], s["compass"], [0.0] * 4] ** 2); self.way, self.since, self.turn = np.zeros(3), 0.0, np.zeros(3); self.old, self.refused, self.log, self.e = None, 0, [], np.zeros(4)
+
+    def imu(self, turn, push, dt):
+        """turn, push: turning (rad) and change of speed without gravity (m/s) over dt, body axes."""
+        a = self.r @ (push - self.ba * dt); v = self.v + a - [0, 0, G * dt]; self.way = self.way + (self.v + v) / 2 * dt; self.p = self.p + (self.v + v) / 2 * dt; self.v = v; w = turn - self.bg * dt; self.turn = self.r @ w / dt
+        F = np.eye(N); F[0:3, 3:6] = np.eye(3) * dt; F[3:6, 6:9] = -cross(a); F[3:6, 12:15] = -self.r * dt; F[6:9, 9:12] = -self.r * dt; F[16, 16], F[17, 17] = math.exp(-dt / SCALE_S), math.exp(-dt / COMPASS_S); self.scale *= F[16, 16]; self.compass *= F[17, 17]
+        q = np.zeros(N); q[3:6], q[6:9], q[9:12], q[12:15] = NOISE["acc"] ** 2 * dt, NOISE["gyro"] ** 2 * dt, NOISE["gyro_walk"] ** 2 * dt, NOISE["acc_walk"] ** 2 * dt; q[16], q[17] = START["scale"] ** 2 * 2 * dt / SCALE_S, START["compass"] ** 2 * 2 * dt / COMPASS_S
+        self.P = F @ self.P @ F.T; self.P[np.diag_indices(N)] += q; self.r = self.r @ _rot(w); self.since += dt
+
+    def correct(self, H, y, R, gate=math.inf):
+        S = H @ self.P @ H.T + R; k = np.linalg.solve(S, H @ self.P).T
+        if float(y @ np.linalg.solve(S, y)) > gate:
+            return False
+        x = k @ y; A = np.eye(N) - k @ H; self.P = A @ self.P @ A.T + k @ R @ k.T; self.p += x[0:3]; self.v += x[3:6]; self.r = _rot(x[6:9]) @ self.r; self.bg += x[9:12]; self.ba += x[12:15]; self.delay += x[15]; self.scale += x[16]; self.compass += x[17]; self.e = self.e + x[18:22]
+        if self.old:                                                             # the picture before was seen with the same tilt and height error: it is corrected with the rest, or each correction would look like a movement
+            i, r, z, w = self.old; self.old = (i, _rot(x[6:9]) @ r, z + x[2], w)
+        return True
+
+    def height(self, z):
+        H = np.zeros((1, N)); H[0, 2] = 1; self.correct(H, np.array([z - self.p[2]]), np.eye(1) * BARO_M ** 2)
+
+    def heading(self, yaw):
+        """yaw: of the compass, rad. Its error lasts, so it can only hold back the slow turning of the gyro."""
+        mine = math.atan2(self.r[1, 0], self.r[0, 0]) + self.compass; H = np.zeros((1, N)); H[0, 8] = H[0, 17] = 1; self.correct(H, np.array([(yaw - mine + math.pi) % (2 * math.pi) - math.pi]), np.eye(1) * YAW_M ** 2, 15.0)
+
+    def picture(self, img, ground):
+        """img: grey picture taken now, less the camera's delay; ground(dx, dy): height of the terrain map, metres east and north from where the navigator believes to be. True if it corrected the speed."""
+        g = img if img.dtype == np.uint8 else (np.clip(img, 0, 1) * 255).astype(np.uint8); h = self.p[2] - float(ground(np.zeros(1), np.zeros(1))[0]); r = _rot(-self.turn * self.delay) @ self.r; old, self.old = self.old, (g, r, self.p[2], self.turn.copy()); dt, self.since = self.since, 0.0; way, self.way = self.way, np.zeros(3)
+        if old is None:
+            self.P[18:20, 18:20] = np.eye(2) * (POINT * h) ** 2; return False
+        guess = way[:2] * (1 - self.scale); d = self.eye.between(*old[:3], g, r, self.p[2] - old[2], guess, lambda x, y: ground(x - way[0], y - way[1])); self.P[20:22, :] = 0; self.P[:, 20:22] = 0; self.P[20:22, 20:22] = np.eye(2) * (POINT * h) ** 2; self.e[2:] = 0; good = False
+        if d is not None:
+            S = np.array([[0.0, -1.0, 0.0], [1.0, 0.0, 0.0]]); H = np.zeros((2, N)); H[:, 3:5] = np.eye(2) * dt; H[:, 8] = -J2 @ d; H[:, 9:12] = -h * dt * S @ self.r; H[:, 15] = -h * S @ (self.turn - old[3]); H[:, 16] = -d; H[:, 18:20] = -np.eye(2); H[:, 20:22] = np.eye(2)
+            good = self.correct(H, d - guess + self.e[:2], np.eye(2) * FIT_M ** 2, GATE)
+        self.refused = 0 if good else self.refused + (d is not None); self.e[:2] = self.e[2:]; self.P[18:20] = self.P[20:22]; self.P[:, 18:20] = self.P[:, 20:22]; self.P[20:22] = 0; self.P[:, 20:22] = 0; self.log.append((d is not None, good, self.sigma())); return good
+
+    def sigma(self):
+        """1 sigma of the speed over the ground, m/s: what may be wrong with every second of the way."""
+        return math.sqrt(float(np.linalg.eigvalsh(self.P[3:5, 3:5]).max()))
+
+    @property
+    def lost(self):
+        return self.sigma() > LOST_MPS or self.refused >= WRONG
