@@ -25,3 +25,22 @@ Beside it, no mark: both, with 10 % of the points, 100 worlds (34,300 to 34,399)
 
 **Change:** `Low3` (`--layer low`): the 5 m/s that held while something moves now hold always. It is the layer for flight at heights where wires can hang. Nothing else differs from `quick.py`.
 **Rule from here:** practice on worlds 0 to 119 with wires alone and 0 to 59 with both. At most 3 hits in the first and at most 3 in the second: judged as it is on Z1 to Z5, first try. More: look again.
+
+Practice with `Low3`: both together 2 hits in 60, wires alone 2 in 120. Within the rule, so judged as it was, without a change.
+
+## Judged, first try, 2026-12-26, 06:18 to 07:10 UTC: ALL FIVE MARKS MET (`--layer low`, files in `px4_both_judged/`)
+
+| # | Result | Mark | |
+|---|---|---|---|
+| Z1 | wires and twenty things that move: **1 hit in 200 (0.5 %, 95 % range 0.0 to 2.8 %)**, 0.03 of the share of today's layer | at most 8; at most a third | met |
+| Z2 | wires alone, 30 % of their points shown: **1 in 100** (0.0 to 5.4 %) | at most 2 | met |
+| Z3 | 195 of 200 and 99 of 100 reached the far side | 90 % each | met |
+| Z4 | today's layer: 17 hits in 100 | at least 10 | met |
+| Z5 | PX4 left OFFBOARD in 0 of 500 flights | never | met |
+
+- **Same 100 worlds (34,000 to 34,099): 0 hits instead of 17.** Time to the far side 16.5 s instead of 15.8 s (median of the 81 both crossed).
+- **Beside it: with only 10 % of the points shown 2 hits in 100** (one wire, one thing), 97 arrived. With the simple drone at up to 8 m/s it was 14 in 300 with wires alone. How much of that is the lower speed was not tested apart.
+- The hits: 34,150 a thing that moves, 5 cm; 34,226 a wire, a touch of 0 cm.
+- Time per decision, three PX4 at once: 99 % within 19.5 ms, longest 33.1 ms.
+- **Not shown:** a real wire before a real camera, wires that sag or swing, wires the camera never shows (17 of 100 hit, unsolved), flight faster than 5 m/s where wires hang, things that turn or hunt the drone.
+- **Rare and left as it is:** touching something still at crawling speed when PX4's velocity is 0.4 m/s off; 2 of the 60 practice worlds again.
