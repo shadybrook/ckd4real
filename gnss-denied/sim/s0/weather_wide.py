@@ -72,6 +72,6 @@ if __name__ == "__main__":
         DIR.mkdir(parents=True, exist_ok=True); top = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], cwd=ROOT, text=True).strip()
         a = subprocess.run(["git", "archive", REV, "gnss-denied/sim/s0", "gnss-denied/px4"], cwd=top, capture_output=True, check=True); subprocess.run(["tar", "x", "-C", DIR], input=a.stdout, check=True); (DIR / REV).touch()
     J = list(jobs(both)); import weather_ground_cost as wc; wc.DIR = DIR
-    with Pool(4, initializer=ready) as pool:
+    with Pool(3, initializer=ready) as pool:
         R = [r for q in pool.imap(job, J) for r in q]
     (ROOT / "data" / "swarm_work" / f"wide_{sys.argv[1]}.json").write_text(json.dumps(R)); report(R, both)
