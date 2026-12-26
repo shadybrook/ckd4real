@@ -1108,6 +1108,7 @@ Next: only add patches of 30 to 50 m below today's, keep 80 m above; and the hei
 | Letting old stories age | **missed**, closed | German pictures 28.0 -> 32.6 % trusted (mark 35 %) | `results/stories/` |
 | Second opinion on refused matches | **missed**, closed | random US sites +3.5 points, but 54 misleading outputs in one flight | `results/second_opinion/` |
 | Coverage rule (predict trusted time) | **missed** | Veraval 49.2 points off: no predictions for Indian tiles | `results/coverage/` |
+| The second way on real drone photos, Germany and Ohio (used before for other tests) | R1 to R5 met; R0, a set-up mark, was itself wrong | 419 matches it took alone, none at a wrong place; trusted 6.3 -> 26.6 % and 4.2 -> 60.8 %; one flight and one small site, no rate | `results/second_door/REAL_MARKS.md` |
 | 76 real drone photos, Ohio | O1 to O5 met | 478 matches accepted, 0 over 10 m wrong, median 0.43 m; one small site, no proof of a rate | `results/ohio/` |
 | Odometry lost, input to the filter | 5 of 6 met, **one missed** | told of the loss: 0 / 0 in 4,404 runs (round 12 today: 14,983 hazardous); worse than today only if a wrong match begins at the same moment in gusts (180 against 144). The owner decides | `results/lost/` |
 | Odometry lost, what PX4 does | L1 to L7 met | see below | `results/vio_loss/` |

@@ -20,6 +20,7 @@ import math
 import sys
 from dataclasses import dataclass, field, replace
 from pathlib import Path
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[2] / "px4")]
@@ -29,6 +30,7 @@ import numpy as np                                                              
 
 import attitude                                                                  # noqa: E402
 import online                                                                    # noqa: E402
+import repeats                                                                   # noqa: E402
 from chain import PATCH_SIZES, RADIUS_M, Vio                                     # noqa: E402
 from frames import R_BC, Camera, rot_x, rot_y, rot_z                             # noqa: E402
 from frontend import StableGround, fuse                                          # noqa: E402
@@ -111,11 +113,25 @@ def coarser(layer, res):
     return Layer(cv2.remap(data, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), res)
 
 
+SHUT = False                                     # True: maps without another year as they were treated before 2026-12-26; replays stored before then were made that way
+
+
 class NoArchive:
-    """One map and no other year: nothing shows which ground held still, so the second matcher may not rescue a weak match (frontend.fuse, branch B)."""
+    """One map and no other year: nothing shows which ground held still, so the second matcher may not rescue a weak match (frontend.fuse, branch B). As it was until 2026-12-26."""
 
     def stable(self, x, y, half_m):
         return False
+
+
+class NoRepeat:
+    """The same map as in px4/chain.second_way: both matchers agreeing count where it does not look like itself within 200 m (repeats.py). Tested: results/second_door/REAL_MARKS.md.
+    In the matcher's metres: k times higher up everything is k times larger, the 200 m too, as FrontEnd scales the matchers."""
+
+    def __init__(self, tex):
+        self.k = tex.res / MAP_RES_M; self.g = repeats.Ground(SimpleNamespace(data=tex.data, res=MAP_RES_M))
+
+    def stable(self, x, y, half_m):
+        return self.g.stable(x / self.k, y / self.k, half_m / self.k)
 
 
 @dataclass
@@ -128,7 +144,7 @@ class ReplayMap:
     def ground(self):
         s = self.info.get("stable")
         if not s:
-            return NoArchive()
+            return NoArchive() if SHUT else NoRepeat(self.map_tex)
         g = StableGround.__new__(StableGround); g.__dict__.update(s)
         return g
 

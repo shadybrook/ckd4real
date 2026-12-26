@@ -133,5 +133,5 @@ D8 met (0 hazardous, 0 misleading), D10 met (no area lost), D9 first half met, s
 Asked was: into the version in use, not into the iDEX one. In use since 06:46 UTC (`px4/chain.py`, `second_way`), **although three of its four tests missed one mark each**; the marks stay missed.
 - **Where:** maps without older photos of the same ground, such as all Indian ones; there it was shut until now. Open where the map does not look like itself within 200 m, as tested.
 - **Not changed:** maps with older photos (all exam sites): both matchers agreeing counts there on tiles that held still, since round 4. The exam, its scores and the scorer. The frozen iDEX version 76eaa82 and everything handed in with it.
-- **Not changed yet:** the replay of real drone flights (`sim/s0/ext/`): there a map without older photos still has it shut, because it was not tested on real flights. That test comes next, marks first.
+- **Real drone flights:** tested the same day, `REAL_MARKS.md`: 0 wrong places among 419 matches it took alone, far more trusted time; the replay of real flights follows the rule too since then.
 - Old tests keep saying which version they mean: `--second 0` is the one before.

@@ -6,7 +6,6 @@ import math
 import sys
 from multiprocessing import Pool
 from pathlib import Path
-from types import SimpleNamespace
 
 import numpy as np
 
@@ -14,24 +13,13 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 import replay_flight as rf                                                       # noqa: E402  first: sets the paths
 import ltc_run as L                                                              # noqa: E402
 import ohio_run as O                                                             # noqa: E402
-import repeats                                                                   # noqa: E402
 
 OUT = rf.HERE.parents[2] / "results" / "second_door" / "real_flights.json"; sr = O.sr
 
 
-class Scaled:
-    """repeats.Ground in the matcher's metres: k times higher up everything is k times larger, the 200 m too (as replay_flight.FrontEnd scales the matchers)."""
-
-    def __init__(self, tex):
-        self.k = tex.res / rf.MAP_RES_M; self.g = repeats.Ground(SimpleNamespace(data=tex.data, res=rf.MAP_RES_M))
-
-    def stable(self, x, y, half_m):
-        return self.g.stable(x / self.k, y / self.k, half_m / self.k)
-
-
 def grounds(way):
     """Which ground the front end is given: "shut", or "open" by the rule."""
-    rf.ReplayMap.ground = property((lambda m: rf.NoArchive()) if way == "shut" else (lambda m: Scaled(m.map_tex)))
+    rf.ReplayMap.ground = property((lambda m: rf.NoArchive()) if way == "shut" else (lambda m: rf.NoRepeat(m.map_tex)))
 
 
 def rows_of(rows, fl, m):

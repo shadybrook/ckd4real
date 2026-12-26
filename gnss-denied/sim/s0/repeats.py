@@ -31,11 +31,11 @@ class Ground:
     """For frontend.fuse in place of StableGround: may the second way be used at this place of the map? Asked here when it is needed; on board it is a table made before the flight."""
 
     def __init__(self, tex):
-        self.map, self.n, self.asked = Map(tex.data * np.float32(255.0), tex.res), tex.data.shape[0], []
+        self.map, (self.n, self.w), self.asked = Map(tex.data * np.float32(255.0), tex.res), tex.data.shape[:2], []
 
     def stable(self, x, y, half_m):
         """Patch centre (metres east, north from the lower left corner) and half width."""
         k = int(round(2 * half_m / self.map.res)); u, v = int(round(x / self.map.res - k / 2)), int(round(self.n - y / self.map.res - k / 2))
-        if u < 0 or v < 0 or u + k > self.n or v + k > self.n:
+        if u < 0 or v < 0 or u + k > self.w or v + k > self.n:
             return False
         q = self.map.likeness(u, v, k)[0]; self.asked.append(q); return q < LIMIT
