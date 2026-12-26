@@ -19,7 +19,7 @@ import numpy as np
 from reader import INDEX, MAGIC, channel_margin, stored_shape, tile_hash
 
 PATCH_M, SEARCH_M = 80.0, 60.0                                                  # the largest patch and the search radius of px4/chain.py
-DEFAULT = dict(codec="webp", quality=30, stored_res_m=None, levels=0, lcn=False, tile_px=256)          # replaced after the choice on loop 0
+DEFAULT = dict(codec="avif", quality=50, stored_res_m=None, levels=0, lcn=False, tile_px=256)          # chosen on loop 0 (results/onboard_map/choose_loop0*.json)
 DEM_STEP_PX, DEM_UNIT_M = 8, 0.05
 
 

@@ -27,3 +27,8 @@ Written 2026-12-26, before any packed map was measured. Simulation over photos, 
 **Known beforehand.** `test_lock.py` hashes the photos of all 25 exam sites, 13 of them test sites that this work may not fetch. Here only its first part (scorer, promotion rule, manifests) can pass; the photos of the 12 development sites are checked separately. The checksum shows damage and mix-ups; it does not stop someone who builds a new file on purpose, unless the expected file number is given to the reader from elsewhere.
 
 **Tries.** At most two per idea; every one is reported.
+
+## Choice on loop 0, written before loops 1 and 2 were opened (2026-12-26)
+First try, 22 settings: only JPEG 50 kept 99 %, at 0.311 MB per km2. Second try, 4 settings (finer AVIF and JPEG steps, heights every 9.6 m in 0.1 m steps instead of 4.8 m in 0.05 m): three of the four pass the rule under 0.3.
+- **Judged against the marks: AVIF 50**, 0.6 m, 256 pixel tiles, heights every 4.8 m (loop 0: 0.231 MB per km2, 428 of 430 kept, none new wrong). The smallest that passes the rule.
+- **Second candidate, reported beside it:** JPEG 45 with the coarser heights (loop 0: 0.269, 428 of 430), because JPEG is much quicker to decode. It does not replace the first if the first fails; it is listed as what it is.
