@@ -73,7 +73,7 @@ class Thing:
 
 
 class Avoid2(Avoid):
-    Thing, far = Thing, FAR_M                                                    # quick.py puts others here
+    Thing, far, keep, blur = Thing, FAR_M, KEEP_S, 0.0                           # quick.py puts others here
 
     def __init__(self, *a, **k):
         super().__init__(*a, **k); self.things, self.turned, self.risked, self.jumps, self.dodge = [], 0, 0, 0, (-9.0, np.zeros(3))
@@ -126,7 +126,7 @@ class Avoid2(Avoid):
                                 x.where.append((k, g[3]))
                     if not ok and k.d[v, u] > q[2] + x.r + 0.5:
                         x.gone += 1                                              # its place is seen to be empty
-            if x.gone < 3 and k.t - x.seen[-1][0] < (KEEP_S if x.moves() else 0.3):
+            if x.gone < 3 and k.t - x.seen[-1][0] < (self.keep if x.moves() else 0.3):
                 keep.append(x)
         self.things = keep; f[used] = 0
         if f.any():
@@ -175,7 +175,7 @@ class Avoid2(Avoid):
     # ---- where it will be
     def meets(self, cmd):
         """For each velocity (n, 3), kept for AHEAD_S: how badly it meets a moving thing, 0 not at all. The sooner the worse."""
-        v = np.tile(self.v - self.err, (len(cmd), 1)); x = np.zeros((len(cmd), 3)); a = np.zeros((len(cmd), 3)); bad = np.zeros(len(cmd)); M = [(q.at(self.t) - self.at, q.v, q.r + RADIUS + ROOM) for q in self.things if q.moves()]
+        v = np.tile(self.v - self.err, (len(cmd), 1)); x = np.zeros((len(cmd), 3)); a = np.zeros((len(cmd), 3)); bad = np.zeros(len(cmd)); M = [(q.at(self.t) - self.at, q.v, q.r + RADIUS + ROOM + self.blur * (self.t - q.seen[-1][0])) for q in self.things if q.moves()]
         top = float(np.sqrt((cmd * cmd).sum(1).max())) + float(np.linalg.norm(self.v)); M = [m for m in M if np.linalg.norm(m[0]) < m[2] + (GROWS + np.linalg.norm(m[1]) + top) * AHEAD_S]          # only what can be met at all
         if not M:
             return bad

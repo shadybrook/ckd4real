@@ -33,3 +33,14 @@ Beside the marks: how many hits had room (`hits.py` way of reckoning), least roo
 - **Speed:** from 5 m/s on 17 hits in 280 worlds, below 6 in 320 (all five versions).
 
 Hence version 6 (`quick.py`): the speed of a thing is fitted with what each reading is worth in each direction (half of them known 1.56 instead of 1.40 s before, a tenth 0.6 s instead of never); things are followed from 15 m on instead of 12; and while something moves the drone flies no faster than 5 m/s.
+
+**Version 6, worlds 0 to 197: 9 hits in 198 (4.5 %), 7 of them by something that moves, 188 arrived.** No better than the others. The seven, from the recordings:
+- 16, 142: known, out of the picture, forgotten after 1.5 s, and still on its way.
+- 134: never in the picture, it came from the side while the camera looked elsewhere.
+- 26, 116, 176, 182: came out from behind a building and could be seen 0.6 to 1.2 s before the hit. PX4 needs about 1.1 s for one metre. **One camera and this drone cannot do much about these.**
+
+**Version 7 (the last before the judged run):** what has left the picture is counted on for 4 s instead of 1.5, with 0.3 m more room for every second unseen. In the replay the layer now acts 1.7 and 0.7 s before the two hits of the first kind; in 3,891 s of recorded flight one thing was taken for moving where nothing moves. `moving.py` and `wires.py` themselves decide as before (26 of 26 flights with the same commands).
+
+## Rule for the judged run, written 03:30 UTC, 2026-12-26, before version 7 was flown
+
+Version 7 flies worlds 0 to 197 once. With at most 9 hits it is judged as it is (`--layer quick`), first try, on Y1 to Y5; with more, version 3 (`--layer all`) is judged instead. The marks stay. **From practice the expected share is about 3.5 %, so Y1 (3 %) will more likely be missed than met.** Nothing is changed after this line.

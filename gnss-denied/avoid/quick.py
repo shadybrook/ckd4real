@@ -3,6 +3,7 @@
 A depth camera knows the direction to a thing far better than its distance: at 10 m 5 cm against 25. moving.py takes the larger for all directions, so a thing that crosses is taken for moving only after 0.6 s and more.
 Here each reading counts in every direction for what it is worth there: the straight line through the last places is fitted with that, and a thing moves if the speed found is SURE times its own uncertainty.
 While something moves, and TRAFFIC_S after that, it flies no faster than TRAFFIC_MPS: in practice with PX4 17 of 280 worlds ended in a hit from 5 m/s on, 6 of 320 below.
+A thing that has left the picture is counted on for 4 s instead of 1.5, with 0.3 m more room for every second it was not seen: in two of nine hits it was known, forgotten, and still on its way.
 What counts as proven (painted over, forgotten in the memory) is judged as strictly as before. Things are followed from FAR on instead of 12 m."""
 import math
 
@@ -30,7 +31,7 @@ class Quick(Thing):
 
 
 class Quick3(Gentle3):
-    Thing, far, seen_moving = Quick, FAR, -99.0
+    Thing, far, keep, blur, seen_moving = Quick, FAR, 4.0, 0.3, -99.0
 
     def command(self, want, ok=True):
         if any(x.moves() for x in self.things):
