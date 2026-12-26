@@ -1,0 +1,5139 @@
+{
+ "what": "choose",
+ "total": [
+  {
+   "setting": {
+    "codec": "png"
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 430,
+   "new_good": 0,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 100.0,
+   "d_median": 0.0,
+   "d_p95": 0.0,
+   "d_max": 0.0,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.634,
+    5.969149999999992
+   ],
+   "mb_km2": 1.6598762187281209,
+   "mb_km2_worst": 2.2145092530809842
+  },
+  {
+   "setting": {
+    "codec": "webp",
+    "quality": 5
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 408,
+   "new_good": 3,
+   "bad": 5,
+   "new_bad": 1,
+   "kept_pct": 94.88372093023256,
+   "d_median": 0.074,
+   "d_p95": 0.3258499999999998,
+   "d_max": 3.955,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.675,
+    5.914
+   ],
+   "mb_km2": 0.11442051810720287,
+   "mb_km2_worst": 0.24994591674204694
+  },
+  {
+   "setting": {
+    "codec": "webp",
+    "quality": 10
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 412,
+   "new_good": 3,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 95.81395348837209,
+   "d_median": 0.06,
+   "d_p95": 0.24694999999999986,
+   "d_max": 1.842,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.635,
+    5.996699999999995
+   ],
+   "mb_km2": 0.13472309024983878,
+   "mb_km2_worst": 0.30330159274594193
+  },
+  {
+   "setting": {
+    "codec": "webp",
+    "quality": 20
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 418,
+   "new_good": 2,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 97.20930232558139,
+   "d_median": 0.043,
+   "d_p95": 0.1687499999999999,
+   "d_max": 1.17,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.6305,
+    5.880549999999993
+   ],
+   "mb_km2": 0.16865272853172217,
+   "mb_km2_worst": 0.38982079426408417
+  },
+  {
+   "setting": {
+    "codec": "webp",
+    "quality": 30
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 419,
+   "new_good": 0,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 97.44186046511628,
+   "d_median": 0.039,
+   "d_p95": 0.13309999999999997,
+   "d_max": 1.456,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.618,
+    5.883299999999995
+   ],
+   "mb_km2": 0.20151351190069197,
+   "mb_km2_worst": 0.4699448807133898
+  },
+  {
+   "setting": {
+    "codec": "webp",
+    "quality": 50
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 422,
+   "new_good": 0,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 98.13953488372093,
+   "d_median": 0.0245,
+   "d_p95": 0.10549999999999989,
+   "d_max": 0.781,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.6295,
+    6.025099999999998
+   ],
+   "mb_km2": 0.26151750549492836,
+   "mb_km2_worst": 0.602118598539856
+  },
+  {
+   "setting": {
+    "codec": "jpeg",
+    "quality": 10
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 401,
+   "new_good": 1,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 93.25581395348837,
+   "d_median": 0.038,
+   "d_p95": 0.227,
+   "d_max": 1.931,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.64,
+    5.913749999999998
+   ],
+   "mb_km2": 0.11841521322414521,
+   "mb_km2_worst": 0.22137906783361605
+  },
+  {
+   "setting": {
+    "codec": "jpeg",
+    "quality": 20
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 419,
+   "new_good": 1,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 97.44186046511628,
+   "d_median": 0.02,
+   "d_p95": 0.0955999999999998,
+   "d_max": 1.919,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.6225,
+    6.065499999999998
+   ],
+   "mb_km2": 0.180022822787912,
+   "mb_km2_worst": 0.3430854134370835
+  },
+  {
+   "setting": {
+    "codec": "jpeg",
+    "quality": 35
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 424,
+   "new_good": 1,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 98.6046511627907,
+   "d_median": 0.009,
+   "d_p95": 0.10384999999999996,
+   "d_max": 0.765,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.618,
+    6.022199999999992
+   ],
+   "mb_km2": 0.25369599954160676,
+   "mb_km2_worst": 0.4702491240593876
+  },
+  {
+   "setting": {
+    "codec": "jpeg",
+    "quality": 50
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 428,
+   "new_good": 1,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 99.53488372093024,
+   "d_median": 0.008,
+   "d_p95": 0.04889999999999986,
+   "d_max": 1.052,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.606,
+    5.980799999999994
+   ],
+   "mb_km2": 0.31092377260361254,
+   "mb_km2_worst": 0.566329973365897
+  },
+  {
+   "setting": {
+    "codec": "avif",
+    "quality": 20
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 404,
+   "new_good": 4,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 93.95348837209302,
+   "d_median": 0.046,
+   "d_p95": 0.21469999999999992,
+   "d_max": 1.95,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.6825,
+    6.074999999999999
+   ],
+   "mb_km2": 0.09556677145981775,
+   "mb_km2_worst": 0.1601350824443423
+  },
+  {
+   "setting": {
+    "codec": "avif",
+    "quality": 40
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 424,
+   "new_good": 1,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 98.6046511627907,
+   "d_median": 0.018,
+   "d_p95": 0.10164999999999969,
+   "d_max": 1.212,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.613,
+    5.997399999999992
+   ],
+   "mb_km2": 0.16365506453348314,
+   "mb_km2_worst": 0.28430139562827933
+  },
+  {
+   "setting": {
+    "codec": "webp",
+    "quality": 20,
+    "stored_res_m": 0.9
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 407,
+   "new_good": 4,
+   "bad": 5,
+   "new_bad": 1,
+   "kept_pct": 94.65116279069767,
+   "d_median": 0.059,
+   "d_p95": 0.28109999999999996,
+   "d_max": 1.527,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.662,
+    6.0825
+   ],
+   "mb_km2": 0.10429241724701083,
+   "mb_km2_worst": 0.21211766018932582
+  },
+  {
+   "setting": {
+    "codec": "webp",
+    "quality": 50,
+    "stored_res_m": 0.9
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 414,
+   "new_good": 6,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 96.27906976744185,
+   "d_median": 0.034,
+   "d_p95": 0.152,
+   "d_max": 1.038,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.658,
+    6.052249999999997
+   ],
+   "mb_km2": 0.15017094606283224,
+   "mb_km2_worst": 0.3115471879027722
+  },
+  {
+   "setting": {
+    "codec": "webp",
+    "quality": 30,
+    "stored_res_m": 1.2
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 395,
+   "new_good": 5,
+   "bad": 6,
+   "new_bad": 2,
+   "kept_pct": 91.86046511627907,
+   "d_median": 0.076,
+   "d_p95": 0.4275999999999999,
+   "d_max": 1.157,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.6815,
+    6.087299999999999
+   ],
+   "mb_km2": 0.08366792094989256,
+   "mb_km2_worst": 0.15653620391734124
+  },
+  {
+   "setting": {
+    "codec": "webp",
+    "quality": 60,
+    "stored_res_m": 1.2
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 411,
+   "new_good": 6,
+   "bad": 5,
+   "new_bad": 1,
+   "kept_pct": 95.5813953488372,
+   "d_median": 0.048,
+   "d_p95": 0.23199999999999998,
+   "d_max": 2.021,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.642,
+    6.1209999999999996
+   ],
+   "mb_km2": 0.10862271412499906,
+   "mb_km2_worst": 0.20732482668937924
+  },
+  {
+   "setting": {
+    "levels": 16
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 421,
+   "new_good": 2,
+   "bad": 4,
+   "new_bad": 0,
+   "kept_pct": 97.90697674418605,
+   "d_median": 0.013,
+   "d_p95": 0.082,
+   "d_max": 0.941,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.643,
+    5.862199999999997
+   ],
+   "mb_km2": 0.5477866416674713,
+   "mb_km2_worst": 0.975433190483076
+  },
+  {
+   "setting": {
+    "levels": 8
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 411,
+   "new_good": 0,
+   "bad": 3,
+   "new_bad": 0,
+   "kept_pct": 95.5813953488372,
+   "d_median": 0.034,
+   "d_p95": 0.2,
+   "d_max": 1.003,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.622,
+    5.9345
+   ],
+   "mb_km2": 0.3644642630961949,
+   "mb_km2_worst": 0.6739660650174435
+  },
+  {
+   "setting": {
+    "levels": 8,
+    "lcn": true
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 419,
+   "new_good": 0,
+   "bad": 2,
+   "new_bad": 0,
+   "kept_pct": 97.44186046511628,
+   "d_median": 0.011,
+   "d_p95": 0.10649999999999983,
+   "d_max": 1.027,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.576,
+    5.734599999999999
+   ],
+   "mb_km2": 0.7085447224107729,
+   "mb_km2_worst": 0.8477630748177623
+  },
+  {
+   "setting": {
+    "levels": 4,
+    "lcn": true
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 405,
+   "new_good": 0,
+   "bad": 2,
+   "new_bad": 0,
+   "kept_pct": 94.18604651162791,
+   "d_median": 0.033,
+   "d_p95": 0.19239999999999988,
+   "d_max": 0.804,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.568,
+    5.577999999999996
+   ],
+   "mb_km2": 0.4535120704277443,
+   "mb_km2_worst": 0.5847296901954059
+  },
+  {
+   "setting": {
+    "levels": 2,
+    "lcn": true
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 401,
+   "new_good": 0,
+   "bad": 2,
+   "new_bad": 0,
+   "kept_pct": 93.25581395348837,
+   "d_median": 0.05,
+   "d_p95": 0.251,
+   "d_max": 2.717,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.602,
+    5.585
+   ],
+   "mb_km2": 0.4095402333268909,
+   "mb_km2_worst": 0.5274728939194726
+  },
+  {
+   "setting": {
+    "codec": "webp",
+    "quality": 20,
+    "lcn": true
+   },
+   "n": 1080,
+   "full_good": 430,
+   "full_bad": 4,
+   "kept": 422,
+   "new_good": 0,
+   "bad": 2,
+   "new_bad": 0,
+   "kept_pct": 98.13953488372093,
+   "d_median": 0.018,
+   "d_p95": 0.10774999999999994,
+   "d_max": 0.974,
+   "err_full": [
+    1.634,
+    5.969149999999992
+   ],
+   "err_packed": [
+    1.585,
+    5.771249999999999
+   ],
+   "mb_km2": 0.4459340091912449,
+   "mb_km2_worst": 0.6255773617970598
+  }
+ ],
+ "sites": [
+  [
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 1.7766080021444353,
+    "photo_mb_km2": 1.740413051975492,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.0975820500268935,
+    "photo_mb_km2": 0.06138709985795038,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.11572155873153582,
+    "photo_mb_km2": 0.07952560776211245,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.14602379567273088,
+    "photo_mb_km2": 0.1098278447033075,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.17665429517144993,
+    "photo_mb_km2": 0.14045834420202655,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.23965268380261268,
+    "photo_mb_km2": 0.2034567328331893,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.10394113627844095,
+    "photo_mb_km2": 0.06774518530901756,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.16732383229402206,
+    "photo_mb_km2": 0.13112788132459866,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.24686845526525936,
+    "photo_mb_km2": 0.21067250429583598,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.307932296568087,
+    "photo_mb_km2": 0.27173634559866366,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.09882304262241111,
+    "photo_mb_km2": 0.06262709165298772,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.17427439162940087,
+    "photo_mb_km2": 0.13807844065997749,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.0917834120442895,
+    "photo_mb_km2": 0.05557244906766228,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.13720974584311516,
+    "photo_mb_km2": 0.10099878286648792,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.07629001980944439,
+    "photo_mb_km2": 0.040094068840021,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.10139009585426807,
+    "photo_mb_km2": 0.06519414488484469,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.5729212453288639,
+    "photo_mb_km2": 0.5367252943594405,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4182395247014372,
+    "photo_mb_km2": 0.3820445745324941,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.7483365495057567,
+    "photo_mb_km2": 0.7121426001372938,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4687138961226748,
+    "photo_mb_km2": 0.4325199467542119,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4219865216995161,
+    "photo_mb_km2": 0.38579257233105324,
+    "heights_mb_km2": 0.034173333198825755
+   },
+   {
+    "site": "amboy",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4480944038279578,
+    "photo_mb_km2": 0.4118994536590146,
+    "heights_mb_km2": 0.034173333198825755
+   }
+  ],
+  [
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 8,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 1.772582782612845,
+    "photo_mb_km2": 1.7271654560183416,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 6,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1481034590707031,
+    "photo_mb_km2": 0.10268613247619976,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.16827459275026538,
+    "photo_mb_km2": 0.12285626535528177,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.20199556413201536,
+    "photo_mb_km2": 0.15657723673703175,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.23548835300426693,
+    "photo_mb_km2": 0.19007002560928332,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.2922437482395919,
+    "photo_mb_km2": 0.24682542084460835,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.16098376125159947,
+    "photo_mb_km2": 0.11556543385661588,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.23762806443105455,
+    "photo_mb_km2": 0.19220973703607094,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3223498282866568,
+    "photo_mb_km2": 0.27693150089167323,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3845966157571472,
+    "photo_mb_km2": 0.3391782883621636,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.13014309365202661,
+    "photo_mb_km2": 0.08472476625704303,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.19936245806846148,
+    "photo_mb_km2": 0.1539441306734779,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 6,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.13971074624327523,
+    "photo_mb_km2": 0.09427740684108776,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.19486686231115094,
+    "photo_mb_km2": 0.1494335229089635,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.11744393635805662,
+    "photo_mb_km2": 0.07202560896307303,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1508706723986113,
+    "photo_mb_km2": 0.1054523450036277,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.6251930544126415,
+    "photo_mb_km2": 0.5797747270176579,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 6,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4344855188974349,
+    "photo_mb_km2": 0.3890681923029316,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.5802140784284903,
+    "photo_mb_km2": 0.5347977526344672,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3653522233223021,
+    "photo_mb_km2": 0.31993589752827906,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 4,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.33404818510037065,
+    "photo_mb_km2": 0.2886318593063476,
+    "heights_mb_km2": 0.04339370802342546
+   },
+   {
+    "site": "badlands",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 8,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3142163227836152,
+    "photo_mb_km2": 0.2687989961891119,
+    "heights_mb_km2": 0.04339370802342546
+   }
+  ],
+  [
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.8623857706347845,
+    "photo_mb_km2": 0.8283805719166417,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.042493988391675196,
+    "photo_mb_km2": 0.008488789673532478,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.04257305162961543,
+    "photo_mb_km2": 0.008566852110992456,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.042857278966008175,
+    "photo_mb_km2": 0.008851079447385196,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.043357679206136236,
+    "photo_mb_km2": 0.009351479687513261,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.044738783868889694,
+    "photo_mb_km2": 0.010732584350266717,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.05407925475112014,
+    "photo_mb_km2": 0.02007305523249716,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.05422637242171779,
+    "photo_mb_km2": 0.020220172903094812,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.05697356974002086,
+    "photo_mb_km2": 0.022967370221397884,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.06178742005005283,
+    "photo_mb_km2": 0.027781220531429857,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.04954262617411911,
+    "photo_mb_km2": 0.015536426655496132,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.0533867008187829,
+    "photo_mb_km2": 0.01938050130015992,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.039663724633510866,
+    "photo_mb_km2": 0.00564251310768405,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.04035227536392708,
+    "photo_mb_km2": 0.006331063838100266,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.03842773604039455,
+    "photo_mb_km2": 0.004421536521771574,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.038834061035378536,
+    "photo_mb_km2": 0.004827861516755562,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.07095875565112,
+    "photo_mb_km2": 0.03695255613249701,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.05020815849348943,
+    "photo_mb_km2": 0.016202959775346713,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.8477630748177623,
+    "photo_mb_km2": 0.81375987770058,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.5847296901954059,
+    "photo_mb_km2": 0.5507264930782237,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.5274728939194726,
+    "photo_mb_km2": 0.4934696968022903,
+    "heights_mb_km2": 0.03194855373121638
+   },
+   {
+    "site": "black_rock_playa",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.6255773617970598,
+    "photo_mb_km2": 0.5915731638793973,
+    "heights_mb_km2": 0.03194855373121638
+   }
+  ],
+  [
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 9,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 1.884088969721542,
+    "photo_mb_km2": 1.8501828502509448,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 8,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1394945733395399,
+    "photo_mb_km2": 0.10558845386894254,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.16726178266424616,
+    "photo_mb_km2": 0.13335466239316857,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 9,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.21321253591472605,
+    "photo_mb_km2": 0.1793054156436484,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 9,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.2557845867438612,
+    "photo_mb_km2": 0.22187746647278359,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 9,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.33851275604279324,
+    "photo_mb_km2": 0.3046056357717157,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.14229481308329656,
+    "photo_mb_km2": 0.10838769281221892,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 8,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.21873795536622012,
+    "photo_mb_km2": 0.1848308350951425,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 8,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3120656025515448,
+    "photo_mb_km2": 0.27815848228046725,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 9,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3843334052308398,
+    "photo_mb_km2": 0.35042628495976225,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 4,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.07745895477038353,
+    "photo_mb_km2": 0.04355183449930593,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 9,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1559987740594437,
+    "photo_mb_km2": 0.12209165378836609,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 8,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.12324957994402243,
+    "photo_mb_km2": 0.08932744766574097,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1780814366562952,
+    "photo_mb_km2": 0.14415930437801372,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 6,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.08971575825208035,
+    "photo_mb_km2": 0.055808637981002725,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 6,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.11865890814108757,
+    "photo_mb_km2": 0.08475178787000995,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 9,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.6367352863514353,
+    "photo_mb_km2": 0.6028281660803577,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.43308639982603686,
+    "photo_mb_km2": 0.3991802803554395,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 8,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.6294184340402827,
+    "photo_mb_km2": 0.5955133153701657,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.35275014367491697,
+    "photo_mb_km2": 0.31884502500479983,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.32384002020175817,
+    "photo_mb_km2": 0.28993490153164103,
+    "heights_mb_km2": 0.03188049929855896
+   },
+   {
+    "site": "central_valley",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 9,
+    "full_bad": 0,
+    "kept": 9,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4058436099529848,
+    "photo_mb_km2": 0.37193749048238745,
+    "heights_mb_km2": 0.03188049929855896
+   }
+  ],
+  [
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 1.6806142224797083,
+    "photo_mb_km2": 1.6465970141558024,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 4,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.07287428777033023,
+    "photo_mb_km2": 0.03885707944642443,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.08566151550656277,
+    "photo_mb_km2": 0.05164330638217672,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 6,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.10972075905192008,
+    "photo_mb_km2": 0.07570254992753404,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 6,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.13309945827070324,
+    "photo_mb_km2": 0.09908124914631719,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 6,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.18083563957796003,
+    "photo_mb_km2": 0.14681743045357398,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 4,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.08268213247684027,
+    "photo_mb_km2": 0.04866392335245423,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1317814040382059,
+    "photo_mb_km2": 0.09776319491381986,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 6,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.19765309084818403,
+    "photo_mb_km2": 0.16363488172379798,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.2521396713947684,
+    "photo_mb_km2": 0.21812146227038234,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.07684546407598654,
+    "photo_mb_km2": 0.04282725495160049,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 7,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.13649317269925176,
+    "photo_mb_km2": 0.10247496357486571,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 4,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.07134906783841988,
+    "photo_mb_km2": 0.03731584670682999,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.10384105623041534,
+    "photo_mb_km2": 0.06980783509882543,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 3,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.06085567480293438,
+    "photo_mb_km2": 0.02683746567854833,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.07854182089002067,
+    "photo_mb_km2": 0.04452361176563462,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 6,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4944785036863885,
+    "photo_mb_km2": 0.4604602945620025,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 1,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.2590041618888452,
+    "photo_mb_km2": 0.2249869535649394,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.7442212579309435,
+    "photo_mb_km2": 0.7102050504075179,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 4,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4604092537375094,
+    "photo_mb_km2": 0.42639304621408386,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4092653467949805,
+    "photo_mb_km2": 0.37524913927155495,
+    "heights_mb_km2": 0.032000595356189696
+   },
+   {
+    "site": "chandler",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 7,
+    "full_bad": 0,
+    "kept": 6,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.46247790833019886,
+    "photo_mb_km2": 0.42846070000629305,
+    "heights_mb_km2": 0.032000595356189696
+   }
+  ],
+  [
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 83,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 1.7187207015659405,
+    "photo_mb_km2": 1.6831152228798683,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 80,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.11697055773089547,
+    "photo_mb_km2": 0.08136507904482321,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 82,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1355504186468505,
+    "photo_mb_km2": 0.09994393916029796,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 82,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.16699356813553753,
+    "photo_mb_km2": 0.13138708864898502,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 82,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.19864888732603886,
+    "photo_mb_km2": 0.16304240783948634,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 82,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.2572897906661664,
+    "photo_mb_km2": 0.2216833111796139,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 78,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.13047736101243218,
+    "photo_mb_km2": 0.09487088152587966,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 81,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.19780521252118294,
+    "photo_mb_km2": 0.16219873303463042,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 83,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.2781334622684608,
+    "photo_mb_km2": 0.24252698278190826,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 83,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3411718829188338,
+    "photo_mb_km2": 0.3055654034322813,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 79,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.10818352951424667,
+    "photo_mb_km2": 0.07257705002769416,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 83,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.17535325454711698,
+    "photo_mb_km2": 0.13974677506056446,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 81,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.10525919051093827,
+    "photo_mb_km2": 0.0696376990171819,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 81,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.15031522813206916,
+    "photo_mb_km2": 0.11469373663831278,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 80,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.08577060275891069,
+    "photo_mb_km2": 0.05016412327235816,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 81,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1103502625540012,
+    "photo_mb_km2": 0.07474378306744867,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 82,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.564181254734787,
+    "photo_mb_km2": 0.5285747752482345,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 81,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.37750294195309175,
+    "photo_mb_km2": 0.3418974632670195,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 83,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.6108465795281698,
+    "photo_mb_km2": 0.5752421016425778,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 80,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.38871190733196037,
+    "photo_mb_km2": 0.35310742944636836,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 78,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3497747638471155,
+    "photo_mb_km2": 0.31417028596152347,
+    "heights_mb_km2": 0.0335858633169154
+   },
+   {
+    "site": "garden_city",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 83,
+    "full_bad": 0,
+    "kept": 83,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3461178388922596,
+    "photo_mb_km2": 0.3105123602061873,
+    "heights_mb_km2": 0.0335858633169154
+   }
+  ],
+  [
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 0,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 2.2145092530809842,
+    "photo_mb_km2": 2.1734884429962458,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 2,
+    "bad": 5,
+    "new_bad": 1,
+    "mb_per_km2": 0.24994591674204694,
+    "photo_mb_km2": 0.2089251066573088,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 2,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.30330159274594193,
+    "photo_mb_km2": 0.2622797818607235,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 1,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.38982079426408417,
+    "photo_mb_km2": 0.3487989833788657,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 0,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.4699448807133898,
+    "photo_mb_km2": 0.42892306982817135,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 0,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.602118598539856,
+    "photo_mb_km2": 0.5610967876546377,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 1,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.22137906783361605,
+    "photo_mb_km2": 0.1803572569483976,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 1,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.3430854134370835,
+    "photo_mb_km2": 0.30206360255186504,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 1,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.4702491240593876,
+    "photo_mb_km2": 0.42922731317416923,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 0,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.566329973365897,
+    "photo_mb_km2": 0.5253081624806786,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 4,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.1601350824443423,
+    "photo_mb_km2": 0.11911327155912385,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 1,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.28430139562827933,
+    "photo_mb_km2": 0.24327958474306088,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 4,
+    "bad": 5,
+    "new_bad": 1,
+    "mb_per_km2": 0.21211766018932582,
+    "photo_mb_km2": 0.17108083729690357,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 4,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.3115471879027722,
+    "photo_mb_km2": 0.27051036501034986,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 5,
+    "bad": 6,
+    "new_bad": 2,
+    "mb_per_km2": 0.15653620391734124,
+    "photo_mb_km2": 0.11551439303212281,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 5,
+    "bad": 5,
+    "new_bad": 1,
+    "mb_per_km2": 0.20732482668937924,
+    "photo_mb_km2": 0.16630301580416082,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 0,
+    "bad": 4,
+    "new_bad": 0,
+    "mb_per_km2": 0.975433190483076,
+    "photo_mb_km2": 0.9344113795978576,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 49,
+    "new_good": 0,
+    "bad": 3,
+    "new_bad": 0,
+    "mb_per_km2": 0.6739660650174435,
+    "photo_mb_km2": 0.6329452549327054,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 47,
+    "new_good": 0,
+    "bad": 2,
+    "new_bad": 0,
+    "mb_per_km2": 0.7653071232494598,
+    "photo_mb_km2": 0.7242863131647217,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 42,
+    "new_good": 0,
+    "bad": 2,
+    "new_bad": 0,
+    "mb_per_km2": 0.4582865559188862,
+    "photo_mb_km2": 0.417265745834148,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 42,
+    "new_good": 0,
+    "bad": 2,
+    "new_bad": 0,
+    "mb_per_km2": 0.4273758322856954,
+    "photo_mb_km2": 0.3863550222009572,
+    "heights_mb_km2": 0.038982179506456445
+   },
+   {
+    "site": "idaho_conifer",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 49,
+    "full_bad": 4,
+    "kept": 47,
+    "new_good": 0,
+    "bad": 2,
+    "new_bad": 0,
+    "mb_per_km2": 0.48351773682662336,
+    "photo_mb_km2": 0.44249592594140497,
+    "heights_mb_km2": 0.038982179506456445
+   }
+  ],
+  [
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 5,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.9053961720742719,
+    "photo_mb_km2": 0.8672896929880396,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.05018013608004226,
+    "photo_mb_km2": 0.012073656993809929,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.05129202541360682,
+    "photo_mb_km2": 0.01318454552689423,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.053755996195997406,
+    "photo_mb_km2": 0.015648516309284818,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.05720675625192053,
+    "photo_mb_km2": 0.01909927636520795,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 1,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.06394414508500479,
+    "photo_mb_km2": 0.0258366651982922,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.05921336121483407,
+    "photo_mb_km2": 0.021105881328121485,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.064792823892262,
+    "photo_mb_km2": 0.026685344005549397,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 2,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.07748097238094918,
+    "photo_mb_km2": 0.03937349249423659,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 4,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.09180943285677616,
+    "photo_mb_km2": 0.053701952970063575,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.060495386630042176,
+    "photo_mb_km2": 0.022387906743329584,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 1,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.0749459447644604,
+    "photo_mb_km2": 0.03683846487774782,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.04750399559583737,
+    "photo_mb_km2": 0.009381503701920944,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.05275219331430051,
+    "photo_mb_km2": 0.01462970142038408,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.04578762277219812,
+    "photo_mb_km2": 0.007680142885485527,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.04913830278009563,
+    "photo_mb_km2": 0.011030822893383044,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.26409823633334883,
+    "photo_mb_km2": 0.2259907564466363,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.0809727652565628,
+    "photo_mb_km2": 0.04286628617033048,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 3,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.7335016839869201,
+    "photo_mb_km2": 0.6953972065016483,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 2,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.473450684795727,
+    "photo_mb_km2": 0.4353462073104552,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4208225907409783,
+    "photo_mb_km2": 0.3827181132557064,
+    "heights_mb_km2": 0.03608085891419393
+   },
+   {
+    "site": "kelso_dunes",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 5,
+    "full_bad": 0,
+    "kept": 3,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.430046968767499,
+    "photo_mb_km2": 0.39194149048174687,
+    "heights_mb_km2": 0.03608085891419393
+   }
+  ],
+  [
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 1.5296344628287488,
+    "photo_mb_km2": 1.4952379511228262,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 81,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.06457665098852666,
+    "photo_mb_km2": 0.030180139282603796,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 82,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.07556644106221921,
+    "photo_mb_km2": 0.04116892855581608,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 85,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.09761007244034067,
+    "photo_mb_km2": 0.06321255993393755,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 86,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.11899918030437465,
+    "photo_mb_km2": 0.08460166779797153,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 88,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.16370293615645537,
+    "photo_mb_km2": 0.12930542365005226,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 77,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.07239190193884676,
+    "photo_mb_km2": 0.03799438943244364,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 87,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.11308945346846222,
+    "photo_mb_km2": 0.0786919409620591,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.17397615308628453,
+    "photo_mb_km2": 0.13957864057988142,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.2255774258482905,
+    "photo_mb_km2": 0.1911799133418874,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 82,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.0753632785647272,
+    "photo_mb_km2": 0.04096576605832409,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 88,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.14187647848254947,
+    "photo_mb_km2": 0.10747896597614637,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 79,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.0606475083030411,
+    "photo_mb_km2": 0.026234983789434143,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 87,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.09077760756163208,
+    "photo_mb_km2": 0.056365083048025136,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 70,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.05167533199754491,
+    "photo_mb_km2": 0.017277819491141797,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 83,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.06687949289359602,
+    "photo_mb_km2": 0.03248198038719289,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.43643908143489485,
+    "photo_mb_km2": 0.4020415689284918,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 88,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.2962649645692611,
+    "photo_mb_km2": 0.2618684528633382,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.7258435587120002,
+    "photo_mb_km2": 0.6914490486070378,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 88,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.5252220936393766,
+    "photo_mb_km2": 0.4908275835344142,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 88,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4505653802137102,
+    "photo_mb_km2": 0.41617087010874776,
+    "heights_mb_km2": 0.03237489473580549
+   },
+   {
+    "site": "kelso_mixed",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 89,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4933385919393768,
+    "photo_mb_km2": 0.45894308103393416,
+    "heights_mb_km2": 0.03237489473580549
+   }
+  ],
+  [
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 2.0019992791033983,
+    "photo_mb_km2": 1.9679840723804527,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.14051238742796038,
+    "photo_mb_km2": 0.1064971807050151,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.18014308564562279,
+    "photo_mb_km2": 0.14612687812219727,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.24295732698841843,
+    "photo_mb_km2": 0.20894111946499286,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.30398213707251603,
+    "photo_mb_km2": 0.26996592954909054,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.41386202340079686,
+    "photo_mb_km2": 0.3798458158773714,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.12565250189711738,
+    "photo_mb_km2": 0.09163629437369186,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.2207665779396993,
+    "photo_mb_km2": 0.18675037041627374,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.33102776925095767,
+    "photo_mb_km2": 0.2970115617275321,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.41274012606242977,
+    "photo_mb_km2": 0.3787239185390042,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.08922536601675483,
+    "photo_mb_km2": 0.0552091584933293,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.20660425034359484,
+    "photo_mb_km2": 0.17258804282016926,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.12250998838911316,
+    "photo_mb_km2": 0.08847876885848377,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1988350362153665,
+    "photo_mb_km2": 0.16480381668473712,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.0854393377999459,
+    "photo_mb_km2": 0.05142313027652037,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.12336166959781111,
+    "photo_mb_km2": 0.08934546207438558,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.7441161738805165,
+    "photo_mb_km2": 0.710099966357091,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.5362959509534105,
+    "photo_mb_km2": 0.5022807442304652,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.8160797332138138,
+    "photo_mb_km2": 0.7820645264908684,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.5355463513936988,
+    "photo_mb_km2": 0.5015311446707534,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4893053660039446,
+    "photo_mb_km2": 0.4552901592809993,
+    "heights_mb_km2": 0.03196056333697945
+   },
+   {
+    "site": "louisiana_marsh",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.5821606353625883,
+    "photo_mb_km2": 0.548144427839163,
+    "heights_mb_km2": 0.03196056333697945
+   }
+  ],
+  [
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 1.7396514428100172,
+    "photo_mb_km2": 1.7009725058490783,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1056505034987184,
+    "photo_mb_km2": 0.06697156653777958,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.12279521652598614,
+    "photo_mb_km2": 0.08411527876456705,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1508136267712367,
+    "photo_mb_km2": 0.11213368900981761,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.17879600819919805,
+    "photo_mb_km2": 0.14011607043777893,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.23062746507166293,
+    "photo_mb_km2": 0.1919475273102438,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.11547636261387308,
+    "photo_mb_km2": 0.07679642485245398,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.17829861036051076,
+    "photo_mb_km2": 0.13961867259909164,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.25514007123457627,
+    "photo_mb_km2": 0.21646013347315718,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3142883804181937,
+    "photo_mb_km2": 0.2756084426567746,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.10262208124546338,
+    "photo_mb_km2": 0.06394214348404428,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.16905521712486513,
+    "photo_mb_km2": 0.13037527936344606,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.10074457954450287,
+    "photo_mb_km2": 0.06204962977587994,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1446336838056551,
+    "photo_mb_km2": 0.10593873403703219,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.08500499039151475,
+    "photo_mb_km2": 0.04632505263009566,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.11052540263804601,
+    "photo_mb_km2": 0.07184546487662692,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.5494965092879889,
+    "photo_mb_km2": 0.5108165715265698,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3659837284253437,
+    "photo_mb_km2": 0.3273047914644049,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.6812799149271553,
+    "photo_mb_km2": 0.6426019787666968,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4315721886994094,
+    "photo_mb_km2": 0.3928942525389507,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3992403283842549,
+    "photo_mb_km2": 0.36056239222379627,
+    "heights_mb_km2": 0.036639305582176845
+   },
+   {
+    "site": "ozarks",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 0,
+    "full_bad": 0,
+    "kept": 0,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.4010667892607223,
+    "photo_mb_km2": 0.36238785229978343,
+    "heights_mb_km2": 0.036639305582176845
+   }
+  ],
+  [
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "png"
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 1.8323235656807741,
+    "photo_mb_km2": 1.797207478429547,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "webp",
+     "quality": 5
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1446617062191023,
+    "photo_mb_km2": 0.10954561896787526,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "webp",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.16853580167561222,
+    "photo_mb_km2": 0.13341871362390495,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "webp",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.20807142384765032,
+    "photo_mb_km2": 0.17295433579594302,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "webp",
+     "quality": 30
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.24619992054444828,
+    "photo_mb_km2": 0.21108283249274098,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "webp",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.31068149548735063,
+    "photo_mb_km2": 0.2755644074356433,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 10
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1524109043377255,
+    "photo_mb_km2": 0.1172938162860182,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.2327381532845231,
+    "photo_mb_km2": 0.1976210652328158,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 35
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3224338955269983,
+    "photo_mb_km2": 0.28731680747529104,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "jpeg",
+     "quality": 50
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3883786407720351,
+    "photo_mb_km2": 0.35326155272032783,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "avif",
+     "quality": 20
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.11796335180730956,
+    "photo_mb_km2": 0.08284626375560229,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "avif",
+     "quality": 40
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.19220873623559068,
+    "photo_mb_km2": 0.15709164818388338,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1369695537278537,
+    "photo_mb_km2": 0.10183745366894256,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "webp",
+     "quality": 50,
+     "stored_res_m": 0.9
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.1988390394172875,
+    "photo_mb_km2": 0.1637069393583764,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "webp",
+     "quality": 30,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.11106783649834483,
+    "photo_mb_km2": 0.07595074844663756,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "webp",
+     "quality": 60,
+     "stored_res_m": 1.2
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.14759705402769352,
+    "photo_mb_km2": 0.11247996597598624,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "levels": 16
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.6393884084245943,
+    "photo_mb_km2": 0.604271320372887,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "levels": 8
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.44756097717198123,
+    "photo_mb_km2": 0.41244488992075423,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "levels": 8,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.6197246805885219,
+    "photo_mb_km2": 0.5846085933372949,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "levels": 4,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.39739985630106384,
+    "photo_mb_km2": 0.3622837690498368,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "levels": 2,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 89,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3607855707308934,
+    "photo_mb_km2": 0.3256694834796664,
+    "heights_mb_km2": 0.03308346147582683
+   },
+   {
+    "site": "west_texas",
+    "setting": {
+     "codec": "webp",
+     "quality": 20,
+     "lcn": true
+    },
+    "n": 90,
+    "full_good": 90,
+    "full_bad": 0,
+    "kept": 90,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "mb_per_km2": 0.3587499425540524,
+    "photo_mb_km2": 0.32363285450234514,
+    "heights_mb_km2": 0.03308346147582683
+   }
+  ]
+ ]
+}
