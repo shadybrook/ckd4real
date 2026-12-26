@@ -1,0 +1,163 @@
+{
+ "setting": {
+  "codec": "avif",
+  "quality": 50
+ },
+ "total": {
+  "n": 2220,
+  "full_good": 876,
+  "full_bad": 9,
+  "kept": 871,
+  "new_good": 2,
+  "bad": 9,
+  "new_bad": 0,
+  "kept_pct": 99.42922374429224,
+  "d_median": 0.013,
+  "d_p95": 0.0545,
+  "d_max": 2.235,
+  "err_full": [
+   1.743,
+   5.357
+  ],
+  "err_packed": [
+   1.742,
+   5.399399999999999
+  ],
+  "mb_km2": 0.230862236184323,
+  "mb_km2_worst": 0.4037449313458877
+ },
+ "sites": [
+  {
+   "site": "amboy",
+   "n": 185,
+   "full_good": 185,
+   "full_bad": 0,
+   "kept": 185,
+   "new_good": 0,
+   "bad": 0,
+   "new_bad": 0,
+   "mb_per_km2": 0.2506795034940747
+  },
+  {
+   "site": "badlands",
+   "n": 185,
+   "full_good": 2,
+   "full_bad": 0,
+   "kept": 0,
+   "new_good": 0,
+   "bad": 0,
+   "new_bad": 0,
+   "mb_per_km2": 0.2594224964895922
+  },
+  {
+   "site": "black_rock_playa",
+   "n": 185,
+   "full_good": 0,
+   "full_bad": 0,
+   "kept": 0,
+   "new_good": 0,
+   "bad": 0,
+   "new_bad": 0,
+   "mb_per_km2": 0.060117084048505354
+  },
+  {
+   "site": "central_valley",
+   "n": 185,
+   "full_good": 20,
+   "full_bad": 0,
+   "kept": 20,
+   "new_good": 0,
+   "bad": 0,
+   "new_bad": 0,
+   "mb_per_km2": 0.23489888152139607
+  },
+  {
+   "site": "chandler",
+   "n": 185,
+   "full_good": 1,
+   "full_bad": 0,
+   "kept": 1,
+   "new_good": 0,
+   "bad": 0,
+   "new_bad": 0,
+   "mb_per_km2": 0.20368591614316797
+  },
+  {
+   "site": "garden_city",
+   "n": 185,
+   "full_good": 170,
+   "full_bad": 0,
+   "kept": 167,
+   "new_good": 0,
+   "bad": 0,
+   "new_bad": 0,
+   "mb_per_km2": 0.24162225914775676
+  },
+  {
+   "site": "idaho_conifer",
+   "n": 185,
+   "full_good": 125,
+   "full_bad": 9,
+   "kept": 125,
+   "new_good": 0,
+   "bad": 9,
+   "new_bad": 0,
+   "mb_per_km2": 0.4037449313458877
+  },
+  {
+   "site": "kelso_dunes",
+   "n": 185,
+   "full_good": 4,
+   "full_bad": 0,
+   "kept": 4,
+   "new_good": 0,
+   "bad": 0,
+   "new_bad": 0,
+   "mb_per_km2": 0.09012408484802484
+  },
+  {
+   "site": "kelso_mixed",
+   "n": 185,
+   "full_good": 181,
+   "full_bad": 0,
+   "kept": 181,
+   "new_good": 0,
+   "bad": 0,
+   "new_bad": 0,
+   "mb_per_km2": 0.210840638776519
+  },
+  {
+   "site": "louisiana_marsh",
+   "n": 185,
+   "full_good": 0,
+   "full_bad": 0,
+   "kept": 0,
+   "new_good": 0,
+   "bad": 0,
+   "new_bad": 0,
+   "mb_per_km2": 0.3274909403537325
+  },
+  {
+   "site": "ozarks",
+   "n": 185,
+   "full_good": 3,
+   "full_bad": 0,
+   "kept": 3,
+   "new_good": 2,
+   "bad": 0,
+   "new_bad": 0,
+   "mb_per_km2": 0.23207262096515277
+  },
+  {
+   "site": "west_texas",
+   "n": 185,
+   "full_good": 185,
+   "full_bad": 0,
+   "kept": 185,
+   "new_good": 0,
+   "bad": 0,
+   "new_bad": 0,
+   "mb_per_km2": 0.2556474770780661
+  }
+ ]
+}

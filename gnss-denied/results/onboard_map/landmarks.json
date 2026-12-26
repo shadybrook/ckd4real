@@ -1,0 +1,87 @@
+{
+ "gate": 0.6010227203369141,
+ "per_km2": 2402.922337870296,
+ "mb_km2": 0.16099579663730984,
+ "sites": {
+  "amboy": {
+   "n": 381,
+   "good": 370,
+   "wrong": 0,
+   "best_shift_right": 380
+  },
+  "badlands": {
+   "n": 381,
+   "good": 7,
+   "wrong": 0,
+   "best_shift_right": 98
+  },
+  "black_rock_playa": {
+   "n": 381,
+   "good": 0,
+   "wrong": 0,
+   "best_shift_right": 7
+  },
+  "central_valley": {
+   "n": 381,
+   "good": 9,
+   "wrong": 0,
+   "best_shift_right": 46
+  },
+  "chandler": {
+   "n": 381,
+   "good": 11,
+   "wrong": 0,
+   "best_shift_right": 112
+  },
+  "garden_city": {
+   "n": 381,
+   "good": 135,
+   "wrong": 0,
+   "best_shift_right": 308
+  },
+  "idaho_conifer": {
+   "n": 373,
+   "good": 170,
+   "wrong": 7,
+   "best_shift_right": 325
+  },
+  "kelso_dunes": {
+   "n": 381,
+   "good": 9,
+   "wrong": 0,
+   "best_shift_right": 87
+  },
+  "kelso_mixed": {
+   "n": 381,
+   "good": 335,
+   "wrong": 0,
+   "best_shift_right": 377
+  },
+  "louisiana_marsh": {
+   "n": 381,
+   "good": 0,
+   "wrong": 0,
+   "best_shift_right": 9
+  },
+  "ozarks": {
+   "n": 381,
+   "good": 0,
+   "wrong": 0,
+   "best_shift_right": 137
+  },
+  "west_texas": {
+   "n": 381,
+   "good": 364,
+   "wrong": 0,
+   "best_shift_right": 381
+  }
+ },
+ "total": {
+  "n": 4564,
+  "good": 1410,
+  "wrong": 7,
+  "best_shift_right": 2267,
+  "err_median": 1.6420045581283873,
+  "err_p95": 4.449384921986412
+ }
+}

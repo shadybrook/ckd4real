@@ -1,0 +1,354 @@
+{
+ "total": [
+  {
+   "setting": {
+    "codec": "avif",
+    "quality": 50
+   },
+   "n": 2400,
+   "full_good": 1605,
+   "full_bad": 0,
+   "kept": 1572,
+   "new_good": 47,
+   "bad": 0,
+   "new_bad": 0,
+   "kept_pct": 97.94392523364486,
+   "d_median": 0.059,
+   "d_p95": 0.4077999999999993,
+   "d_max": 8.168,
+   "err_full": [
+    2.409,
+    4.5123999999999995
+   ],
+   "err_packed": [
+    2.406,
+    4.524099999999999
+   ],
+   "mb_km2": 0.09972812511302809,
+   "mb_km2_worst": 0.13957044813368058
+  },
+  {
+   "setting": {
+    "codec": "jpeg",
+    "quality": 45,
+    "dem_step": 16,
+    "dem_unit": 0.1
+   },
+   "n": 2400,
+   "full_good": 1605,
+   "full_bad": 0,
+   "kept": 1571,
+   "new_good": 45,
+   "bad": 0,
+   "new_bad": 0,
+   "kept_pct": 97.88161993769471,
+   "d_median": 0.043,
+   "d_p95": 0.339,
+   "d_max": 2.991,
+   "err_full": [
+    2.409,
+    4.5123999999999995
+   ],
+   "err_packed": [
+    2.3834999999999997,
+    4.475
+   ],
+   "mb_km2": 0.11642749221236619,
+   "mb_km2_worst": 0.143043941921658
+  }
+ ],
+ "pairs": [
+  [
+   {
+    "n": 200,
+    "full_good": 192,
+    "full_bad": 0,
+    "kept": 192,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-5",
+    "pair": "1023-1101",
+    "mb_per_km2": 0.10145229763454863
+   },
+   {
+    "n": 200,
+    "full_good": 184,
+    "full_bad": 0,
+    "kept": 184,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-5",
+    "pair": "1023-1124",
+    "mb_per_km2": 0.10145229763454863
+   },
+   {
+    "n": 200,
+    "full_good": 173,
+    "full_bad": 0,
+    "kept": 173,
+    "new_good": 2,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-5",
+    "pair": "1101-1124",
+    "mb_per_km2": 0.08905283610026044
+   },
+   {
+    "n": 200,
+    "full_good": 168,
+    "full_bad": 0,
+    "kept": 163,
+    "new_good": 4,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-6",
+    "pair": "1023-1101",
+    "mb_per_km2": 0.07093132866753474
+   },
+   {
+    "n": 200,
+    "full_good": 125,
+    "full_bad": 0,
+    "kept": 112,
+    "new_good": 9,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-6",
+    "pair": "1023-1124",
+    "mb_per_km2": 0.07093132866753474
+   },
+   {
+    "n": 200,
+    "full_good": 69,
+    "full_bad": 0,
+    "kept": 67,
+    "new_good": 6,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-6",
+    "pair": "1101-1124",
+    "mb_per_km2": 0.09268739488389759
+   },
+   {
+    "n": 200,
+    "full_good": 152,
+    "full_bad": 0,
+    "kept": 151,
+    "new_good": 2,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-7",
+    "pair": "1023-1101",
+    "mb_per_km2": 0.09364700317382814
+   },
+   {
+    "n": 200,
+    "full_good": 137,
+    "full_bad": 0,
+    "kept": 136,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-7",
+    "pair": "1023-1124",
+    "mb_per_km2": 0.09364700317382814
+   },
+   {
+    "n": 200,
+    "full_good": 106,
+    "full_bad": 0,
+    "kept": 102,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-7",
+    "pair": "1101-1124",
+    "mb_per_km2": 0.1288685268825955
+   },
+   {
+    "n": 200,
+    "full_good": 135,
+    "full_bad": 0,
+    "kept": 133,
+    "new_good": 4,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-8",
+    "pair": "1023-1101",
+    "mb_per_km2": 0.10724851820203996
+   },
+   {
+    "n": 200,
+    "full_good": 101,
+    "full_bad": 0,
+    "kept": 100,
+    "new_good": 4,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-8",
+    "pair": "1023-1124",
+    "mb_per_km2": 0.10724851820203996
+   },
+   {
+    "n": 200,
+    "full_good": 63,
+    "full_bad": 0,
+    "kept": 59,
+    "new_good": 13,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-8",
+    "pair": "1101-1124",
+    "mb_per_km2": 0.13957044813368058
+   }
+  ],
+  [
+   {
+    "n": 200,
+    "full_good": 192,
+    "full_bad": 0,
+    "kept": 192,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-5",
+    "pair": "1023-1101",
+    "mb_per_km2": 0.143043941921658
+   },
+   {
+    "n": 200,
+    "full_good": 184,
+    "full_bad": 0,
+    "kept": 184,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-5",
+    "pair": "1023-1124",
+    "mb_per_km2": 0.143043941921658
+   },
+   {
+    "n": 200,
+    "full_good": 173,
+    "full_bad": 0,
+    "kept": 173,
+    "new_good": 3,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-5",
+    "pair": "1101-1124",
+    "mb_per_km2": 0.12836625840928823
+   },
+   {
+    "n": 200,
+    "full_good": 168,
+    "full_bad": 0,
+    "kept": 164,
+    "new_good": 3,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-6",
+    "pair": "1023-1101",
+    "mb_per_km2": 0.08353508843315974
+   },
+   {
+    "n": 200,
+    "full_good": 125,
+    "full_bad": 0,
+    "kept": 112,
+    "new_good": 6,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-6",
+    "pair": "1023-1124",
+    "mb_per_km2": 0.08353508843315974
+   },
+   {
+    "n": 200,
+    "full_good": 69,
+    "full_bad": 0,
+    "kept": 64,
+    "new_good": 9,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-6",
+    "pair": "1101-1124",
+    "mb_per_km2": 0.09561411539713544
+   },
+   {
+    "n": 200,
+    "full_good": 152,
+    "full_bad": 0,
+    "kept": 152,
+    "new_good": 1,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-7",
+    "pair": "1023-1101",
+    "mb_per_km2": 0.10654788547092016
+   },
+   {
+    "n": 200,
+    "full_good": 137,
+    "full_bad": 0,
+    "kept": 136,
+    "new_good": 0,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-7",
+    "pair": "1023-1124",
+    "mb_per_km2": 0.10654788547092016
+   },
+   {
+    "n": 200,
+    "full_good": 106,
+    "full_bad": 0,
+    "kept": 101,
+    "new_good": 3,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-7",
+    "pair": "1101-1124",
+    "mb_per_km2": 0.13534249199761286
+   },
+   {
+    "n": 200,
+    "full_good": 135,
+    "full_bad": 0,
+    "kept": 132,
+    "new_good": 2,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-8",
+    "pair": "1023-1101",
+    "mb_per_km2": 0.11488681369357641
+   },
+   {
+    "n": 200,
+    "full_good": 101,
+    "full_bad": 0,
+    "kept": 98,
+    "new_good": 5,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-8",
+    "pair": "1023-1124",
+    "mb_per_km2": 0.11488681369357641
+   },
+   {
+    "n": 200,
+    "full_good": 63,
+    "full_bad": 0,
+    "kept": 63,
+    "new_good": 12,
+    "bad": 0,
+    "new_bad": 0,
+    "block": "VER-8",
+    "pair": "1101-1124",
+    "mb_per_km2": 0.14177958170572919
+   }
+  ]
+ ]
+}
