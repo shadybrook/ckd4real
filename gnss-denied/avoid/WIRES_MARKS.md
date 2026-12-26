@@ -20,7 +20,7 @@ Written 00:15 UTC, 2026-12-26, before any line of the program and before any cal
 Reported beside it, no mark: 30 %, 3 % and 1 % of the points, and all of them, 100 worlds each (33,500 to 33,599).
 **Not shown even if all are met:** a real wire in front of a real camera, wires that sag (here they are straight), wind in the wires, PX4 flying.
 
-## Practice, 00:43 UTC, before the judged run (worlds 0 to 99; seven versions of the program)
+## Practice, 00:23 to 00:58 UTC, before the judged run (worlds 0 to 99; seven versions of the program)
 
 1. Thin meant "nearer than what is two or more rows away": tree tops and branches made lines everywhere, 12 worlds, 33 % arrived. 2. Thin means one row only: no better, because a thin post seen aslant shows in single points as well. 3. Readings with something at the same distance above or below are left out (two of eight places): 9 of 9 arrived. 4. The same, one of twelve places: 9 of 9, and the middle column of the table below.
 5. and 6. Among things that move, lines were found that were none (the test's twenty balls all fly at one height), 40 worlds took 18.4 s for 16.2: readings on the path of a thing that moves are left out, and those that run along the line with time. Hardly better. 7. The five readings of a line must lie at five different places, 0.6 m apart or more: a row of things gives many readings at few places, a wire few at many. 16.8 s. **This is the version judged.**
@@ -37,3 +37,29 @@ Reported beside it, no mark: 30 %, 3 % and 1 % of the points, and all of them, 1
 
 In version 4 about a third of the lines found (11 of 27 in nine worlds) were none; they cost detours, no hits.
 **W5 changed before the run:** the 98 % would have judged today's layer, which brings only 93.3 % of these 60 worlds to the far side; what has to be shown here is that the lines do no harm.
+
+## Judged, first try, 02:03 UTC, 2026-12-26: all six marks met, W1 exactly on its limit (`wires_judged/`)
+
+| # | Result, with lines | today's layer, same worlds | |
+|---|---|---|---|
+| W1 | 14 of 300 hit, 93.7 % arrived | 28 of 300, 89.7 % | met, not one hit to spare |
+| W2 | 0 of 300, 99.3 % | 17 of 300, 94.3 % | met |
+| W3 | 0 of 300, 100 %, 15.81 s | 0, 100 %, 15.81 s | met |
+| W4 | 2 of 300, 99.3 % | not flown (6 of 300 on other worlds, `MOVING_MARKS.md`) | met |
+| W5 | 0 of 300, 98.0 % | 0, 98.0 % | met |
+| W6 | 10.9 ms alone (20 worlds with wires) | - | met |
+
+Beside the marks, 100 worlds each:
+
+| Points reported | with lines | today's layer |
+|---|---|---|
+| all | 0 hits | 1 |
+| 30 % | 0 | 6 |
+| 3 % | 19 | 22 |
+| 1 % | 25 | 25 |
+
+- **What it brings:** a wire that shows in 30 % of its points or in every second picture is no longer hit (0 of 400; today's layer 23). At 10 % half the hits remain, at 3 % nothing is gained: too few readings before it is too late.
+- **Speed decides the rest of W1:** under 5 m/s 2 of 149 (today's layer 8), from 5 m/s on 12 of 151 (20). A drone that is to fly where wires may hang has to fly slower than 5 m/s, or carry a camera that shows them.
+- W1: 15 worlds were hit by today's layer only, 1 (32,136) by the new one only.
+- Among things that move the way takes longer (17.7 s here, 16.8 in practice against 16.2 with today's layer) and 99 % of the decisions stay within 21.3 ms with four programs at once; alone not measured. **Wires and moving things in one world have not been tested.**
+- **Taken into the obstacle layer** (`wires.py` on top of `moving.py` on top of `layer.py`). With PX4 not flown yet.
