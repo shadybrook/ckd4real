@@ -57,4 +57,19 @@ One go. If both are met, round 17 goes into use as decided. If V1 or F1 or F2 is
 The one output: error 15.04 m for half a second, level 7.4 m; half a second later the creep test raised the level to 18.6 m. Round 12 reached 14.66 m in the same flight and stayed under the limit. It stays a miss: the mark says no flight worse.
 Told beside it: under the creep round 17 is trusted less (0 to 10 % against 0 to 58 %) and sends fewer positions, so the vehicle strays farther in seven of eight pairs (up to 33.0 m; round 12 up to 27.5 m). Misleading outputs 214 with round 17, 297 with round 12.
 **The set-up was not kept to the letter:** "nothing else on the machine" was the rule; short analyses of stored flights ran beside the flights at the lowest priority, a few minutes in all. V4 leaves room for it; the other marks do not depend on the time.
-E8 is running. As written above, a missed mark other than V1, F1 and F2 goes back to the owner.
+
+## E8 flown, 16:57 UTC, 2026-12-26: all five marks met
+
+24 flights over the four Indian places, seeds 5 and 6, all told of the loss, all flown to the end (`results/vio_loss/flights_round17/`).
+
+| # | Result | |
+|---|---|---|
+| F1 | 0 hazardous, 0 misleading of 24,503 outputs (12,821 trusted, 52.3 %) | met |
+| F2 | 0 trusted while the odometry is gone | met |
+| F3 | 1.5 s: PX4 stays in OFFBOARD in 8 of 8 | met |
+| F5 | trusted again before the end: 12 of 12 | met |
+| F6 | 0 flights stopped | met |
+
+Told beside it, no mark here: F4 16 of 16; F8 9.2 to 10.1 m of height lost, within 1.3 m at the end; F9 PX4's own position after a 15 s loss 3.3 to 12.4 m off in the 7 flights judged, above 10 m in two (round 12: 15.1 m in one of eight, other seeds).
+
+**Together:** E7 missed V3 by one output, E8 met. V1, F1 and F2 are met, another mark is missed: **the owner decides.** Round 17 is not in use until then.
