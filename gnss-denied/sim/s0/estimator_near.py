@@ -92,7 +92,7 @@ class FilterConfig:
     near_m: float = 0.0                # > 0: a match the gate finds too weak counts all the same, while the position is trusted, if it lies this close to where the filter expects it. It keeps trust, it never makes it (results/near/PASS_MARKS.md)
     near_margin: float = 0.03          # what such a match still needs over the runner-up,
     near_best: float = 0.1             # and as a peak
-    near_sigma_m: float = 3.0          # and how well it is believed
+    near_sigma_m: float = 1.5          # and how well it is believed: measured on VER-1 to -4, 2.14 m per axis against 1.91 m for matches that pass the gate, so 1.4 m where those count as 1 m (first try: 3 m, assumed)
     near_pairs_s: float = 10.0         # it needs a partner: another such match within this time that agrees within near_agree_m (odometry removed), at least near_step_m of ground away
     near_agree_m: float = 4.0
     near_step_m: float = 20.0

@@ -26,3 +26,15 @@ Different from "second opinion" (closed): that rule let weak matches in anywhere
 If all are met, it goes to the locked exam once, as a finished candidate. If N1, N3 or N4 is missed, it is not used. One second try is allowed only if a cause is found first.
 
 **Limit of the test:** stored flights, filter only. The search window follows the stored flight, not the better position, so the gain in flight can be larger; new wrong matches from a changed window cannot appear here, they are looked for in new closed-loop flights afterwards.
+
+## First try, 13:21 UTC: **N2 missed** (`first_try_india.md`)
+
+India day: 43.7 % -> 46.5 % trusted, 2.8 points, asked were 3. Hard 7.1 -> 8.1 %, 13 areas 47.4 -> 49.3 %. 0 hazardous, 0 misleading in all three. Attacks: hazardous 923 -> 929, 547 -> 547, 3,643 -> 3,649, per 1,000 trusted lower in all three. N4 and the US flights were stopped, since the try was already lost.
+
+## Second and last try, written 2026-12-26 13:23 UTC, before it was run on any flight that decides
+
+**Cause found** on VER-1 to VER-4, ordinary day (36 moments where trust runs out): of the 20.9 points of time lost after them, 14.0 follow ten seconds in which mostly matches were used, not missed. 13 of the 36 begin with the planted loss of the odometry, as they should; in the others the level creeps over 15 m although matches come in. Weak matches were believed to 3 m, a number I had assumed. Measured on 1,278 of them: 2.14 m of error per axis, against 1.91 m for the 2,771 matches that pass the gate and count as 1 m. That is 1.4 m.
+
+**Change:** weak matches are believed to 1.5 m. Nothing else. On VER-1 to VER-4: day 20.7 % in use, 26.0 % first try, 26.8 % now; hard 3.1 / 4.0 / 4.0 %; 0 / 0.
+
+Marks N1 to N5 as above, unchanged, on the same flights; the India flights have therefore been used twice, the US flights and N4 not yet. Judged together with `ROUND18_MARKS.md` by one run (`next_replay.py`, row "round 12 + near" for N1 to N4). If a mark is missed again, the rule is dropped.
