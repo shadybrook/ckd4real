@@ -21,6 +21,9 @@ OUT, PARAMS, AFTER_S, SEEDS, WAIT = ROOT / "results" / "vio_loss" / "flights", d
 TRY2 = dict(OUT=ROOT / "results" / "vio_loss" / "flights_try2", PARAMS=dict(EKF2_NOAID_TOUT=2500000, EKF2_EV_QMIN=1, COM_POS_FS_EPH=-1.0), SEEDS=(3, 4), WAIT=dict(wait=True, reset=True))     # the second try, see the marks
 if os.environ.get("LOSS_TRY") == "2":                                             # by the environment, so that the workers get it too
     globals().update(TRY2)
+ROUND17 = os.environ.get("LOSS_NAV") == "17"                                        # with round 17 instead of the version in use, into a folder of its own
+if ROUND17:
+    OUT = ROOT / "results" / "vio_loss" / "flights_round17"
 PLACES = [("veraval", "VER-2", "1023", "1101", "b"), ("ver2", "VER-5", "1023", "1101", "a"), ("ver2", "VER-5", "1101", "1124", "d"), ("ver2", "VER-7", "1101", "1124", "c")]     # Indian development ground: easy to difficult by accepted matches
 CASES = {"1.5": (1.5, True), "5": (5.0, True), "15": (15.0, True), "15u": (15.0, False)}
 name = lambda p: f"{p[1]}_{p[2]}_{p[3]}_H100{p[4]}"
@@ -32,7 +35,7 @@ def one(a):
         return
     import flight, geo
     geo.SITES = H.WORK / "sites"
-    sec, told = CASES[case]; r = flight.Flight(place, seed, hold_s=20.0, instance=inst, params=PARAMS, confirm=False, vio_loss=dict(phase="survey", after_s=AFTER_S, seconds=sec, told=told, **WAIT)).fly(); out = flight.summarise(*r)
+    sec, told = CASES[case]; r = flight.Flight(place, seed, hold_s=20.0, instance=inst, params=PARAMS, confirm=False, r17=ROUND17, vio_loss=dict(phase="survey", after_s=AFTER_S, seconds=sec, told=told, **WAIT)).fly(); out = flight.summarise(*r)
     if out["outcome"].startswith("error"):
         print(place, case, seed, out["outcome"][:300], flush=True); return
     flight.save(q, out, r[1], r[2]); print(place, case, seed, out["outcome"], f"{out['wall_s']:.0f} s", flush=True)
@@ -77,5 +80,5 @@ def score():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("fly", "score")); ap.add_argument("--workers", type=int, default=3); ap.add_argument("--only", nargs="+"); ap.add_argument("--try2", action="store_true"); ap.add_argument("--seeds", type=int, nargs="+"); a = ap.parse_args()
     if a.try2:
-        os.environ["LOSS_TRY"] = "2"; globals().update(TRY2)
+        os.environ["LOSS_TRY"] = "2"; keep = OUT; globals().update(TRY2); OUT = keep if ROUND17 else OUT
     SEEDS = tuple(a.seeds) if a.seeds else SEEDS; fly(a.workers, a.only) if a.what == "fly" else score()

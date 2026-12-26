@@ -21,8 +21,10 @@ class Filter16(round14.Filter14):
         super().__init__(init_xy, init_sigma_m, map_info); self.creep = CreepTest()
 
     def step(self, f):
-        o = super().step(f)
-        if self.certified:
+        o = super().step(f); f = self.prev
+        if f.get("odo_lost"):
+            self.creep = CreepTest()
+        elif self.certified:
             o["creep"] = self.creep.step(f["t"], (f["odo_x"], f["odo_y"]), (f["v2_est_x"], f["v2_est_y"]) if stage1(f, GATES)[0] else None, o["used"]); o["pl"] = max(o["pl"], o["creep"])
         return o
 

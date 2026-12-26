@@ -31,3 +31,16 @@ E1 to E5 first. The exam only if all five are met; PX4 only after the exam. If "
 | E7 | round 17 met V1 to V4 live on Dec 24; not flown yet together with "lost" | open |
 
 Trusted time without attack: 43.7 -> 43.6, 7.1 -> 7.0, 47.4 -> 47.3, 38.0 -> 37.5 %. No set is less safe than with the version in use, but a mark is missed, so it does not go in by itself: the owner decides. If yes, E7 is flown first.
+
+**Owner's decision, 2026-12-26 14:22 UTC: "Use round 17"**, asked as "Put round 17 into use once it passes its live autopilot check?", with the missed E3 in front of them. Order: online version with lost odometry equal to the stored one, then E7 live, then the switch.
+
+## The live check, written 2026-12-26 14:26 UTC, before its first flight
+
+What is new since the 24 flights of Dec 24: round 17 live can now be told that the odometry is lost (`px4/round14.py`, `round16.py`, `round17.py`; `px4/test_round17_lost.py` compares it with the stored form, every output). Without a loss it is the version flown then. Nothing else on the machine, three flights at a time.
+
+| # | Flights | Mark |
+|---|---|---|
+| E7 | the 24 of `live17` again (`live19_s1`, `live19_fooled`, `live19_fooled_r12`) | V1 to V4 of `results/live17/PASS_MARKS.md`, unchanged |
+| E8 | odometry lost for 1.5, 5 and 15 s, told, over the four Indian places of `results/vio_loss/FLIGHT_MARKS.md`, second set-up, new seeds 5 and 6: 24 flights | F1, F2, F3, F5, F6 of that file, unchanged |
+
+One go. If both are met, round 17 goes into use as decided. If V1 or F1 or F2 is missed, it does not. If another mark is missed, the owner is asked again. Over Indian places there are no strips (no ground maps from archive photos), as in the stored flights.

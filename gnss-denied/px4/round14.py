@@ -42,9 +42,10 @@ class Filter14(online.OnlineFilter):
         self.witness = Witness()
 
     def step(self, f):
-        assert not f.get("odo_lost"), "rounds 14 to 18 live cannot be told yet that the odometry is lost (nav_system_lost17 can)"
-        o = super().step(f)
-        if self.certified:
+        o = super().step(f); f = self.prev                                      # after a loss of the odometry: with the bridge laid over it, as lost.bridge
+        if f.get("odo_lost"):                                                   # as lost.watch: a test hears each stretch with odometry by itself
+            self.witness = Witness()
+        elif self.certified:
             match = (f["v2_est_x"], f["v2_est_y"]) if weak(f, online.GATES) else None
             o["witness"] = self.witness.step(f["t"], (f["odo_x"], f["odo_y"]), (o["est_x"], o["est_y"]), match); o["pl"] = max(o["pl"], o["witness"])
         return o
@@ -60,7 +61,8 @@ class LiveStrips:
 
     @classmethod
     def of_site(cls, site):
-        return cls(site.map_tex, site.map_dem, HeldStill(site.name, GROUND, RULE).stable)
+        """None where no ground map from archive photos was made (all Indian places): then there are no strips, as in the stored flights there."""
+        return cls(site.map_tex, site.map_dem, HeldStill(site.name, GROUND, RULE).stable) if (GROUND / f"{site.name}.npz").exists() else None
 
     def reset(self):
         self.match.looks, self.sens, self.odo = [], {}, None

@@ -6,6 +6,7 @@ Sets: shadow exam attack vertical control bias bias_control attack_lost s1_confi
       creep; creep_v14 = the same flights by the former champion (fly_candidate.py nav_system_v14hover).
       live14_s1 live14_creep live14_poor live14_poor_r12 live14_attack: round 14 live (marks: results/live14/PASS_MARKS.md)
       live17_s1 live17_fooled live17_fooled_r12: round 17 live (marks: results/live17/PASS_MARKS.md)
+      live19_s1 live19_fooled live19_fooled_r12: the same 24 flights with the version that goes into use (marks: results/near/ROUND18_MARKS.md, E7)
       live18_s1 live18_stuck live18_stuck_r17: the start as evidence live (marks: results/live18/PASS_MARKS.md)
 Usage: python campaign.py --set exam [--workers 4] [--minutes 9]     (stops starting new flights after --minutes; call again to go on)
 """
@@ -113,6 +114,8 @@ def tasks(name):
         T = [(n, dict(a, r17=True)) for n, a in tasks("drift_s1") if a["seed"] <= 2]
     if name in ("live17_fooled", "live17_fooled_r12"):                          # vertical start, no confirming loop: nothing is trusted when the match starts to creep
         T = [(f"{s}_1", dict(site=s, seed=1, start="vertical", hold_s=30.0, vio_bias=0.05, lock=True, r17=name == "live17_fooled", attack=dict(attack(s, 1, "survey", 120), offset=0.0, rate=0.3, after_s=0.0))) for s in GOOD + POOR + ["badlands", "chandler", "kelso_dunes"]]
+    if name.startswith("live19_"):                                              # round 17 that can be told of a loss (results/near/ROUND18_MARKS.md, E7): the 24 flights of live17 again
+        return tasks("live17_" + name[7:])
     if name == "live18_s1":                                                     # the start as evidence, live (results/live18/PASS_MARKS.md)
         T = [(n, dict(a, r18=True)) for n, a in tasks("drift_s1") if a["seed"] <= 2]
     if name in ("live18_stuck", "live18_stuck_r17"):                            # a wrong match that rides along over as much ground as the exam's longest at 10 m/s: 900 and 1,200 m

@@ -14,9 +14,9 @@ NAME, GATES, describe = champion.NAME + "+lost", champion.GATES, champion.descri
 
 
 def navigate(frames, init_xy, init_sigma_m, map_info=None):
-    frames = bridge(frames)
     if not map_info or map_info["status"] != "certified":
-        return champion.navigate(frames, init_xy, init_sigma_m, map_info)
+        return champion.navigate(frames, init_xy, init_sigma_m, map_info)        # lays the bridge itself (nav_system.navigate)
+    frames = bridge(frames)
     out = run_filter(frames, init_xy, init_sigma_m, replace(s3.FILTER, map_bias_bound_m=nav.map_bound(map_info)), GATES); out = [dict(est_x=o["est_x"], est_y=o["est_y"], pl=o["pl"], used=o["used"]) for o in out]
     for test in (witness.watch, creep.watch, memory.watch):
         out = watch(test, frames, out, GATES)
