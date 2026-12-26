@@ -22,3 +22,18 @@ At most two tries; a second one gets no new ground, so it would be reported as a
 
 Table: `learn.md`. Six choices, all in it. Taken: detail at three sizes, edges, likeness (`model.json`), area under the curve with the block left out 0.77 on average. Nearly all of it comes from the edges: sharp, lasting lines such as roads, walls, field borders. The town block VER-5 is the exception, 0.52: nearly everything is accepted there, so there is nothing to tell apart.
 **Changed because of a fault of mine:** the 52 and 36 flights named above under (a) and (b) had led partly over smeared picture edges (`results/india_wide/PASS_MARKS.md`, end). They are judged on the flights flown again with whole squares, which do not exist yet at this moment. Seen of the old ones: the accepted share per area and flight. Nothing else changes.
+
+## Judged once, 00:13 UTC, 2026-12-26 (`judged.md`): one of four marks met
+
+| # | Result | |
+|---|---|---|
+| M1 | area under the curve (a) 0.702, (b) 0.738 | met, (a) barely |
+| M2 | rank correlation over the 13 areas 0.52 | **missed** (0.60) |
+| M3 | real dates: 90 % accepted on ground called good, 53 % on ground called bad: 1.7 times | **missed** (twice) |
+| M4 | real dates: expected 52.7 %, accepted 79.1 %: 26 points off | **missed** (15) |
+
+**What it means:** the map photo alone does not tell well enough where the software will work. No route may be planned on it, and it does not go into the map of tested ground as "predicted".
+- **The dangerous mistake is Hanle** (cold desert): 77 % expected, 4 % accepted. The matcher puts only 30 % of the pictures there within 5 m of the true place (Kumaon 98 %), so it is right to refuse; the photo has edges all the same, and edges carry nearly the whole model. Why they do not help the matcher there has not been looked into.
+- Elsewhere on real dates it is too cautious: Phalodi square 2 24 to 32 % expected, 65 to 88 % accepted. Set on Veraval, where the photos of a pair lie 9 to 32 days apart; the Phalodi photos were taken within an hour. One map photo cannot know that, so I would not expect the share itself (M4) to come out right on other pairs of dates.
+- Fields at POR-7 were seen as worse than the rest, but still at three times their real share (47 for 16 %).
+- **No second try now:** there is no fresh ground for it, and a better number on the same ground would prove little. What would help is not a finer model of one photo, but two photos of different dates of the same ground, compared before the flight. That is the pair test we already have (`india_wide.py pairs`), and it needs a second real photo for every area.

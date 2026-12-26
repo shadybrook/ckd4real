@@ -94,3 +94,26 @@ Found while preparing the ground map (`results/ground_map/`). **The flying softw
 - **Withdrawn:** D5 to D7 and the table by difficulty above, the sentence that flat open ground is harder than mountains, D8 to D10 (the same flights with the second way), the 16 matches 10 to 10.9 m off that belong to them, the reference for Phalodi in `PHALODI_MARKS.md`. The files stay in `flights_edge_fault/`.
 - **Not affected:** tests 1 and 2 (pairs, away: 4 x 4), all Veraval flights, the finals (POR, VIS), the look-alike rule, the iDEX version and its numbers, the map check at Phalodi. Checked: every other program that builds flights uses whole blocks; `india_height.build` now refuses a picture that is not 1,536 m.
 - **Flown again:** all 88, the same names and draws, whole squares (Ludhiana and Kedarnath: another square, since the first has no whole one), marks D5 to D7 unchanged; then the 88 with the second way, D8 to D10 unchanged. The earlier flights did not lead to any change of the software, except the valley repair, so the ground is as new as it was. What I had seen: the numbers above.
+
+## Judged, test 3 flown again, 00:13 UTC, 2026-12-26 (`flights.md`), the version in use
+
+88 flights, 13 areas, 4.6 hours, all flyable, everything at once (level day), whole squares. One scoring.
+
+| # | Result | |
+|---|---|---|
+| D5 | 0 hazardous (0 at the 10 m limit as well) | met |
+| D6 | 0 misleading | met |
+| D7 | per area in `flights.md`, by difficulty below | reported |
+
+| Difficulty set beforehand | Second photo | Flights | Pictures matched | At a wrong place | Trusted (15 m) | under 10 m | Never trusted | Trusted again after the lost odometry |
+|---|---|---|---|---|---|---|---|---|
+| easy (Rayalaseema, Bundelkhand, Delhi) | made | 12 | 50.0 % | 0 of 2,156 | 29.9 % | 5.8 % | 4 flights | 5 of 5 |
+| medium (Ludhiana, Muktsar, Pilibhit, Kashmir) | made | 16 | 65.1 % | 0 of 3,650 | 53.7 % | 13.2 % | 0 | 14 of 15 |
+| difficult (Phalodi, Mundra, Rajouri, Kumaon, Kedarnath, Hanle) | made | 24 | 50.9 % | 0 of 4,827 | 43.9 % | 10.8 % | 6 | 16 of 16 |
+| difficult, Phalodi | real, three satellites within an hour | 36 | 82.3 % | 0 of 11,140 | 52.8 % | 13.8 % | 0 | 22 of 22 |
+
+- **No wrong match among 21,773, largest error while trusted 8.3 m.** Trusted 43.6 % of the time with made second photos, 52.8 % with real ones (withdrawn flights: 23 and 31 %).
+- **Made second photos flatter:** they are the first photo, altered. Only Phalodi has two real photos, and those were taken within one hour. A real gap of months is not in this test.
+- **The difficulty classes do not hold, still:** easy is the worst of the three. The spread lies inside the classes: Phalodi 77, Ludhiana 73, Kumaon 71, Kashmir 68, Delhi 66, Pilibhit 62, Rajouri 51, Kedarnath 43 %; Mundra 23, Rayalaseema 19, Muktsar 19, Bundelkhand 2, Hanle 0 %. The two areas in Punjab, Ludhiana and Muktsar, lie 54 points apart.
+- **Found but not believed:** the matcher's best place is within 5 m of the true one for 75 % of the pictures at Bundelkhand and 82 % at Mundra, but only 27 and 23 % pass its tests. At Hanle it is 30 % (4 % pass). So on dry open ground most of the loss is caution, on cold desert it is the matching itself. The second way (D8 to D10, next) is meant for the first kind.
+- Four flights per area over one square each: too few for "works there" about any area.
