@@ -1,5 +1,5 @@
 """Do the two photos themselves lie apart where the second way's matches are more than 10 m off? Marks: MAPS_APART.md. Measured without the matchers: phase correlation as in the map check (data/certify_maps.py), at every place with an accepted match.
-The test places are built again as for the stored flights (india_wide.fly, india_real.fly_all); instead of flying, the stored flight is read. Run in sim/s0: python ../../results/second_door/maps_apart.py run | score"""
+The test places are built again as for the stored flights (india_wide.fly, india_real.fly_all); instead of flying, the stored flight is read. Run in sim/s0: python ../../results/second_door/maps_apart.py run wide | run real | score"""
 import json
 import sys
 import tempfile
@@ -38,10 +38,10 @@ def one(a):
         return a[0], "not flown"
 
 
-def run():
-    R.SECOND = 2; T = {}
+def run(what):
+    R.SECOND = 2; T = dict(np.load(OUT)) if OUT.exists() else {}; shift = R.offsets(); R.offsets = lambda: shift         # read before the folder is turned away
     with tempfile.TemporaryDirectory() as d:
-        d = Path(d); (d / "pairs.json").write_text((W.OUT / "pairs.json").read_text()); W.OUT, W.one, R.OUT, R.fly = d, one, d, places; W.fly(3); R.fly_all("dev", "day", None, None, 3)
+        d = Path(d); (d / "pairs.json").write_text((W.OUT / "pairs.json").read_text()); W.OUT, W.one, R.OUT, R.fly = d, one, d, places; what == "wide" and W.fly(3); what == "real" and R.fly_all("dev", "day", None, None, 4)
         for p in d.glob("*/*.npz"):
             z = np.load(p); T.update({f"{p.parent.name}/{k[:-5]}": z[k] for k in z.files if k.endswith("/rows")})
     np.savez_compressed(OUT, **T)
@@ -51,11 +51,11 @@ def score():
     z = np.load(OUT); G = {"made from the first (control)": [], "Phalodi, real": [], "Veraval, real": []}
     for k in z.files:
         G["Veraval, real" if k.startswith("day") else "Phalodi, real" if "phalodi0r" in k or "phalodi1r" in k or "phalodi2r" in k or "phalodi3r" in k else "made from the first (control)"].append(z[k])
-    print("| Photos | Matches | Window | Measured | Photos apart, median / 95 % / largest | over 4 m | Matches over 10 m off, all / second way alone | the same, shift of the photos taken out |\n|" + "---|" * 8); G = {k: np.concatenate(v) if v else np.zeros((0, 10)) for k, v in G.items()}
+    print("| Photos | Matches | Window | Measured | Photos apart, median / 95 % / largest | under 1 m / over 4 m | Matches over 10 m off, all / second way alone | the same, shift of the photos taken out |\n|" + "---|" * 8); G = {k: np.concatenate(v) if v else np.zeros((0, 10)) for k, v in G.items()}
     for g, r in G.items():
-        for j, w in enumerate(WIN):
+        for j, w in enumerate(WIN if len(r) else ()):
             s, q, m, two = r[:, 4 + 3 * j:6 + 3 * j], r[:, 6 + 3 * j], r[:, :2], r[:, 2] > 0; ok = q >= cm.MIN_RESPONSE; a, o, left = np.hypot(*s[ok].T), np.hypot(*m.T), np.hypot(*(m - np.where(ok[:, None], s, 0)).T)
-            print(f"| {g} | {len(r)}, second way {two.sum()} | {w * 0.6:.0f} m | {100 * ok.mean():.1f} % | {np.median(a):.2f} / {np.percentile(a, 95):.2f} / {a.max():.1f} m | {100 * (a > 4).mean():.1f} % | {(o > 10).sum()} / {(o[two] > 10).sum()} | {(left > 10).sum()} / {(left[two] > 10).sum()} |")
+            print(f"| {g} | {len(r)}, second way {two.sum()} | {w * 0.6:.0f} m | {100 * ok.mean():.1f} % | {np.median(a):.2f} / {np.percentile(a, 95):.2f} / {a.max():.1f} m | {100 * (a < 1).mean():.1f} / {100 * (a > 4).mean():.1f} % | {(o > 10).sum()} / {(o[two] > 10).sum()} | {(left > 10).sum()} / {(left[two] > 10).sum()} |")
     print("\nEvery match over 10 m off: match minus truth (east, north), photos apart at 125 m and 250 m (response), way")
     for g, r in G.items():
         for f in r[np.hypot(r[:, 0], r[:, 1]) > 10]:
@@ -63,4 +63,4 @@ def score():
 
 
 if __name__ == "__main__":
-    run() if sys.argv[1] == "run" else score()
+    run(sys.argv[2]) if sys.argv[1] == "run" else score()

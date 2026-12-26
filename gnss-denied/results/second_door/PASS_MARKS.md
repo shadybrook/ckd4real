@@ -107,6 +107,7 @@ Flown by sub-session B (branch `swarm/wave3-long`, b44b68e, `results/india_wide/
 | D10 | no area lost more than 3 points: the only loss is Phalodi with real photos, 30.6 -> 29.2 %. Made photos together 23.4 -> 27.9 %; most gained: Mundra 16.0 -> 30.6, Bundelkhand 0.8 -> 10.2, Kumaon 32.2 -> 41.0 % | met |
 
 **The 16 of D9** lie within eight seconds of one flight at Phalodi (pair 05:34 and 05:48 of the same day), 10.0 to 10.9 m off, always the same way. The first matcher, in the flight without the second way, measures the same offset there: (-3.3, -9.2) and (-1.6, -9.2) m. So the matches found the right place, and **the two photos are locally 9 to 10 m apart** although the shift of the whole scene had been taken out. The mark stays missed; it is not a sign that the second way takes wrong places. None of the 16 was trusted (level 17 to 28.5 m).
+**Corrected 2026-12-26:** the two photos lie only 4 to 5.5 m apart there; the rest is the heading error given to the simulated drone in a steep turn (`MAPS_APART.md`).
 For the map check it means: one shift for a whole photo is not enough, neither along 21 km (Veraval) nor within 1.5 km (Phalodi).
 
 ## Calm level, for the record, 18:24 UTC, 2026-12-25 (no mark was set)
@@ -115,7 +116,7 @@ For the map check it means: one shift for a whole photo is not enough, neither a
 
 ## The 13 wide areas, flown whole, 05:23 UTC, 2026-12-26 (`results/india_wide/PASS_MARKS.md`, end)
 
-D8 met (0 hazardous, 0 misleading), D10 met (no area lost), D9 first half met, second half **missed**: 11 of 3,543 matches of the second way alone over 10 m off (0.31 %, 0.1 % asked), all at one place where the two photos themselves lie 9 to 10 m apart.
+D8 met (0 hazardous, 0 misleading), D10 met (no area lost), D9 first half met, second half **missed**: 11 of 3,543 matches of the second way alone over 10 m off (0.31 %, 0.1 % asked), all at one place where the photos lie 4 to 5.5 m apart and the simulated heading error adds 6 m (corrected 2026-12-26, `MAPS_APART.md`).
 
 ## For the owner's decision: all tests of the second way (second try) side by side
 
