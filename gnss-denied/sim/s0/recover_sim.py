@@ -34,6 +34,7 @@ from seq_surfaces import LCN_M, SRC, dev_sites, ncc_surface
 from sites import GauntletSite
 from trajectory import Loop, LoopParams
 
+WAY = ("found", "home")
 LAPS, RAD, STEP = 3, 100, 6.0                                                     # RAD: 60 m in map pixels, as navfix
 V2F = ["v2_raw_std", "v2_ncc_best", "v2_ncc_second", "v2_ncc_margin", "v2_agree_m"]
 _site = {}
@@ -111,17 +112,20 @@ def attacks(F, kind, seed=0):
 
 
 def fly(a):
+    """Forms: none, S1 (recover.py), found (way_back.py) start 100 to 300 m off. start and home begin as the exam does, without and with the way back; they only search once their own doubt is larger than the matcher's window."""
     site, k, form, kind, other, opt = a; cv2.setNumThreads(1); F = Flight(site, k, opt["patches"], other); m = len(F.rows); rng = np.random.default_rng([20261224, k, len(site), sum(map(ord, site))]); far, ang = rng.uniform(100, 300), rng.uniform(0, 2 * math.pi)
-    info = eg.map_info(site); init = F.true[0] + far * np.array([math.cos(ang), math.sin(ang)]); keep = online.FILTER; online.FILTER = replace(keep, strips="S1" if form == "S1" else "", way_back=form == "found", **opt.get("over", {})); flt = online.OnlineFilter(init, 125.0, info); online.FILTER = keep
-    W = (way_back.WayBack if form == "found" else recover.WideStrip)(1.0, None if other else HeldStill(site, opt["ground"], "any").stable); att = attacks(F, kind); out, strips, good = [], [], 0.0; trusted = None
+    info = eg.map_info(site); init = F.true[0] + far * np.array([math.cos(ang), math.sin(ang)]); keep = online.FILTER; online.FILTER = replace(keep, strips="S1" if form == "S1" else "", way_back=opt.get("way", True) if form in WAY else False, **opt.get("over", {})); init, sigma0 = (np.array([F.rows[0]["prior_x"], F.rows[0]["prior_y"]], float), eg.INIT_SIGMA_M) if form in ("start", "home") else (init, 125.0); flt = online.OnlineFilter(init, sigma0, info); online.FILTER = keep
+    W = (way_back.WayBack if form in WAY else recover.WideStrip)(1.0, None if other else HeldStill(site, opt["ground"], "any").stable); att = attacks(F, kind); out, strips, good = [], [], 0.0; trusted = None
     for j in range(LAPS * m):
         i = j % m; odo = F.odo[j]; p = flt.predict_xy(*odo); f = F.single(i, p); sigma = math.sqrt(float(np.linalg.eigvalsh(flt.P[0:2, 0:2]).max()))
         if j in att:
             f.update(att[j]); f["v2_raw_std"] = 20.0 if f["v2_raw_std"] is None else max(f["v2_raw_std"], 20.0)
-        if form != "none":
+        if form not in ("none", "start"):
             R = recover.reach(sigma, 1.0)
-            if W.fly(odo, R) and j not in att:
+            if W.fly(odo, R) and (j not in att or form in WAY):
                 e = F.wide(i, p, odo, R, W.RANK)
+                if e and j in att:                                               # an attack on the picture: all of its evidence lies where the attack says the drone is
+                    q = np.round((np.array([att[j]["v2_est_x"], att[j]["v2_est_y"]], float) - F.true[i]) / recover.CELL_M).astype(int); e = (e[0], (e[1][0] + int(q[0]), e[1][1] + int(q[1])), *e[2:])
                 if e:
                     W.look(j, p, e[2], e[3], e[0], e[1], e[4]); w = W.fix(R)
                     if w:
@@ -147,15 +151,17 @@ def check(a):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["check", "lost", "offmap", "attack"]); ap.add_argument("--patches", required=True); ap.add_argument("--ground"); ap.add_argument("--out"); ap.add_argument("--loops", type=int, nargs="+", default=[0, 3]); ap.add_argument("--forms", nargs="+", default=["S1", "none"])
-    ap.add_argument("--workers", type=int, default=4); ap.add_argument("--sites", nargs="+"); a = ap.parse_args(); D = dev_sites(); S = a.sites or D; assert all(s in D for s in S), "dev sites only"; opt = dict(patches=a.patches, ground=a.ground)
+    ap.add_argument("--workers", type=int, default=4); ap.add_argument("--sites", nargs="+"); ap.add_argument("--skip"); ap.add_argument("--laps", type=int, default=3); ap.add_argument("--way", default=""); ap.add_argument("--kinds", nargs="+"); a = ap.parse_args(); D = dev_sites(); S = a.sites or D; assert all(s in D for s in S), "dev sites only"; globals().update(LAPS=a.laps); opt = dict(way=a.way or True, patches=a.patches, ground=a.ground)
     with Pool(a.workers) as pool:
         if a.what == "check":
             for r in pool.imap(check, [(s, k, a.patches) for s in S for k in a.loops[:1]]):
                 print(*r[:2], f"{r[2]} frames, accept/refuse differs in {r[3]}, position by at most {r[4] * 1000:.2f} mm")
             return
-        kinds = list(eg.INJECT) if a.what == "attack" else [None]; jobs = [(s, k, f, q, D[(D.index(s) + 1) % len(D)] if a.what == "offmap" else None, opt) for s in S for k in a.loops for f in (["S1"] if a.what == "offmap" else a.forms) for q in kinds]; R = []
+        kinds = (a.kinds or list(eg.INJECT)) if a.what == "attack" else [None]; jobs = [(s, k, f, q, D[(D.index(s) + 1) % len(D)] if a.what == "offmap" else None, opt) for s in S for k in a.loops for f in ([x for x in a.forms if x != "none"] if a.what == "offmap" else a.forms) for q in kinds]; R = []
+        if a.skip:                                                               # flights already in a log of an earlier, broken run
+            done = {(q["site"], q["loop"], q["form"], q["attack"]) for q in (json.loads(l[:l.rindex("} strips") + 1]) for l in Path(a.skip).read_text().splitlines() if l.startswith("{"))}; jobs = [j for j in jobs if (j[0], j[1], j[2], j[3]) not in done]
         for r in pool.imap_unordered(fly, jobs, chunksize=1):
-            R.append(r); print(json.dumps({q: v for q, v in r.items() if q not in ("strips", "won", "pairs")}), "strips m off:", [q[1] for q in r["strips"]][:12], flush=True)
+            R.append(r); print(json.dumps(r), "strips m off:", [q[1] for q in r["strips"]][:12], flush=True)
     if a.out:
         Path(a.out).write_text(json.dumps(R, indent=0))
 
