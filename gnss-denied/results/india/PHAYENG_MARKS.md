@@ -7,7 +7,7 @@ Written 08:59 UTC, 2026-12-26, before the index of the site was asked and before
 ## What is tested
 Real drone photos on both sides: the map is the drone map of 7 February, shrunk to 0.6 m; the camera view is drawn from the finer drone map of 5 March. The flight, the odometry, the compass and the height sensor are simulated as in all runs over Indian ground. **No flight in India.** Truth is the photo of 5 March.
 
-**Which version flies.** Not the one frozen for iDEX on commit 76eaa82, but the same with one repair: the frozen one gives no match below the highest summit of its height map (`sim/s0/valley.py`, found 2026-12-25 on other ground), and Phayeng lies in a valley. This is said wherever the result is shown. Filter, matchers, limits and the 4 m bound for the map stay as frozen. **Beside it**, from the same flights and without a mark: the version in use today (with the second way).
+**Which version flies.** Not the one frozen for iDEX on commit 76eaa82, but the same with one repair: the frozen one gives no match below the highest summit of its height map (`sim/s0/valley.py`, found 2026-12-25 on other ground), and Phayeng lies in a valley. This is said wherever the result is shown. Filter, matchers, limits and the 4 m bound for the map stay as frozen. **Beside it**, without a mark: the version in use today (with the second way).
 
 ## Set-up, fixed now
 1. **Ground:** the largest north-up square that both dates cover with at most 0.5 % empty pixels, up to 1,000 m. Under 500 m: nothing is flown, the owner is asked.
@@ -27,3 +27,9 @@ Real drone photos on both sides: the map is the drone map of 7 February, shrunk 
 
 **Reported without a mark:** trusted time (15 m, and 10 m beside it), matched share, match error, the exact 95 % limit of Y3 per place of 80 m, the shift between the two maps. **What it can not show:** the ground is small (about 80 places of 80 m in 0.5 km2) and one kind of country; with 0 wrong places of 80 the 95 % limit is still 3.7 %. The two dates are 26 days apart, so it says nothing about seasons.
 Where a mark is missed, the result says so. Credit wherever it is shown: the uploader's name and OpenAerialMap, CC BY 4.0.
+
+## Clarified 09:13 UTC, 2026-12-26, still before the index was asked and before any file was here
+- The program is `sim/s0/phayeng.py`. The judged run uses the frozen files themselves, unpacked from git and checked against the checksums in `FREEZE.json`; the only thing changed in memory is the ray walk of `valley.py`.
+- The version in use today can not be read off the same flights, because there the search follows the filter. It gets its own 24 flights over the same square with the same loops, in the ordinary day weather of `results/india_real/PASS_MARKS.md`. No mark, never mixed with the judged numbers.
+- The heights follow the ground (`height.follow_terrain`), so "100 m" is above the ground below the drone.
+- Rehearsal: two made GeoTIFFs of Veraval, one in UTM and one in degrees, went through the whole way. The cut pictures lie within 0.01 m of the originals. Found and corrected there: the fine and the coarse picture lay 0.225 m apart.
