@@ -6,7 +6,7 @@ sees PX4's estimated velocity and attitude; the depth picture is drawn from the 
 sim.py, laid out from where the drone hovers, along the way it faces. Nothing stops the drone physically: a collision is a true distance below its radius, and ends the world.
 World axes: x ahead, y left, z up.
 Usage: python px4_fly.py step                      how PX4 follows velocity steps, against what the layer assumes
-       python px4_fly.py fly --worlds 0 20 [--layer yes|no|judged|moving] [--fault none|picture] [--things] [--save FILE] [--instance 0]"""
+       python px4_fly.py fly --worlds 0 20 [--layer yes|no|judged|moving|wires|gentle|all] [--fault none|picture] [--things] [--save FILE] [--instance 0]"""
 import argparse
 import json
 import math
@@ -21,12 +21,15 @@ import numpy as np
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "px4")]
 import extra                                                                     # noqa: E402
 import sim                                                                       # noqa: E402
+from gentle import Gentle2, Gentle3                                              # noqa: E402
 from moving import Avoid2                                                        # noqa: E402
+from wires import Avoid3                                                         # noqa: E402
 from layer import RADIUS, Avoid                                                  # noqa: E402
 from sih import M, R_EARTH, Sih                                                  # noqa: E402
 
 PIC_S, AGE_S, SPEED = 1 / 15, 0.12, 2.0
 VEHICLE = dict(lag=0.3, rise=6.6, rise_gain=4.0)                                # measured on tuning flights, see PX4_MARKS.md
+LAYERS = dict(moving=Avoid2, wires=Avoid3, gentle=Gentle2, all=Gentle3)
 FLIP, CAM = np.diag([1.0, -1.0, -1.0]), np.array([[0.0, 0, 1], [1, 0, 0], [0, 1, 0]])      # NED to north-west-up; camera (right, down, ahead) to body (ahead, right, down)
 PARAMS = dict(EKF2_EV_CTRL=4, EKF2_NOAID_TOUT=2000000, COM_RC_IN_MODE=4, NAV_RCL_ACT=0, NAV_DLL_ACT=0, MIS_TAKEOFF_ALT=5, COM_DISARM_PRFLT=-1, COM_OF_LOSS_T=1.0, MPC_XY_VEL_MAX=12, MPC_XY_CRUISE=8,
               MPC_XY_VEL_P_ACC=4, MPC_XY_VEL_I_ACC=1.5, MPC_TILTMAX_AIR=30)                            # with the standard 1.8 / 0.4 PX4 needs longer to stop at low speed than the layer reckons with, see PX4_MARKS.md
@@ -136,8 +139,8 @@ class Things(extra.Moving):
         return extra.Base.gap(self, p)
 
 
-def world(d, seed, use, fault, vehicle=VEHICLE, new=False, things=False):
-    w = Things(seed) if things else sim.World(seed); rng = np.random.default_rng([78, seed]); settled = d.settle(w.height); n = d.new[-1]; o = n[1] * (1, 1, 0); f = n[2][:, 0]; b = math.atan2(f[1], f[0]); C = np.array([[math.cos(b), math.sin(b), 0], [-math.sin(b), math.cos(b), 0], [0, 0, 1]]); plan = sim.LONG / w.speed; start, t_f, z0 = d.t, rng.uniform(0.2, 0.6) * plan, d.z - n[1][2]; L = (Avoid2 if new else Avoid)(**(vehicle or {})); zero = n[0]; S = dict(at=zero, look=0.0, near=9.9, was=C @ (n[1] - o), hit=False, done=False); pics, ms, track = [], [], []
+def world(d, seed, use, fault, vehicle=VEHICLE, new=None, things=False):
+    w = Things(seed) if things else sim.World(seed); rng = np.random.default_rng([78, seed]); settled = d.settle(w.height); n = d.new[-1]; o = n[1] * (1, 1, 0); f = n[2][:, 0]; b = math.atan2(f[1], f[0]); C = np.array([[math.cos(b), math.sin(b), 0], [-math.sin(b), math.cos(b), 0], [0, 0, 1]]); plan = sim.LONG / w.speed; start, t_f, z0 = d.t, rng.uniform(0.2, 0.6) * plan, d.z - n[1][2]; L = LAYERS.get(new, Avoid)(**(vehicle or {})); zero = n[0]; S = dict(at=zero, look=0.0, near=9.9, was=C @ (n[1] - o), hit=False, done=False); pics, ms, track = [], [], []
 
     def f(t):
         for q in d.new[1:]:
@@ -173,7 +176,7 @@ def fly(a):
                 if d is not None:
                     d.close()
                 d, n = Drone(dict(q.split("=") for q in a.set), a.instance, s), 0; d.up()
-            r = world(d, s, a.layer != "no", a.fault, None if a.layer == "judged" else VEHICLE, a.layer == "moving", a.things); n += 1; R.append(r); print(r["seed"], r["kind"], "HIT " + r.get("what", "") if r["hit"] else "arrived" if r["done"] else "stopped", "closest", round(r["near"] - RADIUS, 2), "t", r["t"], "" if r["settled"] else "NOT SETTLED", "" if r["mode"] == 6 else f"LEFT OFFBOARD {r['mode']} {d.texts[-3:]}", flush=True)
+            r = world(d, s, a.layer != "no", a.fault, None if a.layer == "judged" else VEHICLE, a.layer, a.things); n += 1; R.append(r); print(r["seed"], r["kind"], "HIT " + r.get("what", "") if r["hit"] else "arrived" if r["done"] else "stopped", "closest", round(r["near"] - RADIUS, 2), "t", r["t"], "" if r["settled"] else "NOT SETTLED", "" if r["mode"] == 6 else f"LEFT OFFBOARD {r['mode']} {d.texts[-3:]}", flush=True)
             if not r["settled"] or r["mode"] != 6:
                 n = 99
     finally:
