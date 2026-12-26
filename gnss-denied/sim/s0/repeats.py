@@ -14,7 +14,7 @@ LIMIT = 0.20                                                                    
 
 class Map:
     def __init__(self, grey, res):
-        """grey: 0 to 255, north up."""
+        """grey: 0 to 255. Rows may run either way; x and y below are columns and rows of this very array."""
         self.res, self.g, self.v, self.e = res, grey.astype(np.float32), lcn(grey.astype(np.float32), LCN_M / res), edge_channels(grey.astype(np.float32), res)
         self.e2 = (self.e ** 2).sum(2); self.reach = int(round(REACH_M / res)); self.own = int(math.ceil(OWN_M / res))
 
@@ -35,7 +35,7 @@ class Ground:
 
     def stable(self, x, y, half_m):
         """Patch centre (metres east, north from the lower left corner) and half width."""
-        k = int(round(2 * half_m / self.map.res)); u, v = int(round(x / self.map.res - k / 2)), int(round(self.n - y / self.map.res - k / 2))
+        k = int(round(2 * half_m / self.map.res)); u, v = int(round(x / self.map.res - k / 2)), int(round(y / self.map.res - k / 2))                      # row 0 of a Layer is the south edge (sites.py); until 2026-12-26 this counted from the north and asked at the mirrored place
         if u < 0 or v < 0 or u + k > self.w or v + k > self.n:
             return False
         q = self.map.likeness(u, v, k)[0]; self.asked.append(q); return q < LIMIT

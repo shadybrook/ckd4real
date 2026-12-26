@@ -136,3 +136,14 @@ Asked was: into the version in use, not into the iDEX one. In use since 06:46 UT
 - **Not changed:** maps with older photos (all exam sites): both matchers agreeing counts there on tiles that held still, since round 4. The exam, its scores and the scorer. The frozen iDEX version 76eaa82 and everything handed in with it.
 - **Real drone flights:** tested the same day, `REAL_MARKS.md`: 0 wrong places among 419 matches it took alone, far more trusted time; the replay of real flights follows the rule too since then.
 - Old tests keep saying which version they mean: `--second 0` is the one before.
+
+## A fault in the program, found 09:43 UTC, 2026-12-26: every flight so far asked the rule at the wrong place
+
+The onboard-map session found it, a test of this session confirms it: `repeats.Ground.stable` counted the rows of the map from the north, but the map it is given starts in the south. So in every flight the second way was opened or shut by the look of the place **mirrored north to south**. The rule itself, its limit of 0.20 and the marks are not touched by this; the tests on photo pairs and windows (K6, K6b, K7, the practice places) looked at the right place, because they do not use this function.
+
+**Touched** (what they measured is true for the program that flew, which is not the rule that was written): the second try's day, hard and calm flights over Veraval, its attacks, the 88 flights over the 13 wide areas, the finals of 2026-12-25 with the second way, the real pictures of Germany and Ohio with the second way, and all heading runs. **Not touched:** the version frozen for iDEX (it has no second way), the exam (its maps have older photos), everything with the way shut or open everywhere.
+
+**How it could stay hidden:** the test asked at the exact middle of the map, where the mirrored place is the same place. `px4/test_second_way.py` now has a map that repeats in one corner only, and rendered pictures that must match the map where the rule asks (0.32 to 0.82 there, at most 0.09 at the mirrored place). With the old line the test fails.
+
+**What follows.** The flights are flown again with the same draws and the repaired line; nothing else is changed. The faulty ones are kept beside them (`*_mirror_fault`). Marks K1 to K5 and those of the wide areas stand as written. This is a repair, not a third try: if a mark is missed, the cause is closed and the way is shut again until the owner decides. The finals are not flown again: they were for one look only.
+**Expected, written before the new flights:** fewer wrong places through the second way (Veraval day 3 of 3,967; wide areas 11 of 3,543, where D9 was missed), trusted time about the same.
