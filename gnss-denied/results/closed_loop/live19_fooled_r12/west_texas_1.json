@@ -1,0 +1,112 @@
+{
+ "site": "west_texas",
+ "seed": 1,
+ "start": "vertical",
+ "nav": "full",
+ "attack": {
+  "phase": "survey",
+  "after_s": 0.0,
+  "seconds": 120.0,
+  "angle": 1.2818839857722557,
+  "offset": 0.0,
+  "rate": 0.3
+ },
+ "vio_bias": 0.05,
+ "hold_s": 30.0,
+ "survey": {
+  "seconds": 396.964,
+  "max_dist": 14.0578342912362,
+  "end_dist": 13.491733748833754,
+  "over_15m_s": 0.0,
+  "frames": 794,
+  "healthy": 0.10201511335012595,
+  "hmi": 39,
+  "mi": 39,
+  "pl_median": 42.64823927837153,
+  "pl_max": 51.65792676135082,
+  "err_median": 17.202742458473626,
+  "err_max": 35.59146176905772,
+  "err_healthy_max": 25.051507734592885,
+  "px4_err_max": 13.331923215600064,
+  "fixes_seen": 1.0,
+  "fixes_used": 0.10327455919395466
+ },
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": false,
+ "lock": true,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+coast+mapcert4+refuse+confirm80",
+ "wind_mps": 1.5040470209734162,
+ "gps_error_m": 4.453297775036633,
+ "alt_amsl": 926.5382080078125,
+ "centre": [
+  492.0216064792912,
+  569.0890324073674
+ ],
+ "outcome": "flown",
+ "wall_s": 403.9428114891052,
+ "sim_s": 480.076,
+ "fixes_sent": 81,
+ "fix_late_s_p99": 0.011999999999972033,
+ "events": [
+  [
+   1.7,
+   "mode 4"
+  ],
+  [
+   14.6,
+   "mode 6"
+  ],
+  [
+   14.6,
+   "phase climb"
+  ],
+  [
+   38.1,
+   "phase settle"
+  ],
+  [
+   43.1,
+   "phase wait"
+  ],
+  [
+   53.1,
+   "phase hold"
+  ],
+  [
+   83.1,
+   "phase survey"
+  ]
+ ],
+ "init_xy": [
+  491.4557399708732,
+  573.5098702729686
+ ],
+ "init_sigma_m": 3.0,
+ "map_info": {
+  "map_bias_bound_m": 2.0770680797435075,
+  "status": "certified"
+ },
+ "renavigated": [],
+ "render_s": 0.2751998060011829,
+ "navigate_s": 0.0402143729988893,
+ "navigate_s_p99": 0.08369663543817295,
+ "hold": {
+  "seconds": 29.959999999999994,
+  "max_dist": 0.8823839715434199,
+  "end_dist": 0.46006860223358814,
+  "over_15m_s": 0.0,
+  "frames": 60,
+  "healthy": 0.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 22.15607760371353,
+  "pl_max": 22.23358021504198,
+  "err_median": 4.522642842192825,
+  "err_max": 4.592672618888968,
+  "err_healthy_max": null,
+  "px4_err_max": 0.4941064024130403,
+  "fixes_seen": 1.0,
+  "fixes_used": 0.0
+ }
+}
