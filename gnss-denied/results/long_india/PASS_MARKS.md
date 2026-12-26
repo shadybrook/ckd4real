@@ -26,3 +26,22 @@ The same 12 flights at 100 m, same draws, front end with the second way open whe
 | L5 | matches taken over 10 m off: at most 0.1 % of all and of the second way alone |
 | L6 | trusted time at least 1.2 times the 15.9 % of test L |
 | L7 | reported: how often the search centre is more than 60 m off, L2 and L3 again |
+
+## Corridor with the second way, L4 to L7: flown and counted by sub-session B (393605d), recounted here from its raw flights at 01:10 UTC, 2026-12-26, all numbers equal
+
+12 flights of an hour at 100 m, the same draws as test L.
+
+| | Test L, version in use | With the second way |
+|---|---|---|
+| Trusted | 15.9 % | **24.0 %** |
+| Hazardous / misleading | 0 / 0 | 0 / 0 (**L4 met**) |
+| Matches over 10 m off, all | not stored | 8 of 32,114 = 0.025 % |
+| Matches over 10 m off, second way alone | - | 8 of 7,178 = 0.111 % (**L5 missed**, 0.1 % asked) |
+| Trusted time against test L | 1 | 1.51 times (**L6 met**, 1.2 asked) |
+| Search centre over 60 m off | 50.1 % | 46.6 % |
+| Largest error while trusted | 8.0 m | 8.3 m |
+
+- L7, reported only: the marks L2 and L3 are missed again (last quarter 5.4 points under the second; 106 of 122 losses found again within 1.5 km).
+- The eight: four lie 10.3 to 11.6 m off at one place, where the two photos themselves do not fit; four are 65 to 244 m off, while the filter knew itself lost. The filter used none of the eight.
+- The gain is not even: one flight fell from 45.4 to 8.6 %, others rose from 16 to 49 or from 9.5 to 43.7 %.
+- For the owner's decision on the second way: Veraval 1.5 times the trusted time, corridor 1.5, final 1.07 (1.2 asked). No dangerous output in any of them. The 13 wide areas are still to come.
