@@ -397,3 +397,18 @@ A new idea, not a new limit: the inertial sensor does not feel a false speed. Th
 - The same warning is used over wide water, there with each flight's own odometry errors.
 - **Added 2026-12-25 while the new flights were being recorded, before any was judged:** the recorder stopped at flight VER-4_1101_1124_100d (k 503230). There the loop slows to 0.2 m/s and, because the simulated nose follows the direction of flight, turns 133 deg within half a second; no point can be followed, and the recorder could not handle an empty list. It now writes such a fit down as failed (as it already did below 8 points). The flight stays in; no mark, number or form is changed. A failed fit counts as "no false speed" and "no arrow" in the judging, so it can neither help nor hurt the warning.
 - **Added 2026-12-26, before any flight over wide water was flown through the filter:** the map matches for the three shares of one flight had been made at the same time, in the same work folder, so they overwrote each other's files. It showed as a crash after 4 of 72; those files could have been mixed without a sign of it. All are deleted and made again, the shares of one flight one after another.
+
+**Result of the second and last try (2026-12-26, 48 + 12 new flights, opened once, `ground_warn2.md`): MISSED.**
+
+| Mark | Limit | Result | |
+|---|---|---|---|
+| G1, fits over 0.5 s | 95 % | 180 of 182, 98.9 % | met |
+| G1, fits over 2 s | 95 % | 217 of 219, 99.1 % | met |
+| G2, calm | 1 an hour | 0 in 2.19 h | met |
+| G2, gusts of 6 m/s | 1 an hour | 3 in 2.19 h, 1.37 an hour | **missed** |
+
+- Three events are few: with 95 % confidence the true rate is between 0.3 and 4 an hour. So it is not shown that the warning is worse than the limit, nor that it is better. The mark is missed all the same.
+- The inertial part, the new idea, brought almost nothing here: found 98.4 / 98.6 % without it, 98.9 / 99.1 % with it, and one of the three false alarms is its own. Most of the gain against try 1 comes from the changed numbers of the arrows.
+- The four misses are two flights over water at 0.5 m/s on 70 % of the ground, the case the inertial part cannot see.
+- No third try: the cause is closed.
+
