@@ -147,3 +147,18 @@ The onboard-map session found it, a test of this session confirms it: `repeats.G
 
 **What follows.** The flights are flown again with the same draws and the repaired line; nothing else is changed. The faulty ones are kept beside them (`*_mirror_fault`). Marks K1 to K5 and those of the wide areas stand as written. This is a repair, not a third try: if a mark is missed, the cause is closed and the way is shut again until the owner decides. The finals are not flown again: they were for one look only.
 **Expected, written before the new flights:** fewer wrong places through the second way (Veraval day 3 of 3,967; wide areas 11 of 3,543, where D9 was missed), trusted time about the same.
+
+## With the repaired rule: K2 is missed, the way is shut again (10:25 UTC, 2026-12-26)
+
+| Second way | Matched | Over 10 m off, all | second way alone | Trusted | under 10 m | Hazardous / misleading / trusted while lost | Largest error while trusted | Never trusted |
+|---|---|---|---|---|---|---|---|---|
+| shut | 41.6 % | 0 of 9,916 | 0 of 1 = 0.000 % | 30.0 % | 5.8 % | 0 / 0 / 0 | 7.3 m | 20 |
+| open everywhere | 63.3 % | 7 of 15,082 | 7 of 5,185 = 0.135 % | 52.0 % | 10.8 % | 0 / 0 / 0 | 8.0 m | 5 |
+| mirrored (faulty) | 58.2 % | 3 of 13,873 | 3 of 3,967 = 0.076 % | 47.7 % | 9.7 % | 0 / 0 / 0 | 8.0 m | 8 |
+| **by the rule** | 57.2 % | 4 of 13,626 | 4 of 3,721 = 0.107 % | 47.4 % | 9.3 % | 0 / 0 / 0 | 8.0 m | 6 |
+
+Trusted per block, in the same order: VER-1 20 / 44 / 40 / 40, VER-2 16 / 45 / 38 / 38, VER-3 23 / 72 / 69 / 66, VER-4 26 / 42 / 44 / 39, VER-5 71 / 79 / 78 / 78, VER-7 24 / 43 / 37 / 37, VER-8 22 / 59 / 37 / 52
+
+- **K2 missed:** second way alone 4 of 3,721 = 0.107 %, the mark is 0.1 %. K1 and K3 (47.4 % trusted, mark 36) are met. My expectation of fewer wrong ones was wrong too: 4 instead of 3.
+- The four lie 10.0 to 12.0 m off, two of them the same place in one flight; the filter used none. Of the seven that come in when the way is open everywhere the rule keeps out three, among them the only one far off (20.9 m), and with them 28 % of the matches this way brings.
+- As said before the flights: **shut again** in `px4/chain.py` (`OPEN_WITHOUT_YEARS = False`), in `india_real.py`, `india_wide.py` and in the replays of real pictures, until the owner decides. The flights in hard weather, over the 13 areas and on the real pictures are still flown again, so that the decision rests on right numbers.

@@ -113,7 +113,7 @@ def coarser(layer, res):
     return Layer(cv2.remap(data, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), res)
 
 
-SHUT = False                                     # True: maps without another year as they were treated before 2026-12-26; replays stored before then were made that way
+SHUT = True                                      # as px4/chain.py: maps without another year have no second way; False: by the rule of repeats.py
 
 
 class NoArchive:

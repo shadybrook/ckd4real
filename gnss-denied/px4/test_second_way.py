@@ -12,6 +12,7 @@ for name in names:
     g, old = chain.second_way(SimpleNamespace(name=name, map_tex=None)), frontend.StableGround(name)
     assert type(g) is frontend.StableGround and g.__dict__ == old.__dict__, name
 print(f"{len(names)} exam sites: as before")
+assert chain.OPEN_WITHOUT_YEARS is False, "opened: only by the owner's word"; chain.OPEN_WITHOUT_YEARS = True        # below: the rule itself
 import tempfile                                                                  # noqa: E402
 from pathlib import Path                                                         # noqa: E402
 
@@ -40,3 +41,7 @@ for t in (10.0, 30.0, 50.0, 70.0, 90.0):
     if f["fix_source"] == "v2":
         u, v, k = seen[0]; b = front.last[0]["patch"].astype(float)[:k, :k]; here, there = (like(m[v:v + k, u:u + k].astype(float), b) for m in (s.map_tex.data, s.map_tex.data[::-1])); print(f"  picture at {t:.0f} s: likeness to the map where the rule asks {here:.2f}, at the mirrored place {there:.2f}"); assert here > there + 0.2; n += 1
 assert n >= 2, "too few pictures matched: nothing was tested"; print("the rule is asked where the picture was matched")
+chain.OPEN_WITHOUT_YEARS, folder = False, frontend.SITES_DIR
+with tempfile.TemporaryDirectory() as d:
+    frontend.SITES_DIR = Path(d); (Path(d) / "x").mkdir(); (Path(d) / "x" / "manifest.json").write_text(json.dumps(dict(res_m=0.6, size_px=1600))); (Path(d) / "x" / "certificate.json").write_text(json.dumps(dict(pairs=[], method=dict(tile_px=416, grid=3)))); g = chain.second_way(SimpleNamespace(name="x", map_tex=None)); assert not any(g.stable(x, y, 40.0) for x in range(50, 950, 50) for y in range(50, 950, 50)); frontend.SITES_DIR = folder
+print("as it stands: shut everywhere on a map without older photos")

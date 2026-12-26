@@ -7,8 +7,25 @@ import math
 
 import numpy as np
 
-from seq_match import EXCL, SequenceMatcher, beats                                # noqa: F401
+from seq_match import EXCL, SequenceMatcher
 from seq_surfaces import CELL_M
+
+
+def rank_evidence(a):
+    """seq_match.rank_evidence as its own words say: -log(share of places that score AT LEAST as high). That one ranks equal scores by their order in the array, so over empty map, where all places score the same, it gives the first
+    corner of the window full evidence in every picture, and the corner flies along with the drone. This, and not lookalike ground, led the first two tries 1.1 km off on the turned German map (found 2026-12-26). Unknown: 1, no opinion."""
+    v = a.ravel(); ok = np.isfinite(v); out = np.ones(v.shape, np.float32); w = v[ok]
+    if len(w):
+        out[ok] = -np.log((len(w) - np.searchsorted(np.sort(w), w, side="left")) / len(w))
+    return out.reshape(a.shape)
+
+
+def known(a):
+    """Share of the window's places that can be told apart: finite and not one of a crowd with the same score (empty map)."""
+    v = a[np.isfinite(a)]
+    if not len(v):
+        return 0.0
+    n = np.unique(v, return_counts=True)[1]; return float(n[n < 0.01 * a.size].sum() / a.size)
 
 
 def places(R):

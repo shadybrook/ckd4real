@@ -86,5 +86,5 @@ def run(kind, frames, wide=False, r2=False, turned=False):
 START_US = 1654852777 * 1_000_000 + int(FIRST_S * 1e6)
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["build", "run"]); ap.add_argument("kind", nargs="?", choices=list("abcdef")); ap.add_argument("--frames", type=int); ap.add_argument("--shut", action="store_true", help="second way shut, as in the runs stored before 2026-12-26"); ap.add_argument("--wide", action="store_true"); ap.add_argument("--r2", action="store_true"); ap.add_argument("--turned", action="store_true"); a = ap.parse_args()
-    rf.SHUT = a.shut; build() if a.what == "build" else run(a.kind, a.frames, a.wide, a.r2, a.turned)
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["build", "run"]); ap.add_argument("kind", nargs="?", choices=list("abcdef")); ap.add_argument("--frames", type=int); ap.add_argument("--second", action="store_true", help="second way open by the rule of repeats.py"); ap.add_argument("--wide", action="store_true"); ap.add_argument("--r2", action="store_true"); ap.add_argument("--turned", action="store_true"); a = ap.parse_args()
+    rf.SHUT = not a.second; build() if a.what == "build" else run(a.kind, a.frames, a.wide, a.r2, a.turned)

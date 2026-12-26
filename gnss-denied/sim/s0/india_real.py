@@ -5,7 +5,7 @@ believes to be, not near the truth. Wrong matches, lost odometry and a wandering
 Weather in the picture: realism.py of sub-session A, unchanged. Levels: calm (the simulator's usual errors only), day, hard; every draw comes from (SEED, level, flight).
 NOT in it: moving cars, people and crops, shadows of buildings and trees, a season gap over the monsoon, night, heat. Truth is the camera date's photo; no real flight. "Contains Satellogic EarthView data, CC BY 4.0."
 Usage: python india_real.py fly --level calm|day|hard [--second] [--set dev] [--blocks VER-1 ...] [--first N] [--workers 4]      python india_real.py score [--second] [--set dev]      python india_real.py attack [--second]
---second: the front end's second way in, both matchers together, is open everywhere on the map; --second 2: only where the map does not repeat itself, repeats.py (results/second_door/PASS_MARKS.md); --second 0: shut, for want of older photos. Since the owner's decision of 2026-12-26 the default is 2, as in px4/chain.py; what imports this file says itself which it wants (SECOND, 0 unless set)."""
+--second: the front end's second way in, both matchers together, is open everywhere on the map; --second 2: only where the map does not repeat itself, repeats.py (results/second_door/PASS_MARKS.md); --second 0: shut, for want of older photos. The default is 0, as in px4/chain.py (between 06:45 and 10:30 UTC on 2026-12-26 it was 2); what imports this file says itself which it wants (SECOND, 0 unless set)."""
 import argparse
 import json
 import math
@@ -190,5 +190,5 @@ def attack(workers):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("fly", "score", "attack")); ap.add_argument("--second", type=int, nargs="?", const=1, default=2, choices=(0, 1, 2)); ap.add_argument("--level", choices=list(LEVELS)); ap.add_argument("--set", choices=("dev", "final"), default="dev"); ap.add_argument("--blocks", nargs="+"); ap.add_argument("--first", type=int); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args(); SECOND = a.second
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("fly", "score", "attack")); ap.add_argument("--second", type=int, nargs="?", const=1, default=0, choices=(0, 1, 2)); ap.add_argument("--level", choices=list(LEVELS)); ap.add_argument("--set", choices=("dev", "final"), default="dev"); ap.add_argument("--blocks", nargs="+"); ap.add_argument("--first", type=int); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args(); SECOND = a.second
     fly_all(a.set, a.level, a.blocks, a.first, a.workers) if a.what == "fly" else attack(a.workers) if a.what == "attack" else score(a.set)

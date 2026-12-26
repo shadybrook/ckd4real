@@ -92,10 +92,13 @@ class Vio:
         return float(self.odo[0]), float(self.odo[1])
 
 
+OPEN_WITHOUT_YEARS = False                                                       # shut again since 2026-12-26: with the repaired rule one mark is missed (K2, 0.107 % for 0.1 %), the owner decides (results/second_door/PASS_MARKS.md)
+
+
 def second_way(site):
     """Where may both matchers agreeing stand in for a clear peak of the first (frontend.fuse)? A map with older photos of the same ground: on tiles that held still. A map without any: where it does not look
-    like itself within 200 m (repeats.py). The latter was shut until the owner's decision of 2026-12-26; tests: results/second_door/PASS_MARKS.md. The version frozen for iDEX (76eaa82) does not have it."""
-    return StableGround(site.name) if json.loads((frontend.SITES_DIR / site.name / "certificate.json").read_text())["pairs"] else repeats.Ground(site.map_tex)
+    like itself within 200 m (repeats.py). The latter only with OPEN_WITHOUT_YEARS; tests: results/second_door/PASS_MARKS.md. The version frozen for iDEX (76eaa82) does not have it."""
+    return StableGround(site.name) if not OPEN_WITHOUT_YEARS or json.loads((frontend.SITES_DIR / site.name / "certificate.json").read_text())["pairs"] else repeats.Ground(site.map_tex)
 
 
 class FrontEnd:
