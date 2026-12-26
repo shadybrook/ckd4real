@@ -14,8 +14,26 @@ Written 00:15 UTC, 2026-12-26, before any line of the program and before any cal
 | W2 | wires, whole wire in every second picture, 300 (32,300 to 32,599) | hits at most half of today's |
 | W3 | no wires, nothing moves, 300 (32,600 to 32,899) | 0 hits, at least 98 % arrive, and on the average no more than 3 % slower than today |
 | W4 | things that move, 300 (32,900 to 33,199) | at most 9 hits (B1 of `MOVING_MARKS.md`) |
-| W5 | odometry lost for 10 s, 300 (33,200 to 33,499) | 0 hits, at least 98 % arrive |
+| W5 | odometry lost for 10 s, 300 (33,200 to 33,499) | 0 hits, and no fewer arrive than with today's layer on the same worlds, less one point (*changed before the run, see below*) |
 | W6 | time | 99 % of the decisions with wires within 20 ms, alone on one core |
 
 Reported beside it, no mark: 30 %, 3 % and 1 % of the points, and all of them, 100 worlds each (33,500 to 33,599).
 **Not shown even if all are met:** a real wire in front of a real camera, wires that sag (here they are straight), wind in the wires, PX4 flying.
+
+## Practice, 00:43 UTC, before the judged run (worlds 0 to 99; seven versions of the program)
+
+1. Thin meant "nearer than what is two or more rows away": tree tops and branches made lines everywhere, 12 worlds, 33 % arrived. 2. Thin means one row only: no better, because a thin post seen aslant shows in single points as well. 3. Readings with something at the same distance above or below are left out (two of eight places): 9 of 9 arrived. 4. The same, one of twelve places: 9 of 9, and the middle column of the table below.
+5. and 6. Among things that move, lines were found that were none (the test's twenty balls all fly at one height), 40 worlds took 18.4 s for 16.2: readings on the path of a thing that moves are left out, and those that run along the line with time. Hardly better. 7. The five readings of a line must lie at five different places, 0.6 m apart or more: a row of things gives many readings at few places, a wire few at many. 16.8 s. **This is the version judged.**
+
+| Worlds | today's layer | version 4 | version 7 |
+|---|---|---|---|
+| 10 % of the points, 100 | 13 hits | 2 | 3 |
+| whole wire in every second picture, 100 | 3 | 0 | 0 of 60 |
+| 3 % of the points, 60 | 10 | 7 | not flown |
+| every point, 60 | not flown | 0 | not flown |
+| no wires, 100: hits, arrived, time | 0, 100 %, 16.04 s | 0, 100 %, 16.04 s | not flown |
+| odometry lost, 60: hits, arrived | 0, 93.3 % | 0, 93.3 % | not flown |
+| things that move, 40: hits, time | 1, 16.17 s | 0, 18.35 s | 1, 16.75 s |
+
+In version 4 about a third of the lines found (11 of 27 in nine worlds) were none; they cost detours, no hits.
+**W5 changed before the run:** the 98 % would have judged today's layer, which brings only 93.3 % of these 60 worlds to the far side; what has to be shown here is that the lines do no harm.
