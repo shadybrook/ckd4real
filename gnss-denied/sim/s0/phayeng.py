@@ -37,14 +37,16 @@ class Photo:
     def __init__(self, path, zone, res):
         import cv2
         import numpy as np
-        from PIL import Image
-        Image.MAX_IMAGE_PIXELS = None
-        with Image.open(path) as im:
-            t = im.tag_v2; (sx, sy, _), (i, j, _, x, y, _) = t[33550][:3], t[33922][:6]; keys = t[34735]; k = {keys[q]: keys[q + 3] for q in range(4, len(keys), 4)}; assert 34264 not in t, "rotated grid"
+        import tiled_tiff
+        T = tiled_tiff.Tiff(path); big = T.about(0)["tw"] is not None
+        (sx, sy, _), (i, j, _, x, y, _) = T.tag(0, 33550)[:3], T.tag(0, 33922)[:6]; keys = T.tag(0, 34735); k = {keys[q]: keys[q + 3] for q in range(4, len(keys), 4) if keys[q + 1] == 0}; assert T.tag(0, 34264) is None, "rotated grid"
         self.crs = k.get(3072) or k.get(2048); self.zone, half = zone, 0.5 if k.get(1025) == 2 else 0.0; self.left, self.top, self.sx, self.sy = x - (i + half) * sx, y + (j + half) * sy, sx, sy; assert self.crs in (4326, 3857, 32600 + zone), self.crs
-        im = cv2.imread(str(path), cv2.IMREAD_UNCHANGED); assert im is not None and im.dtype == np.uint8 and im.ndim == 3, path; h, w = im.shape[:2]; mask = im[..., 3] > 0 if im.shape[2] == 4 else im.max(-1) > 0; mask = np.where(mask, 255, 0).astype(np.uint8)
-        c = self.inverse(*self.forward(np.array([w / 2.0]), np.array([h / 2.0]))); lat = float(c[1][0]); self.metre = {4326: 111320 * math.cos(math.radians(lat)), 3857: math.cos(math.radians(lat))}.get(self.crs, 1.0) * sx; f = max(1.0, res / self.metre); size = (max(1, round(w / f)), max(1, round(h / f)))
-        g = cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2GRAY); del im; self.grey, self.mask = cv2.resize(g, size, interpolation=cv2.INTER_AREA), cv2.resize(mask, size, interpolation=cv2.INTER_AREA); self.fx, self.fy = size[0] / w, size[1] / h; self.shape = (h, w)
+        w, h = T.about(0)["w"], T.about(0)["h"]; c = self.inverse(*self.forward(np.array([w / 2.0]), np.array([h / 2.0]))); lat = float(c[1][0]); self.metre = {4326: 111320 * math.cos(math.radians(lat)), 3857: math.cos(math.radians(lat))}.get(self.crs, 1.0) * sx; self.shape = (h, w)
+        if big:                                                                  # a photo too large to hold: the smaller version inside the file that is still finer than asked for
+            A = [T.about(q) for q in range(len(T.pages))]; page = max((q for q, a in enumerate(A) if a["kind"] in (0, 1) and self.metre * round(w / a["w"]) <= res), key=lambda q: -A[q]["w"]); less = round(w / A[page]["w"]); veil = next(q for q, a in enumerate(A) if a["kind"] in (4, 5) and a["w"] == A[page]["w"])
+            g, mask = T.grey(page)[0], T.grey(veil)[0]; f = max(1.0, res / (self.metre * less)); hh, ww = g.shape; size = (max(1, round(ww / f)), max(1, round(hh / f))); self.grey, self.mask = cv2.resize(g, size, interpolation=cv2.INTER_AREA), cv2.resize(mask, size, interpolation=cv2.INTER_AREA); self.fx, self.fy = size[0] / ww / less, size[1] / hh / less; return
+        im = cv2.imread(str(path), cv2.IMREAD_UNCHANGED); assert im is not None and im.dtype == np.uint8 and im.ndim == 3, path; mask = im[..., 3] > 0 if im.shape[2] == 4 else im.max(-1) > 0; mask = np.where(mask, 255, 0).astype(np.uint8); f = max(1.0, res / self.metre); size = (max(1, round(w / f)), max(1, round(h / f)))
+        g = cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2GRAY); del im; self.grey, self.mask = cv2.resize(g, size, interpolation=cv2.INTER_AREA), cv2.resize(mask, size, interpolation=cv2.INTER_AREA); self.fx, self.fy = size[0] / w, size[1] / h
 
     def forward(self, u, v):                                                     # pixel -> the file's own units
         return self.left + u * self.sx, self.top - v * self.sy

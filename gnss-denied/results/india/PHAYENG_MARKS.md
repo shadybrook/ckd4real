@@ -33,3 +33,10 @@ Where a mark is missed, the result says so. Credit wherever it is shown: the upl
 - The version in use today can not be read off the same flights, because there the search follows the filter. It gets its own 24 flights over the same square with the same loops, in the ordinary day weather of `results/india_real/PASS_MARKS.md`. No mark, never mixed with the judged numbers.
 - The heights follow the ground (`height.follow_terrain`), so "100 m" is above the ground below the drone.
 - Rehearsal: two made GeoTIFFs of Veraval, one in UTM and one in degrees, went through the whole way. The cut pictures lie within 0.01 m of the originals. Found and corrected there: the fine and the coarse picture lay 0.225 m apart.
+
+## What the files say about the ground, 09:31 UTC, 2026-12-26: rule 1 stops the flights
+The index lists five drone maps of Phayeng, all CC BY 4.0, uploader "JM": 7 January, 8 January, 7 February, 5 March and 26 March 2017. Only the two agreed ones (February 296 MB, March 233 MB) were fetched. Only their coverage was looked at, no picture of the ground.
+
+- Both dates cover 0.89 km2 together, but as a slanting strip 1,820 m long and 476 m wide (median). The largest north-up square with at most 0.5 % empty is 490 m. **Rule 1 asks for 500 m, so nothing is flown and the owner is asked.** The rule was badly made: it asked for a square where a drone only needs a strip.
+- Third dates exist, by the outlines in the index (they agree with the files' own masks on 93 % of the ground for the two maps we have): 26 March (181 MB) covers 40 % of the strip, its south; 8 January (206 MB) covers 23 %, its north; both together 59 %; 7 January nothing. None was part of the agreed download, so rule 3 also waits for the owner. A check with 26 March would speak for the south of the strip only.
+- The files are too large to be read whole; `sim/s0/tiled_tiff.py` reads them tile by tile. On a page OpenCV can read too, both give the same picture, difference 0. The rehearsal still passes.
