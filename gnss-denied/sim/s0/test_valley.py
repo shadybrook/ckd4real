@@ -45,7 +45,7 @@ class Open:
     ok, stable = [True], staticmethod(lambda *a: True)
 
 
-chain.StableGround = lambda name: Open(); front = chain.FrontEnd(Site()); img = rng.uniform(0, 255, (480, 640)).astype(np.float32); x, y = 480.0, 480.0; g = float(dem.sample(np.float32([x]), np.float32([y]))[0])
+chain.second_way = lambda site: Open(); front = chain.FrontEnd(Site()); img = rng.uniform(0, 255, (480, 640)).astype(np.float32); x, y = 480.0, 480.0; g = float(dem.sample(np.float32([x]), np.float32([y]))[0])
 f = front.fix(img, np.array([x, y, g - 30.0]), np.eye(3)); assert f["v2_reason"] == "no_ground_point" and f["v2_est_x"] is None, f                                                          # the believed place is inside the hill
 f = front.fix(img, np.array([x, y, g + 100.0]), np.eye(3)); assert f["v2_reason"] != "no_ground_point", f
 print(f"valley: ok (above the summits both ways agree within {1000 * worst:.1f} mm; 20 places below a summit right; inside a hill: no match, no stop)")

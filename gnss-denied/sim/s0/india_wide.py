@@ -143,5 +143,5 @@ def score():
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("pairs", "away", "fly", "score")); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--second", type=int, default=0, choices=(0, 2)); a = ap.parse_args(); R.SECOND = a.second
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("pairs", "away", "fly", "score")); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--second", type=int, default=2, choices=(0, 2)); a = ap.parse_args(); R.SECOND = a.second
     score() if a.what == "score" else dict(pairs=pairs, away=away, fly=fly)[a.what](a.workers)

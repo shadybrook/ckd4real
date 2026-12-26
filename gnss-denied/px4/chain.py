@@ -3,6 +3,7 @@
 Truth enters here, and only here: Camera (renderer), Sensors (attitude, barometer) and Vio. FrontEnd and online.OnlineFilter see
 images, the filter's own prediction, and those sensors with their errors.
 """
+import json
 import math
 import sys
 from pathlib import Path
@@ -12,7 +13,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sim" / "s0"))
 import cv2                                                                       # noqa: E402
 import attitude                                                                  # noqa: E402
+import frontend                                                                  # noqa: E402
 import navfix                                                                    # noqa: E402
+import repeats                                                                   # noqa: E402
 import valley                                                                    # noqa: E402
 from frames import Camera as Pinhole, rot_x, rot_y, rot_z                        # noqa: E402
 from frontend import StableGround, fuse                                          # noqa: E402
@@ -89,12 +92,18 @@ class Vio:
         return float(self.odo[0]), float(self.odo[1])
 
 
+def second_way(site):
+    """Where may both matchers agreeing stand in for a clear peak of the first (frontend.fuse)? A map with older photos of the same ground: on tiles that held still. A map without any: where it does not look
+    like itself within 200 m (repeats.py). The latter was shut until the owner's decision of 2026-12-26; tests: results/second_door/PASS_MARKS.md. The version frozen for iDEX (76eaa82) does not have it."""
+    return StableGround(site.name) if json.loads((frontend.SITES_DIR / site.name / "certificate.json").read_text())["pairs"] else repeats.Ground(site.map_tex)
+
+
 class FrontEnd:
     """Image + assumed pose -> one fused, relevelled fix (or none) in the format the filter reads. Same functions and order as
     gauntlet.py --patch-dir -> run_struct.py -> frontend.py -> rederive_flights.py --relevel; test_chain.py compares them."""
 
     def __init__(self, site: GauntletSite):
-        self.s, self.cam, self.ground = site, Pinhole(), StableGround(site.name)
+        self.s, self.cam, self.ground = site, Pinhole(), second_way(site)
         self.feat = edge_channels(site.map_tex.data * np.float32(255.0), site.map_tex.res)
 
     def fix(self, img, c_est, r_est):
