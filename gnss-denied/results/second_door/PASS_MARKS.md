@@ -96,7 +96,7 @@ One smoke test of the window program was seen before its run (Thar, one series o
 
 ## The 13 wide areas with the second way (D8 to D10), 16:21 UTC, 2026-12-25
 
-**Withdrawn in the night: 39 % of the pictures lay outside the photo, a fault of the test set-up (`results/india_wide/PASS_MARKS.md`, end). Being flown again.**
+**Withdrawn in the night: 39 % of the pictures lay outside the photo, a fault of the test set-up (`results/india_wide/PASS_MARKS.md`, end). Flown again whole, see the end.**
 
 Flown by sub-session B (branch `swarm/wave3-long`, b44b68e, `results/india_wide/flights_second2/`), recounted here from its raw flights: all numbers equal. The same 88 flights as test 3.
 
@@ -112,3 +112,18 @@ For the map check it means: one shift for a whole photo is not enough, neither a
 ## Calm level, for the record, 18:24 UTC, 2026-12-25 (no mark was set)
 
 68 flights: 43.1 -> 64.4 % trusted, 9.1 -> 14.5 % under 10 m, 0 hazardous, 0 misleading, 0 of 13,337 matches wrong.
+
+## The 13 wide areas, flown whole, 05:23 UTC, 2026-12-26 (`results/india_wide/PASS_MARKS.md`, end)
+
+D8 met (0 hazardous, 0 misleading), D10 met (no area lost), D9 first half met, second half **missed**: 11 of 3,543 matches of the second way alone over 10 m off (0.31 %, 0.1 % asked), all at one place where the two photos themselves lie 9 to 10 m apart.
+
+## For the owner's decision: all tests of the second way (second try) side by side
+
+| Test | Flights | Trusted without / with | Hazardous, misleading | Second way alone over 10 m off | Marks |
+|---|---|---|---|---|---|
+| Veraval, day | 68 | 30.0 / 47.7 % (1.59 times) | 0, 0 | 3 of 3,967 (0.076 %) | all met |
+| Corridor, one hour each | 12 | 15.9 / 24.0 % (1.51 times) | 0, 0 | 8 of 7,178 (0.111 %), none used by the filter | L5 missed (0.1 %) |
+| Final places, day | 20 | see `FINAL_RESULT.md` (1.07 times) | 0, 0 | 0 of 612 | gain missed (1.2 times) |
+| 13 areas | 88 | 47.4 / 56.5 % (1.19 times) | 0, 0 | 11 of 3,543 (0.31 %) | D9 second half missed (0.1 %) |
+
+**In none of these flights was an output hazardous or misleading, with it or without it.** Under the seven attacks (Veraval, K5) it had 8,376 hazardous outputs instead of 12,443; one of the seven rose, 10 s stuck, 25 to 26. Three of the four tests missed one mark each. By the rule it is not taken into use without the owner's word. It never goes into the frozen iDEX version.

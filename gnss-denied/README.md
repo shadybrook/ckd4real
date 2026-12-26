@@ -1147,6 +1147,7 @@ Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_
 | Six one-date areas (second photo made from the first), clear weather: from 90 % in the Terai to 3 % in the Himalaya | 72 | 58.2 % | `results/india_sets/onedate/` |
 | **Final, five blocks never seen before, one run:** everything at once, day / hard, version in use | 20 / 20 | **59.5 / 8.7 %** | `results/india_sets/FINAL_RESULT.md` |
 | Final, the same with the second way: safe, but 1.07 times the trusted time at day where 1.2 was the mark, so not taken into use | 20 / 20 | 63.9 / 13.6 % | the same |
+| 13 areas from Ladakh to Rayalaseema, everything at once (day), without / with the second way: 0 of 21,773 / 11 of 25,328 matches wrong, second way alone 0.31 % where 0.1 % was the mark: missed, owner decides | 88 / 88 | 47.4 / 56.5 % | `results/india_wide/` |
 | Final, forest hills, 100 m, tilt 0.2 deg: map within 4 m | 12 | 90.6 % | the same |
 | Final, the same with the map 5 to 8 m off: **654 misleading outputs**, none hazardous | 24 | 59.8 % | the same |
 

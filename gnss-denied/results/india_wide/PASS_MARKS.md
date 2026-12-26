@@ -117,3 +117,24 @@ Found while preparing the ground map (`results/ground_map/`). **The flying softw
 - **The difficulty classes do not hold, still:** easy is the worst of the three. The spread lies inside the classes: Phalodi 77, Ludhiana 73, Kumaon 71, Kashmir 68, Delhi 66, Pilibhit 62, Rajouri 51, Kedarnath 43 %; Mundra 23, Rayalaseema 19, Muktsar 19, Bundelkhand 2, Hanle 0 %. The two areas in Punjab, Ludhiana and Muktsar, lie 54 points apart.
 - **Found but not believed:** the matcher's best place is within 5 m of the true one for 75 % of the pictures at Bundelkhand and 82 % at Mundra, but only 27 and 23 % pass its tests. At Hanle it is 30 % (4 % pass). So on dry open ground most of the loss is caution, on cold desert it is the matching itself. The second way (D8 to D10, next) is meant for the first kind.
 - Four flights per area over one square each: too few for "works there" about any area.
+
+## Judged, D8 to D10, 05:23 UTC, 2026-12-26: the 88 flights with the second way (`flights_second2.md`, counted by `count_second2.py`)
+
+Flown once, 04:36 to 05:22 UTC, the same flights, draws and photos as the 88 above (paths checked equal). Only the front end differs.
+
+| # | Result | |
+|---|---|---|
+| D8 | 0 hazardous, 0 misleading; largest error while trusted 8.3 m | met |
+| D9 | all matches: 11 of 25,328 over 10 m off = 0.043 %; second way alone: 11 of 3,543 = 0.31 % | first half met, **second half missed** |
+| D10 | no area lost; largest gain Rayalaseema +49.9 points, least Hanle 0 | met |
+
+| Trusted time | without | with the second way |
+|---|---|---|
+| 13 areas, made second photo, 52 flights | 43.6 % | **56.4 %** |
+| set beforehand as easy / medium / difficult | 29.9 / 53.7 / 43.9 % | 54.2 / 64.0 / 52.8 % |
+| Phalodi, real second photo, 36 flights | 52.8 % | 56.8 % |
+| all 88 | 47.4 % | 56.5 % (1.19 times) |
+
+- **Dry open ground, where the place was "found but not believed", gains as expected before:** Rayalaseema 19.0 to 68.8 %, Bundelkhand 2.3 to 22.0. So do Kedarnath, 42.8 to 67.6, and Pilibhit, 61.7 to 77.3. Muktsar, Mundra and Bundelkhand stay under 30 %, Hanle at 0.
+- **The 11 of D9** are eight seconds of one flight over Phalodi (photos of 05:34 and 05:48 the same day), 10.0 to 10.4 m off, always the same way. The first way, in the flight without the second, measures the same offset there (9.0 to 9.6 m). So the right place was found, and **the two photos lie 9 to 10 m apart there**. The mark stays missed. The filter used 4 of the 11; none was trusted (level 16.3 m and more). It is the same place that missed the mark in the withdrawn flights.
+- **What this does not show:** photos months apart on these 13 areas. On real pairs (Veraval, corridor, finals) see `results/second_door/PASS_MARKS.md`.
