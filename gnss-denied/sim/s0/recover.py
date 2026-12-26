@@ -68,6 +68,8 @@ def attitude_ground(c, d, dem):
 class WideStrip:
     """One frame at a time: fly() always; while lost, look() with every second picture, then fix()."""
 
+    TAG, RANK = "strip:", staticmethod(rank_evidence)
+
     def __init__(self, k=1.0, stable=None):
         self.k, self.stable, self.looks, self.sens = k, stable, [], {}
         self.path, self.odo, self.n, self.last, self.wait, self.log = 0.0, None, 0, -math.inf, None, []
@@ -99,33 +101,35 @@ class WideStrip:
         return xy, np.average([self.sens[q.frame] for q in d["looks"]], axis=0, weights=d["weights"]).reshape(2, 4)
 
 
-def evidence(v2, st, origin, odo, centre, R, shift=(0.0, 0.0), warp=None):
+def evidence(v2, st, origin, odo, centre, R, shift=(0.0, 0.0), warp=None, rank=rank_evidence):
     """Two score surfaces (0.6 m, matcher metres) to one array of evidence on the offset lattice, only within R of centre."""
     a, org = to_offsets(v2, UNIT, shift, warp, origin, odo); b, _ = to_offsets(st, UNIT, shift, warp, origin, odo)
     c = np.round((np.asarray(centre) - np.asarray(odo)) / CELL_M).astype(int) - org; h = int(R / CELL_M)
     sl = tuple(slice(max(0, c[i] - h), max(0, c[i] + h + 1)) for i in (1, 0)); a, b = a[sl], b[sl]
     if min(a.shape) < 20 or np.isfinite(a).mean() < 0.25:
         return None
-    return (rank_evidence(a) + rank_evidence(b)) / 2, (int(org[0] + sl[1].start), int(org[1] + sl[0].start))
+    return (rank(a) + rank(b)) / 2, (int(org[0] + sl[1].start), int(org[1] + sl[0].start))
 
 
-def as_text(xy, sens):
+def as_text(xy, sens, tag="strip:"):
     """The strip channel, estimator.strip_fix."""
-    return "strip:" + " ".join(repr(float(q)) for q in [*xy, *np.asarray(sens).ravel()])
+    return tag + " ".join(repr(float(q)) for q in [*xy, *np.asarray(sens).ravel()])
 
 
 class Recovery:
     """For ext/replay_flight.replay: pictures, any camera, any height. Changes the row only when a wide strip has won."""
 
+    STRIP = WideStrip
+
     def __init__(self, front):
-        self.front, self.strip = front, WideStrip(front.k); self.feats = map_features(front.m.map_tex.data * np.float32(255.0))
+        self.front, self.strip = front, self.STRIP(front.k); self.feats = map_features(front.m.map_tex.data * np.float32(255.0))
 
     def __call__(self, i, img, c, r, odo, sigma, f):
         k, m, S = self.front.k, self.front.m, self.strip; R = reach(sigma, k)
         if S.fly(odo, R):
             q = surfaces(img, self.front.cam, c, r, m.map_tex, m.map_dem, self.feats, self.front.sizes, R)
             if q:
-                (a, b), g, half = q; e = evidence(a, b, np.asarray(c[:2]) / k, S.odo / k, np.asarray(c[:2]) / k, R)
+                (a, b), g, half = q; e = evidence(a, b, np.asarray(c[:2]) / k, S.odo / k, np.asarray(c[:2]) / k, R, rank=S.RANK)
                 if e:
                     S.look(i, np.asarray(c[:2]) / k, g / k, half / k, e[0], e[1], attitude.sensitivity(r, attitude.ground(np.asarray(c, float), r, m.map_dem)[1])); w = S.fix(R)
                     if w:
@@ -140,5 +144,5 @@ def with_strip(S, f, odo):
     if S.wait is None or S.path - S.wait[2] > DECIDE_M:
         S.wait = None
     elif not stage1(f, V2)[0]:
-        f = dict(f, reason=as_text(S.wait[0] + np.asarray(odo), S.wait[1])); S.wait = None
+        f = dict(f, reason=as_text(S.wait[0] + np.asarray(odo), S.wait[1], S.TAG)); S.wait = None
     return f

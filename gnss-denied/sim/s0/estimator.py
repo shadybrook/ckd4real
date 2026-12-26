@@ -89,6 +89,7 @@ class FilterConfig:
     anchor_patches: int = 3            # after an alarm the disowned story needs conflict_ratio times this many patches to come back
     pl_vio_mps: float = 0.0            # > 0: a constant VIO velocity error of this size is carried through the filter into the protection level, see Drift
     pl_vio_age_mps: float = 0.0        # > 0: the simple form instead: this times the time since the last used fix
+    way_back: bool = False              # listen to the way back (found_fix), results/recovery/THIRD.md
     strips: str = ""                   # "S1" or "S2": listen to strips of ground (strip_fix). They move the position but never make it trusted; S2 ignores them while trusted; S3: nor do they prolong trust
     tilt_white_deg: float = 0.5        # plus the same size again, fresh every frame
     yaw_white_deg: float = 2.0
@@ -105,6 +106,21 @@ def strip_fix(f):
         return None
     v = np.array([float(q) for q in r[6:].split()])
     return v[:2], v[2:].reshape(2, 4)
+
+
+def found_fix(f):
+    """The way back (way_back.WayBack): two strips of 400 m that share no ground name the same place. Channel "found:" + 10 numbers, as strip_fix."""
+    r = f.get("reason"); return None if not isinstance(r, str) or not r.startswith("found:") else strip_fix(dict(f, reason="strip:" + r[6:]))
+
+
+def hear_found(cfg, f, s, P, H, rival, doubt):
+    """The position is where the strips say, 5 m (1 sigma) wide, so not trusted: that still takes single matches. What was believed while lost is dropped; the strips' ten patches count as the new story's ground, and the ground as one that matches."""
+    z, sens = found_fix(f); H[:, 4:] = sens; s, P = s.copy(), P.copy(); s[0:2] = s[0:2] + (z - H @ s); P[0:2, :] = 0.0; P[:, 0:2] = 0.0; P[0, 0] = P[1, 1] = cfg.acquire_sigma_m ** 2
+    if rival:
+        rival.trusted, rival.suspects, rival.n_t, rival.last_t, rival.n_s, rival.last_s, rival.reach, rival.owed = [], [], 10, None, 0, None, 0.0, 0
+    if doubt:
+        doubt.barren, doubt.hit = [], True
+    return s, P
 
 
 def hear_strip(cfg, f, s, P, H, white, rival, heard, sigma_fix):
@@ -605,6 +621,10 @@ def run_filter(frames, init_xy, init_sigma_m, cfg: FilterConfig = FilterConfig()
                     rival.accept(match)
         elif cfg.strips and clean >= STRIP_M and strip_fix(f):
             s, P, used, reason, heard = hear_strip(cfg, f, s, P, H, white, rival, heard, sigma_fix)
+        elif cfg.way_back and clean >= STRIP_M and found_fix(f):
+            (s, P), reason, history, heard = hear_found(cfg, f, s, P, H, rival, doubt), "found", [], []
+            if drift:
+                drift.restart(H[:, 4:])
         if anchors:
             i = anchors.check(t, s, P, drift)
             if i is not None:

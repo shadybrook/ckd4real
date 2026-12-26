@@ -1108,7 +1108,7 @@ Next: only add patches of 30 to 50 m below today's, keep 80 m above; and the hei
 | Letting old stories age | **missed**, closed | German pictures 28.0 -> 32.6 % trusted (mark 35 %) | `results/stories/` |
 | Second opinion on refused matches | **missed**, closed | random US sites +3.5 points, but 54 misleading outputs in one flight | `results/second_opinion/` |
 | Coverage rule (predict trusted time) | **missed** | Veraval 49.2 points off: no predictions for Indian tiles | `results/coverage/` |
-| The second way on real drone photos, Germany and Ohio (used before for other tests) | R1 to R5 met; R0, a set-up mark, was itself wrong | 419 matches it took alone, none at a wrong place; trusted 6.3 -> 26.6 % and 4.2 -> 60.8 %; one flight and one small site, no rate | `results/second_door/REAL_MARKS.md` |
+| The second way on real drone photos, Germany and Ohio (used before for other tests) | **being flown again: the rule was asked at a mirrored place (fault found 2026-12-26).** With the fault: R1 to R5 met; R0, a set-up mark, was itself wrong | 419 matches it took alone, none at a wrong place; trusted 6.3 -> 26.6 % and 4.2 -> 60.8 %; one flight and one small site, no rate | `results/second_door/REAL_MARKS.md` |
 | 76 real drone photos, Ohio | O1 to O5 met | 478 matches accepted, 0 over 10 m wrong, median 0.43 m; one small site, no proof of a rate | `results/ohio/` |
 | Odometry lost, input to the filter | 5 of 6 met, **one missed** | told of the loss: 0 / 0 in 4,404 runs (round 12 today: 14,983 hazardous); worse than today only if a wrong match begins at the same moment in gusts (180 against 144). The owner decides | `results/lost/` |
 | Odometry lost, what PX4 does | L1 to L7 met | see below | `results/vio_loss/` |
@@ -1135,7 +1135,7 @@ Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_
 | What | Flights | Trusted | Where |
 |---|---|---|---|
 | Everything at once (wind, light, haze, water, drops, delay, sensor errors, odometry losses), matcher follows the filter: calm / day / hard | 68 / 68 / 68 | 43.1 / 30.0 / 4.7 % | `results/india_real/` |
-| The same with the second way in, open where the map does not repeat itself (all marks met; **in use since 2026-12-26 on maps without older photos, owner's decision**): calm / day / hard | 68 / 68 / 68 | **64.4 / 47.7 / 8.3 %** | `results/second_door/` |
+| The same with the second way in, open where the map does not repeat itself (**shut again since 2026-12-26:** the rule was asked at a mirrored place; with the repair one mark is missed at day, 0.107 % for 0.1 %; hard being flown again, calm with the fault): calm / day / hard | 68 / 68 / 68 | (64.4) / **47.4** / (8.3) % | `results/second_door/` |
 | Height 100 / 150 / 200 / 300 / 400 m, tilt known to 0.2 deg | 380 | 60.5 / 53.6 / 54.3 / 49.2 / 37.4 % | `results/india_sets/` |
 | The same, tilt known to 0.5 deg: above 100 m the tilt error decides, not the matcher | the same | 49.5 / 23.9 / 12.1 / 3.1 / 0.1 % | the same |
 | One hour over the 21 km corridor, 100 m / 200 m (tilt 0.5 deg) | 12 / 12 | 15.9 / 0.05 % | `results/long_india/` |
@@ -1147,8 +1147,8 @@ Told of the loss, PX4 leaves position holding within 2.6 s (setting `EKF2_NOAID_
 | Phalodi, real photos of three satellites within an hour | 36 | 52.8 % | the same (first flights withdrawn, these are the second) |
 | Six one-date areas (second photo made from the first), clear weather: from 90 % in the Terai to 3 % in the Himalaya | 72 | 58.2 % | `results/india_sets/onedate/` |
 | **Final, five blocks never seen before, one run:** everything at once, day / hard, version in use then (second way shut) | 20 / 20 | **59.5 / 8.7 %** | `results/india_sets/FINAL_RESULT.md` |
-| Final, the same with the second way: safe, but 1.07 times the trusted time at day where 1.2 was the mark; taken into use on 2026-12-26 by the owner's decision all the same | 20 / 20 | 63.9 / 13.6 % | the same |
-| 13 areas from Ladakh to Rayalaseema, everything at once (day), without / with the second way: 0 of 21,773 / 11 of 25,328 matches wrong, second way alone 0.31 % where 0.1 % was the mark: missed | 88 / 88 | 47.4 / 56.5 % | `results/india_wide/` |
+| Final, the same with the second way: safe, but 1.07 times the trusted time at day where 1.2 was the mark; with the mirrored rule, not flown again (finals are flown once); shut again | 20 / 20 | 63.9 / 13.6 % | the same |
+| 13 areas from Ladakh to Rayalaseema, everything at once (day), without / with the second way: 0 of 21,773 / 11 of 25,328 matches wrong, second way alone 0.31 % where 0.1 % was the mark: missed (with the mirrored rule, being flown again) | 88 / 88 | 47.4 / 56.5 % | `results/india_wide/` |
 | Final, forest hills, 100 m, tilt 0.2 deg: map within 4 m | 12 | 90.6 % | the same |
 | Final, the same with the map 5 to 8 m off: **654 misleading outputs**, none hazardous | 24 | 59.8 % | the same |
 

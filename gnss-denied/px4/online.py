@@ -9,7 +9,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from estimator import FIX_FIELDS, J, Anchors, Conflict, Drift, Skeptic, confirmed, hear_strip, strip_fix
+from estimator import FIX_FIELDS, J, Anchors, Conflict, Drift, Skeptic, confirmed, found_fix, hear_found, hear_strip, strip_fix
 from gates import stage1
 from lost import STRIP_M, Bridge, Loss
 import nav_system
@@ -152,6 +152,10 @@ class OnlineFilter:
                 rival.accept(match)
         elif cfg.strips and self.clean >= STRIP_M and strip_fix(f):
             s, P, used, reason, self.heard = hear_strip(cfg, f, s, P, H, self.white, rival, self.heard, self.sigma_fix)
+        elif cfg.way_back and self.clean >= STRIP_M and found_fix(f):
+            (s, P), reason, self.history, self.heard = hear_found(cfg, f, s, P, H, rival, doubt), "found", [], []
+            if self.drift:
+                self.drift.restart(H[:, 4:])
         if self.anchors:
             i = self.anchors.check(t, s, P, self.drift)
             if i is not None:

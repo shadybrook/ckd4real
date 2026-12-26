@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import recover
 from seq_match import EXCL, SequenceMatcher
 from seq_surfaces import CELL_M
 
@@ -46,3 +47,30 @@ class Strip(SequenceMatcher):
             E.append(float(box.max()) if box.size else 0.0)
         E = np.array(E); old = p < p[-1] - 0.5 * self.cfg.length_m
         return dict(d, ev=E, ev_old=float(w[old] @ E[old] / w[old].sum()), ev_new=float(w[~old] @ E[~old] / w[~old].sum()), old=old)
+
+
+class WayBack(recover.WideStrip):
+    """One strip that beats every other place is only noted. The way back is found when a second one, on ground the first has not seen, names the same place; how far the odometry may have drifted in between is what the strip itself allows it (2 %)."""
+    TAG, RANK, AGREE_M, DRIFT = "found:", staticmethod(rank_evidence), 6.0, 0.02
+
+    def __init__(self, k=1.0, stable=None):
+        super().__init__(k, stable); self.won, self.pairs = [], []
+
+    def fly(self, odo, R):
+        if R == 0.0:
+            self.won = []
+        return super().fly(odo, R)
+
+    def fix(self, R):
+        w = super().fix(R)
+        if not w:
+            return None
+        o, off = self.odo / self.k, (w[0] - self.odo) / self.k; far = [(float(np.hypot(*(off - x[1]))), float(np.hypot(*(o - x[2])))) for x in self.won if self.path - x[0] >= recover.SEQ.length_m]; self.won.append((self.path, off, o)); self.pairs += far
+        if any(d < self.AGREE_M + self.DRIFT * s for d, s in far):
+            self.won = []; return w
+        return None
+
+
+class Recovery(recover.Recovery):
+    """For ext/replay_flight.replay, as recover.Recovery."""
+    STRIP = WayBack

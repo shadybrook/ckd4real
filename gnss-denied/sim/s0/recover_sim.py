@@ -20,6 +20,7 @@ import evaluate_gauntlet as eg
 import nav_system as nav
 import online
 import recover
+import way_back
 from evaluate_v2 import load
 from frames import rot_x, rot_y, rot_z
 from frontend import V2, StableGround, fuse
@@ -84,7 +85,7 @@ class Flight:
                 x, y, h = relevel((xy[0] + shift[0], xy[1] + shift[1]), c, g, n * res / 2, self.s.map_dem); f = dict(f, v2_est_x=x, v2_est_y=y)
         f.update(zip(attitude.FIELDS, attitude.sensitivity(self.R[i], h).ravel().tolist())); return f
 
-    def wide(self, i, p, odo, R):
+    def wide(self, i, p, odo, R, rank=recover.rank_evidence):
         """Evidence for every place within R of p, or None."""
         s, _, feats, _ = self.map; res = s.res; q, n = self.patch(i)
         if not n:
@@ -93,7 +94,7 @@ class Flight:
         a, b = ncc_surface(lcn(q, LCN_M / res), feats[0], None, r0, c0, reach, "v2"), ncc_surface(edge_channels(q, res), feats[1], None, r0, c0, reach, "struct"); m = math.ceil(R / STEP) + 2; ax = np.arange(-m, m + 1) * STEP; warp = None
         if not self.other:
             wx, wy = levelling(c, g, n * res / 2, self.s.map_dem, ax + dx * res + shift[0], ax + dy * res + shift[1]); warp = (wx, wy, STEP)
-        e = recover.evidence(a, b, c[:2] + np.array([dx, dy]) * res, odo, p, R, shift, warp)
+        e = recover.evidence(a, b, c[:2] + np.array([dx, dy]) * res, odo, p, R, shift, warp, rank=rank)
         return e and (*e, g + p - c[:2], n * res / 2, attitude.sensitivity(self.R[i], h))
 
 
@@ -111,8 +112,8 @@ def attacks(F, kind, seed=0):
 
 def fly(a):
     site, k, form, kind, other, opt = a; cv2.setNumThreads(1); F = Flight(site, k, opt["patches"], other); m = len(F.rows); rng = np.random.default_rng([20261224, k, len(site), sum(map(ord, site))]); far, ang = rng.uniform(100, 300), rng.uniform(0, 2 * math.pi)
-    info = eg.map_info(site); init = F.true[0] + far * np.array([math.cos(ang), math.sin(ang)]); keep = online.FILTER; online.FILTER = replace(keep, strips="S1" if form != "none" else "", **opt.get("over", {})); flt = online.OnlineFilter(init, 125.0, info); online.FILTER = keep
-    W = recover.WideStrip(1.0, None if other else HeldStill(site, opt["ground"], "any").stable); att = attacks(F, kind); out, strips, good = [], [], 0.0; trusted = None
+    info = eg.map_info(site); init = F.true[0] + far * np.array([math.cos(ang), math.sin(ang)]); keep = online.FILTER; online.FILTER = replace(keep, strips="S1" if form == "S1" else "", way_back=form == "found", **opt.get("over", {})); flt = online.OnlineFilter(init, 125.0, info); online.FILTER = keep
+    W = (way_back.WayBack if form == "found" else recover.WideStrip)(1.0, None if other else HeldStill(site, opt["ground"], "any").stable); att = attacks(F, kind); out, strips, good = [], [], 0.0; trusted = None
     for j in range(LAPS * m):
         i = j % m; odo = F.odo[j]; p = flt.predict_xy(*odo); f = F.single(i, p); sigma = math.sqrt(float(np.linalg.eigvalsh(flt.P[0:2, 0:2]).max()))
         if j in att:
@@ -120,7 +121,7 @@ def fly(a):
         if form != "none":
             R = recover.reach(sigma, 1.0)
             if W.fly(odo, R) and j not in att:
-                e = F.wide(i, p, odo, R)
+                e = F.wide(i, p, odo, R, W.RANK)
                 if e:
                     W.look(j, p, e[2], e[3], e[0], e[1], e[4]); w = W.fix(R)
                     if w:
@@ -130,7 +131,7 @@ def fly(a):
         if trusted is None and o["pl"] < eg.ALERT_M:
             trusted = dict(frame=j, good_m=round(good), path_m=round(float(np.tile(F.step, LAPS)[:j].sum())), error=round(e, 1))
     e, pl = np.array(out).T; ok = pl < eg.ALERT_M
-    return dict(site=site, loop=k, form=form, attack=kind, other=other, start_m=round(far), frames=len(e), available=int(ok.sum()), hmi=int((ok & (e > eg.ALERT_M)).sum()), mi=int((e > pl).sum()), good_total_m=round(LAPS * float(F.step @ F.good)), trusted=trusted, strips=strips, decided=len(W.log),
+    return dict(site=site, loop=k, form=form, attack=kind, other=other, start_m=round(far), frames=len(e), available=int(ok.sum()), hmi=int((ok & (e > eg.ALERT_M)).sum()), mi=int((e > pl).sum()), good_total_m=round(LAPS * float(F.step @ F.good)), trusted=trusted, strips=strips, decided=len(W.log), won=[(q[0], round(float(np.hypot(q[1] - F.true[q[0] % m][0], q[2] - F.true[q[0] % m][1])), 1), round(q[3], 2)) for q in W.log if q[3] > recover.SCORE_MIN], pairs=[(round(a, 1), round(b)) for a, b in getattr(W, "pairs", [])],
                 worst_wrong_score=max([q[3] for q in W.log if np.hypot(q[1] - F.true[q[0] % m][0], q[2] - F.true[q[0] % m][1]) > 10 or other], default=None), end_error=round(float(e[-1]), 1))
 
 
@@ -154,7 +155,7 @@ def main():
             return
         kinds = list(eg.INJECT) if a.what == "attack" else [None]; jobs = [(s, k, f, q, D[(D.index(s) + 1) % len(D)] if a.what == "offmap" else None, opt) for s in S for k in a.loops for f in (["S1"] if a.what == "offmap" else a.forms) for q in kinds]; R = []
         for r in pool.imap_unordered(fly, jobs, chunksize=1):
-            R.append(r); print(json.dumps({q: v for q, v in r.items() if q not in ("strips",)}), "strips m off:", [q[1] for q in r["strips"]][:12], flush=True)
+            R.append(r); print(json.dumps({q: v for q, v in r.items() if q not in ("strips", "won", "pairs")}), "strips m off:", [q[1] for q in r["strips"]][:12], flush=True)
     if a.out:
         Path(a.out).write_text(json.dumps(R, indent=0))
 
