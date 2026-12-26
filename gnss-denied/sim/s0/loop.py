@@ -4,7 +4,7 @@
   (a change is built for the cause at the top: marks first, at most two tries per cause, tried on kept flights, judged on new ones)
   check    the filter as it is now flies all kept flights again: nothing kept may get worse. Before every change that is taken into use.
 Finals and sealed ground are never read: names in SEALED. A cause is named with the help of the truth; the software itself never sees it.
-Usage: python loop.py collect | check [--workers 2]"""
+Usage: python loop.py collect | check [--workers 2] [--system nav_system]"""
 import argparse
 import json
 import math
@@ -67,18 +67,18 @@ def measure(p, k):
 
 def again(a):
     """The stored odometry and matches of one kept flight through the filter as it is now. The search does not follow the filter; a recorded flight without a change comes out the same."""
-    import india_real as R; import nav_system  # noqa: E401
-    p, k = a; z = np.load(ROOT / p); r = z[k]; c = {x: r[:, i] for i, x in enumerate(R.COLS)}; num = lambda v: None if math.isnan(v) else float(v); rows = [dict({x: num(c[x][i]) for x in R.COLS[15:-3]}, v2_reason=str(w), t=float(c["t"][i]), odo_x=float(c["odo_x"][i]), odo_y=float(c["odo_y"][i]), odo_lost=bool(int(c["lost"][i]) % 2)) for i, w in enumerate(z[k[:-5] + "/reason"])]
+    import importlib, india_real as R  # noqa: E401
+    p, k, system = a; nav_system = importlib.import_module(system); z = np.load(ROOT / p); r = z[k]; c = {x: r[:, i] for i, x in enumerate(R.COLS)}; num = lambda v: None if math.isnan(v) else float(v); rows = [dict({x: num(c[x][i]) for x in R.COLS[15:-3]}, v2_reason=str(w), t=float(c["t"][i]), odo_x=float(c["odo_x"][i]), odo_y=float(c["odo_y"][i]), odo_lost=bool(int(c["lost"][i]) % 2)) for i, w in enumerate(z[k[:-5] + "/reason"])]
     o = nav_system.navigate(rows, (c["prior_x"][0], c["prior_y"][0]), R.START_SIGMA_M, dict(status="certified", map_bias_bound_m=4.0)); e = np.array([math.hypot(x["est_x"] - u, x["est_y"] - v) for x, u, v in zip(o, c["true_x"], c["true_y"])]); pl = np.array([x["pl"] for x in o]); return f"{p}|{k}", dict(trusted=int((pl < 15).sum()), hazardous=int(((pl < 15) & (e > 15)).sum()), misleading=int((e > pl).sum()))
 
 
-def check(workers):
+def check(workers, system="nav_system"):
     keep = json.loads((OUT / "regressions.json").read_text())
     with Pool(workers) as pool:
-        N = dict(pool.map(again, [tuple(q.split("|")) for q in keep], chunksize=4))
+        N = dict(pool.map(again, [(*q.split("|"), system) for q in keep], chunksize=4))
     worse = [q for q in N if any(N[q][x] > keep[q][x] for x in ("hazardous", "misleading"))]; a, b = sum(keep[q]["trusted"] for q in N), sum(N[q]["trusted"] for q in N)
     print(f"{len(N)} kept flights: trusted outputs {a} -> {b}, hazardous {sum(keep[q]['hazardous'] for q in N)} -> {sum(v['hazardous'] for v in N.values())}, misleading {sum(keep[q]['misleading'] for q in N)} -> {sum(v['misleading'] for v in N.values())}"); print("NOTHING KEPT GOT LESS SAFE" if not worse else "WORSE: " + "; ".join(worse[:10])); raise SystemExit(bool(worse))
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("collect", "check")); ap.add_argument("--workers", type=int, default=2); a = ap.parse_args(); collect() if a.what == "collect" else check(a.workers)
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("collect", "check")); ap.add_argument("--workers", type=int, default=2); ap.add_argument("--system", default="nav_system"); a = ap.parse_args(); collect() if a.what == "collect" else check(a.workers, a.system)

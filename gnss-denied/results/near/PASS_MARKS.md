@@ -38,3 +38,14 @@ India day: 43.7 % -> 46.5 % trusted, 2.8 points, asked were 3. Hard 7.1 -> 8.1 %
 **Change:** weak matches are believed to 1.5 m. Nothing else. On VER-1 to VER-4: day 20.7 % in use, 26.0 % first try, 26.8 % now; hard 3.1 / 4.0 / 4.0 %; 0 / 0.
 
 Marks N1 to N5 as above, unchanged, on the same flights; the India flights have therefore been used twice, the US flights and N4 not yet. Judged together with `ROUND18_MARKS.md` by one run (`next_replay.py`, row "round 12 + near" for N1 to N4). If a mark is missed again, the rule is dropped.
+
+### Second try, result, 2026-12-26 14:13 UTC: **dropped**
+
+| Mark | Result | |
+|---|---|---|
+| N1 | India day, hard, 13 areas 0 / 0; 780 US flights 0 hazardous, but **11 misleading** outputs, in use none | **missed** |
+| N2 | India day 43.7 -> 47.4 % (+3.7 points), hard 7.1 -> 8.2, 13 areas 47.4 -> 50.1, US 38.0 -> 39.4 % | met |
+| N3 | hazardous under attack 923 -> 929, 547 -> 547, 3,643 -> 3,670, 17,611 -> 17,511; per 1,000 trusted lower in all four | met |
+| N4 | runs with a hazardous output 3 -> 4, misleading outputs 604 -> 649 | **missed** |
+
+Two tries, both missed: the rule is closed. What it shows stays: more trusted time is there to be had among the refused matches, but the position they confirm is the filter's own, so an error the filter already has is confirmed too. Tables: `round18_india.md`, `round18_pull.md`, `round18_us.md`.
