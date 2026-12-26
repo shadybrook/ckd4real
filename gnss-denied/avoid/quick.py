@@ -31,12 +31,17 @@ class Quick(Thing):
 
 
 class Quick3(Gentle3):
-    Thing, far, keep, blur, seen_moving = Quick, FAR, 4.0, 0.3, -99.0
+    Thing, far, keep, blur, seen_moving, wires = Quick, FAR, 4.0, 0.3, -99.0, False
 
     def command(self, want, ok=True):
         if any(x.moves() for x in self.things):
             self.seen_moving = self.t
         want = np.asarray(want, float); n = float(np.hypot(*want[:2]))
-        if self.t - self.seen_moving < TRAFFIC_S and n > TRAFFIC_MPS:
+        if (self.wires or self.t - self.seen_moving < TRAFFIC_S) and n > TRAFFIC_MPS:
             want = want * np.array([TRAFFIC_MPS / n, TRAFFIC_MPS / n, 1.0])
         return super().command(want, ok)
+
+
+class Low3(Quick3):
+    """For flight where wires can hang: never faster than TRAFFIC_MPS. In practice a wire of which the camera reports 30 % of the points was known about 7 m ahead, and at 5.7 and 6.3 m/s that was too late by 3 and 8 cm. By the layer's own reckoning the drone stops within 5.6 m from 6 m/s, 3.9 m from 5."""
+    wires = True

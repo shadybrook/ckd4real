@@ -6,7 +6,7 @@ sees PX4's estimated velocity and attitude; the depth picture is drawn from the 
 sim.py, laid out from where the drone hovers, along the way it faces. Nothing stops the drone physically: a collision is a true distance below its radius, and ends the world.
 World axes: x ahead, y left, z up.
 Usage: python px4_fly.py step                      how PX4 follows velocity steps, against what the layer assumes
-       python px4_fly.py fly --worlds 0 20 [--layer yes|no|judged|moving|wires|gentle|all|quick] [--fault none|picture] [--things] [--wires SHARE] [--save FILE] [--instance 0] [--mount DEG] [--record DIR]"""
+       python px4_fly.py fly --worlds 0 20 [--layer yes|no|judged|moving|wires|gentle|all|quick|low] [--fault none|picture] [--things] [--wires SHARE] [--save FILE] [--instance 0] [--mount DEG] [--record DIR]"""
 import argparse
 import json
 import math
@@ -24,14 +24,14 @@ import wire_share                                                               
 import sim                                                                       # noqa: E402
 from gentle import Gentle2, Gentle3                                              # noqa: E402
 from moving import Avoid2                                                        # noqa: E402
-from quick import Quick3                                                         # noqa: E402
+from quick import Low3, Quick3                                                         # noqa: E402
 from wires import Avoid3                                                         # noqa: E402
 from layer import RADIUS, Avoid                                                  # noqa: E402
 from sih import M, R_EARTH, Sih                                                  # noqa: E402
 
 PIC_S, AGE_S, SPEED = 1 / 15, 0.12, 2.0
 VEHICLE = dict(lag=0.3, rise=6.6, rise_gain=4.0)                                # measured on tuning flights, see PX4_MARKS.md
-LAYERS = dict(moving=Avoid2, wires=Avoid3, gentle=Gentle2, all=Gentle3, quick=Quick3)
+LAYERS = dict(moving=Avoid2, wires=Avoid3, gentle=Gentle2, all=Gentle3, quick=Quick3, low=Low3)
 FLIP, CAM = np.diag([1.0, -1.0, -1.0]), np.array([[0.0, 0, 1], [1, 0, 0], [0, 1, 0]])      # NED to north-west-up; camera (right, down, ahead) to body (ahead, right, down)
 PARAMS = dict(EKF2_EV_CTRL=4, EKF2_NOAID_TOUT=2000000, COM_RC_IN_MODE=4, NAV_RCL_ACT=0, NAV_DLL_ACT=0, MIS_TAKEOFF_ALT=5, COM_DISARM_PRFLT=-1, COM_OF_LOSS_T=1.0, MPC_XY_VEL_MAX=12, MPC_XY_CRUISE=8,
               MPC_XY_VEL_P_ACC=4, MPC_XY_VEL_I_ACC=1.5, MPC_TILTMAX_AIR=30)                            # with the standard 1.8 / 0.4 PX4 needs longer to stop at low speed than the layer reckons with, see PX4_MARKS.md

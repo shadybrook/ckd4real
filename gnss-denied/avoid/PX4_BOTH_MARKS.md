@@ -16,3 +16,12 @@ Worlds as in `PX4_MOVING_MARKS.md` with twenty things that move, and in addition
 
 Beside it, no mark: both, with 10 % of the points, 100 worlds (34,300 to 34,399).
 **Rules** as in `PX4_MOVING_MARKS.md`: tuning on worlds 0 to 199 only and written down here; at most two judged tries, the second on new worlds; three PX4 at a time, nothing else of mine on the machine. With at most 5 hits in the first 120 practice worlds and at most 2 in 60 with wires alone it is judged as it is.
+
+## Practice, up to 05:58 UTC, 2026-12-26: not judged yet
+
+`quick.py` as it was: both together, worlds 0 to 119: 2 hits (one wire, one thing), 116 arrived. **Wires alone, worlds 0 to 59: 4 hits, 53 arrived. That is over the limit of 2 set above, so nothing was judged.** From the recordings:
+- 0 and 38: a wire, recognised about 7 m ahead, at 6.3 and 5.7 m/s. The command to stop came at once, or after a second of wavering between over and under it (38), and the drone was 3 and 8 cm short. With things moving about, the layer had kept to 5 m/s and hit one wire in 120 worlds; with nothing moving it had no reason to.
+- 57 and 58: touched a post and a tree at crawling speed, 0 and 1 cm. Both flew in the same run of PX4, whose believed velocity was 0.4 m/s off; the layer had learned half of that and thought it had 0.5 m of room. With this version 3 of 678 flights in all touched something still. Learning more boldly was tried on the recordings (six settings): the reckoning is off by 0.35 instead of 0.48 m after 3 s at best. Not worth changing judged code for; left as it is.
+
+**Change:** `Low3` (`--layer low`): the 5 m/s that held while something moves now hold always. It is the layer for flight at heights where wires can hang. Nothing else differs from `quick.py`.
+**Rule from here:** practice on worlds 0 to 119 with wires alone and 0 to 59 with both. At most 3 hits in the first and at most 3 in the second: judged as it is on Z1 to Z5, first try. More: look again.
