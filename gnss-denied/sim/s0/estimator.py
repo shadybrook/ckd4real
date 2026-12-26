@@ -117,7 +117,7 @@ def hear_found(cfg, f, s, P, H, rival, doubt):
     """The position is where the strips say, 5 m (1 sigma) wide, so not trusted: that still takes single matches. What was believed while lost is dropped; the strips' ten patches count as the new story's ground, and the ground as one that matches."""
     z, sens = found_fix(f); H[:, 4:] = sens; s, P = s.copy(), P.copy(); s[0:2] = s[0:2] + (z - H @ s); P[0:2, :] = 0.0; P[:, 0:2] = 0.0; P[0, 0] = P[1, 1] = cfg.acquire_sigma_m ** 2
     if rival:
-        m = (f["t"], z[0], z[1], f["odo_x"], f["odo_y"]); rival.trusted, rival.suspects, rival.n_t, rival.last_t, rival.n_s, rival.last_s, rival.reach, rival.owed = [m] if cfg.way_back != "A" else [], [], 10, None, 0, None, 0.0, 0
+        rival.trusted, rival.suspects, rival.n_t, rival.last_t, rival.n_s, rival.last_s, rival.reach, rival.owed = [], [], 10, None, 0, None, 0.0, 0
     if doubt:
         doubt.barren, doubt.hit = [], True
     return s, P

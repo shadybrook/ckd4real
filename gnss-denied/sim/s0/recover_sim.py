@@ -114,7 +114,7 @@ def attacks(F, kind, seed=0):
 def fly(a):
     """Forms: none, S1 (recover.py), found (way_back.py) start 100 to 300 m off. start and home begin as the exam does, without and with the way back; they only search once their own doubt is larger than the matcher's window."""
     site, k, form, kind, other, opt = a; cv2.setNumThreads(1); F = Flight(site, k, opt["patches"], other); m = len(F.rows); rng = np.random.default_rng([20261224, k, len(site), sum(map(ord, site))]); far, ang = rng.uniform(100, 300), rng.uniform(0, 2 * math.pi)
-    info = eg.map_info(site); init = F.true[0] + far * np.array([math.cos(ang), math.sin(ang)]); keep = online.FILTER; online.FILTER = replace(keep, strips="S1" if form == "S1" else "", way_back=opt.get("way", True) if form in WAY else False, **opt.get("over", {})); init, sigma0 = (np.array([F.rows[0]["prior_x"], F.rows[0]["prior_y"]], float), eg.INIT_SIGMA_M) if form in ("start", "home") else (init, 125.0); flt = online.OnlineFilter(init, sigma0, info); online.FILTER = keep
+    info = eg.map_info(site); init = F.true[0] + far * np.array([math.cos(ang), math.sin(ang)]); keep = online.FILTER; online.FILTER = replace(keep, strips="S1" if form == "S1" else "", way_back=form in WAY, **opt.get("over", {})); init, sigma0 = (np.array([F.rows[0]["prior_x"], F.rows[0]["prior_y"]], float), eg.INIT_SIGMA_M) if form in ("start", "home") else (init, 125.0); flt = online.OnlineFilter(init, sigma0, info); online.FILTER = keep
     W = (way_back.WayBack if form in WAY else recover.WideStrip)(1.0, None if other else HeldStill(site, opt["ground"], "any").stable); att = attacks(F, kind); out, strips, good = [], [], 0.0; trusted = None
     for j in range(LAPS * m):
         i = j % m; odo = F.odo[j]; p = flt.predict_xy(*odo); f = F.single(i, p); sigma = math.sqrt(float(np.linalg.eigvalsh(flt.P[0:2, 0:2]).max()))
@@ -151,7 +151,7 @@ def check(a):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["check", "lost", "offmap", "attack"]); ap.add_argument("--patches", required=True); ap.add_argument("--ground"); ap.add_argument("--out"); ap.add_argument("--loops", type=int, nargs="+", default=[0, 3]); ap.add_argument("--forms", nargs="+", default=["S1", "none"])
-    ap.add_argument("--workers", type=int, default=4); ap.add_argument("--sites", nargs="+"); ap.add_argument("--skip"); ap.add_argument("--laps", type=int, default=3); ap.add_argument("--way", default=""); ap.add_argument("--kinds", nargs="+"); a = ap.parse_args(); D = dev_sites(); S = a.sites or D; assert all(s in D for s in S), "dev sites only"; globals().update(LAPS=a.laps); opt = dict(way=a.way or True, patches=a.patches, ground=a.ground)
+    ap.add_argument("--workers", type=int, default=4); ap.add_argument("--sites", nargs="+"); ap.add_argument("--skip"); ap.add_argument("--laps", type=int, default=3); ap.add_argument("--kinds", nargs="+"); a = ap.parse_args(); D = dev_sites(); S = a.sites or D; assert all(s in D for s in S), "dev sites only"; globals().update(LAPS=a.laps); opt = dict(patches=a.patches, ground=a.ground)
     with Pool(a.workers) as pool:
         if a.what == "check":
             for r in pool.imap(check, [(s, k, a.patches) for s in S for k in a.loops[:1]]):

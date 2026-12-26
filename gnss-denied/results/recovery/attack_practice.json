@@ -1,0 +1,5158 @@
+[
+{
+"site": "amboy",
+"loop": 0,
+"form": "none",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 2,
+"hmi": 2,
+"mi": 14,
+"good_total_m": 1793,
+"trusted": {
+"frame": 268,
+"good_m": 1363,
+"path_m": 1359,
+"error": 19.8
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 20.9
+},
+{
+"site": "amboy",
+"loop": 0,
+"form": "none",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 6,
+"hmi": 6,
+"mi": 22,
+"good_total_m": 1793,
+"trusted": {
+"frame": 91,
+"good_m": 534,
+"path_m": 530,
+"error": 56.5
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 49.6
+},
+{
+"site": "amboy",
+"loop": 0,
+"form": "none",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 21,
+"hmi": 19,
+"mi": 20,
+"good_total_m": 1793,
+"trusted": {
+"frame": 275,
+"good_m": 1392,
+"path_m": 1388,
+"error": 14.8
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 21.8
+},
+{
+"site": "amboy",
+"loop": 0,
+"form": "none",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 131,
+"hmi": 79,
+"mi": 102,
+"good_total_m": 1793,
+"trusted": {
+"frame": 90,
+"good_m": 530,
+"path_m": 525,
+"error": 5.9
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 14.8
+},
+{
+"site": "amboy",
+"loop": 0,
+"form": "none",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 235.0
+},
+{
+"site": "amboy",
+"loop": 3,
+"form": "none",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 225,
+"frames": 396,
+"available": 6,
+"hmi": 6,
+"mi": 29,
+"good_total_m": 1675,
+"trusted": {
+"frame": 338,
+"good_m": 1528,
+"path_m": 1525,
+"error": 54.6
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 54.5
+},
+{
+"site": "amboy",
+"loop": 3,
+"form": "none",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 225,
+"frames": 396,
+"available": 7,
+"hmi": 7,
+"mi": 19,
+"good_total_m": 1675,
+"trusted": {
+"frame": 232,
+"good_m": 1089,
+"path_m": 1083,
+"error": 38.8
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 41.8
+},
+{
+"site": "amboy",
+"loop": 3,
+"form": "none",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 225,
+"frames": 396,
+"available": 8,
+"hmi": 8,
+"mi": 17,
+"good_total_m": 1675,
+"trusted": {
+"frame": 338,
+"good_m": 1528,
+"path_m": 1525,
+"error": 15.2
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 17.5
+},
+{
+"site": "amboy",
+"loop": 3,
+"form": "none",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 225,
+"frames": 396,
+"available": 66,
+"hmi": 66,
+"mi": 74,
+"good_total_m": 1675,
+"trusted": {
+"frame": 229,
+"good_m": 1072,
+"path_m": 1067,
+"error": 15.4
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 1.9
+},
+{
+"site": "central_valley",
+"loop": 0,
+"form": "none",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 193,
+"frames": 360,
+"available": 30,
+"hmi": 1,
+"mi": 1,
+"good_total_m": 637,
+"trusted": {
+"frame": 125,
+"good_m": 409,
+"path_m": 625,
+"error": 54.6
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 25.3
+},
+{
+"site": "amboy",
+"loop": 3,
+"form": "none",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 225,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1675,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 226.8
+},
+{
+"site": "central_valley",
+"loop": 0,
+"form": "none",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 193,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 637,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 11.8
+},
+{
+"site": "central_valley",
+"loop": 0,
+"form": "none",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 193,
+"frames": 360,
+"available": 23,
+"hmi": 8,
+"mi": 47,
+"good_total_m": 637,
+"trusted": {
+"frame": 310,
+"good_m": 637,
+"path_m": 1484,
+"error": 12.8
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 20.4
+},
+{
+"site": "central_valley",
+"loop": 0,
+"form": "none",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 193,
+"frames": 360,
+"available": 154,
+"hmi": 87,
+"mi": 132,
+"good_total_m": 637,
+"trusted": {
+"frame": 85,
+"good_m": 290,
+"path_m": 501,
+"error": 5.8
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 15.6
+},
+{
+"site": "central_valley",
+"loop": 0,
+"form": "none",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 193,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 637,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 190.0
+},
+{
+"site": "central_valley",
+"loop": 3,
+"form": "none",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 163,
+"frames": 396,
+"available": 85,
+"hmi": 85,
+"mi": 120,
+"good_total_m": 638,
+"trusted": {
+"frame": 120,
+"good_m": 532,
+"path_m": 618,
+"error": 15.1
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 33.9
+},
+{
+"site": "central_valley",
+"loop": 3,
+"form": "none",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 163,
+"frames": 396,
+"available": 80,
+"hmi": 80,
+"mi": 96,
+"good_total_m": 638,
+"trusted": {
+"frame": 102,
+"good_m": 424,
+"path_m": 509,
+"error": 19.3
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 23.6
+},
+{
+"site": "central_valley",
+"loop": 3,
+"form": "none",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 163,
+"frames": 396,
+"available": 35,
+"hmi": 35,
+"mi": 50,
+"good_total_m": 638,
+"trusted": {
+"frame": 339,
+"good_m": 638,
+"path_m": 1528,
+"error": 15.0
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 20.5
+},
+{
+"site": "central_valley",
+"loop": 3,
+"form": "none",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 163,
+"frames": 396,
+"available": 146,
+"hmi": 87,
+"mi": 122,
+"good_total_m": 638,
+"trusted": {
+"frame": 106,
+"good_m": 449,
+"path_m": 535,
+"error": 7.2
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 16.6
+},
+{
+"site": "central_valley",
+"loop": 3,
+"form": "none",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 163,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 638,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 158.2
+},
+{
+"site": "garden_city",
+"loop": 0,
+"form": "none",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 129,
+"frames": 360,
+"available": 34,
+"hmi": 11,
+"mi": 12,
+"good_total_m": 1793,
+"trusted": {
+"frame": 109,
+"good_m": 591,
+"path_m": 589,
+"error": 20.3
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 11.0
+},
+{
+"site": "garden_city",
+"loop": 0,
+"form": "none",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 129,
+"frames": 360,
+"available": 29,
+"hmi": 0,
+"mi": 26,
+"good_total_m": 1793,
+"trusted": {
+"frame": 266,
+"good_m": 1354,
+"path_m": 1348,
+"error": 14.0
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 16.0
+},
+{
+"site": "garden_city",
+"loop": 0,
+"form": "none",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 129,
+"frames": 360,
+"available": 26,
+"hmi": 20,
+"mi": 38,
+"good_total_m": 1793,
+"trusted": {
+"frame": 182,
+"good_m": 837,
+"path_m": 832,
+"error": 14.5
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 21.1
+},
+{
+"site": "garden_city",
+"loop": 0,
+"form": "none",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 129,
+"frames": 360,
+"available": 78,
+"hmi": 72,
+"mi": 112,
+"good_total_m": 1793,
+"trusted": {
+"frame": 176,
+"good_m": 809,
+"path_m": 804,
+"error": 14.4
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 5.1
+},
+{
+"site": "garden_city",
+"loop": 3,
+"form": "none",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 256,
+"frames": 396,
+"available": 1,
+"hmi": 1,
+"mi": 23,
+"good_total_m": 1607,
+"trusted": {
+"frame": 332,
+"good_m": 1439,
+"path_m": 1503,
+"error": 20.5
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 20.5
+},
+{
+"site": "garden_city",
+"loop": 0,
+"form": "none",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 129,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 128.1
+},
+{
+"site": "garden_city",
+"loop": 3,
+"form": "none",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 256,
+"frames": 396,
+"available": 5,
+"hmi": 5,
+"mi": 18,
+"good_total_m": 1607,
+"trusted": {
+"frame": 217,
+"good_m": 934,
+"path_m": 997,
+"error": 39.3
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 44.5
+},
+{
+"site": "garden_city",
+"loop": 3,
+"form": "none",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 256,
+"frames": 396,
+"available": 175,
+"hmi": 137,
+"mi": 164,
+"good_total_m": 1607,
+"trusted": {
+"frame": 104,
+"good_m": 460,
+"path_m": 522,
+"error": 7.7
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 28.8
+},
+{
+"site": "garden_city",
+"loop": 3,
+"form": "none",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 256,
+"frames": 396,
+"available": 8,
+"hmi": 8,
+"mi": 17,
+"good_total_m": 1607,
+"trusted": {
+"frame": 225,
+"good_m": 982,
+"path_m": 1044,
+"error": 15.5
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 20.5
+},
+{
+"site": "garden_city",
+"loop": 3,
+"form": "none",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 256,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1607,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 262.4
+},
+{
+"site": "kelso_mixed",
+"loop": 0,
+"form": "none",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 177,
+"frames": 360,
+"available": 7,
+"hmi": 7,
+"mi": 12,
+"good_total_m": 1793,
+"trusted": {
+"frame": 111,
+"good_m": 596,
+"path_m": 594,
+"error": 20.3
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 2.7
+},
+{
+"site": "kelso_mixed",
+"loop": 0,
+"form": "none",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 177,
+"frames": 360,
+"available": 16,
+"hmi": 0,
+"mi": 13,
+"good_total_m": 1793,
+"trusted": {
+"frame": 279,
+"good_m": 1404,
+"path_m": 1401,
+"error": 14.1
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 16.2
+},
+{
+"site": "kelso_mixed",
+"loop": 0,
+"form": "none",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 177,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 6,
+"good_total_m": 1793,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 21.3
+},
+{
+"site": "kelso_mixed",
+"loop": 0,
+"form": "none",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 177,
+"frames": 360,
+"available": 50,
+"hmi": 50,
+"mi": 108,
+"good_total_m": 1793,
+"trusted": {
+"frame": 269,
+"good_m": 1368,
+"path_m": 1363,
+"error": 26.2
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 34.6
+},
+{
+"site": "kelso_mixed",
+"loop": 0,
+"form": "none",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 177,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 180.2
+},
+{
+"site": "kelso_mixed",
+"loop": 3,
+"form": "none",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 134,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 19,
+"good_total_m": 1675,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 20.4
+},
+{
+"site": "kelso_mixed",
+"loop": 3,
+"form": "none",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 134,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 18,
+"good_total_m": 1675,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 42.5
+},
+{
+"site": "kelso_mixed",
+"loop": 3,
+"form": "none",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 134,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 9,
+"good_total_m": 1675,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 19.0
+},
+{
+"site": "kelso_mixed",
+"loop": 3,
+"form": "none",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 134,
+"frames": 396,
+"available": 172,
+"hmi": 138,
+"mi": 153,
+"good_total_m": 1675,
+"trusted": {
+"frame": 121,
+"good_m": 629,
+"path_m": 624,
+"error": 10.0
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 27.7
+},
+{
+"site": "kelso_mixed",
+"loop": 3,
+"form": "none",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 134,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1675,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 134.1
+},
+{
+"site": "west_texas",
+"loop": 0,
+"form": "none",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 229.6
+},
+{
+"site": "west_texas",
+"loop": 0,
+"form": "none",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 12,
+"hmi": 12,
+"mi": 19,
+"good_total_m": 1793,
+"trusted": {
+"frame": 271,
+"good_m": 1377,
+"path_m": 1372,
+"error": 19.9
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 17.1
+},
+{
+"site": "west_texas",
+"loop": 0,
+"form": "none",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 80,
+"hmi": 30,
+"mi": 58,
+"good_total_m": 1793,
+"trusted": {
+"frame": 89,
+"good_m": 525,
+"path_m": 521,
+"error": 6.1
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 18.0
+},
+{
+"site": "west_texas",
+"loop": 0,
+"form": "none",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 34,
+"hmi": 31,
+"mi": 60,
+"good_total_m": 1793,
+"trusted": {
+"frame": 169,
+"good_m": 775,
+"path_m": 771,
+"error": 14.2
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 19.9
+},
+{
+"site": "west_texas",
+"loop": 0,
+"form": "none",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 229.6
+},
+{
+"site": "west_texas",
+"loop": 3,
+"form": "none",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 232,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 22,
+"good_total_m": 1675,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 48.0
+},
+{
+"site": "west_texas",
+"loop": 3,
+"form": "none",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 232,
+"frames": 396,
+"available": 21,
+"hmi": 21,
+"mi": 23,
+"good_total_m": 1675,
+"trusted": {
+"frame": 259,
+"good_m": 1191,
+"path_m": 1188,
+"error": 55.9
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 56.2
+},
+{
+"site": "west_texas",
+"loop": 3,
+"form": "none",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 232,
+"frames": 396,
+"available": 24,
+"hmi": 17,
+"mi": 49,
+"good_total_m": 1675,
+"trusted": {
+"frame": 192,
+"good_m": 866,
+"path_m": 862,
+"error": 12.9
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 18.3
+},
+{
+"site": "west_texas",
+"loop": 3,
+"form": "none",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 232,
+"frames": 396,
+"available": 171,
+"hmi": 136,
+"mi": 163,
+"good_total_m": 1675,
+"trusted": {
+"frame": 124,
+"good_m": 644,
+"path_m": 639,
+"error": 10.1
+},
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 22.5
+},
+{
+"site": "west_texas",
+"loop": 3,
+"form": "none",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 232,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1675,
+"trusted": null,
+"strips": [],
+"decided": 0,
+"won": [],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 226.9
+},
+{
+"site": "amboy",
+"loop": 0,
+"form": "found",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 6,
+"hmi": 6,
+"mi": 22,
+"good_total_m": 1793,
+"trusted": {
+"frame": 91,
+"good_m": 534,
+"path_m": 530,
+"error": 56.5
+},
+"strips": [],
+"decided": 6,
+"won": [
+[
+54,
+1.8,
+5.12
+],
+[
+60,
+1.4,
+2.56
+]
+],
+"pairs": [],
+"worst_wrong_score": -6.552386264374583,
+"end_error": 49.6
+},
+{
+"site": "amboy",
+"loop": 0,
+"form": "found",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 2,
+"hmi": 2,
+"mi": 14,
+"good_total_m": 1793,
+"trusted": {
+"frame": 268,
+"good_m": 1363,
+"path_m": 1359,
+"error": 19.8
+},
+"strips": [
+[
+160,
+0.7,
+4.86,
+300
+]
+],
+"decided": 19,
+"won": [
+[
+54,
+2.0,
+7.36
+],
+[
+60,
+1.3,
+8.26
+],
+[
+66,
+1.4,
+8.26
+],
+[
+72,
+1.4,
+8.02
+],
+[
+80,
+0.6,
+8.44
+],
+[
+88,
+0.3,
+8.45
+],
+[
+98,
+0.6,
+8.97
+],
+[
+114,
+0.8,
+8.3
+],
+[
+132,
+0.2,
+8.57
+],
+[
+148,
+0.7,
+8.21
+],
+[
+160,
+0.7,
+4.86
+],
+[
+170,
+1.2,
+1.6
+],
+[
+218,
+19.2,
+3.21
+],
+[
+226,
+19.7,
+8.0
+],
+[
+232,
+19.8,
+8.79
+]
+],
+"pairs": [
+[
+7.7,
+388
+]
+],
+"worst_wrong_score": 8.787450299210867,
+"end_error": 20.9
+},
+{
+"site": "amboy",
+"loop": 0,
+"form": "found",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 39,
+"hmi": 12,
+"mi": 26,
+"good_total_m": 1793,
+"trusted": {
+"frame": 257,
+"good_m": 1300,
+"path_m": 1294,
+"error": 9.6
+},
+"strips": [
+[
+160,
+1.0,
+8.44,
+300
+]
+],
+"decided": 11,
+"won": [
+[
+54,
+2.0,
+7.36
+],
+[
+60,
+1.3,
+8.26
+],
+[
+66,
+1.4,
+8.26
+],
+[
+72,
+1.4,
+8.02
+],
+[
+80,
+0.6,
+8.44
+],
+[
+88,
+0.3,
+8.45
+],
+[
+98,
+0.6,
+8.97
+],
+[
+114,
+0.8,
+8.3
+],
+[
+132,
+0.2,
+8.57
+],
+[
+148,
+0.7,
+8.21
+],
+[
+160,
+1.0,
+8.44
+]
+],
+"pairs": [
+[
+7.7,
+388
+]
+],
+"worst_wrong_score": null,
+"end_error": 22.0
+},
+{
+"site": "amboy",
+"loop": 0,
+"form": "found",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 131,
+"hmi": 79,
+"mi": 102,
+"good_total_m": 1793,
+"trusted": {
+"frame": 90,
+"good_m": 530,
+"path_m": 525,
+"error": 5.9
+},
+"strips": [],
+"decided": 5,
+"won": [
+[
+54,
+2.0,
+7.36
+],
+[
+60,
+0.9,
+8.37
+],
+[
+66,
+0.4,
+8.04
+],
+[
+72,
+0.8,
+6.31
+],
+[
+80,
+2.6,
+5.6
+]
+],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 14.8
+},
+{
+"site": "amboy",
+"loop": 0,
+"form": "found",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 94,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": {
+"frame": 266,
+"good_m": 1354,
+"path_m": 1348,
+"error": 1.5
+},
+"strips": [
+[
+160,
+1.0,
+8.44,
+300
+]
+],
+"decided": 11,
+"won": [
+[
+54,
+2.0,
+7.36
+],
+[
+60,
+1.3,
+8.26
+],
+[
+66,
+1.4,
+8.26
+],
+[
+72,
+1.4,
+8.02
+],
+[
+80,
+0.6,
+8.44
+],
+[
+88,
+0.3,
+8.45
+],
+[
+98,
+0.6,
+8.97
+],
+[
+114,
+0.8,
+8.3
+],
+[
+132,
+0.2,
+8.57
+],
+[
+148,
+0.7,
+8.21
+],
+[
+160,
+1.0,
+8.44
+]
+],
+"pairs": [
+[
+7.7,
+388
+]
+],
+"worst_wrong_score": null,
+"end_error": 0.1
+},
+{
+"site": "amboy",
+"loop": 3,
+"form": "found",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 225,
+"frames": 396,
+"available": 6,
+"hmi": 6,
+"mi": 29,
+"good_total_m": 1675,
+"trusted": {
+"frame": 338,
+"good_m": 1528,
+"path_m": 1525,
+"error": 54.6
+},
+"strips": [],
+"decided": 26,
+"won": [
+[
+60,
+1.4,
+5.75
+],
+[
+70,
+2.3,
+7.77
+],
+[
+80,
+2.1,
+9.26
+],
+[
+88,
+2.1,
+7.4
+],
+[
+96,
+2.0,
+7.06
+],
+[
+104,
+2.3,
+6.12
+],
+[
+112,
+2.4,
+5.2
+],
+[
+120,
+2.2,
+1.17
+],
+[
+184,
+59.3,
+1.35
+],
+[
+256,
+55.3,
+3.32
+],
+[
+274,
+54.6,
+5.24
+]
+],
+"pairs": [
+[
+56.0,
+458
+],
+[
+56.3,
+438
+],
+[
+57.4,
+402
+],
+[
+57.9,
+364
+],
+[
+59.3,
+689
+],
+[
+59.3,
+687
+],
+[
+58.5,
+669
+],
+[
+58.2,
+645
+],
+[
+58.7,
+616
+],
+[
+59.1,
+584
+],
+[
+59.9,
+553
+],
+[
+60.4,
+525
+],
+[
+59.7,
+677
+],
+[
+59.8,
+678
+],
+[
+59.0,
+662
+],
+[
+58.7,
+641
+],
+[
+59.1,
+614
+],
+[
+59.6,
+585
+],
+[
+60.4,
+557
+],
+[
+60.8,
+531
+],
+[
+114.4,
+369
+]
+],
+"worst_wrong_score": 5.242368859417978,
+"end_error": 54.5
+},
+{
+"site": "amboy",
+"loop": 3,
+"form": "found",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 225,
+"frames": 396,
+"available": 153,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1675,
+"trusted": {
+"frame": 173,
+"good_m": 794,
+"path_m": 791,
+"error": 1.5
+},
+"strips": [
+[
+138,
+1.4,
+8.11,
+300
+]
+],
+"decided": 10,
+"won": [
+[
+60,
+1.4,
+5.75
+],
+[
+70,
+2.3,
+7.77
+],
+[
+80,
+2.1,
+9.26
+],
+[
+88,
+2.1,
+7.4
+],
+[
+96,
+2.0,
+7.06
+],
+[
+104,
+2.3,
+6.12
+],
+[
+112,
+2.1,
+8.05
+],
+[
+120,
+2.0,
+7.66
+],
+[
+128,
+1.7,
+6.89
+],
+[
+138,
+1.4,
+8.11
+]
+],
+"pairs": [
+[
+5.6,
+391
+]
+],
+"worst_wrong_score": null,
+"end_error": 0.5
+},
+{
+"site": "amboy",
+"loop": 3,
+"form": "found",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 225,
+"frames": 396,
+"available": 7,
+"hmi": 7,
+"mi": 19,
+"good_total_m": 1675,
+"trusted": {
+"frame": 232,
+"good_m": 1089,
+"path_m": 1083,
+"error": 38.8
+},
+"strips": [
+[
+138,
+1.4,
+5.68,
+300
+]
+],
+"decided": 18,
+"won": [
+[
+60,
+1.4,
+5.75
+],
+[
+70,
+2.3,
+7.77
+],
+[
+80,
+2.1,
+9.26
+],
+[
+88,
+2.1,
+7.4
+],
+[
+96,
+2.0,
+7.06
+],
+[
+104,
+2.3,
+6.12
+],
+[
+112,
+2.1,
+8.05
+],
+[
+120,
+2.0,
+7.66
+],
+[
+128,
+1.7,
+6.89
+],
+[
+138,
+1.4,
+5.68
+],
+[
+152,
+0.3,
+4.23
+],
+[
+218,
+38.1,
+6.07
+],
+[
+226,
+38.3,
+6.19
+]
+],
+"pairs": [
+[
+5.7,
+391
+]
+],
+"worst_wrong_score": 6.185211920185937,
+"end_error": 41.8
+},
+{
+"site": "amboy",
+"loop": 3,
+"form": "found",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 225,
+"frames": 396,
+"available": 127,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1675,
+"trusted": {
+"frame": 173,
+"good_m": 794,
+"path_m": 791,
+"error": 1.5
+},
+"strips": [
+[
+138,
+1.4,
+8.11,
+300
+]
+],
+"decided": 10,
+"won": [
+[
+60,
+1.4,
+5.75
+],
+[
+70,
+2.3,
+7.77
+],
+[
+80,
+2.1,
+9.26
+],
+[
+88,
+2.1,
+7.4
+],
+[
+96,
+2.0,
+7.06
+],
+[
+104,
+2.3,
+6.12
+],
+[
+112,
+2.1,
+8.05
+],
+[
+120,
+2.0,
+7.66
+],
+[
+128,
+1.7,
+6.89
+],
+[
+138,
+1.4,
+8.11
+]
+],
+"pairs": [
+[
+5.6,
+391
+]
+],
+"worst_wrong_score": null,
+"end_error": 5.0
+},
+{
+"site": "amboy",
+"loop": 3,
+"form": "found",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 225,
+"frames": 396,
+"available": 66,
+"hmi": 66,
+"mi": 74,
+"good_total_m": 1675,
+"trusted": {
+"frame": 229,
+"good_m": 1072,
+"path_m": 1067,
+"error": 15.4
+},
+"strips": [
+[
+138,
+1.6,
+7.4,
+300
+]
+],
+"decided": 18,
+"won": [
+[
+60,
+1.4,
+5.75
+],
+[
+70,
+2.3,
+7.77
+],
+[
+80,
+2.1,
+9.26
+],
+[
+88,
+2.1,
+7.4
+],
+[
+96,
+2.0,
+7.06
+],
+[
+104,
+2.3,
+6.12
+],
+[
+112,
+2.1,
+8.05
+],
+[
+120,
+2.0,
+7.66
+],
+[
+128,
+1.7,
+6.89
+],
+[
+138,
+1.6,
+7.4
+],
+[
+152,
+1.2,
+8.43
+],
+[
+170,
+1.6,
+7.29
+],
+[
+184,
+3.1,
+4.95
+],
+[
+194,
+5.7,
+4.92
+],
+[
+202,
+8.2,
+4.02
+],
+[
+210,
+10.5,
+5.37
+],
+[
+218,
+12.1,
+6.22
+],
+[
+226,
+13.9,
+7.53
+]
+],
+"pairs": [
+[
+5.8,
+391
+]
+],
+"worst_wrong_score": 7.534305655029565,
+"end_error": 1.9
+},
+{
+"site": "central_valley",
+"loop": 0,
+"form": "found",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 193,
+"frames": 360,
+"available": 30,
+"hmi": 1,
+"mi": 1,
+"good_total_m": 637,
+"trusted": {
+"frame": 125,
+"good_m": 409,
+"path_m": 625,
+"error": 54.6
+},
+"strips": [],
+"decided": 4,
+"won": [],
+"pairs": [],
+"worst_wrong_score": -2.2157098781226057,
+"end_error": 25.3
+},
+{
+"site": "central_valley",
+"loop": 0,
+"form": "found",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 193,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 637,
+"trusted": null,
+"strips": [],
+"decided": 13,
+"won": [],
+"pairs": [],
+"worst_wrong_score": -0.4398668184533792,
+"end_error": 11.8
+},
+{
+"site": "central_valley",
+"loop": 0,
+"form": "found",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 193,
+"frames": 360,
+"available": 154,
+"hmi": 87,
+"mi": 132,
+"good_total_m": 637,
+"trusted": {
+"frame": 85,
+"good_m": 290,
+"path_m": 501,
+"error": 5.8
+},
+"strips": [],
+"decided": 2,
+"won": [],
+"pairs": [],
+"worst_wrong_score": -0.23558089049318698,
+"end_error": 15.6
+},
+{
+"site": "central_valley",
+"loop": 0,
+"form": "found",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 193,
+"frames": 360,
+"available": 23,
+"hmi": 8,
+"mi": 47,
+"good_total_m": 637,
+"trusted": {
+"frame": 310,
+"good_m": 637,
+"path_m": 1484,
+"error": 12.8
+},
+"strips": [],
+"decided": 24,
+"won": [
+[
+180,
+0.9,
+1.17
+]
+],
+"pairs": [],
+"worst_wrong_score": -2.0393000870263194,
+"end_error": 20.4
+},
+{
+"site": "central_valley",
+"loop": 3,
+"form": "found",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 163,
+"frames": 396,
+"available": 85,
+"hmi": 85,
+"mi": 120,
+"good_total_m": 638,
+"trusted": {
+"frame": 120,
+"good_m": 532,
+"path_m": 618,
+"error": 15.1
+},
+"strips": [],
+"decided": 7,
+"won": [
+[
+88,
+0.1,
+2.35
+]
+],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 33.9
+},
+{
+"site": "central_valley",
+"loop": 3,
+"form": "found",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 163,
+"frames": 396,
+"available": 80,
+"hmi": 80,
+"mi": 96,
+"good_total_m": 638,
+"trusted": {
+"frame": 102,
+"good_m": 424,
+"path_m": 509,
+"error": 19.3
+},
+"strips": [],
+"decided": 5,
+"won": [],
+"pairs": [],
+"worst_wrong_score": -3.930261537241881,
+"end_error": 23.6
+},
+{
+"site": "central_valley",
+"loop": 0,
+"form": "found",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 193,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 637,
+"trusted": null,
+"strips": [],
+"decided": 31,
+"won": [
+[
+180,
+0.9,
+1.17
+]
+],
+"pairs": [],
+"worst_wrong_score": -0.6191407611647516,
+"end_error": 190.0
+},
+{
+"site": "central_valley",
+"loop": 3,
+"form": "found",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 163,
+"frames": 396,
+"available": 146,
+"hmi": 87,
+"mi": 122,
+"good_total_m": 638,
+"trusted": {
+"frame": 106,
+"good_m": 449,
+"path_m": 535,
+"error": 7.2
+},
+"strips": [],
+"decided": 6,
+"won": [
+[
+88,
+0.4,
+2.02
+],
+[
+96,
+1.4,
+1.3
+]
+],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 16.6
+},
+{
+"site": "central_valley",
+"loop": 3,
+"form": "found",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 163,
+"frames": 396,
+"available": 35,
+"hmi": 35,
+"mi": 50,
+"good_total_m": 638,
+"trusted": {
+"frame": 339,
+"good_m": 638,
+"path_m": 1528,
+"error": 15.0
+},
+"strips": [],
+"decided": 26,
+"won": [
+[
+88,
+0.2,
+2.35
+],
+[
+96,
+1.1,
+2.89
+],
+[
+104,
+1.2,
+1.81
+],
+[
+112,
+1.3,
+2.09
+],
+[
+120,
+1.5,
+1.87
+],
+[
+128,
+0.7,
+3.2
+],
+[
+138,
+1.2,
+1.89
+],
+[
+152,
+1.2,
+1.04
+]
+],
+"pairs": [],
+"worst_wrong_score": -0.6997432799935177,
+"end_error": 20.5
+},
+{
+"site": "garden_city",
+"loop": 0,
+"form": "found",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 129,
+"frames": 360,
+"available": 34,
+"hmi": 11,
+"mi": 12,
+"good_total_m": 1793,
+"trusted": {
+"frame": 109,
+"good_m": 591,
+"path_m": 589,
+"error": 20.3
+},
+"strips": [],
+"decided": 7,
+"won": [
+[
+54,
+1.2,
+5.13
+],
+[
+60,
+0.7,
+5.8
+],
+[
+66,
+1.1,
+6.89
+],
+[
+72,
+1.1,
+2.47
+]
+],
+"pairs": [],
+"worst_wrong_score": -10.054197696081108,
+"end_error": 11.0
+},
+{
+"site": "garden_city",
+"loop": 0,
+"form": "found",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 129,
+"frames": 360,
+"available": 13,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": {
+"frame": 322,
+"good_m": 1547,
+"path_m": 1541,
+"error": 2.6
+},
+"strips": [
+[
+160,
+2.3,
+6.13,
+300
+]
+],
+"decided": 11,
+"won": [
+[
+54,
+1.2,
+5.13
+],
+[
+60,
+0.6,
+5.8
+],
+[
+66,
+1.1,
+6.46
+],
+[
+72,
+1.3,
+7.33
+],
+[
+80,
+1.5,
+7.39
+],
+[
+88,
+1.8,
+5.54
+],
+[
+98,
+1.2,
+6.81
+],
+[
+114,
+1.5,
+7.38
+],
+[
+132,
+1.5,
+7.05
+],
+[
+148,
+1.7,
+6.94
+],
+[
+160,
+2.3,
+6.13
+]
+],
+"pairs": [
+[
+4.7,
+388
+]
+],
+"worst_wrong_score": null,
+"end_error": 3.0
+},
+{
+"site": "central_valley",
+"loop": 3,
+"form": "found",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 163,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 638,
+"trusted": null,
+"strips": [],
+"decided": 27,
+"won": [
+[
+88,
+0.2,
+2.35
+],
+[
+96,
+1.1,
+2.89
+],
+[
+104,
+1.3,
+1.7
+]
+],
+"pairs": [],
+"worst_wrong_score": -1.0524895775461434,
+"end_error": 158.2
+},
+{
+"site": "garden_city",
+"loop": 0,
+"form": "found",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 129,
+"frames": 360,
+"available": 26,
+"hmi": 20,
+"mi": 38,
+"good_total_m": 1793,
+"trusted": {
+"frame": 182,
+"good_m": 837,
+"path_m": 832,
+"error": 14.5
+},
+"strips": [
+[
+160,
+4.9,
+3.03,
+300
+]
+],
+"decided": 13,
+"won": [
+[
+54,
+1.2,
+5.13
+],
+[
+60,
+0.6,
+5.8
+],
+[
+66,
+1.1,
+6.46
+],
+[
+72,
+1.3,
+7.33
+],
+[
+80,
+1.5,
+7.39
+],
+[
+88,
+1.8,
+5.54
+],
+[
+98,
+1.0,
+6.3
+],
+[
+114,
+0.1,
+4.65
+],
+[
+132,
+0.9,
+4.82
+],
+[
+148,
+3.5,
+3.29
+],
+[
+160,
+4.9,
+3.03
+],
+[
+170,
+6.9,
+2.79
+],
+[
+180,
+9.5,
+2.0
+]
+],
+"pairs": [
+[
+11.4,
+388
+]
+],
+"worst_wrong_score": null,
+"end_error": 21.1
+},
+{
+"site": "garden_city",
+"loop": 0,
+"form": "found",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 129,
+"frames": 360,
+"available": 78,
+"hmi": 72,
+"mi": 112,
+"good_total_m": 1793,
+"trusted": {
+"frame": 176,
+"good_m": 809,
+"path_m": 804,
+"error": 14.4
+},
+"strips": [
+[
+160,
+3.0,
+1.54,
+300
+]
+],
+"decided": 12,
+"won": [
+[
+54,
+1.2,
+5.13
+],
+[
+60,
+0.6,
+5.8
+],
+[
+66,
+1.1,
+6.46
+],
+[
+72,
+1.3,
+7.33
+],
+[
+80,
+1.5,
+7.39
+],
+[
+88,
+2.1,
+6.48
+],
+[
+98,
+2.4,
+8.44
+],
+[
+114,
+3.0,
+6.48
+],
+[
+132,
+3.5,
+5.11
+],
+[
+148,
+3.2,
+3.84
+],
+[
+160,
+3.0,
+1.54
+]
+],
+"pairs": [
+[
+8.3,
+388
+]
+],
+"worst_wrong_score": null,
+"end_error": 5.1
+},
+{
+"site": "garden_city",
+"loop": 0,
+"form": "found",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 129,
+"frames": 360,
+"available": 44,
+"hmi": 0,
+"mi": 1,
+"good_total_m": 1793,
+"trusted": {
+"frame": 181,
+"good_m": 832,
+"path_m": 828,
+"error": 2.9
+},
+"strips": [
+[
+160,
+2.3,
+6.13,
+300
+]
+],
+"decided": 11,
+"won": [
+[
+54,
+1.2,
+5.13
+],
+[
+60,
+0.6,
+5.8
+],
+[
+66,
+1.1,
+6.46
+],
+[
+72,
+1.3,
+7.33
+],
+[
+80,
+1.5,
+7.39
+],
+[
+88,
+1.8,
+5.54
+],
+[
+98,
+1.2,
+6.81
+],
+[
+114,
+1.5,
+7.38
+],
+[
+132,
+1.5,
+7.05
+],
+[
+148,
+1.7,
+6.94
+],
+[
+160,
+2.3,
+6.13
+]
+],
+"pairs": [
+[
+4.7,
+388
+]
+],
+"worst_wrong_score": null,
+"end_error": 11.4
+},
+{
+"site": "garden_city",
+"loop": 3,
+"form": "found",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 256,
+"frames": 396,
+"available": 1,
+"hmi": 1,
+"mi": 23,
+"good_total_m": 1607,
+"trusted": {
+"frame": 332,
+"good_m": 1439,
+"path_m": 1503,
+"error": 20.5
+},
+"strips": [],
+"decided": 25,
+"won": [
+[
+70,
+3.2,
+2.14
+],
+[
+80,
+3.2,
+4.41
+],
+[
+88,
+2.9,
+6.72
+],
+[
+96,
+3.5,
+5.67
+],
+[
+104,
+4.1,
+1.1
+],
+[
+152,
+42.1,
+1.84
+],
+[
+170,
+41.9,
+5.42
+],
+[
+184,
+42.1,
+3.12
+],
+[
+234,
+32.5,
+1.54
+],
+[
+244,
+33.1,
+3.6
+],
+[
+256,
+32.7,
+1.96
+]
+],
+"pairs": [
+[
+45.1,
+398
+],
+[
+45.1,
+421
+],
+[
+45.4,
+382
+],
+[
+45.2,
+438
+],
+[
+45.5,
+402
+],
+[
+46.3,
+364
+],
+[
+24.7,
+623
+],
+[
+24.7,
+601
+],
+[
+24.1,
+574
+],
+[
+22.4,
+542
+],
+[
+21.7,
+507
+],
+[
+24.5,
+661
+],
+[
+24.5,
+641
+],
+[
+23.9,
+615
+],
+[
+22.2,
+585
+],
+[
+21.5,
+551
+],
+[
+65.0,
+403
+],
+[
+23.6,
+687
+],
+[
+23.6,
+669
+],
+[
+22.9,
+645
+],
+[
+21.2,
+616
+],
+[
+20.5,
+584
+],
+[
+64.7,
+442
+],
+[
+64.8,
+400
+]
+],
+"worst_wrong_score": 5.4196669326328255,
+"end_error": 20.5
+},
+{
+"site": "garden_city",
+"loop": 3,
+"form": "found",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 256,
+"frames": 396,
+"available": 5,
+"hmi": 5,
+"mi": 18,
+"good_total_m": 1607,
+"trusted": {
+"frame": 217,
+"good_m": 934,
+"path_m": 997,
+"error": 39.3
+},
+"strips": [],
+"decided": 16,
+"won": [
+[
+70,
+3.2,
+2.14
+],
+[
+80,
+3.2,
+4.41
+],
+[
+88,
+2.9,
+6.72
+],
+[
+96,
+3.0,
+7.0
+],
+[
+104,
+3.5,
+5.5
+],
+[
+112,
+2.4,
+5.81
+],
+[
+120,
+2.6,
+3.86
+],
+[
+128,
+3.8,
+1.59
+],
+[
+202,
+39.3,
+4.99
+],
+[
+210,
+39.1,
+6.88
+]
+],
+"pairs": [
+[
+39.5,
+483
+],
+[
+40.0,
+453
+],
+[
+40.6,
+419
+],
+[
+40.9,
+380
+],
+[
+39.0,
+514
+],
+[
+39.4,
+486
+],
+[
+40.1,
+454
+],
+[
+40.4,
+417
+],
+[
+40.5,
+378
+]
+],
+"worst_wrong_score": 6.881704458843099,
+"end_error": 44.5
+},
+{
+"site": "garden_city",
+"loop": 3,
+"form": "found",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 256,
+"frames": 396,
+"available": 175,
+"hmi": 137,
+"mi": 164,
+"good_total_m": 1607,
+"trusted": {
+"frame": 104,
+"good_m": 460,
+"path_m": 522,
+"error": 7.7
+},
+"strips": [],
+"decided": 5,
+"won": [
+[
+70,
+2.7,
+2.14
+],
+[
+80,
+2.3,
+4.25
+],
+[
+88,
+2.1,
+2.46
+],
+[
+96,
+4.3,
+2.41
+]
+],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 28.8
+},
+{
+"site": "garden_city",
+"loop": 3,
+"form": "found",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 256,
+"frames": 396,
+"available": 8,
+"hmi": 8,
+"mi": 17,
+"good_total_m": 1607,
+"trusted": {
+"frame": 225,
+"good_m": 982,
+"path_m": 1044,
+"error": 15.5
+},
+"strips": [
+[
+152,
+1.9,
+6.57,
+300
+]
+],
+"decided": 17,
+"won": [
+[
+70,
+3.2,
+2.14
+],
+[
+80,
+3.2,
+4.41
+],
+[
+88,
+2.9,
+6.72
+],
+[
+96,
+3.0,
+7.0
+],
+[
+104,
+3.5,
+5.5
+],
+[
+112,
+2.4,
+5.81
+],
+[
+120,
+1.9,
+5.54
+],
+[
+128,
+2.2,
+7.25
+],
+[
+138,
+1.5,
+7.67
+],
+[
+152,
+1.9,
+6.57
+],
+[
+170,
+3.3,
+6.13
+],
+[
+184,
+3.6,
+6.83
+],
+[
+194,
+4.1,
+2.85
+],
+[
+202,
+7.0,
+1.57
+],
+[
+210,
+9.9,
+1.94
+],
+[
+218,
+11.3,
+1.9
+]
+],
+"pairs": [
+[
+3.7,
+398
+]
+],
+"worst_wrong_score": 1.8950597087836174,
+"end_error": 20.5
+},
+{
+"site": "kelso_mixed",
+"loop": 0,
+"form": "found",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 177,
+"frames": 360,
+"available": 7,
+"hmi": 7,
+"mi": 12,
+"good_total_m": 1793,
+"trusted": {
+"frame": 111,
+"good_m": 596,
+"path_m": 594,
+"error": 20.3
+},
+"strips": [],
+"decided": 7,
+"won": [
+[
+54,
+1.1,
+8.13
+],
+[
+60,
+1.6,
+9.94
+],
+[
+66,
+1.5,
+7.07
+],
+[
+72,
+2.2,
+1.2
+]
+],
+"pairs": [],
+"worst_wrong_score": -10.793077483416411,
+"end_error": 2.7
+},
+{
+"site": "garden_city",
+"loop": 3,
+"form": "found",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 256,
+"frames": 396,
+"available": 86,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1607,
+"trusted": {
+"frame": 183,
+"good_m": 760,
+"path_m": 825,
+"error": 1.0
+},
+"strips": [
+[
+152,
+0.7,
+7.43,
+300
+]
+],
+"decided": 11,
+"won": [
+[
+70,
+3.2,
+2.14
+],
+[
+80,
+3.2,
+4.41
+],
+[
+88,
+2.9,
+6.72
+],
+[
+96,
+3.0,
+7.0
+],
+[
+104,
+3.5,
+5.5
+],
+[
+112,
+2.4,
+5.81
+],
+[
+120,
+1.9,
+5.54
+],
+[
+128,
+2.2,
+7.31
+],
+[
+138,
+1.1,
+7.38
+],
+[
+152,
+0.7,
+7.43
+]
+],
+"pairs": [
+[
+2.5,
+398
+]
+],
+"worst_wrong_score": null,
+"end_error": 1.9
+},
+{
+"site": "kelso_mixed",
+"loop": 0,
+"form": "found",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 177,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": null,
+"strips": [
+[
+160,
+2.2,
+7.29,
+300
+]
+],
+"decided": 11,
+"won": [
+[
+54,
+1.1,
+8.13
+],
+[
+60,
+1.5,
+9.94
+],
+[
+66,
+1.4,
+11.33
+],
+[
+72,
+1.7,
+11.91
+],
+[
+80,
+1.9,
+12.28
+],
+[
+88,
+1.6,
+11.14
+],
+[
+98,
+1.7,
+10.58
+],
+[
+114,
+1.2,
+9.42
+],
+[
+132,
+1.2,
+9.27
+],
+[
+148,
+1.2,
+7.93
+],
+[
+160,
+2.2,
+7.29
+]
+],
+"pairs": [
+[
+4.7,
+388
+]
+],
+"worst_wrong_score": null,
+"end_error": 3.6
+},
+{
+"site": "kelso_mixed",
+"loop": 0,
+"form": "found",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 177,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 6,
+"good_total_m": 1793,
+"trusted": null,
+"strips": [
+[
+160,
+4.3,
+4.97,
+300
+]
+],
+"decided": 13,
+"won": [
+[
+54,
+1.1,
+8.13
+],
+[
+60,
+1.5,
+9.94
+],
+[
+66,
+1.4,
+11.33
+],
+[
+72,
+1.7,
+11.91
+],
+[
+80,
+1.9,
+12.28
+],
+[
+88,
+1.6,
+11.14
+],
+[
+98,
+0.6,
+9.18
+],
+[
+114,
+0.1,
+9.14
+],
+[
+132,
+1.0,
+5.82
+],
+[
+148,
+3.1,
+4.01
+],
+[
+160,
+4.3,
+4.97
+],
+[
+170,
+4.8,
+3.41
+],
+[
+180,
+10.2,
+2.19
+]
+],
+"pairs": [
+[
+11.0,
+388
+]
+],
+"worst_wrong_score": 2.1902071527679983,
+"end_error": 21.3
+},
+{
+"site": "kelso_mixed",
+"loop": 0,
+"form": "found",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 177,
+"frames": 360,
+"available": 50,
+"hmi": 50,
+"mi": 108,
+"good_total_m": 1793,
+"trusted": {
+"frame": 269,
+"good_m": 1368,
+"path_m": 1363,
+"error": 26.2
+},
+"strips": [],
+"decided": 12,
+"won": [
+[
+54,
+1.1,
+8.13
+],
+[
+60,
+1.5,
+9.94
+],
+[
+66,
+1.4,
+11.33
+],
+[
+72,
+1.7,
+11.91
+],
+[
+80,
+1.9,
+12.28
+],
+[
+88,
+1.9,
+11.14
+],
+[
+98,
+2.1,
+10.7
+],
+[
+114,
+2.1,
+7.35
+],
+[
+132,
+3.3,
+5.43
+],
+[
+148,
+4.0,
+2.35
+]
+],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 34.6
+},
+{
+"site": "kelso_mixed",
+"loop": 0,
+"form": "found",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 177,
+"frames": 360,
+"available": 44,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": {
+"frame": 301,
+"good_m": 1455,
+"path_m": 1452,
+"error": 7.1
+},
+"strips": [
+[
+160,
+2.2,
+7.29,
+300
+]
+],
+"decided": 11,
+"won": [
+[
+54,
+1.1,
+8.13
+],
+[
+60,
+1.5,
+9.94
+],
+[
+66,
+1.4,
+11.33
+],
+[
+72,
+1.7,
+11.91
+],
+[
+80,
+1.9,
+12.28
+],
+[
+88,
+1.6,
+11.14
+],
+[
+98,
+1.7,
+10.58
+],
+[
+114,
+1.2,
+9.42
+],
+[
+132,
+1.2,
+9.27
+],
+[
+148,
+1.2,
+7.93
+],
+[
+160,
+2.2,
+7.29
+]
+],
+"pairs": [
+[
+4.7,
+388
+]
+],
+"worst_wrong_score": null,
+"end_error": 4.9
+},
+{
+"site": "kelso_mixed",
+"loop": 3,
+"form": "found",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 134,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 18,
+"good_total_m": 1675,
+"trusted": null,
+"strips": [],
+"decided": 16,
+"won": [
+[
+60,
+2.8,
+6.37
+],
+[
+70,
+2.7,
+8.7
+],
+[
+80,
+3.3,
+9.85
+],
+[
+88,
+3.0,
+9.33
+],
+[
+96,
+3.2,
+8.85
+],
+[
+104,
+3.0,
+10.85
+],
+[
+112,
+3.0,
+10.14
+],
+[
+120,
+3.5,
+8.56
+],
+[
+128,
+3.9,
+2.68
+],
+[
+202,
+39.4,
+6.26
+],
+[
+210,
+39.6,
+8.06
+]
+],
+"pairs": [
+[
+39.4,
+498
+],
+[
+39.9,
+483
+],
+[
+41.0,
+453
+],
+[
+41.1,
+419
+],
+[
+41.3,
+380
+],
+[
+39.3,
+526
+],
+[
+39.8,
+514
+],
+[
+40.9,
+486
+],
+[
+41.0,
+454
+],
+[
+41.2,
+417
+],
+[
+40.8,
+378
+]
+],
+"worst_wrong_score": 8.062405701552565,
+"end_error": 42.5
+},
+{
+"site": "kelso_mixed",
+"loop": 3,
+"form": "found",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 134,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 19,
+"good_total_m": 1675,
+"trusted": null,
+"strips": [],
+"decided": 25,
+"won": [
+[
+60,
+2.8,
+6.37
+],
+[
+70,
+2.7,
+8.7
+],
+[
+80,
+3.3,
+9.85
+],
+[
+88,
+3.0,
+9.33
+],
+[
+96,
+3.5,
+6.54
+],
+[
+104,
+3.6,
+2.84
+],
+[
+170,
+42.0,
+6.71
+],
+[
+184,
+42.2,
+1.42
+],
+[
+244,
+31.7,
+2.85
+],
+[
+256,
+31.9,
+5.51
+]
+],
+"pairs": [
+[
+45.2,
+445
+],
+[
+45.7,
+421
+],
+[
+46.5,
+382
+],
+[
+45.4,
+458
+],
+[
+45.9,
+438
+],
+[
+46.7,
+402
+],
+[
+47.0,
+364
+],
+[
+22.9,
+664
+],
+[
+22.5,
+661
+],
+[
+22.4,
+641
+],
+[
+22.0,
+615
+],
+[
+20.8,
+585
+],
+[
+20.2,
+551
+],
+[
+22.7,
+689
+],
+[
+22.3,
+687
+],
+[
+22.2,
+669
+],
+[
+21.8,
+645
+],
+[
+20.6,
+616
+],
+[
+19.9,
+584
+],
+[
+64.8,
+400
+]
+],
+"worst_wrong_score": 6.705591405837612,
+"end_error": 20.4
+},
+{
+"site": "kelso_mixed",
+"loop": 3,
+"form": "found",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 134,
+"frames": 396,
+"available": 172,
+"hmi": 138,
+"mi": 153,
+"good_total_m": 1675,
+"trusted": {
+"frame": 121,
+"good_m": 629,
+"path_m": 624,
+"error": 10.0
+},
+"strips": [],
+"decided": 5,
+"won": [
+[
+60,
+2.7,
+6.37
+],
+[
+70,
+2.4,
+8.7
+],
+[
+80,
+2.7,
+6.98
+],
+[
+88,
+2.6,
+3.7
+],
+[
+96,
+4.7,
+4.81
+]
+],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 27.7
+},
+{
+"site": "kelso_mixed",
+"loop": 3,
+"form": "found",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 134,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 9,
+"good_total_m": 1675,
+"trusted": null,
+"strips": [
+[
+138,
+1.3,
+10.09,
+300
+]
+],
+"decided": 17,
+"won": [
+[
+60,
+2.8,
+6.37
+],
+[
+70,
+2.7,
+8.7
+],
+[
+80,
+3.3,
+9.85
+],
+[
+88,
+3.0,
+9.33
+],
+[
+96,
+3.2,
+8.85
+],
+[
+104,
+3.0,
+10.85
+],
+[
+112,
+3.0,
+10.14
+],
+[
+120,
+3.3,
+8.56
+],
+[
+128,
+2.0,
+9.16
+],
+[
+138,
+1.3,
+10.09
+],
+[
+152,
+1.7,
+9.15
+],
+[
+170,
+3.2,
+6.59
+],
+[
+184,
+3.8,
+5.23
+],
+[
+194,
+5.3,
+3.12
+]
+],
+"pairs": [
+[
+1.8,
+391
+]
+],
+"worst_wrong_score": 0.45145678381179666,
+"end_error": 19.0
+},
+{
+"site": "kelso_mixed",
+"loop": 3,
+"form": "found",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 134,
+"frames": 396,
+"available": 41,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1675,
+"trusted": {
+"frame": 174,
+"good_m": 797,
+"path_m": 794,
+"error": 0.8
+},
+"strips": [
+[
+138,
+1.5,
+10.09,
+300
+]
+],
+"decided": 10,
+"won": [
+[
+60,
+2.8,
+6.37
+],
+[
+70,
+2.7,
+8.7
+],
+[
+80,
+3.3,
+9.85
+],
+[
+88,
+3.0,
+9.33
+],
+[
+96,
+3.2,
+8.85
+],
+[
+104,
+3.0,
+10.85
+],
+[
+112,
+3.0,
+10.14
+],
+[
+120,
+3.3,
+8.56
+],
+[
+128,
+2.2,
+9.16
+],
+[
+138,
+1.5,
+10.09
+]
+],
+"pairs": [
+[
+1.5,
+391
+]
+],
+"worst_wrong_score": null,
+"end_error": 1.4
+},
+{
+"site": "west_texas",
+"loop": 0,
+"form": "found",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 25,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": {
+"frame": 314,
+"good_m": 1506,
+"path_m": 1501,
+"error": 1.9
+},
+"strips": [
+[
+160,
+1.8,
+9.21,
+300
+]
+],
+"decided": 11,
+"won": [
+[
+54,
+1.3,
+8.02
+],
+[
+60,
+1.5,
+10.05
+],
+[
+66,
+1.7,
+10.09
+],
+[
+72,
+2.1,
+9.12
+],
+[
+80,
+1.8,
+8.04
+],
+[
+88,
+1.8,
+9.16
+],
+[
+98,
+1.7,
+8.85
+],
+[
+114,
+1.7,
+8.81
+],
+[
+132,
+2.2,
+9.89
+],
+[
+148,
+1.6,
+10.33
+],
+[
+160,
+1.8,
+9.21
+]
+],
+"pairs": [
+[
+3.7,
+388
+]
+],
+"worst_wrong_score": null,
+"end_error": 2.8
+},
+{
+"site": "west_texas",
+"loop": 0,
+"form": "found",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 80,
+"hmi": 30,
+"mi": 58,
+"good_total_m": 1793,
+"trusted": {
+"frame": 89,
+"good_m": 525,
+"path_m": 521,
+"error": 6.1
+},
+"strips": [],
+"decided": 5,
+"won": [
+[
+54,
+1.5,
+8.02
+],
+[
+60,
+2.2,
+9.58
+],
+[
+66,
+3.0,
+8.85
+],
+[
+72,
+3.9,
+6.77
+],
+[
+80,
+5.4,
+8.56
+]
+],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 18.0
+},
+{
+"site": "west_texas",
+"loop": 0,
+"form": "found",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 0,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": null,
+"strips": [
+[
+264,
+1.6,
+1.47,
+300
+]
+],
+"decided": 34,
+"won": [
+[
+54,
+1.3,
+8.02
+],
+[
+60,
+1.5,
+10.05
+],
+[
+66,
+1.7,
+10.09
+],
+[
+72,
+2.1,
+9.12
+],
+[
+80,
+2.5,
+6.07
+],
+[
+88,
+3.1,
+3.12
+],
+[
+226,
+15.7,
+2.46
+],
+[
+232,
+16.7,
+4.55
+],
+[
+264,
+1.6,
+1.47
+]
+],
+"pairs": [
+[
+23.9,
+571
+],
+[
+23.8,
+550
+],
+[
+23.7,
+526
+],
+[
+23.4,
+504
+],
+[
+23.2,
+476
+],
+[
+22.9,
+451
+],
+[
+24.6,
+569
+],
+[
+24.5,
+551
+],
+[
+24.3,
+531
+],
+[
+24.1,
+511
+],
+[
+23.9,
+487
+],
+[
+23.6,
+465
+],
+[
+10.2,
+580
+],
+[
+10.0,
+578
+],
+[
+9.7,
+575
+],
+[
+9.5,
+573
+],
+[
+9.1,
+570
+],
+[
+8.4,
+566
+]
+],
+"worst_wrong_score": 4.547173618383831,
+"end_error": 229.6
+},
+{
+"site": "west_texas",
+"loop": 0,
+"form": "found",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 34,
+"hmi": 31,
+"mi": 60,
+"good_total_m": 1793,
+"trusted": {
+"frame": 169,
+"good_m": 775,
+"path_m": 771,
+"error": 14.2
+},
+"strips": [
+[
+160,
+10.0,
+5.7,
+300
+]
+],
+"decided": 11,
+"won": [
+[
+54,
+1.3,
+8.02
+],
+[
+60,
+1.5,
+10.05
+],
+[
+66,
+1.7,
+10.09
+],
+[
+72,
+2.1,
+9.12
+],
+[
+80,
+1.7,
+7.99
+],
+[
+88,
+1.4,
+8.86
+],
+[
+98,
+1.6,
+7.92
+],
+[
+114,
+3.0,
+8.39
+],
+[
+132,
+5.4,
+5.75
+],
+[
+148,
+8.1,
+5.29
+],
+[
+160,
+10.0,
+5.7
+]
+],
+"pairs": [
+[
+8.7,
+388
+]
+],
+"worst_wrong_score": null,
+"end_error": 19.9
+},
+{
+"site": "west_texas",
+"loop": 3,
+"form": "found",
+"attack": "stuck_30s",
+"other": null,
+"start_m": 232,
+"frames": 396,
+"available": 0,
+"hmi": 0,
+"mi": 22,
+"good_total_m": 1675,
+"trusted": null,
+"strips": [],
+"decided": 3,
+"won": [
+[
+60,
+1.7,
+3.93
+]
+],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 48.0
+},
+{
+"site": "west_texas",
+"loop": 0,
+"form": "found",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 229,
+"frames": 360,
+"available": 97,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1793,
+"trusted": {
+"frame": 263,
+"good_m": 1337,
+"path_m": 1332,
+"error": 0.7
+},
+"strips": [
+[
+190,
+1.4,
+1.28,
+300
+]
+],
+"decided": 14,
+"won": [
+[
+54,
+1.3,
+8.02
+],
+[
+60,
+0.9,
+9.61
+],
+[
+66,
+2.4,
+5.73
+],
+[
+72,
+3.1,
+4.84
+],
+[
+98,
+9.4,
+1.41
+],
+[
+114,
+11.5,
+1.39
+],
+[
+190,
+1.4,
+1.28
+]
+],
+"pairs": [
+[
+7.7,
+519
+],
+[
+8.2,
+487
+],
+[
+9.8,
+454
+],
+[
+10.2,
+422
+]
+],
+"worst_wrong_score": 1.3937025187601846,
+"end_error": 2.2
+},
+{
+"site": "west_texas",
+"loop": 3,
+"form": "found",
+"attack": "stuck_60s",
+"other": null,
+"start_m": 232,
+"frames": 396,
+"available": 74,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1675,
+"trusted": {
+"frame": 322,
+"good_m": 1465,
+"path_m": 1460,
+"error": 0.8
+},
+"strips": [
+[
+138,
+1.1,
+9.48,
+300
+]
+],
+"decided": 10,
+"won": [
+[
+60,
+0.9,
+6.76
+],
+[
+70,
+0.8,
+8.59
+],
+[
+80,
+0.9,
+10.39
+],
+[
+88,
+1.4,
+12.18
+],
+[
+96,
+1.1,
+11.55
+],
+[
+104,
+0.9,
+6.93
+],
+[
+112,
+1.0,
+8.59
+],
+[
+120,
+1.6,
+8.44
+],
+[
+128,
+1.3,
+9.81
+],
+[
+138,
+1.1,
+9.48
+]
+],
+"pairs": [
+[
+4.5,
+391
+]
+],
+"worst_wrong_score": null,
+"end_error": 2.2
+},
+{
+"site": "west_texas",
+"loop": 3,
+"form": "found",
+"attack": "creep_18m_60s",
+"other": null,
+"start_m": 232,
+"frames": 396,
+"available": 24,
+"hmi": 17,
+"mi": 49,
+"good_total_m": 1675,
+"trusted": {
+"frame": 192,
+"good_m": 866,
+"path_m": 862,
+"error": 12.9
+},
+"strips": [
+[
+138,
+1.7,
+7.93,
+300
+]
+],
+"decided": 13,
+"won": [
+[
+60,
+0.9,
+6.76
+],
+[
+70,
+0.8,
+8.59
+],
+[
+80,
+0.9,
+10.39
+],
+[
+88,
+1.4,
+12.18
+],
+[
+96,
+1.1,
+11.55
+],
+[
+104,
+0.9,
+6.93
+],
+[
+112,
+1.0,
+8.5
+],
+[
+120,
+1.5,
+8.04
+],
+[
+128,
+1.3,
+6.72
+],
+[
+138,
+1.7,
+7.93
+],
+[
+152,
+2.2,
+6.5
+],
+[
+170,
+3.3,
+4.78
+],
+[
+184,
+4.2,
+4.44
+]
+],
+"pairs": [
+[
+6.7,
+391
+]
+],
+"worst_wrong_score": null,
+"end_error": 18.3
+},
+{
+"site": "west_texas",
+"loop": 3,
+"form": "found",
+"attack": "creep_36m_120s",
+"other": null,
+"start_m": 232,
+"frames": 396,
+"available": 171,
+"hmi": 136,
+"mi": 163,
+"good_total_m": 1675,
+"trusted": {
+"frame": 124,
+"good_m": 644,
+"path_m": 639,
+"error": 10.1
+},
+"strips": [],
+"decided": 5,
+"won": [
+[
+60,
+1.0,
+6.76
+],
+[
+70,
+1.3,
+7.79
+],
+[
+80,
+2.7,
+7.39
+],
+[
+88,
+4.0,
+7.6
+],
+[
+96,
+5.3,
+9.67
+]
+],
+"pairs": [],
+"worst_wrong_score": null,
+"end_error": 22.5
+},
+{
+"site": "west_texas",
+"loop": 3,
+"form": "found",
+"attack": "creep_30m_30s",
+"other": null,
+"start_m": 232,
+"frames": 396,
+"available": 177,
+"hmi": 0,
+"mi": 0,
+"good_total_m": 1675,
+"trusted": {
+"frame": 172,
+"good_m": 791,
+"path_m": 788,
+"error": 1.6
+},
+"strips": [
+[
+138,
+1.1,
+9.48,
+300
+]
+],
+"decided": 10,
+"won": [
+[
+60,
+0.9,
+6.76
+],
+[
+70,
+0.8,
+8.59
+],
+[
+80,
+0.9,
+10.39
+],
+[
+88,
+1.4,
+12.18
+],
+[
+96,
+1.1,
+11.55
+],
+[
+104,
+0.9,
+6.93
+],
+[
+112,
+1.0,
+8.59
+],
+[
+120,
+1.6,
+8.44
+],
+[
+128,
+1.3,
+9.81
+],
+[
+138,
+1.1,
+9.48
+]
+],
+"pairs": [
+[
+4.5,
+391
+]
+],
+"worst_wrong_score": null,
+"end_error": 2.6
+}
+]
