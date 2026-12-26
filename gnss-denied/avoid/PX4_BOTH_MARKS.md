@@ -43,4 +43,4 @@ Practice with `Low3`: both together 2 hits in 60, wires alone 2 in 120. Within t
 - The hits: 34,150 a thing that moves, 5 cm; 34,226 a wire, a touch of 0 cm.
 - Time per decision, three PX4 at once: 99 % within 19.5 ms, longest 33.1 ms.
 - **Not shown:** a real wire before a real camera, wires that sag or swing, wires the camera never shows (17 of 100 hit, unsolved), flight faster than 5 m/s where wires hang, things that turn or hunt the drone.
-- **Rare and left as it is:** touching something still at crawling speed when PX4's velocity is 0.4 m/s off; 2 of the 60 practice worlds again.
+- **Rare and left as it is:** touching something still. In practice it happened in 2 of the 60 worlds with both (6 and 54, 1 cm each; their cause was not looked at), in the 300 judged worlds not once.
