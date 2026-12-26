@@ -54,3 +54,7 @@ The owner said yes on 2026-12-26 to fetching the map of 26 March and to flying a
 7. The program is rehearsed on Veraval with a slanting strip cut out of the photos, then run once here.
 
 The rest stands as written: which version is judged, the version in use beside it (with the repair of the second way of today), the credit, and that no number is run again.
+
+### Added 10:45 UTC, 2026-12-26, before the files were cut
+- The version in use beside the judged one now has its **second way shut** (it misses one mark with the repaired rule, `results/second_door/PASS_MARKS.md`, 10:24 UTC). It flies as it is in use.
+- Rehearsal on Veraval done: a slanting strip of 0.54 km2 cut out of three dates, 2 flights with each version. Map and camera picture lie within 1 cm of the originals. The map check returns a photo moved by 3 m east and 5 m south as 3.01 / 4.99 m. Both of its answers ("no verdict" and a bound) were gone through.

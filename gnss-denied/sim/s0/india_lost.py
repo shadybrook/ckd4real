@@ -4,6 +4,7 @@ Usage: python india_lost.py fly found|none [--blocks VER-5 ...] [--workers 4] | 
 import argparse
 import json
 import math
+import shutil
 import sys
 import time
 from dataclasses import replace
@@ -78,6 +79,7 @@ def fly(how, blocks, workers):
             with Pool(workers) as pool:
                 Q = pool.map(one, [(how, (n, k, "day", i, None)) for n, k, _, i in jobs], chunksize=1)
             d.mkdir(parents=True, exist_ok=True); np.savez_compressed(p, **{f"{w['name']}/{w['k']}/{x}": v for w, r, z in Q for x, v in (("rows", r), ("reason", z))}); p.with_suffix(".json").write_text(json.dumps([w for w, _, _ in Q], indent=0)); print(f"{how} {b}: {len(Q)} flights, {time.time() - t0:.0f} s", flush=True)
+    shutil.rmtree(work, ignore_errors=True)
 
 
 def score():

@@ -2,7 +2,7 @@
 
 Map: the older drone map shrunk to 0.6 m. Camera view: drawn from the newer one at 0.15 m. Flight, odometry, compass and height sensor are simulated; no flight in India.
   frozen   the code frozen for iDEX (commit 76eaa82, unpacked from git, checksums as in results/india/FREEZE.json) with ONE repair: valley.py, rays below the highest summit of the map
-  today    the software in use now (px4/chain.py with the second way) in ordinary day weather, india_real.py; without a mark
+  today    the software in use now (px4/chain.py, second way shut) in ordinary day weather, india_real.py; without a mark
 Usage: python phayeng.py unpack | rehearse DIR [--slant] | cut OLD.tif NEW.tif NAME | strip OLD.tif NEW.tif THIRD.tif NAME | fly frozen|today NAME [--workers 4] | score NAME"""
 import argparse
 import hashlib
@@ -246,7 +246,7 @@ def one_frozen(a):
 def one_today(a):
     import india, india_real as R  # noqa: E401
     if not hasattr(one_today, "plain"):
-        one_today.plain = india.run_random; R.SECOND = 2
+        one_today.plain = india.run_random; R.SECOND = 0
     name, k = a; s = site_of(name); side = s.res * s.manifest["size_px"]; R.GauntletSite = lambda n: s; india.run_random = lambda rng, alt: loop_for(rng, alt, name, side, one_today.plain); return R.fly((name, k, "day", 9001, None))
 
 
