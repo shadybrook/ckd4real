@@ -8,9 +8,11 @@ With equal scores ranked equally (`way_back.py`), the largest score of 101 strip
 
 | Map | Strips | Over 1.0 |
 |---|---|---|
-| right | 101 | 97 (radius 120 and 300) |
+| right | 101 | 96, 97, 97 (radius 60, 120, 300) |
 | turned by 180 deg, read again about its middle, from half a flight away | 101 each | 0 |
 | moved east, north | 94, 95 | 0 |
+
+The largest score on a wrong map is 0.19 (492 readings per radius).
 
 ## The rule
 1. While the filter's own three sigma are larger than the matcher's window, every second picture is compared with the map over that area (at most 300 m x k). Evidence of 400 m x k of ground is added up per place.
