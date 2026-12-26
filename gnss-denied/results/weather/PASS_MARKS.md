@@ -412,3 +412,17 @@ A new idea, not a new limit: the inertial sensor does not feel a false speed. Th
 - The four misses are two flights over water at 0.5 m/s on 70 % of the ground, the case the inertial part cannot see.
 - No third try: the cause is closed.
 
+**Result, flights over wide water (2026-12-26, `wide_water.md`; without the warning first: `wide_water_control.md`): THE TEST SHOWS NOTHING ABOUT THE WARNING.** The control needed 20 hazardous runs in at least one cell; it has 0, 1, 0 and 0. The first 24 flights had 0, 1, 0, 0 as well, so the other 24 were flown before any run with the warning was looked at.
+
+| 432 runs a row, 48 flights | Hazardous runs without / with | Misleading runs without / with | Trusted without / with | not dragged, trusted |
+|---|---|---|---|---|
+| Fits 0.5 s, fixed 4 m | 0 / 0 | 78 / 0 | 3.8 / 0.0 % | 6.0 % |
+| Fits 2 s, fixed 4 m | 1 / 0 | 86 / 0 | 3.5 / 0.0 % | 6.0 % |
+| Fits 0.5 s, map check's own | 0 / 0 | 73 / 0 | 2.2 / 0.0 % | 3.3 % |
+| Fits 2 s, map check's own | 0 / 0 | 84 / 0 | 2.1 / 0.0 % | 3.3 % |
+
+- **Why so few:** the picture matches fail over so much water, so the filter hardly trusts itself there, dragged odometry or not. Refusing is a pass.
+- **Misleading without the warning, almost all at 2 m/s:** the error is larger than the stated level, with the level above 15 m. The level is too low there by the filter's own promise, but nothing was called safe. With the warning there is none, at the price of all trust: it stands 88 % of the time.
+- The one hazardous output (2 m/s, 30 %, fits over 2 s, 4 m) is an error of just over 15 m.
+- **Not shown:** ground that drags the odometry while the map matches stay good (dense traffic, a narrow river, water that looks as on the map); there a false speed can still meet a trusted position. Other heights and places, real water, real sensors: not flown either.
+
