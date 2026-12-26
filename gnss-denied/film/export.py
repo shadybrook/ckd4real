@@ -21,18 +21,18 @@ def stretch(M, lo, hi, g):
     return np.clip(np.clip((M - lo) / (hi - lo), 0, 1) ** g * 255, 0, 255).astype(np.uint8)
 
 
-def india(name="VER-5_1023_1101_H100a", k=314510, level="day"):
+def india(name="VER-4_1023_1101_H100d", k=388743, level="day"):
     import india
     import india_real as R
     import repeats
     import sites
-    H = R.H; work = OUT / "work"; H.WORK = work; india.SITES.update(H.SETS["dev"]); sites.SITES_DIR = work / "sites"; H.build("ver2", name.split("_")[0], 100); d = OUT / "india"; d.mkdir(parents=True, exist_ok=True)
-    site = R.GauntletSite(name); m = site.manifest; ox, oy = m["top_left_utm"]; s = india.SITES["ver2"]; e0, n0 = s["blocks"][name.split("_")[0]]; n1 = n0 + 3 * india.N; size = m["size_px"] * m["res_m"]
+    H = R.H; block = name.split("_")[0]; group = "veraval" if block in ("VER-1", "VER-2", "VER-3", "VER-4") else "ver2"; work = OUT / "work"; H.WORK = work; india.SITES.update(H.SETS["dev"]); sites.SITES_DIR = work / "sites"; H.build(group, name.split("_")[0], 100); d = OUT / "india"; d.mkdir(parents=True, exist_ok=True)
+    site = R.GauntletSite(name); m = site.manifest; ox, oy = m["top_left_utm"]; s = india.SITES[group]; e0, n0 = s["blocks"][name.split("_")[0]]; n1 = n0 + 3 * india.N; size = m["size_px"] * m["res_m"]
     whole = {}
     for role, day in (("world", name.split("_")[2]), ("map", name.split("_")[1])):                                                     # the whole block in colour, 1 m; the window flown over lies inside it
         M = np.zeros((india.BLOCK_M, india.BLOCK_M, 3), np.float32); st = next(v for q, v in s["dates"].items() if q == day)
-        for e, n, r, c in india.tile_keys("ver2", name.split("_")[0]):
-            M[r * india.N:(r + 1) * india.N, c * india.N:(c + 1) * india.N] = cv2.imread(str(india.TILES / "ver2" / f"{st}_{e}_{n}.tif"), -1)[..., :3]
+        for e, n, r, c in india.tile_keys(group, name.split("_")[0]):
+            M[r * india.N:(r + 1) * india.N, c * india.N:(c + 1) * india.N] = cv2.imread(str(india.TILES / group / f"{st}_{e}_{n}.tif"), -1)[..., :3]
         v = M.reshape(-1, 3); whole[role] = M; lo, hi = np.percentile(v, .3, axis=0), np.percentile(v, 99.8, axis=0); cv2.imwrite(str(d / f"{role}.png"), stretch(M, lo, hi, 0.75))
     big = H.ground_height(s["zone"], e0, n1, 1.0, india.BLOCK_M); np.save(d / "dem.npy", big)
     z = np.load(ROOT / "results" / "india_real" / level / f"{name.split('_')[0]}.npz"); r = z[f"{name}/{k}/rows"]; why = z[f"{name}/{k}/reason"]; C = {c: r[:, i] for i, c in enumerate(R.COLS)}

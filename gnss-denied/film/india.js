@@ -1,4 +1,4 @@
-// Scene 1: a stored flight over Indian farmland near Veraval (VER-5, ordinary daylight), in the drone's own time. GNSS off all the way.
+// Scene 1: a stored flight over Indian farmland near Veraval (VER-4, ordinary daylight), in the drone's own time. GNSS off all the way.
 "use strict";
 const India = {
   async init(E, H) {

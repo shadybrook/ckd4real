@@ -14,7 +14,7 @@ import seq_match
 from seq_match import Look
 from seq_surfaces import CELL_M
 
-COLS = "kind R frame score h_old h_new margin ev_old ev_new patches error length known".split(); OLD = "--old" in sys.argv; rank_evidence = seq_match.rank_evidence if OLD else way_back.rank_evidence; KINDS = ["right", "turned", "east", "north"]
+COLS = "kind R frame score h_old h_new margin ev_old ev_new patches error length known".split(); OLD = "--old" in sys.argv; rank_evidence = seq_match.rank_evidence if OLD else way_back.rank_evidence; KINDS = ["right", "turned", "east", "north", "about", "other"]
 
 
 def run(a):
@@ -42,7 +42,7 @@ if __name__ == "__main__":
     g = np.array(rows, float); np.savez_compressed(a.out, rows=g, cols=np.array(COLS)); c = {q: g[:, i] for i, q in enumerate(COLS)}; q = lambda v: " ".join("%6.2f" % x for x in np.percentile(v, [5, 50, 90, 99, 100])) if len(v) else "-"
     for l in a.length:
         for R in a.radii:
-            for n, m in (("right", (c["kind"] == 0) & (c["error"] <= 34)), ("right map, wrong", (c["kind"] == 0) & (c["error"] > 34)), *((KINDS[j], c["kind"] == j) for j in (1, 2, 3))):
+            for n, m in (("right", (c["kind"] == 0) & (c["error"] <= 34)), ("right map, wrong", (c["kind"] == 0) & (c["error"] > 34)), *((KINDS[j], c["kind"] == j) for j in (1, 2, 3, 4, 5))):
                 m = m & (c["R"] == R) & (c["length"] == l)
                 if m.any():
                     print(f"{l:.0f} {R:.0f} {n:17s} n {m.sum():4d} score {q(c['score'][m])} | ev_old {q(c['ev_old'][m])} | ev_new {q(c['ev_new'][m])} | over 1.0: {int((c['score'][m] > 1).sum())}")

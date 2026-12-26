@@ -12,7 +12,7 @@ import india_real as R                                                          
 import frontend                                                                  # noqa: E402
 import sites                                                                     # noqa: E402
 
-OUT = Path(sys.argv[1]).resolve(); NAME, K, LEVEL = "VER-5_1023_1101_H100a", 314510, "day"
+OUT = Path(sys.argv[1]).resolve(); NAME, K, LEVEL = "VER-4_1023_1101_H100d", 388743, "day"
 work = OUT / "work"; R.H.WORK = work; sites.SITES_DIR = frontend.SITES_DIR = work / "sites"; india.SITES.update(R.H.SETS["dev"]); R.SECOND = 0; d = OUT / "india" / "cam"; d.mkdir(parents=True, exist_ok=True); n = [0]
 
 

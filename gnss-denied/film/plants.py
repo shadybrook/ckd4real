@@ -11,8 +11,8 @@ import json                                                                     
 import india                                                                     # noqa: E402
 import india_height as H_                                                        # noqa: E402
 
-D = Path(sys.argv[1]); india.SITES.update(H_.SETS["dev"]); NAME = json.loads((D / "scene.json").read_text())["name"].split("_"); S_ = india.SITES["ver2"]; B, DAY = S_["blocks"][NAME[0]], S_["dates"][NAME[2]]
-F = sorted(Path("/home/user/india/tiles/ver2").glob(f"{DAY}_*.tif")); M = np.zeros((1536, 1536, 4), np.float32)
+D = Path(sys.argv[1]); india.SITES.update(H_.SETS["dev"]); NAME = json.loads((D / "scene.json").read_text())["name"].split("_"); G_ = "veraval" if NAME[0] in ("VER-1", "VER-2", "VER-3", "VER-4") else "ver2"; S_ = india.SITES[G_]; B, DAY = S_["blocks"][NAME[0]], S_["dates"][NAME[2]]
+F = sorted((india.TILES / G_).glob(f"{DAY}_*.tif")); M = np.zeros((1536, 1536, 4), np.float32)
 for p in F:
     e, n = (int(v) for v in p.stem.split("_")[3:5]); i, j = (e - B[0]) // 384, (n - B[1]) // 384
     if 0 <= i < 4 and 0 <= j < 4:

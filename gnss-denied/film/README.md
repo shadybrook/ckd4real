@@ -4,7 +4,7 @@ Everything is drawn from stored flight logs by a small WebGL renderer (`engine.j
 
 | Scene | Log | Numbers in the captions |
 |---|---|---|
-| title, india, loss, limits | flight `VER-5_1023_1101_H100a`, k 314510, `results/india_real/day` (version in use, second way shut; with the repaired rule the flight is the same); the camera pictures are made again and compared with the log (`pictures.py`) | trusted 84.7 % of the flight, true error at most 3.64 m while trusted; motion sensing off 100.5 to 105.0 s, not trusted from 101.0 to 113.0 s, true error then at most 4.2 m; average on unseen Indian ground at day 59.5 % (`README.md` of the project) |
+| title, india, loss, limits | flight `VER-4_1023_1101_H100d`, k 388743, `results/india_real/day` (version in use, second way shut); the camera pictures are made again and compared with the log (`pictures.py`) | trusted 68.5 % of the flight, true error at most 3.82 m while trusted; motion sensing off 46.0 to 50.5 s, not trusted from 46.5 to 101.5 s, true error then at most 3.67 m; average on unseen Indian ground at day 59.5 % (`README.md` of the project) |
 | city | `results/closed_loop/drift_s1/garden_city_4`, `results/closed_loop/s1_confirm_control/garden_city_4`, survey part | furthest off the route 4.3 m with, 48.2 m without; computed when the scene is loaded |
 | wood | `avoid/px4_both_judged/z1_0`, world 34020 | distances are computed again from the track (0.68 m, the judge's finer steps say 0.70 m); 1 hit in 200 worlds: `avoid/PX4_BOTH_MARKS.md`, Z1 |
 | real | `results/second_door/real_flights.json`, German flight, way open, photos 25 to 140 of 718 | trusted 26.6 % of 718, error then at most 9.9 m. Motion sensing is simulated there |
