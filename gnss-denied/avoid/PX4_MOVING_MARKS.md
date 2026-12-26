@@ -44,3 +44,21 @@ Hence version 6 (`quick.py`): the speed of a thing is fitted with what each read
 ## Rule for the judged run, written 03:30 UTC, 2026-12-26, before version 7 was flown
 
 Version 7 flies worlds 0 to 197 once. With at most 9 hits it is judged as it is (`--layer quick`), first try, on Y1 to Y5; with more, version 3 (`--layer all`) is judged instead. The marks stay. **From practice the expected share is about 3.5 %, so Y1 (3 %) will more likely be missed than met.** Nothing is changed after this line.
+
+## Judged, first try, 2026-12-26, 03:51 to 04:36 UTC: ALL FIVE MARKS MET
+
+Version 7 had 4 hits in 198 practice worlds (192 arrived), so it was judged (`--layer quick`: `quick.py` on `gentle.py` on `wires.py`). Nothing changed since commit c01b606. Every flight counts, all hovered at the start. Files: `px4_moving_judged/`.
+
+| # | Result | Mark | |
+|---|---|---|---|
+| Y1 | **5 hits in 300 (1.7 %, 95 % range 0.5 to 3.8 %)**, 0.09 of the share of today's layer | at most 9; at most a third | met |
+| Y2 | 295 of 300 reached the far side (98.3 %) | 90 % | met |
+| Y3 | 0 hits in 100 worlds where nothing moves, 99 arrived (31,343 a moment too late) | 0; 98 % | met |
+| Y4 | today's layer: 19 hits in 100 | at least 10 | met |
+| Y5 | PX4 left OFFBOARD in 0 of 500 flights | never | met |
+
+- **In the same 100 worlds (31,000 to 31,099): 1 hit instead of 19.** Price: 16.6 s instead of 14.7 s to the far side (median of the 80 worlds both crossed): it speeds up gently, and flies no faster than 5 m/s while something moves.
+- **I had expected a miss** (3.5 % from practice with version 6). Practice with version 7 gave 2.0 %. Seven versions were tried on worlds 0 to 199; which of the changes did it cannot be told from numbers this small, and the 95 % range reaches beyond 3 %.
+- **The five hits**, all grazes of 1 to 3 cm: 31,128 and 31,218 taken for moving too late or not at all though in the picture for a second and more; 31,089 known 0.6 s before; 31,281 left the picture 1 s before, never taken for moving; 31,100 touched something still.
+- Time per decision, three PX4 on the machine at once: 99 % within 20.7 ms, longest 40.5 ms. The simulation reckons with 20 ms. **On a flight computer this has to be measured anew.**
+- **Not shown:** things that change direction or speed, that hunt the drone, faster than 3 m/s, smaller than 0.6 m; wires and moving things together; real depth cameras; wind above that of the marks.
