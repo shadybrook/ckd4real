@@ -7,7 +7,7 @@ Written 2026-12-26 16:41 UTC, before any code. Ordered by the owner (their words
 | Part of a mission | Today (`px4/flight.py`) | To build |
 |---|---|---|
 | Flight plan | a fixed pattern of six lines around the hover point | a plan file: area, height, speed, line spacing, take-off and landing point; the lines are made from it; it can be read by other ground stations |
-| Map on board | photo and heights read from the site folder | the packed, sealed map (`onboard_map/`, 0.23 MB per km2 with AVIF), cut to the plan |
+| Map on board | photo and heights read from the site folder | the packed, sealed map (`onboard_map/`, 0.27 MB per km2 as JPEG; the smaller AVIF form missed its time mark), cut to the plan |
 | Checks before take-off | none | map belongs to the plan, map check passed, take-off point inside the map, sensors alive. One missing: no take-off |
 | Take-off | **with GNSS, which is switched off at 100 m** | GNSS never used: PX4 gets its origin from the plan's take-off point, speed from motion sensing, height from the barometer |
 | Climb to 100 m | our chain starts at the top | our chain runs from the ground; matching begins where the picture is large enough |
@@ -34,7 +34,7 @@ Written 2026-12-26 16:41 UTC, before any code. Ordered by the owner (their words
 4. A few terrains: VER-5 and VER-7 with real second photos; some of the 13 wide areas for desert, plains and hills (their second photo is made from the first, so kinder than real; numbers only, no pictures).
 5. Judged set after 15:00 UTC on 2026-12-28, new draws.
 
-Seen as weak from the start and flown on purpose: the climb before the position is trusted; a wrong take-off point (measured earlier: told 1 m, really 10 m, gave 158 dangerous outputs); turns; landing without trust; wind.
+Seen as weak from the start and flown on purpose: the climb before the position is trusted; a wrong take-off point (measured earlier with an older version, two seeds: told 1 m, really 10 m, gave 158 dangerous outputs; told 3 m, really 10 m, none, but 55 misleading ones, so N6 is not met yet as far as we know); turns; landing without trust; wind.
 
 ## Marks for the judged set (B against A and D; stricter is allowed until then, looser is not)
 
