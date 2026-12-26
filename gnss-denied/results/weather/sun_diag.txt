@@ -1,0 +1,34 @@
+1023>1101 evening E15 avail 0% (clear 66%)  accepted 94 (clear 1593)
+1023>1101 evening E25 avail 3% (clear 66%)  accepted 180 (clear 1593)
+1023>1101 evening E45 avail 6% (clear 66%)  accepted 370 (clear 1593)
+1023>1101 evening E8 avail 7% (clear 66%)  accepted 288 (clear 1593)
+1023>1101 morning E15 avail 4% (clear 74%)  accepted 204 (clear 1722)
+1023>1101 morning E25 avail 13% (clear 74%)  accepted 296 (clear 1722)
+1023>1101 morning E45 avail 26% (clear 74%)  accepted 602 (clear 1722)
+1023>1101 morning E8 avail 18% (clear 74%)  accepted 518 (clear 1722)
+1023>1124 evening E15 avail 4% (clear 44%)  accepted 147 (clear 1159)
+1023>1124 evening E25 avail 7% (clear 44%)  accepted 220 (clear 1159)
+1023>1124 evening E45 avail 10% (clear 44%)  accepted 353 (clear 1159)
+1023>1124 evening E8 avail 10% (clear 44%)  accepted 359 (clear 1159)
+1023>1124 morning E15 avail 0% (clear 44%)  accepted 62 (clear 1076)
+1023>1124 morning E25 avail 0% (clear 44%)  accepted 140 (clear 1076)
+1023>1124 morning E45 avail 4% (clear 44%)  accepted 251 (clear 1076)
+1023>1124 morning E8 avail 0% (clear 44%)  accepted 252 (clear 1076)
+1101>1124 evening E15 avail 0% (clear 4%)  accepted 15 (clear 376)
+1101>1124 evening E25 avail 0% (clear 4%)  accepted 51 (clear 376)
+1101>1124 evening E45 avail 0% (clear 4%)  accepted 108 (clear 376)
+1101>1124 evening E8 avail 0% (clear 4%)  accepted 38 (clear 376)
+1101>1124 morning E15 avail 0% (clear 10%)  accepted 56 (clear 426)
+1101>1124 morning E25 avail 0% (clear 10%)  accepted 90 (clear 426)
+1101>1124 morning E45 avail 0% (clear 10%)  accepted 178 (clear 426)
+1101>1124 morning E8 avail 0% (clear 10%)  accepted 43 (clear 426)
+shadow test: photo brightness, predicted shadow / lit ground beside it (things left out), own sun vs same sun from opposite side
+VER-1_1023_1101_100a sun az 235 el 33 own 0.56 opposite 0.56 sides 0.58 0.58 model wants 0.15 share 0.21
+VER-1_1023_1124_100b sun az 155 el 45 own 0.62 opposite 0.61 sides 0.63 0.63 model wants 0.12 share 0.20
+VER-2_1023_1101_100a sun az 235 el 33 own 0.66 opposite 0.69 sides 0.69 0.69 model wants 0.15 share 0.13
+VER-2_1023_1124_100b sun az 155 el 45 own 0.88 opposite 0.92 sides 0.87 0.88 model wants 0.12 share 0.16
+VER-3_1023_1101_100a sun az 235 el 33 own 0.91 opposite 0.92 sides 0.89 0.89 model wants 0.15 share 0.05
+VER-3_1023_1124_100b sun az 155 el 45 own 0.96 opposite 0.96 sides 0.99 1.01 model wants 0.12 share 0.09
+VER-4: empty pixels {'20221124_054933_SN18_645058_2322207.tif': 4}, dates left out []
+VER-4_1023_1101_100a sun az 235 el 33 own 0.52 opposite 0.52 sides 0.53 0.52 model wants 0.15 share 0.16
+VER-4_1023_1124_100b sun az 155 el 45 own 0.58 opposite 0.56 sides 0.58 0.58 model wants 0.12 share 0.22
