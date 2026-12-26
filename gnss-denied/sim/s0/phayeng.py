@@ -18,7 +18,7 @@ import time
 from multiprocessing import Pool
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent; ROOT, HOME = HERE.parents[1], Path("/home/user/india/phayeng"); OLD_CODE = HOME / "frozen" / "gnss-denied"; COMMIT, FINE_M, MAP_M, KEEP_OFF_M, EMPTY, FLIGHTS = "76eaa82", 0.15, 0.6, 120.0, 0.005, 24
+HERE = Path(__file__).resolve().parent; ROOT, HOME = HERE.parents[1], Path("/home/user/india/phayeng"); OLD_CODE = HOME / "frozen" / "gnss-denied"; COMMIT, FINE_M, MAP_M, KEEP_OFF_M, EMPTY, FLIGHTS = "76eaa82", 0.15, 0.6, 120.0, 0.005, 24; ROOM_M, NEAR_M, TILT_DEG, SLOWER = 40.0, 100.0, 35.3, 0.8
 WHICH = os.environ.get("PHAYENG_CODE", "today"); BASE = OLD_CODE if WHICH == "frozen" else ROOT; sys.path[:0] = [str(BASE / "sim" / "s0"), str(BASE / "data"), str(BASE / "px4")]
 os.environ.setdefault("OPENCV_IO_MAX_IMAGE_PIXELS", str(2 ** 32))
 
@@ -112,6 +112,52 @@ def cut(old, new, name):
     cv2.imwrite(str(d / "map.png"), full(out["map"])); cv2.imwrite(str(d / "world.png"), full(small)); np.save(d / "fine.npy", out["world"]); np.save(d / "dem_m.npy", dem)
     (d / "manifest.json").write_text(json.dumps(dict(name=name, terrain="india", split="final", res_m=MAP_M, size_px=nm, top_left_utm=[e0, n1], epsg=32600 + zone, files=dict(world=dict(item=Path(new).name), map=dict(item=Path(old).name)), dem_range_m=[float(dem.min()), float(dem.max())]))); (d / "certificate.json").write_text(json.dumps(dict(status="certified", map_bias_bound_m=4.0, pairs=[], method=dict(tile_px=416, grid=max(1, int(nm // 416))))))
     print(f"square {side:.0f} m, empty {100 * empty:.2f} %, ground {dem.min():.0f} to {dem.max():.0f} m, upper left corner {e0:.0f} / {n1:.0f}")
+
+
+def outline(both, old, new):
+    """The strip's own frame from the coverage alone (2 m cells, row 0 = north): its axis, and at every station along it the middle and half width of the ground that lies KEEP_OFF_M inside both photos."""
+    import cv2
+    import numpy as np
+    d = cv2.distanceTransform(np.pad(both.astype(np.uint8), 1), cv2.DIST_L2, 5)[1:-1, 1:-1] * 2.0; n, lab, st, _ = cv2.connectedComponentsWithStats((d >= KEEP_OFF_M).astype(np.uint8)); assert n > 1, "no ground far enough inside"
+    q = np.argwhere(lab == 1 + st[1:, 4].argmax()); h = both.shape[0]; xy = np.stack([(q[:, 1] + 0.5) * 2, (h - q[:, 0] - 0.5) * 2], 1); mid = xy.mean(0); w, V = np.linalg.eigh(np.cov((xy - mid).T)); a = V[:, 1] * (1 if V[1, 1] > 0 else -1); b = np.array([-a[1], a[0]]); s, t = (xy - mid) @ a, (xy - mid) @ b
+    S = np.arange(s.min(), s.max() + 1e-6, 10.0); lo, hi = (np.array([f(t[np.abs(s - x) <= 10]) for x in S]) for f in (np.min, np.max)); c, r = (lo + hi) / 2, (hi - lo) / 2; good = np.flatnonzero(r >= ROOM_M); assert len(good), "too narrow"; good = np.arange(good[0], good[-1] + 1)
+    return dict(edge=d.astype(np.float32), mid=mid, a=a, b=b, s=S[good], c=np.convolve(np.pad(c[good], 5, "edge"), np.ones(11) / 11, "valid"), r=np.convolve(np.pad(r[good], 5, "edge"), np.ones(11) / 11, "valid"))
+
+
+def strip_loop(rng, alt, z, plain):
+    """The simulator's own loop laid into the strip: its x runs along the strip, its y across, both stretched to the room there. A sum of 12 waves again, so speed and tilt stay exact. None: comes too near the edge or tilts more than the simulator's own loops do (35.3 deg in 40 draws)."""
+    from dataclasses import replace
+    import numpy as np
+    p = plain(rng, alt); n = 1024; k = 2 * math.pi * np.arange(n) / n; u, v = (sum(q * np.sin(i * k + b) for q, i, b in T) for T in (p.terms_x, p.terms_y)); u, v = u / np.abs(u).max(), v / np.abs(v).max(); s = z["s"][0] + (u + 1) / 2 * (z["s"][-1] - z["s"][0]); t = np.interp(s, z["s"], z["c"]) + v * np.interp(s, z["s"], z["r"])
+    xy = z["mid"] + s[:, None] * z["a"] + t[:, None] * z["b"]; F = np.fft.rfft(xy, axis=0) / n; terms = [[(2 * float(abs(F[i, j])), i, float(np.angle(F[i, j])) + math.pi / 2) for i in range(1, 13)] for j in (0, 1)]; p = replace(p, center=(float(F[0, 0].real), float(F[0, 1].real)), terms_x=terms[0], terms_y=terms[1], mean_speed_mps=SLOWER * p.mean_speed_mps)
+    from trajectory import Loop
+    lp = Loop(p); T = np.linspace(0, lp.period_s, 1500); Q = [lp.state(x) for x in T]; P = np.array([q[0][:2] for q in Q]); A = np.array([math.degrees(math.acos(min(1.0, q[2][2, 2]))) for q in Q]) if Q[0][2][2, 2] > 0 else np.array([math.degrees(math.acos(min(1.0, -q[2][2, 2]))) for q in Q]); h = z["edge"].shape[0]
+    d = z["edge"][np.clip((h - P[:, 1] / 2).astype(int), 0, h - 1), np.clip((P[:, 0] / 2).astype(int), 0, h - 1)].min(); return p, float(d), float(A.max()), lp.length_m
+
+
+def loop_for(rng, alt, name, side, plain):
+    f = HOME / "sites" / name / "strip.npz"
+    if not f.exists():
+        return small_loop(rng, alt, side, plain)
+    import numpy as np
+    z = np.load(f); p, d, tilt, _ = strip_loop(rng, alt, z, plain); assert d >= NEAR_M and tilt <= TILT_DEG, "this draw was to be left out"; return p
+
+
+def draws(name):
+    """The first FLIGHTS draws from 400000 on; over a strip those whose loop keeps off the edge and turns gently. Decided by the outline alone."""
+    n = int(os.environ.get("TRY", FLIGHTS)); assert n == FLIGHTS or name.startswith("try"); f = HOME / "sites" / name / "strip.npz"
+    if not f.exists():
+        return [400000 + i for i in range(n)]
+    import numpy as np; import gauntlet; z, K, out = np.load(f), [], 0
+    for k in range(400000, 400400):
+        _, d, tilt, _ = strip_loop(np.random.default_rng([gauntlet.BASE_SEED, k]), 0.0, z, gauntlet.random_loop_params)
+        if d >= NEAR_M and tilt <= TILT_DEG:
+            K.append(k)
+        else:
+            out += 1
+        if len(K) == n:
+            break
+    print(f"draws {K[0]} to {K[-1]}, {out} left out by the outline"); return K
 
 
 def site_of(name):

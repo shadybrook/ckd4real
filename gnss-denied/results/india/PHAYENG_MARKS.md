@@ -40,3 +40,17 @@ The index lists five drone maps of Phayeng, all CC BY 4.0, uploader "JM": 7 Janu
 - Both dates cover 0.89 km2 together, but as a slanting strip 1,820 m long and 476 m wide (median). The largest north-up square with at most 0.5 % empty is 490 m. **Rule 1 asks for 500 m, so nothing is flown and the owner is asked.** The rule was badly made: it asked for a square where a drone only needs a strip.
 - Third dates exist, by the outlines in the index (they agree with the files' own masks on 93 % of the ground for the two maps we have): 26 March (181 MB) covers 40 % of the strip, its south; 8 January (206 MB) covers 23 %, its north; both together 59 %; 7 January nothing. None was part of the agreed download, so rule 3 also waits for the owner. A check with 26 March would speak for the south of the strip only.
 - The files are too large to be read whole; `sim/s0/tiled_tiff.py` reads them tile by tile. On a page OpenCV can read too, both give the same picture, difference 0. The rehearsal still passes.
+
+## New rules for the strip, written 10:23 UTC, 2026-12-26, before any picture of the ground was opened
+The owner said yes on 2026-12-26 to fetching the map of 26 March and to flying along the strip instead of a square. The three files' coverage was looked at, and the loops were tried on that outline; no picture was looked at and nothing was matched.
+
+1. **Ground:** everything both dates cover, 0.89 km2, in a north-up window of 1,824 m or a little more. The February map is used wherever February has a photo, the March photo wherever March has one. Where a photo has nothing, small holes are painted over and the rest is one flat grey.
+2. **Flights:** 24, 100 m above the ground. The simulator's own loops, their long side laid along the strip and their short side across it, both stretched to the room that is at least 120 m inside both photos. Written again as a sum of 12 waves, at 0.8 of the drawn speed. Draws from 400000 upward; a draw is left out if its loop comes closer than 100 m to the edge or tilts more than 35.3 deg (the most the simulator's own loops do in 40 draws). By the outline that leaves out 17 of the first 41. About 3.2 km and 400 s each, 77 km in all.
+3. **Map check,** the frozen procedure of `data/certify_maps.py`: the February map against 26 March in the one 1 km window with the most full tiles of 250 m (at most 5 % empty in either photo). By the outline that is 6 tiles, and the procedure needs 6 that count. So one tile that cannot be compared means **no verdict**, and then the judged result is "no position".
+   It speaks for the south; 26 March covers 37 % of the strip by its own mask (the 40 % above came from the outlines in the index). The bound the filter gets is the larger of 4 m and the bound of the check.
+4. **Y1 to Y3 stand, over all 24 flights.** Told beside them: the same for the ground 26 March covers and the ground it does not.
+5. **Y4, said more exactly:** the check gives a verdict, and the bound it states is larger than the true shift of the February map, measured against 5 March with the same procedure.
+6. About 139 places of 80 m lie in the strip. With 0 of 139 truly wrong the 95 % limit is 2.1 %.
+7. The program is rehearsed on Veraval with a slanting strip cut out of the photos, then run once here.
+
+The rest stands as written: which version is judged, the version in use beside it (with the repair of the second way of today), the credit, and that no number is run again.
