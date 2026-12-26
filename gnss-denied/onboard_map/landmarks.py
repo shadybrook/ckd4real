@@ -68,7 +68,7 @@ def job(a):
             _, best, _, (bx, by) = cv2.minMaxLoc(sc)
             sc[max(0, by - 5):by + 6, max(0, bx - 5):bx + 6] = -1
             fy, fx = y0 - math.floor(y0), x0 - math.floor(x0)
-            ex, ey = z["c_est"][i][0] + (bx - R - fx) * PX, z["c_est"][i][1] + (by - R - fy) * PX
+            ex, ey = z["c_est"][i][0] + (bx - R + fx) * PX, z["c_est"][i][1] + (by - R + fy) * PX
             out.append((k, float(best - sc.max()), math.hypot(ex - rows[i]["true_x"], ey - rows[i]["true_y"])))
     return site, len(M) / 0.9992, out
 
