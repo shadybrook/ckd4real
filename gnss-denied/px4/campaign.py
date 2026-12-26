@@ -118,7 +118,7 @@ def tasks(name):
     if name in ("live18_stuck", "live18_stuck_r17"):                            # a wrong match that rides along over as much ground as the exam's longest at 10 m/s: 900 and 1,200 m
         for tag, off, after, sec in (("30m_225s", 30.0, 0.0, 225.0), ("20m_300s", 20.0, 60.0, 300.0)):
             T += [(f"{s}_{tag}", dict(site=s, seed=1, start="vertical", hold_s=30.0, vio_bias=0.05, lock=True, **{"r18" if name == "live18_stuck" else "r17": True}, attack=dict(attack(s, 1, "survey", sec), offset=off, after_s=after))) for s in GOOD + POOR + ["badlands", "chandler", "kelso_dunes"]]
-    T = [(n, dict({"lock": False}, **a)) for n, a in T]                         # sets that do not name the lock were flown without it (default on since 2026-12-23): new sets must name it
+    T = [(n, dict({"lock": False, "confirm": False}, **a)) for n, a in T]                         # sets that do not name the lock were flown without it (default on since 2026-12-23): new sets must name it. The same for the confirming loop (default on since 2026-12-26)
     split = json.loads(eg.LOCK.read_text())["sites"]
     assert T and all(split[a["site"]]["split"] == "dev" for _, a in T), "dev sites only"
     return T

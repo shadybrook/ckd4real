@@ -32,7 +32,7 @@ def one(a):
         return
     import flight, geo
     geo.SITES = H.WORK / "sites"
-    sec, told = CASES[case]; r = flight.Flight(place, seed, hold_s=20.0, instance=inst, params=PARAMS, vio_loss=dict(phase="survey", after_s=AFTER_S, seconds=sec, told=told, **WAIT)).fly(); out = flight.summarise(*r)
+    sec, told = CASES[case]; r = flight.Flight(place, seed, hold_s=20.0, instance=inst, params=PARAMS, confirm=False, vio_loss=dict(phase="survey", after_s=AFTER_S, seconds=sec, told=told, **WAIT)).fly(); out = flight.summarise(*r)
     if out["outcome"].startswith("error"):
         print(place, case, seed, out["outcome"][:300], flush=True); return
     flight.save(q, out, r[1], r[2]); print(place, case, seed, out["outcome"], f"{out['wall_s']:.0f} s", flush=True)

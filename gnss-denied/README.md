@@ -911,8 +911,8 @@ All 20 control flights leave 15 m, so all 20 count: this mark can be failed, unl
 
 **The failure:** in the first minute the ground gave almost no distinct match, so the drone reached the hover before any position was confirmed. Confirmation needs several separate patches of ground, and a hovering
 camera sees one. The filter therefore refused five minutes of fixes that were right to 0.4-2.3 m (median per 20 s; "unconfirmed") while the VIO drifted 25 m. It never called itself healthy, and recovered about 50 s after the
-survey began. The hover fix is not aimed at this: it makes a rival story harder to accept, not a first position easier. Two ways out, neither built:
-1. Fly a small loop until the position is confirmed, before any hover. The filter stays as strict as it is.
+survey began. The hover fix is not aimed at this: it makes a rival story harder to accept, not a first position easier. Two ways out:
+1. Fly a small loop until the position is confirmed, before any hover. The filter stays as strict as it is. **Built, and on by default in the PX4 chain since 2026-12-26 (owner's decision); `--no-confirm` switches it off. The version frozen for the Indian test does not have it.**
 2. Let a hover count one fix as limited evidence. This weakens the guard that stops a wrong match in a hover, so it needs the `attack_lost` flights again.
 
 ## Strips on random terrain (swarm wave 2, 2026-12-23): +7.5 points, not promoted yet

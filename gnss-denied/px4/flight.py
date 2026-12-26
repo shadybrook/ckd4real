@@ -80,7 +80,7 @@ def confirm_lap(home, heading, lap):
 
 
 class Flight(Sih):
-    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=False, lock=True, r14=False, r17=False, r18=False, vio_loss=None):
+    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=True, lock=True, r14=False, r17=False, r18=False, vio_loss=None):
         self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm, lock=lock, navigator=round18.NAME if r18 else round17.NAME if r17 else round14.NAME if r14 else NAME)
         self.vio_sigma, self.ulog, self.confirm = vio_sigma, ulog, confirm
         # vio_loss=dict(phase=, after_s=, seconds=, told=): the odometry stops, PX4 hears no velocity; told: the filter hears odo_lost. Once it is back for BACK_S, OFFBOARD is asked for again if PX4 left it
@@ -486,10 +486,10 @@ def main():
     ap.add_argument("--site", required=True); ap.add_argument("--seed", type=int, required=True); ap.add_argument("--start", default="approach")
     ap.add_argument("--nav", default="full"); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--hold", type=float, default=HOLD_S)
     ap.add_argument("--no-survey", action="store_true"); ap.add_argument("--speed", type=float, default=4.0); ap.add_argument("--out")
-    ap.add_argument("--vio-bias", type=float, default=0.0); ap.add_argument("--confirm", action="store_true", help="no hover before the position is confirmed")
+    ap.add_argument("--vio-bias", type=float, default=0.0); ap.add_argument("--no-confirm", action="store_true", help="hover without confirming the position first; the confirming loop is on by default since 2026-12-26 (owner)")
     ap.add_argument("--no-lock", action="store_true", help="without the ground lock in the hover (ground_lock.py), which is on by default since 2026-12-23 (owner)")
     a = ap.parse_args()
-    r = Flight(a.site, a.seed, a.start, a.nav, None, a.vio_bias, not a.no_survey, a.hold, a.instance, a.speed, confirm=a.confirm, lock=not a.no_lock).fly()
+    r = Flight(a.site, a.seed, a.start, a.nav, None, a.vio_bias, not a.no_survey, a.hold, a.instance, a.speed, confirm=not a.no_confirm, lock=not a.no_lock).fly()
     out = summarise(*r)
     print(json.dumps(out, indent=1))
     if a.out:
