@@ -250,6 +250,14 @@ def one_today(a):
     name, k = a; s = site_of(name); side = s.res * s.manifest["size_px"]; R.GauntletSite = lambda n: s; india.run_random = lambda rng, alt: loop_for(rng, alt, name, side, one_today.plain); return R.fly((name, k, "day", 9001, None))
 
 
+def kept_today(a):
+    """one_today, kept flight by flight: a flight needs up to 5.5 GB, a run may be cut off."""
+    import numpy as np; p = HOME / "flights" / f"{a[0]}_today_parts" / f"{a[1]}.npz"
+    if not p.exists():
+        w, r, z = one_today(a); p.parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(p.with_suffix(".tmp.npz"), rows=r, reason=z, w=json.dumps(w)); p.with_suffix(".tmp.npz").rename(p)
+    q = np.load(p); return json.loads(str(q["w"])), q["rows"], q["reason"]
+
+
 def fly(which, name, workers):
     if WHICH != which:
         os.execve(sys.executable, [sys.executable, *sys.argv], dict(os.environ, PHAYENG_CODE=which))
@@ -258,7 +266,7 @@ def fly(which, name, workers):
     for sub in ("patches", "raw", "struct", "fused"):
         shutil.rmtree(swarm.WORK / sub / name, ignore_errors=True)
     with Pool(workers) as pool:
-        R = pool.map(one_frozen if which == "frozen" else one_today, K, chunksize=1)
+        R = pool.map(one_frozen if which == "frozen" else kept_today, K, chunksize=1)
     if which == "frozen":
         bad = [r for r in R if r[2]]; assert not bad, bad[0][:3]; np.savez_compressed(out, **{f"{r[0]}/{r[1]}/{q}": v for r in R for q, v in r[3].items()})
     else:

@@ -18,3 +18,16 @@ At Veraval, with the third date as truth and two dates left: 2 of 48 over, with 
 | M5 | `test_lock.py` | passes; exam maps are not touched |
 
 What it cannot do: an error that all dates share stays (13 of the 49 lidar maps are over 2 m off, at 6 of them another date has the same error). The truth in the replay is the newest photo, itself about 1 m off the ground. Many Indian places have one date only.
+
+## Result, 2026-12-26, 13:11 UTC: M1, M2 and M4 met, **M3 missed**. Not taken into use.
+
+| # | Result | |
+|---|---|---|
+| M1 | hazardous 0, misleading 0 (now: 0 / 0), 780 flights over 195 sites, 157 with a map check that counts | met |
+| M2 | 23 sites with a bound of 6 m or more: trusted 2.9 % -> 8.7 % (3.0 times); all sites 31.7 % -> 32.6 % | met |
+| M3 | hazardous per 1,000 trusted outputs under attack: 53.2 -> 56.8, 1.07 times (limit 1.05) | **missed** |
+| M4 | every map 5 m further off: 0 / 0, trusted 7.4 % -> 24.1 %; 8 m: 0 / 0, 0.0 % -> 6.4 %; 11 m: 0 / 0, 0.0 % -> 0.1 % | met |
+| M5 | `test_lock.py`: passed 12:22 UTC, nothing of the exam was touched since | met |
+
+**Why M3 is missed.** On the 23 sites with a wide bound the rate falls (367 -> 245 per 1,000), on the others it hardly moves (48.4 -> 48.7). But the 23 sites are the ones where attacks do most harm, and they now count for more of the trusted time. A wide map bound also hides attacks by accident: whoever trusts nothing is not fooled.
+I set the mark for all sites together, so it is missed as written. Three quarters of these outputs come from slow creeps, which is a cause of its own (task of today). The owner can decide to use the rule anyway; otherwise it is judged again once something is done against creeps.
