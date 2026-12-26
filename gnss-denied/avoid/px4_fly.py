@@ -6,7 +6,7 @@ sees PX4's estimated velocity and attitude; the depth picture is drawn from the 
 sim.py, laid out from where the drone hovers, along the way it faces. Nothing stops the drone physically: a collision is a true distance below its radius, and ends the world.
 World axes: x ahead, y left, z up.
 Usage: python px4_fly.py step                      how PX4 follows velocity steps, against what the layer assumes
-       python px4_fly.py fly --worlds 0 20 [--layer yes|no|judged|moving|wires|gentle|all] [--fault none|picture] [--things] [--save FILE] [--instance 0]"""
+       python px4_fly.py fly --worlds 0 20 [--layer yes|no|judged|moving|wires|gentle|all|quick] [--fault none|picture] [--things] [--save FILE] [--instance 0] [--mount DEG] [--record DIR]"""
 import argparse
 import json
 import math
@@ -23,13 +23,14 @@ import extra                                                                    
 import sim                                                                       # noqa: E402
 from gentle import Gentle2, Gentle3                                              # noqa: E402
 from moving import Avoid2                                                        # noqa: E402
+from quick import Quick3                                                         # noqa: E402
 from wires import Avoid3                                                         # noqa: E402
 from layer import RADIUS, Avoid                                                  # noqa: E402
 from sih import M, R_EARTH, Sih                                                  # noqa: E402
 
 PIC_S, AGE_S, SPEED = 1 / 15, 0.12, 2.0
 VEHICLE = dict(lag=0.3, rise=6.6, rise_gain=4.0)                                # measured on tuning flights, see PX4_MARKS.md
-LAYERS = dict(moving=Avoid2, wires=Avoid3, gentle=Gentle2, all=Gentle3)
+LAYERS = dict(moving=Avoid2, wires=Avoid3, gentle=Gentle2, all=Gentle3, quick=Quick3)
 FLIP, CAM = np.diag([1.0, -1.0, -1.0]), np.array([[0.0, 0, 1], [1, 0, 0], [0, 1, 0]])      # NED to north-west-up; camera (right, down, ahead) to body (ahead, right, down)
 PARAMS = dict(EKF2_EV_CTRL=4, EKF2_NOAID_TOUT=2000000, COM_RC_IN_MODE=4, NAV_RCL_ACT=0, NAV_DLL_ACT=0, MIS_TAKEOFF_ALT=5, COM_DISARM_PRFLT=-1, COM_OF_LOSS_T=1.0, MPC_XY_VEL_MAX=12, MPC_XY_CRUISE=8,
               MPC_XY_VEL_P_ACC=4, MPC_XY_VEL_I_ACC=1.5, MPC_TILTMAX_AIR=30)                            # with the standard 1.8 / 0.4 PX4 needs longer to stop at low speed than the layer reckons with, see PX4_MARKS.md
@@ -139,8 +140,27 @@ class Things(extra.Moving):
         return extra.Base.gap(self, p)
 
 
-def world(d, seed, use, fault, vehicle=VEHICLE, new=None, things=False):
-    w = Things(seed) if things else sim.World(seed); rng = np.random.default_rng([78, seed]); settled = d.settle(w.height); n = d.new[-1]; o = n[1] * (1, 1, 0); f = n[2][:, 0]; b = math.atan2(f[1], f[0]); C = np.array([[math.cos(b), math.sin(b), 0], [-math.sin(b), math.cos(b), 0], [0, 0, 1]]); plan = sim.LONG / w.speed; start, t_f, z0 = d.t, rng.uniform(0.2, 0.6) * plan, d.z - n[1][2]; L = LAYERS.get(new, Avoid)(**(vehicle or {})); zero = n[0]; S = dict(at=zero, look=0.0, near=9.9, was=C @ (n[1] - o), hit=False, done=False); pics, ms, track = [], [], []
+class Recorder:
+    """Stands in front of a layer and keeps everything it is told and answers, to go through a flight again without PX4 (replay.py)."""
+
+    def __init__(self, layer):
+        self.layer, self.tape = layer, []
+
+    def tick(self, v, dt, acc=None):
+        self.tape.append(("tick", np.asarray(v, float), dt, None if acc is None else np.asarray(acc, float))); self.layer.tick(v, dt, acc)
+
+    def see(self, depth, r_wc, age):
+        self.tape.append(("see", np.asarray(depth, np.float32), np.asarray(r_wc, float), age)); self.layer.see(depth, r_wc, age)
+
+    def command(self, want, ok=True):
+        c = self.layer.command(want, ok); self.tape.append(("command", np.asarray(want, float), ok, np.asarray(c[0], float))); return c
+
+    def __getattr__(self, k):
+        return getattr(self.layer, k)
+
+
+def world(d, seed, use, fault, vehicle=VEHICLE, new=None, things=False, record=None):
+    w = Things(seed) if things else sim.World(seed); rng = np.random.default_rng([78, seed]); settled = d.settle(w.height); n = d.new[-1]; o = n[1] * (1, 1, 0); f = n[2][:, 0]; b = math.atan2(f[1], f[0]); C = np.array([[math.cos(b), math.sin(b), 0], [-math.sin(b), math.cos(b), 0], [0, 0, 1]]); plan = sim.LONG / w.speed; start, t_f, z0 = d.t, rng.uniform(0.2, 0.6) * plan, d.z - n[1][2]; L = LAYERS.get(new, Avoid)(**(vehicle or {})); L = Recorder(L) if record else L; zero = n[0]; S = dict(at=zero, look=0.0, near=9.9, was=C @ (n[1] - o), hit=False, done=False); pics, ms, track = [], [], []
 
     def f(t):
         for q in d.new[1:]:
@@ -159,13 +179,19 @@ def world(d, seed, use, fault, vehicle=VEHICLE, new=None, things=False):
             if not (fault == "picture" and t_f <= t - start < t_f + 2):
                 if things:
                     w.when(n[0] - zero)
-                pics.append((n[0], w.depth(p, C @ n[2] @ CAM, rng), min(d.qs, key=lambda q: abs(q[0] - n[0]))[1] @ CAM))      # attitude of the moment of the picture
+                S.setdefault("seen", []).append((n[0] - zero, p.copy())); pics.append((n[0], w.depth(p, C @ n[2] @ CAM, rng), min(d.qs, key=lambda q: abs(q[0] - n[0]))[1] @ CAM))      # attitude of the moment of the picture
             c0 = time.perf_counter()
             while pics and d.clock - pics[0][0] >= AGE_S - 1e-3:
                 q = pics.pop(0); L.see(q[1], q[2], d.clock - q[0])
             cmd, y = L.command(want); S["look"] = S["look"] if y is None else y; ms.append(round(1000 * (time.perf_counter() - c0), 2))
         d.go(cmd, S["look"]); track.append([round(float(q), 3) for q in (t - start, *p, *v, *cmd, *(C @ d.v), *(C @ d.q[:, 2]))]); return S["hit"] or S["done"] or d.mode != 6
-    d.run(3 * plan + 10, f); return dict(seed=seed, kind=w.kind, speed=round(w.speed, 2), hit=bool(S["hit"]), done=bool(S["done"]), t=round(d.t - start, 2), plan=round(plan, 2), near=round(float(S["near"]), 3), at=[round(float(q), 1) for q in S["was"]], ms=ms, track=track, settled=bool(settled), mode=d.mode, **(dict(what=S.get("what", ""), turned=getattr(L, "turned", 0), risked=getattr(L, "risked", 0)) if new or things else {}))
+    d.run(3 * plan + 10, f)
+    if record:
+        import gzip
+        import pickle
+        with gzip.open(Path(record) / f"{seed}.pkl.gz", "wb", 3) as g:
+            pickle.dump(dict(tape=L.tape, seen=S.get("seen", []), track=track, hit=bool(S["hit"])), g)
+    return dict(seed=seed, kind=w.kind, speed=round(w.speed, 2), hit=bool(S["hit"]), done=bool(S["done"]), t=round(d.t - start, 2), plan=round(plan, 2), near=round(float(S["near"]), 3), at=[round(float(q), 1) for q in S["was"]], ms=ms, track=track, settled=bool(settled), mode=d.mode, **(dict(what=S.get("what", ""), turned=getattr(L, "turned", 0), risked=getattr(L, "risked", 0)) if new or things else {}))
 
 
 def fly(a):
@@ -176,7 +202,7 @@ def fly(a):
                 if d is not None:
                     d.close()
                 d, n = Drone(dict(q.split("=") for q in a.set), a.instance, s), 0; d.up()
-            r = world(d, s, a.layer != "no", a.fault, None if a.layer == "judged" else VEHICLE, a.layer, a.things); n += 1; R.append(r); print(r["seed"], r["kind"], "HIT " + r.get("what", "") if r["hit"] else "arrived" if r["done"] else "stopped", "closest", round(r["near"] - RADIUS, 2), "t", r["t"], "" if r["settled"] else "NOT SETTLED", "" if r["mode"] == 6 else f"LEFT OFFBOARD {r['mode']} {d.texts[-3:]}", flush=True)
+            r = world(d, s, a.layer != "no", a.fault, None if a.layer == "judged" else VEHICLE, a.layer, a.things, a.record); n += 1; R.append(r); print(r["seed"], r["kind"], "HIT " + r.get("what", "") if r["hit"] else "arrived" if r["done"] else "stopped", "closest", round(r["near"] - RADIUS, 2), "t", r["t"], "" if r["settled"] else "NOT SETTLED", "" if r["mode"] == 6 else f"LEFT OFFBOARD {r['mode']} {d.texts[-3:]}", flush=True)
             if not r["settled"] or r["mode"] != 6:
                 n = 99
     finally:
@@ -188,5 +214,7 @@ def fly(a):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("step", "fly")); ap.add_argument("--worlds", type=int, nargs=2, default=(0, 3)); ap.add_argument("--layer", default="yes"); ap.add_argument("--fault", default="none"); ap.add_argument("--things", action="store_true"); ap.add_argument("--save"); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--set", nargs="*", default=[]); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=("step", "fly")); ap.add_argument("--worlds", type=int, nargs=2, default=(0, 3)); ap.add_argument("--layer", default="yes"); ap.add_argument("--fault", default="none"); ap.add_argument("--things", action="store_true"); ap.add_argument("--save"); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--set", nargs="*", default=[]); ap.add_argument("--record", help="folder for everything the layer is told, see replay.py"); ap.add_argument("--mount", type=float, default=0.0, help="degrees the camera looks up from the body's own ahead"); a = ap.parse_args()
+    if a.mount:
+        m = math.radians(a.mount); CAM[:] = [[0, math.sin(m), math.cos(m)], [1, 0, 0], [0, math.cos(m), -math.sin(m)]]
     (step if a.what == "step" else fly)(a)

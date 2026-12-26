@@ -73,6 +73,8 @@ class Thing:
 
 
 class Avoid2(Avoid):
+    Thing, far = Thing, FAR_M                                                    # quick.py puts others here
+
     def __init__(self, *a, **k):
         super().__init__(*a, **k); self.things, self.turned, self.risked, self.jumps, self.dodge = [], 0, 0, 0, (-9.0, np.zeros(3))
 
@@ -82,7 +84,7 @@ class Avoid2(Avoid):
     # ---- what moves
     def fresh(self, k):
         """Two pictures: the readings that lie where at least two of the older pictures saw free space, and those where an older one, at least 0.4 s back, already had a reading."""
-        m = (k.d > Z0) & (k.d < FAR_M); out, was = np.zeros((H, W), np.uint8), np.zeros((H, W), np.uint8)
+        m = (k.d > Z0) & (k.d < self.far); out, was = np.zeros((H, W), np.uint8), np.zeros((H, W), np.uint8)
         if not m.any():
             return out, was
         p = (RAYS[m] * k.d[m][:, None]) @ k.r.T + k.at; n, h = np.zeros(len(p), int), np.zeros(len(p), bool); refs = []
@@ -99,7 +101,7 @@ class Avoid2(Avoid):
     def piece(self, k, u, v):
         """The connected piece of the picture around a point: middle, radius, scatter of the middle; None if it is no small thing."""
         z = float(k.d[v, u])
-        if not Z0 < z < FAR_M + 1:
+        if not Z0 < z < self.far + 1:
             return None
         s = 0.3 + 3 * NOISE * z * z; mask = np.zeros((H + 2, W + 2), np.uint8); cv2.floodFill(k.d.copy(), mask, (int(u), int(v)), 0, s, s, 4 | cv2.FLOODFILL_MASK_ONLY | (1 << 8)); m = mask[1:-1, 1:-1] > 0; b, a = np.nonzero(m); zm = float(np.median(k.d[m])); wide = (a.max() - a.min() + 1) * zm / FX, (b.max() - b.min() + 1) * zm / FY
         if max(wide) > 2.5:
@@ -119,7 +121,7 @@ class Avoid2(Avoid):
                         if g and np.linalg.norm(g[0] - k.at - k.r @ q) < 0.8 and not used[g[3]].any():
                             used |= g[3]; ok = True
                             if not cut(g[3]):                                    # cut off by the edge of the picture, its middle says nothing
-                                x.add(k.t, *g[:3]); x.note(k, g[3], f, was)
+                                x.eye = k.at; x.add(k.t, *g[:3]); x.note(k, g[3], f, was)
                             elif x.proven():
                                 x.where.append((k, g[3]))
                     if not ok and k.d[v, u] > q[2] + x.r + 0.5:
@@ -135,7 +137,7 @@ class Avoid2(Avoid):
                     continue
                 j = int(np.argmin(np.hypot(a - a.mean(), b - b.mean()))); g = self.piece(k, a[j], b[j])
                 if g and not cut(g[3]):
-                    x = Thing(k.t, *g[:3]); x.note(k, g[3], f, was); self.things.append(x); used |= g[3]
+                    x = self.Thing(k.t, *g[:3]); x.eye = k.at; x.note(k, g[3], f, was); self.things.append(x); used |= g[3]
         for x in self.things:
             if x.proven() and x.where and x.where[-1][0] is k:
                 for o, m in x.where:
