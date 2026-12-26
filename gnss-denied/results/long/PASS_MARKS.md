@@ -52,10 +52,7 @@ The path is not steered by PX4: it follows the plan, whatever the filter says.
 
 ## Where to resume
 
-Stopped 2026-12-24, 19:39 UTC: the five-hour usage figure was 78 %, over the 70 % limit. The window resets at 22:40 UTC.
+2026-12-26, 16:30 UTC.
 
-- Part 2: 44 of the 139 new sites have a valid flight, 95 are left (about 6 two-hour batches). Run `swarm_loop.py --shard 0 --of 1 --workers 3 --lock --minutes 95` from `px4/` again; finished sites are skipped.
-- So far in those 44: 0 hazardous. Misleading only at r169 (211 frames), the known site whose ground photo is itself off (`results/mapcheck/PASS_MARKS.md`). r038 raised 2 anchor alarms with no attack and nothing misleading.
-- Invalid flights: 9, all in batch 1, listed in `invalid.md`. Batches 2 and 3 had none.
-- Parts 3 and 4: script committed (`sim/s0/long_flight.py`), never run.
-- `sim/s0/test_lock.py` before flying: scorer, sites list and promotion rule match the lock; its last step needs exam imagery that is not in the container.
+- Part 2 done: 163 of 163 sites, results in `part2.md`.
+- Parts 3 and 4: script committed (`sim/s0/long_flight.py`), never run. Next: `long_flight.py sweep`.
