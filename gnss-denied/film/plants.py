@@ -6,7 +6,12 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-D = Path(sys.argv[1]); B, DAY = (646594, 2326815), "20221101_100318"
+HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE.parent / "sim" / "s0")]
+import json                                                                      # noqa: E402
+import india                                                                     # noqa: E402
+import india_height as H_                                                        # noqa: E402
+
+D = Path(sys.argv[1]); india.SITES.update(H_.SETS["dev"]); NAME = json.loads((D / "scene.json").read_text())["name"].split("_"); S_ = india.SITES["ver2"]; B, DAY = S_["blocks"][NAME[0]], S_["dates"][NAME[2]]
 F = sorted(Path("/home/user/india/tiles/ver2").glob(f"{DAY}_*.tif")); M = np.zeros((1536, 1536, 4), np.float32)
 for p in F:
     e, n = (int(v) for v in p.stem.split("_")[3:5]); i, j = (e - B[0]) // 384, (n - B[1]) // 384
@@ -31,6 +36,7 @@ for i in range(1, n):
             c = rgb[lab == i].mean(0) / 255; H.append([x, 1536 - y, float(dem[int(y), int(x)]), w + 1, h + 1, -np.radians(a), rng.uniform(3, 4.5), *c])
 np.array(H, np.float32).tofile(D / "houses.bin"); print(len(T), "trees", len(H), "houses")
 soft = cv2.bilateralFilter(cv2.fastNlMeansDenoisingColored(rgb[..., ::-1].copy(), None, 5, 9, 5, 15), 5, 14, 2); cv2.imwrite(str(D / 'ground.png'), soft)                 # the photo's grain taken off, for the film only
+np.load(D / "dem.npy").astype(np.float32).tofile(D / "dem.bin")
 if (D / "map.png").exists():
     cv2.imwrite(str(D / "map_soft.png"), cv2.bilateralFilter(cv2.fastNlMeansDenoisingColored(cv2.imread(str(D / "map.png")), None, 5, 9, 5, 15), 5, 14, 2))
 p = rgb.copy(); p[wood > 0] = [255, 0, 0]; p[lit > 0] = [0, 255, 255]; cv2.imwrite(str(D.parent / "plants.jpg"), np.hstack([rgb, p])[500:1300:1, :, ::-1])

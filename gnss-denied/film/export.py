@@ -21,7 +21,7 @@ def stretch(M, lo, hi, g):
     return np.clip(np.clip((M - lo) / (hi - lo), 0, 1) ** g * 255, 0, 255).astype(np.uint8)
 
 
-def india(name="VER-8_1023_1101_H100a", k=385540, level="day"):
+def india(name="VER-5_1023_1101_H100a", k=314510, level="day"):
     import india
     import india_real as R
     import repeats
@@ -35,7 +35,7 @@ def india(name="VER-8_1023_1101_H100a", k=385540, level="day"):
             M[r * india.N:(r + 1) * india.N, c * india.N:(c + 1) * india.N] = cv2.imread(str(india.TILES / "ver2" / f"{st}_{e}_{n}.tif"), -1)[..., :3]
         v = M.reshape(-1, 3); whole[role] = M; lo, hi = np.percentile(v, .3, axis=0), np.percentile(v, 99.8, axis=0); cv2.imwrite(str(d / f"{role}.png"), stretch(M, lo, hi, 0.75))
     big = H.ground_height(s["zone"], e0, n1, 1.0, india.BLOCK_M); np.save(d / "dem.npy", big)
-    z = np.load(ROOT / "results" / "india_real" / f"{level}_second2" / f"{name.split('_')[0]}.npz"); r = z[f"{name}/{k}/rows"]; why = z[f"{name}/{k}/reason"]; C = {c: r[:, i] for i, c in enumerate(R.COLS)}
+    z = np.load(ROOT / "results" / "india_real" / level / f"{name.split('_')[0]}.npz"); r = z[f"{name}/{k}/rows"]; why = z[f"{name}/{k}/reason"]; C = {c: r[:, i] for i, c in enumerate(R.COLS)}
     q = R.draw(level, k); import gauntlet; import realism; gauntlet._cache.clear()
     p = H.height.follow_terrain(india.run_random(np.random.default_rng([gauntlet.BASE_SEED, k]), 0.0), site.world_dem, 100.0); spec = dict(realism.SPEC, **{x: v for x, v in q.items() if x in R.PICTURE}); loop = realism.WeatherLoop(p, spec, k)
     T = float(r[-1, 0]); t = np.arange(0, T, 1 / FPS); S = [loop._state(x) for x in t]; P = np.array([a[0] for a in S]); assert np.abs(np.array([loop._state(x)[0][:2] for x in r[:, 0]]) - r[:, 1:3]).max() < 1e-6, "not the flight in the log"
@@ -69,8 +69,8 @@ def wood(name="z1_0", seed=34020):
 
 
 def real():
-    """The recorded flight in Germany: real photos, the state's aerial photo as map, and where the software put each picture (results/second_door/real_flights_wide_map.json, way open)."""
-    L = Path("/home/user/ltc/replay_203000"); d = OUT / "real"; (d / "cam").mkdir(parents=True, exist_ok=True); z = np.load(L / "flight" / "frames.npz"); R = next(q["rows"] for q in json.loads((ROOT / "results" / "second_door" / "real_flights_wide_map.json").read_text()) if q["job"] == ["german", "open"]); m = json.loads((L / "map" / "map.json").read_text()); q = np.load(L / "map" / "layers.npz")
+    """The recorded flight in Germany: real photos, the state's aerial photo as map, and where the software put each picture (results/second_door/real_flights.json, way open)."""
+    L = Path("/home/user/ltc/replay_203000"); d = OUT / "real"; (d / "cam").mkdir(parents=True, exist_ok=True); z = np.load(L / "flight" / "frames.npz"); R = next(q["rows"] for q in json.loads((ROOT / "results" / "second_door" / "real_flights.json").read_text()) if q["job"] == ["german", "open"]); m = json.loads((L / "map" / "map.json").read_text()); q = np.load(L / "map" / "layers.npz")
     assert len(R) == len(z["t"]); ok = np.array([r["pl"] < 15 for r in R]); run = best = 0
     for i, o in enumerate(ok):
         run = run + 1 if o else 0; best = max(best, (run, i))if isinstance(best, tuple) else (run, i)
