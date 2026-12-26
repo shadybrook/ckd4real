@@ -21,7 +21,7 @@ import cv2
 import numpy as np
 
 S0 = Path(__file__).resolve().parents[1] / "sim" / "s0"
-for _p in (S0, S0.parents[1] / "px4"):
+for _p in (S0, S0.parents[1] / "px4", S0.parents[1] / "data"):
     if str(_p) not in sys.path:
         sys.path.append(str(_p))
 
