@@ -52,7 +52,10 @@ The path is not steered by PX4: it follows the plan, whatever the filter says.
 
 ## Where to resume
 
-2026-12-27, 05:12 UTC. Weekly usage 93 % (stop at 94 %).
+Nothing left to fly. 2026-12-27.
 
-- Part 2 done (`part2.md`). Part 3 done (`sweep.md`): L1 and L2 met; L3 and L4 missed in both arms; L5 missed without hover, met with it.
-- Part 4 started: `python sim/s0/long_flight.py pictures --workers 4` (flights already in `flights/` are skipped), then `long_flight.py report`, `sim/s0/test_lock.py`, final report.
+- Part 2 (`part2.md`): L1 met, L2 explained.
+- Part 3 (`sweep.md`): L1, L2 met; L3, L4 missed in both arms; L5 missed without hover, met with it.
+- Part 4 (`pictures.md`): 24 of 24 flights; L1 to L5 met. Available only 18 % of the time. Two changes to the script before any flight finished: the filter class name `flight.Flight` now expects, and the
+  path stops at its ends instead of reversing in one frame.
+- `sim/s0/test_lock.py` at the end: scorer, sites list and promotion rule match the lock; its last step needs exam imagery that is not in the container.
