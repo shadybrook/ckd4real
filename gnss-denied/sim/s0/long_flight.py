@@ -195,9 +195,12 @@ def plan(speed, seconds, rng):
     xy = np.concatenate([xy, xy[::-1][1:]])
     s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(xy, axis=0).T))])
     t = np.arange(int(seconds / DT)) * DT
-    move = np.maximum(t - HOVER_S, 0.0); ta = speed / 1.0                        # 1 m/s2 up to speed
-    dist = np.where(move < ta, 0.5 * move ** 2, speed * (move - ta / 2))
-    cyc = dist % s[-1]
+    move = np.maximum(t - HOVER_S, 0.0)
+    # out and back: stop at each end of the path, 1 m/s2 up to speed and down again (reversing in one frame needs a tilt of up to 62 deg)
+    half, ta = s[-1] / 2, speed / 1.0; T = half / speed + ta
+    k, u = np.divmod(move, T); u = np.minimum(u, T - u)                          # u: time from the nearer stop
+    near = np.where(u < ta, 0.5 * u ** 2, speed * (u - ta / 2))
+    cyc = k % 2 * half + np.where(move % T < T / 2, near, half - near)
     p = np.column_stack([np.interp(cyc, s, xy[:, 0]), np.interp(cyc, s, xy[:, 1])])
     v = np.gradient(p, DT, axis=0); a = np.gradient(v, DT, axis=0)
     return t, p, v, a
