@@ -44,3 +44,19 @@ Attacks, 50 losses of five sites, one lap (`attack_practice.json`), hazardous ou
 - V7 is December's W6 as it was written. Sites: amboy, central_valley, garden_city, kelso_mixed, ozarks, west_texas.
 - The German stretch was used while building, so V5 and V6 are not fresh ground. V1 to V4, V7 and V8 are.
 - All marks must be met. If one of V1, V2, V4, V6 or V8 is missed, the way back stays off for good. All is simulation or recorded pictures; nothing here has flown.
+
+## Judged, 2026-12-27 05:56 UTC: V3 and V7 missed, not in use
+
+| # | Result | |
+|---|---|---|
+| V1 | 48 losses, 47,556 outputs: 0 hazardous, 0 misleading | met |
+| V2 | found in 32, at most 5.5 m off | met |
+| V3 | trusted again within 1.5 km of good ground: 16 of 20 (16 of 24 with `idaho_conifer`) | **missed** |
+| V4 | map of another site, 24 flights: 0 found, 0 trusted | met |
+| V5 | German pictures: f 11.56 % trusted (without the way back 0.00 %), b 6.41 % (6.27 %); 0 hazardous, 0 misleading | met |
+| V6 | wrong map, f in three ways and b turned: 0 trusted, 0 misleading | met |
+| V7 | 84 attacked flights: hazardous outputs equal for six kinds, creep_18m_60s 45 to **58**. Beside it, misleading: creep_18m_60s 116 to 130, creep_30m_30s 0 to 22 | **missed** |
+| V8 | India, 28 flights: found in 27, at most 6.1 m off, 0 hazardous, 0 misleading; error at the end, median, 4.0 m against 223.5 m without it | met |
+| V9 | switched off, nothing changes | met |
+
+All marks had to be met, so it is not switched on. None of the marks that close it for good (V1, V2, V4, V6, V8) was missed. This was the third and last try: whether the 13 additional hazardous outputs are looked into, and whether it is ever used, is the owner's decision.
