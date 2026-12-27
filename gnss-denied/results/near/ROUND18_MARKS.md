@@ -73,3 +73,7 @@ Told beside it: under the creep round 17 is trusted less (0 to 10 % against 0 to
 Told beside it, no mark here: F4 16 of 16; F8 9.2 to 10.1 m of height lost, within 1.3 m at the end; F9 PX4's own position after a 15 s loss 3.3 to 12.4 m off in the 7 flights judged, above 10 m in two (round 12: 15.1 m in one of eight, other seeds).
 
 **Together:** E7 missed V3 by one output, E8 met. V1, F1 and F2 are met, another mark is missed: **the owner decides.** Round 17 is not in use until then.
+
+## Decided, 2026-12-27 04:26 UTC
+
+The owner: "Use round 17". The missed mark V3 stays missed (`amboy_1`, 1 dangerous output against 0). `px4/flight.py` flies round 17 by default from now on; tests: test_round17_lost, test_online, test_confirm, test_follow, test_drift, test_lock pass.
