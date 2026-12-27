@@ -52,7 +52,7 @@ The path is not steered by PX4: it follows the plan, whatever the filter says.
 
 ## Where to resume
 
-2026-12-26, 16:30 UTC.
+2026-12-27, 05:12 UTC. Weekly usage 93 % (stop at 94 %).
 
-- Part 2 done: 163 of 163 sites, results in `part2.md`.
-- Parts 3 and 4: script committed (`sim/s0/long_flight.py`), never run. Next: `long_flight.py sweep`.
+- Part 2 done (`part2.md`). Part 3 done (`sweep.md`): L1 and L2 met; L3 and L4 missed in both arms; L5 missed without hover, met with it.
+- Part 4 started: `python sim/s0/long_flight.py pictures --workers 4` (flights already in `flights/` are skipped), then `long_flight.py report`, `sim/s0/test_lock.py`, final report.
