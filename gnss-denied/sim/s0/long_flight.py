@@ -237,6 +237,7 @@ def fly_pictures(job):
             self.site, self.lock, self.map_info = site, GroundLock(), map_info
             self.vio_xy = self.odo = None; self.past, self.gap, self.frames, self.renav = [], [], [], []
             self.vio_err, self.phase = np.zeros(2), "hold"
+            self.Filter, self.strips = OnlineFilter, None                     # flight.Flight names its filter class since round 14
 
     o_ = Open()
     camera, sensors = chain.Camera(site, r[1]), chain.Sensors(r[2], frames=n)
