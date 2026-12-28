@@ -11,6 +11,10 @@ The flights on which a fault was seen are used again afterwards, so they are pra
 3. **Two hard flights ran away** (VER-1_1023_1101 up to 83 km off, mostly said; VER-1_1023_1124 more than 1.5 m/s wrong for 41 % of the time, not said). First guess, fog and too little contrast: wrong. With exact attitude 92 to 100 % of their pairs are found and right to 0.07 m. Cause: the camera is 44 and 49 ms late there, the filter began with 12 +- 12 ms and refused good pairs. Now 25 +- 15 ms; the noise of a pair follows how far pairs miss; "lost" also when 5 of the last 20 pairs are refused.
 4. **A speed of 139 m/s was possible.** Now more than 35 m/s over the ground is lost at once and the filter begins again. The limit comes from the vehicle and the wind range (30 deg of tilt against a drag of 0.3 /s: 18.9 m/s; wind 12; 3 sigma of gusts 3.6), not from these flights.
 
+5. **The height scale was estimated to the wrong side.** Allowing 3.2 % instead of 2 % (the barometer's own figures) made the scale error in hard weather larger, 4.7 instead of 3.7 %: the estimate crept to +1.4 % where about -1.5 % would have been right. Now it is reckoned with, not estimated: 3.5 %.
+
+Results: `practice.md`.
+
 VER-4, open since 2026-12-26 ("2 to 3 times what the filter says"): one unlucky draw of sensor errors, the same in all four weathers. Over 12 draws the error is 1.0 to 1.2 times the filter's sigma.
 
 ## Is today's part really today's version?
