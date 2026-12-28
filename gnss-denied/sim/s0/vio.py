@@ -20,6 +20,7 @@ SCALE_S, COMPASS_S = 120.0, 60.0                                                
 POINT, FIT_M, BARO_M, YAW_M = 0.0008, 0.1, 0.3, 0.7 * DEG                       # pointing of a picture (rad: shaking, jitter), noise of a pair (m), of the barometer (m), of the compass, fresh each time
 ROUGH, FOLLOW = 9.0, 0.1                                                         # the noise of a pair follows how far the pairs really miss (shaking, bad light, few points): variance up to so many times POINT and FIT_M, never less; how fast
 GATE, WRONG, OFTEN, LOST_MPS = 13.8, 4, 0.25, 0.35                               # chi-square of a pair (99.9 %); pairs refused in a row, or share of the last 20, until it says lost; 1 sigma of the speed above which it says lost
+FASTEST = 35.0                                                                   # m/s over the ground; no flight can be faster, whatever the pictures say: 30 deg of tilt against a drag of 0.3 /s are 18.9 m/s through the air, 12 m/s of wind, 3 sigma of gusts 3.6 m/s
 J2 = np.array([[0.0, -1.0], [1.0, 0.0]])
 
 
@@ -55,7 +56,7 @@ class Pair(po.PictureOdometry):
 class Motion:
     def __init__(self, cam, pos, vel, r, start=None):
         s = dict(START, **(start or {})); self.eye = Pair(cam); self.p, self.v, self.r = np.array(pos, float), np.array(vel, float), np.array(r, float); self.bg, self.ba, self.delay, self.scale, self.compass, self.stays = np.zeros(3), np.zeros(3), DELAY_S, 0.0, 0.0, 0.0
-        self.P = np.diag(np.r_[s["pos"], [s["vel"]] * 3, s["tilt"], s["tilt"], s["yaw"], [s["gyro"]] * 3, [s["acc"]] * 3, s["delay"], s["scale"], s["compass"] / math.sqrt(2), [0.0] * 4, s["compass"] / math.sqrt(2)] ** 2); self.way, self.since, self.turn = np.zeros(3), 0.0, np.zeros(3); self.old, self.refused, self.log, self.e, self.rough, self.last = None, 0, [], np.zeros(4), 1.0, []
+        self.P = np.diag(np.r_[s["pos"], [s["vel"]] * 3, s["tilt"], s["tilt"], s["yaw"], [s["gyro"]] * 3, [s["acc"]] * 3, s["delay"], s["scale"], s["compass"] / math.sqrt(2), [0.0] * 4, s["compass"] / math.sqrt(2)] ** 2); self.way, self.since, self.turn = np.zeros(3), 0.0, np.zeros(3); self.old, self.refused, self.log, self.e, self.rough, self.last = None, 0, [], np.zeros(4), 1.0, []; self.restarts = 0
         if s.get("by_compass"):                                                  # the heading at the start is the compass's: the same error in both, so the compass says nothing new about it
             c = s["compass"] ** 2; self.P[8, 8] = c; self.P[8, [17, 22]] = self.P[[17, 22], 8] = -c / 2
 
@@ -65,6 +66,12 @@ class Motion:
         F = np.eye(N); F[0:3, 3:6] = np.eye(3) * dt; F[3:6, 6:9] = -cross(a); F[3:6, 12:15] = -self.r * dt; F[6:9, 9:12] = -self.r * dt; F[16, 16], F[17, 17] = math.exp(-dt / SCALE_S), math.exp(-dt / COMPASS_S); self.scale *= F[16, 16]; self.compass *= F[17, 17]
         q = np.zeros(N); q[3:6], q[6:9], q[9:12], q[12:15] = NOISE["acc"] ** 2 * dt, NOISE["gyro"] ** 2 * dt, NOISE["gyro_walk"] ** 2 * dt, NOISE["acc_walk"] ** 2 * dt; q[16], q[17] = START["scale"] ** 2 * 2 * dt / SCALE_S, START["compass"] ** 2 * dt / COMPASS_S
         self.P = F @ self.P @ F.T; self.P[np.diag_indices(N)] += q; self.r = self.r @ _rot(w); self.since += dt
+        if math.hypot(*self.v[:2]) > FASTEST:
+            self.restart()
+
+    def restart(self):
+        """The speed is impossible, so speed and tilt are wrong and what the pictures agreed with was too: begin again from standing still, tilt open, no picture before. Lost until most of 20 new pairs fit."""
+        tilt = _rot(np.cross(self.r[:, 2], [0, 0, 1.0])); i = [3, 4, 5, 6, 7, 18, 19, 20, 21]; self.v = np.zeros(3); self.r = tilt @ self.r; self.P[i] = 0; self.P[:, i] = 0; self.P[i[:5], i[:5]] = np.r_[[FASTEST / 2] * 2, 2.0, [10 * DEG] * 2] ** 2; self.old, self.way, self.since, self.refused, self.last, self.restarts = None, np.zeros(3), 0.0, 0, [True] * 20, self.restarts + 1
 
     def correct(self, H, y, R, gate=math.inf):
         S = H @ self.P @ H.T + R; k = np.linalg.solve(S, H @ self.P).T; self.miss = float(y @ np.linalg.solve(S, y))

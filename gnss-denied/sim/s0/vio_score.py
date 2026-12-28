@@ -41,7 +41,7 @@ def fit(way, true):
 
 
 def drift():
-    print("Heading and scale error of the way; 10 s: error of the way over 10 s. 'aligned': heading right at the start; 'compass': new version starting with the compass's error. Lost steps are in the way as each version bridges them.\n\n| Weather | Version | whole flight: heading, 1 sigma (largest) | scale | 60 s pieces: heading, 1 sigma (largest) | scale | left over, m | says itself: heading, scale (median) | pieces within 2 of its sigma: heading, scale | 10 s: median / 95 % | wrong unsaid, over 1.5 m in 0.5 s | lost |\n|" + "---|" * 12)
+    print("Heading and scale error of the way; 10 s: error of the way over 10 s. 'aligned': heading right at the start; 'compass': new version starting with the compass's error. Lost steps are in the way as each version bridges them.\n\n| Weather | Version | whole flight: heading, 1 sigma (largest) | scale | 60 s pieces: heading, 1 sigma (largest) | scale | left over, m | says itself: heading, scale (median) | pieces within 2 of its sigma: heading, scale | 10 s: median / 95 % | over 1.5 m/s wrong and not said | lost |\n|" + "---|" * 12)
     rms = lambda v: math.sqrt(np.mean(np.square(v)))
     for l in LEVELS:
         F = flights(l)
@@ -49,12 +49,26 @@ def drift():
             W, Q, E, U, X, I, lo = [], [], [], [], [], [], []
             for _, z in F:
                 t = z["true"][:, 1:]; o = z["note"]; way, lost, d = (z["old"][:, 5:7], z["old"][:, 7], None) if n[0] == "t" else (o[:, 0:2], o[:, 9], o[:, 6:8]) if "aligned" in n else (o[:, 12:14], o[:, 21], o[:, 18:20])
-                W.append(fit(way, t)); D = way - t; E += list(np.hypot(*(D[20:] - D[:-20]).T)); s = np.hypot(*np.diff(D, axis=0).T); U += list((s > 1.5) & (lost[1:] == 0)); lo += list(lost)
+                W.append(fit(way, t)); D = way - t; E += list(np.hypot(*(D[20:] - D[:-20]).T)); s = np.hypot(*np.diff(D, axis=0).T); U += list((s > 0.75) & (lost[1:] == 0)); lo += list(lost)
                 for i in range(0, len(t) - 119, 60):
                     f = fit(way[i:i + 120], t[i:i + 120]); Q.append(f)
                     if d is not None:
                         m = d[i + 60]; X.append([math.degrees(m[0]), 100 * m[1]]); I.append([abs(f[0]) < 2 * math.degrees(m[0]), abs(f[1]) < 200 * m[1]])
             W, Q = np.array(W), np.array(Q); print(f"| {l} | {n} | {rms(W[:, 0]):.1f} ({np.abs(W[:, 0]).max():.1f}) deg | {rms(W[:, 1]):.1f} ({np.abs(W[:, 1]).max():.1f}) % | {rms(Q[:, 0]):.1f} ({np.abs(Q[:, 0]).max():.1f}) deg | {rms(Q[:, 1]):.1f} ({np.abs(Q[:, 1]).max():.1f}) % | {rms(Q[:, 2]):.1f} | " + ("- | - |" if not X else f"{np.median(X, 0)[0]:.1f} deg, {np.median(X, 0)[1]:.1f} % | {100 * np.mean(I, 0)[0]:.0f} %, {100 * np.mean(I, 0)[1]:.0f} % of {len(I)} |") + f" {np.percentile(E, 50):.1f} / {np.percentile(E, 95):.1f} m | {100 * np.mean(U):.2f} % | {100 * np.mean(lo):.1f} % |")
+
+
+def each():
+    """Every flight: how long lost, how long more than 1.5 m/s wrong (over 0.5 s) without saying so, and its gaps."""
+    print("| Weather | Flight | wind, sight, camera late | lost: today / new | over 1.5 m/s wrong and not said: today / new | begun again | gaps, left out because lost | 4 s: median / 95 % / largest | 10 s | 20 s | within 2 sigma: 4, 10, 20 s |\n|" + "---|" * 11)
+    for l in LEVELS:
+        for w, z in flights(l):
+            t = z["true"]; o = z["note"]; q = w["draws"]; bad = []
+            for way, lost in ((z["old"][:, 5:7], z["old"][:, 7]), (o[:, 0:2], o[:, 9])):
+                bad.append((100 * np.mean(lost), 100 * np.mean((np.hypot(*np.diff(way - t[:, 1:], axis=0).T) > 0.75) & (lost[1:] == 0))))
+            g = z["gaps"].reshape(len(z["gaps"]), -1); due = int(((t[:, 0] >= 15) & (t[:, 0] % 5 == 0)).sum()); c, n = [], []
+            for j in range(3) if len(g) else ():
+                b = g[:, 1 + 11 * j:12 + 11 * j]; e = np.hypot(b[:, 1], b[:, 2]); c.append(f"{np.median(e):.1f} / {np.percentile(e, 95):.1f} / {e.max():.1f} m"); n.append(f"{100 * np.mean(e < 2 * b[:, 5]):.0f}")
+            print(f"| {l} | {w['name']} | {q['wind_mps']:.1f} m/s, {q['visibility_km']:.1f} km, {q['delay_ms']:.0f} ms | {bad[0][0]:.1f} / {bad[1][0]:.1f} % | {bad[0][1]:.1f} / {bad[1][1]:.1f} % | {int(o[-1, 33]) if o.shape[1] > 33 else '-'} | {len(g)}, {due - len(g)} | " + " | ".join(c or ["-"] * 3) + f" | {', '.join(n) or '-'} % |")
 
 
 def told(a, t):

@@ -76,7 +76,7 @@ def fly(a):
                 elif not out:
                     f.picture(img, there(F["nav"].f.predict_xy(*f.p[:2], x, f.lost), 0))
                 F["nav"].tick(x, f.p[:2].copy(), f.lost or out, img, z, r_est, blind)
-        s, e = i * N, (i + 1) * N; note.append([*m.p, *m.v, *m.doubt(), int(m.lost), *(m.log[-1][:2] if m.log else (0, 0)), *c.p, *c.v, *c.doubt(), int(c.lost), *PP[s], *VV[s], math.atan2(*c.r[1::-1, 0]) - math.atan2(*RR[s][1::-1, 0]), c.compass + c.stays, err[i, 2], m.scale, m.delay])
+        s, e = i * N, (i + 1) * N; note.append([*m.p, *m.v, *m.doubt(), int(m.lost), *(m.log[-1][:2] if m.log else (0, 0)), *c.p, *c.v, *c.doubt(), int(c.lost), *PP[s], *VV[s], math.atan2(*c.r[1::-1, 0]) - math.atan2(*RR[s][1::-1, 0]), c.compass + c.stays, err[i, 2], m.scale, m.delay, m.restarts, m.rough])
         if x >= FROM_S and x % EVERY_S == 0 and not c.lost and i > 6:
             f = copy.copy(c); f.P = c.P.copy(); f.old = None; f.P[0:3] = 0; f.P[:, 0:3] = 0; f.p = c.p.copy(); p0 = f.p[:2].copy(); a0 = (note[-1][28] + math.pi) % (2 * math.pi) - math.pi; v_old = (np.array([r_[5:7] for r_ in old.rows[-3:-2]]) - np.array([r_[5:7] for r_ in old.rows[-7:-6]]))[0] / 2; line = [x]
             for n in range(max(GAPS_S) * imu.HZ):

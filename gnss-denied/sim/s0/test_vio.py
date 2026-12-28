@@ -74,6 +74,18 @@ def test_a_loss_is_reported_and_ends():
     o, m = with_pictures(dark=(6, 17), seconds=20); lost = o[:, 6] > 0; assert not lost[o[:, 0] < 6].any(); assert lost[(o[:, 0] > 16) & (o[:, 0] < 17)].all(), o[lost][:1]; assert not lost[o[:, 0] > 18].any()
 
 
+def test_an_impossible_speed_is_lost_and_not_kept():
+    """Whatever it believes: at more than 35 m/s it says lost at once, begins again and finds the speed back from the pictures."""
+    P, V, R, TURN, PUSH = path = imu.perfect(LOOP, 40.0)[1:]; m = vio.Motion(CAM, P[0], V[0] + [36.0, 0, 0], R[0]); said = []; miss = []
+    for i in range(4000):
+        if i % 50 == 0:
+            m.heading(math.atan2(R[i][1, 0], R[i][0, 0]))
+        if i % 25 == 0:
+            c, _, r = LOOP.state(max(i / 100 - 0.012, 0)); m.height(P[i, 2]); m.picture(shoot(c, r), lambda x, y: 0 * x); said.append(m.lost); miss.append(np.hypot(*(m.v - V[i])[:2]))
+        m.imu(TURN[i], PUSH[i], 0.01); assert np.hypot(*m.v[:2]) <= vio.FASTEST
+    assert m.restarts == 1 and all(said[1:12]), said[:20]; assert not any(said[80:]) and max(miss[80:]) < 0.8, (said[80:], miss[80:])
+
+
 def test_pictures_that_contradict_the_gyro_and_accelerometer_are_not_believed():
     """The ground seems to slide away at 6 m/s from second 6 (another picture source, moving water): refused, and reported within a second."""
     o, m = with_pictures(wrong=lambda x: np.array([6.0 * max(0, x - 6), 0, 0]), seconds=9); assert o[(o[:, 0] > 7), 6].all()
