@@ -40,18 +40,24 @@ The run was held back on 2026-12-26 because the second way in asked its rule at 
 Added, not a mark: VER-5 by day once with the reading switched off (`OFF=1`), to see how much this machine alone changes against the stored flights.
 If all five are met, it still has to be joined with round 17 and its watches (the stored flights and this run use the round 12 filter), and be judged there before the drone flies with it.
 
-## Judged, day and hard, 19:00 UTC, 2026-12-28: **T2 missed in hard weather. Not used.** (13 areas still flying)
+## Judged, day and hard, 19:00 UTC, 2026-12-28: **T2 missed in hard weather. Not used.** (13 areas stopped, see below)
 
 Control: VER-5 by day with the reading switched off gives the 12 stored flights to the last bit, so the differences below come from the reading.
 
 | # | Measure | Stored -> with the reading | |
 |---|---|---|---|
-| T1 | hazardous / misleading | day 0 / 0 -> 0 / 0, hard 0 / 0 -> 0 / 0 | met so far, 13 areas open |
+| T1 | hazardous / misleading | day 0 / 0 -> 0 / 0, hard 0 / 0 -> 0 / 0 | met in what was flown |
 | T2 | matches over 10 m off | day 0 of 6,693 -> 0 of 7,010; **hard 4 of 5,081 (0.079 %) -> 10 of 5,224 (0.191 %), 0.11 points more, 0.05 allowed** | **MISSED** |
 | T3 | trusted by day | 56.0 -> 62.3 %, 1.11 times | met |
 | T4 | trusted in hard weather | 10.5 -> 13.2 %, 1.26 times | met |
-| T5 | trusted on the 13 areas | | open |
+| T5 | trusted on the 13 areas | | not judged |
 
 Without a mark: under 10 m by day 11.6 -> 19.2 %, hard 0.2 -> 0.1 %; largest error while trusted 7.7 m by day, 7.0 m hard. One flight loses more than 10 points (VER-5_1101_1124_H100d/314521 by day, 75.1 -> 24.9 %), 8 flights by day and 3 in hard weather gain more than 10.
 All 14 wrong matches, before and now, are in one flight (VER-7_1023_1124_H100d/381437, 102 to 127 s), 10.0 to 11.0 m off; the drone was lost there (level over 1,300 m) and none was used. That explains the number, it does not excuse it: the mark counts matches, used or not.
 A second try is allowed only after a cause is found on practice ground (VER-1, VER-2, VER-4), and needs its marks again.
+
+**The 13 areas were stopped after 2 of them (rayalaseema, bundelkhand; 8 flights, kept in `judged/flights_second2`).** T2 was missed already, so they could not have changed the answer, and the machine was needed. T5 is therefore neither met nor missed.
+
+**Cause of the wrong matches, found on practice ground (VER-1, VER-2, VER-4, stored hard flights):** the height. With the believed height more than 8 m off, 3 of 77 accepted matches lie over 10 m wrong; below 8 m it is 1 of 3,787. The flight with all the wrong matches of the judged run had its height 8 to 9 m off at that time. The reading only finds more matches where the height was wrong already.
+
+**The flight that lost 50 points by day** (VER-5_1101_1124_H100d/314521): at 62 s the place was 0.9 m off and every match right, then the watch against creeping matches (`anchor_alarm`) gave a false alarm, went back to an older place 8 m off, and from then on held all the right matches for suspects, 30 of 30 in every 15 s, to the end of the flight. False alarms of this kind cost 0.8 % of the time by day and 1.1 % in hard weather over all stored flights.
