@@ -51,3 +51,20 @@ Any hazardous or misleading output without an attack: the move is not used and t
 ## What it cannot show
 
 Sentinel-2's own error (ESA: refined scenes 8.2 to 8.6 m, 95 %) is in all photos alike and drops out here. It is not in the bound. In a real flight it does not matter for finding the way on a map that the flight plan was drawn on; it does matter for a target given in GNSS coordinates from elsewhere.
+
+## Judged, 15:32 UTC, 2026-12-28: B1, B3, B4, B5 met, **B2 missed; so no flights**
+
+Table: [phayeng_sentinel.md](phayeng_sentinel.md). Loaded: 4 refined scenes, 23.6 MB. The ground lies on the corner of four file tiles, so a scene cost 5.7 MB; the limit of 25 MB stopped the rest. The two scenes of 2017 were not loaded: how far they lie off stays unmeasured.
+
+| # | Result | |
+|---|---|---|
+| B1 | 4 of 4 scenes answer for each photo; each at most 0.8 m from the median | met |
+| B2 | 7 February against 5 March: 5.87 -> **3.69 m**; against 26 March: 6.53 -> **4.26 m** (this measuring grid; 6.08 and 6.46 m in the report of Dec 26) | **MISSED** (2 m) |
+| B3 | 108 of 108 moves found again, largest error 1.57 m | met |
+| B4 | 0 answers in 400 wrong placements | met |
+| B5 | the second way differs by 0.2 to 0.4 m | met |
+| B6 | halves apart: 1.1, 1.9 and 4.1 m | reported |
+
+**What it says.** The move helps, but not enough: the bound would fall from 10.7 to 7.4 m, not to 4 m.
+**Why** (looked at after judging). The photos are not bent: over the whole strip the February map lies 4.2 m east and 4.1 m south of the March photo, the same within half a metre everywhere. Sentinel-2 finds the north-south part (3.6 m on the same ground) and misses the east-west part (1.5 instead of 4.2 m; 2.7 m at the northern end, 0.0 m at the southern). Four scenes agree with each other on that wrong answer, and so do two ways of measuring: **agreement between scenes does not show this error.** Possible, not tested: shadows and field edges look different at the hour of the drone flight and at the satellite's hour, which pulls mostly east-west; only 0.9 km2 of ground, with crops a year apart.
+**What follows.** At Veraval two Sentinel answers fitted the direct comparison within about 1 m, here only within 3 to 4 m. A map moved by Sentinel-2 may not be given the floor of 4 m unless a second photo confirms it. The one try is used.
