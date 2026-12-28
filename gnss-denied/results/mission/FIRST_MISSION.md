@@ -17,3 +17,15 @@ PX4 v1.18 in its own simulator, real satellite photos of India. No GNSS receiver
 - D's 9.8 m is the way from where it stood to the route. It knows its place from the first second. From the next flight on it goes to the plan's point first.
 - Trust came 120 s after take-off, on the second side of the confirming loop. Until then the position was reported as not trusted, rightly: PX4 was 10 to 12 m off.
 - The log (`B.log.jsonl`) holds every leg, commanded turn, and each change of trust with its reason.
+
+## VER-2 (middling ground), map 23 October, ground 1 November 2022, seed 1
+
+| Mission | Flies on | Outcome | Farthest from the route, m | Landed off the point, m | Turns right | Area seen | Our position trusted | Hazardous / misleading | Largest error of PX4, m | At touch-down: sideways, down, tilt |
+|---|---|---|---|---|---|---|---|---|---|---|
+| VER-2_s1 | A, motion sensing only | landed | 32.1 | 37.1 | 6 of 6 | 100 % | 88 % | 0 / 0 | 36.8 | 0.54 m/s, 0.52 m/s, 0.9 deg |
+| VER-2_s1 | B, with map matching | landed | 7.3 | 3.7 | 6 of 6 | 100 % | 64 % | 0 / 0 | 13.9 | 0.10 m/s, 0.29 m/s, 3.1 deg |
+| VER-2_s1 | D, GNSS | landed | 2.3 | 0.4 | 6 of 6 | 100 % | 80 % | 0 / 0 | 9.4 | 0.12 m/s, 0.30 m/s, 4.9 deg |
+
+- Same picture as over VER-5: 7.3 m from the route and 3.7 m at the landing with map matching, 32.1 m and 37.1 m without.
+- With map matching the position was trusted on the first five legs, then only 14 % of the last line and 22 % of the way home: the matches there were refused. The drone still followed the route, because PX4 went on with motion sensing from a position that had been corrected shortly before.
+- D's 9.4 m is one short moment while PX4's position message came late; other programs were running on the machine. The judged flights are flown with nothing else running.
