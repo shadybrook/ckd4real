@@ -1,0 +1,245 @@
+{
+ "site": "VER-5_1023_1101_H100a",
+ "seed": 1,
+ "start": "d",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.05,
+ "hold_s": 300.0,
+ "survey": true,
+ "vio_sigma": 1.0,
+ "params": {
+  "SENS_EN_GPSSIM": 0,
+  "EKF2_GPS_CTRL": 0,
+  "EKF2_HGT_REF": 0,
+  "EKF2_NOAID_TOUT": 2500000,
+  "EKF2_EV_QMIN": 1,
+  "COM_POS_FS_EPH": -1.0
+ },
+ "confirm": true,
+ "lock": true,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+coast+mapcert4+refuse+confirm80+strips3+witness+creep+memory",
+ "plan": "first_VER-5",
+ "way": "B",
+ "start_off_m": 10.0,
+ "wind_mps": 1.6994302752734054,
+ "gps_error_m": 2.269127368116033,
+ "alt_amsl": 107.79101419448853,
+ "centre": [
+  524.4424673381404,
+  505.1246574658011
+ ],
+ "outcome": "flown",
+ "origin": [
+  20.9123889,
+  70.3701031,
+  7.791
+ ],
+ "confirm_loop": {
+  "needed": true,
+  "healthy": true,
+  "legs": 2,
+  "seconds": 124.40400000000001
+ },
+ "trusted_before_descent": true,
+ "disarmed": true,
+ "wall_s": 404.95509481430054,
+ "sim_s": 821.908,
+ "fixes_sent": 1373,
+ "events": [
+  [
+   1.9,
+   "landed state 1"
+  ],
+  [
+   2.0,
+   "mode 4"
+  ],
+  [
+   15.9,
+   "mode 6"
+  ],
+  [
+   15.9,
+   "phase climb"
+  ],
+  [
+   16.5,
+   "landed state 2"
+  ],
+  [
+   52.6,
+   "phase wait"
+  ],
+  [
+   113.0,
+   "phase confirm"
+  ],
+  [
+   187.0,
+   "phase survey"
+  ],
+  [
+   287.7,
+   "phase survey"
+  ],
+  [
+   394.7,
+   "phase survey"
+  ],
+  [
+   418.3,
+   "phase survey"
+  ],
+  [
+   525.3,
+   "phase survey"
+  ],
+  [
+   549.0,
+   "phase survey"
+  ],
+  [
+   656.0,
+   "phase survey"
+  ],
+  [
+   730.9,
+   "phase hold"
+  ],
+  [
+   740.9,
+   "phase descent"
+  ],
+  [
+   797.5,
+   "phase landing"
+  ],
+  [
+   797.7,
+   "landed state 4"
+  ],
+  [
+   797.9,
+   "mode 4"
+  ],
+  [
+   819.1,
+   "landed state 1"
+  ],
+  [
+   821.9,
+   "mode 6"
+  ]
+ ],
+ "late_s_p99": 0.011999999999943611,
+ "all": {
+  "frames": 1618,
+  "trusted": 0.8517369727047146,
+  "hazardous": 0,
+  "misleading": 0,
+  "error_trusted_max": 3.5523646939137348,
+  "first_trusted_s": 119.55999999999999,
+  "px4_error_max": 12.21392319620982,
+  "px4_error_end": 2.7704964673616392,
+  "px4_within_3_sigma_after_s": 0.0,
+  "px4_error_60s_after": 2.6694806669791755
+ },
+ "legs": [
+  {
+   "kind": "out",
+   "far_m": 3.1772179953402366,
+   "trusted": 1.0
+  },
+  {
+   "kind": "line",
+   "far_m": 3.5269027069179515,
+   "trusted": 1.0
+  },
+  {
+   "kind": "cross",
+   "far_m": 3.90276135850528,
+   "trusted": 1.0
+  },
+  {
+   "kind": "line",
+   "far_m": 3.1935121319524056,
+   "trusted": 1.0
+  },
+  {
+   "kind": "cross",
+   "far_m": 3.5102926460959663,
+   "trusted": 1.0
+  },
+  {
+   "kind": "line",
+   "far_m": 4.0064082095693365,
+   "trusted": 1.0
+  },
+  {
+   "kind": "home",
+   "far_m": 3.4084774309354766,
+   "trusted": 1.0
+  }
+ ],
+ "far_m": 4.0064082095693365,
+ "turns": [
+  {
+   "corner": 1,
+   "after": "out",
+   "commanded_deg": -122.3,
+   "way": "right",
+   "flown_deg": -126.1,
+   "right": true
+  },
+  {
+   "corner": 2,
+   "after": "line",
+   "commanded_deg": -90.0,
+   "way": "right",
+   "flown_deg": -83.2,
+   "right": true
+  },
+  {
+   "corner": 3,
+   "after": "cross",
+   "commanded_deg": -90.0,
+   "way": "right",
+   "flown_deg": -92.6,
+   "right": true
+  },
+  {
+   "corner": 4,
+   "after": "line",
+   "commanded_deg": 90.0,
+   "way": "left",
+   "flown_deg": 94.4,
+   "right": true
+  },
+  {
+   "corner": 5,
+   "after": "cross",
+   "commanded_deg": 90.0,
+   "way": "left",
+   "flown_deg": 92.1,
+   "right": true
+  },
+  {
+   "corner": 6,
+   "after": "line",
+   "commanded_deg": -137.5,
+   "way": "right",
+   "flown_deg": -128.6,
+   "right": true
+  }
+ ],
+ "seen": 1.0,
+ "trusted_survey": 1.0,
+ "landing": {
+  "off_m": 2.017235544627657,
+  "sideways_mps": 0.34885527085024814,
+  "down_mps": 0.45,
+  "tilt_deg": 4.5987142121136815,
+  "read_at_m": 0.06049758529663052
+ }
+}

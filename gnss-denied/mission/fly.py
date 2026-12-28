@@ -102,6 +102,8 @@ class Mission(flight.Flight):
             self.go("climb"); self.z0 = self.cmd_z; self.run_for(120, lambda: self.cmd_z >= self.alt); self.run_for(3); self.go("wait"); self.run_for(10)
             if self.way == "B":
                 out["confirm_loop"] = self.confirm_position(); self.decided.add(self.t, "confirming loop", **out["confirm_loop"])
+            if self.way == "D":                                                  # it knows that it stands beside the plan's point: first to the route
+                self.route = flight.Path1([self.cmd_xy.copy()] * 2); self.go("confirm"); self.leg(self.told)
             if self.only == "start":
                 self.go("hold"); self.run_for(30)
                 if self.back_door:                                               # a test only: what one wrong command 43003 in the air does

@@ -1,0 +1,20 @@
+{"t": 11.98, "what": "trust", "est": [500.0, 300.0], "level_m": 22.0, "trusted": false, "on": "nothing", "match": "refused: too_low"}
+{"t": 14.27, "what": "armed"}
+{"t": 34.5, "what": "trust", "est": [499.7, 300.9], "level_m": 23.2, "trusted": false, "on": "nothing", "match": "refused: unconfirmed"}
+{"t": 61.02, "what": "leg", "number": 0, "kind": "out", "heading_deg": 122.3, "length_m": 374.5}
+{"t": 83.02, "what": "trust", "est": [459.7, 362.5], "level_m": 14.2, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 164.1, "what": "leg", "number": 1, "kind": "line", "heading_deg": 0.0, "length_m": 400.0, "turn_deg": -122.3, "way": "right"}
+{"t": 271.11, "what": "leg", "number": 2, "kind": "cross", "heading_deg": -90.0, "length_m": 66.7, "turn_deg": -90.0, "way": "right"}
+{"t": 294.78, "what": "leg", "number": 3, "kind": "line", "heading_deg": -180.0, "length_m": 400.0, "turn_deg": -90.0, "way": "right"}
+{"t": 401.78, "what": "leg", "number": 4, "kind": "cross", "heading_deg": -90.0, "length_m": 66.7, "turn_deg": 90.0, "way": "left"}
+{"t": 425.45, "what": "leg", "number": 5, "kind": "line", "heading_deg": 0.0, "length_m": 400.0, "turn_deg": 90.0, "way": "left"}
+{"t": 532.46, "what": "leg", "number": 6, "kind": "home", "heading_deg": -137.5, "length_m": 271.3, "turn_deg": -137.5, "way": "right"}
+{"t": 579.5, "what": "trust", "est": [568.1, 364.8], "level_m": 8.7, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 584.5, "what": "trust", "est": [552.4, 352.9], "level_m": 9.8, "trusted": true, "on": "motion alone", "match": "refused: not_distinct"}
+{"t": 589.98, "what": "trust", "est": [537.3, 337.3], "level_m": 10.1, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 617.29, "what": "descent", "trusted": true}
+{"t": 642.5, "what": "trust", "est": [499.5, 303.7], "level_m": 7.6, "trusted": true, "on": "map and motion", "match": "refused: patch_outside_image"}
+{"t": 647.02, "what": "trust", "est": [499.9, 303.8], "level_m": 8.0, "trusted": true, "on": "motion alone", "match": "refused: patch_outside_image"}
+{"t": 647.5, "what": "trust", "est": [499.8, 303.8], "level_m": 8.0, "trusted": true, "on": "motion alone", "match": "refused: too_low"}
+{"t": 673.94, "what": "PX4 lands"}
+{"t": 696.27, "what": "disarmed"}
