@@ -103,6 +103,7 @@ class Flight(Sih):
         self.vio, self.front = chain.Vio(self.f, r[3], bias_mps=vio_bias), chain.FrontEnd(self.site)
         self.Filter, self.strips = (round18.Filter18 if r18 else round17.Filter17 if r17 else round14.Filter14, round14.LiveStrips.of_site(self.site)) if r14 or r17 or r18 else (OnlineFilter, None)
         self.map_info, self.alt = eg.map_info(site), float(self.site.world_dem.data.max()) + 100.0
+        self.prepare()
         h0 = float(self.site.world_dem.sample(self.start_xy[:1], self.start_xy[1:])[0])
         lat, lon = self.f.to_latlon(*self.start_xy)
         os.environ["PX4_SIM_SPEED_FACTOR"] = str(speed)
@@ -131,7 +132,7 @@ class Flight(Sih):
                 elif k == "HIL_STATE_QUATERNION":
                     self.on_truth(m)
                 elif k == "GLOBAL_POSITION_INT":
-                    self.px4_xy = self.f.to_xy(m.lat / 1e7, m.lon / 1e7)
+                    self.px4_xy = self.f.to_xy(m.lat / 1e7, m.lon / 1e7); self.px4_alt = m.alt / 1e3
                 elif k == "GPS_GLOBAL_ORIGIN":
                     self.origin = (m.latitude / 1e7, m.longitude / 1e7, m.altitude / 1e3)
                 elif k == "STATUSTEXT":
@@ -144,6 +145,22 @@ class Flight(Sih):
                     mode = (m.custom_mode >> 16) & 255
                     if mode != self.mode:
                         self.events.append((round(self.t, 1), f"mode {mode}")); self.mode = mode
+                else:
+                    self.heard(k, m)
+
+    # ---------------------------------------------------------------- what a whole mission does otherwise (mission/fly.py)
+    def prepare(self):
+        """Before PX4 starts: may change where the drone stands and how high it flies."""
+
+    def heard(self, kind, m):
+        """Any other message of PX4."""
+
+    def first_place(self, p):
+        """The place our filter is told at its start: the GNSS position, 2 m wrong per axis."""
+        return p[:2] + self.init_err
+
+    def look(self, img, guess, r_est, p):
+        return self.front.fix(img, guess, r_est)
 
     def on_truth(self, m):
         dt = 0.0 if self.last_truth is None else self.t - self.last_truth[0]
@@ -248,13 +265,13 @@ class Flight(Sih):
             t1 = time.perf_counter()
             # from here on: onboard quantities only
             if self.filter is None:
-                self.info_filter = dict(init_xy=(p[:2] + self.init_err).tolist(), init_sigma_m=INIT_SIGMA_M, map_info=self.map_info)
-                self.filter = self.Filter(p[:2] + self.init_err, INIT_SIGMA_M, self.map_info)                      # the GNSS position, 2 m wrong per axis
+                first = self.first_place(p); self.info_filter = dict(init_xy=first.tolist(), init_sigma_m=INIT_SIGMA_M, map_info=self.map_info)
+                self.filter = self.Filter(first, INIT_SIGMA_M, self.map_info)
             lost, self.was_lost = self.was_lost, False                          # anywhere in the step into this picture
             told = lost and self.vio_loss["told"]
             vio_xy, (ox, oy), locked = (ox, oy), *self.ground_lock(t, img, r_est, z_baro, ox, oy, lost)
             prior = self.filter.predict_xy(ox, oy, t, told)
-            f = dict(self.front.fix(img, np.array([prior[0], prior[1], z_baro]), r_est), t=t, odo_x=ox, odo_y=oy, **({"odo_locked": locked} if self.lock else {}), **({"odo_lost": True} if told else {}))
+            f = dict(self.look(img, np.array([prior[0], prior[1], z_baro]), r_est, p), t=t, odo_x=ox, odo_y=oy, **({"odo_locked": locked} if self.lock else {}), **({"odo_lost": True} if told else {}))
             attacked = self.attack_now(t)
             if attacked:                                                        # as evaluate_gauntlet.inject: truth + a fixed offset
                 a = self.attack["angle"]                                        # with "rate" (m/s) it creeps away, as evaluate_gauntlet.Creep
@@ -393,6 +410,15 @@ class Flight(Sih):
         self.run_for(self.route.duration + 1)
 
     # ---------------------------------------------------------------- the flight
+    def arm(self):
+        for _ in range(20):
+            self.command(M.MAV_CMD_DO_SET_MODE, M.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, 6)
+            self.command(M.MAV_CMD_COMPONENT_ARM_DISARM, 1)
+            self.run_for(2, lambda: self.armed and self.mode == 6)
+            if self.armed and self.mode == 6:
+                return
+        raise RuntimeError(f"did not arm: {self.events[-6:]}")
+
     def fly(self):
         out = dict(self.key, **self.info, outcome="flown")
         t_wall = time.time()
@@ -400,14 +426,7 @@ class Flight(Sih):
             self.run_for(60, lambda: self.origin and self.last_truth and self.t > 12)
             self.cmd_z = self.last_truth[1][2]; self.cmd_vz = 0.0
             self.run_for(2)
-            for _ in range(20):
-                self.command(M.MAV_CMD_DO_SET_MODE, M.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, 6)
-                self.command(M.MAV_CMD_COMPONENT_ARM_DISARM, 1)
-                self.run_for(2, lambda: self.armed and self.mode == 6)
-                if self.armed and self.mode == 6:
-                    break
-            else:
-                raise RuntimeError(f"did not arm: {self.events[-6:]}")
+            self.arm()
             self.go("climb")
             self.run_for(120, lambda: self.last_truth[1][2] > self.alt - 2)
             self.go("settle"); self.run_for(5)

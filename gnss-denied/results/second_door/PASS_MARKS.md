@@ -168,7 +168,7 @@ Trusted per block, in the same order: VER-1 20 / 44 / 40 / 40, VER-2 16 / 45 / 3
 | Set | Flights | Trusted, way shut -> by the rule | Hazardous / misleading | Second way alone over 10 m off | Mark |
 |---|---|---|---|---|---|
 | Veraval, hard weather (`repaired_hard.md`) | 68 | 4.7 -> 7.5 % | 0 / 0 | 9 of 3,443 = 0.261 % | K4 met: all matches 9 of 9,294 = 0.10 %, asked 0.5 % |
-| 13 wide areas (`count_second2.py`) | 88 | 47.4 -> 55.9 % | 0 / 0 | see below | D8 met, D10 below |
+| 13 wide areas (`count_second2.py`) | 88 | 47.4 -> 55.9 % | 0 / 0 | 11 of 3,280 = 0.335 %, all in one flight at Phalodi (`MAPS_APART.md`) | D8 and D10 met (no area lost trust), D9: all matches 0.044 % met, second way alone **missed** (0.1 %) |
 | Germany, real drone photos | 1 (718 photos) | 6.3 -> 45.0 % | 0 / 0 | 8 of 136 over 10 m (largest 14.7), 0 at a wrong place (34 m at its scale) | R1 to R4 met |
 | Ohio, real drone photos | 20 draws (760) | 4.2 -> 57.0 % | 0 / 0 | 0 of 360 (largest 3.1 m) | R1, R2, R5 met |
 

@@ -426,3 +426,13 @@ A new idea, not a new limit: the inertial sensor does not feel a false speed. Th
 - The one hazardous output (2 m/s, 30 %, fits over 2 s, 4 m) is an error of just over 15 m.
 - **Not shown:** ground that drags the odometry while the map matches stay good (dense traffic, a narrow river, water that looks as on the map); there a false speed can still meet a trusted position. Other heights and places, real water, real sensors: not flown either.
 
+
+## What our visibility figures mean (added 2026-12-28; nothing was flown again)
+
+Our formula, exp(-3.912 x distance / visibility), counts a dark object as visible down to 2 % contrast. Weather services give the distance for 5 %, which is exp(-2.996 x distance / visibility). For the same air their figure is 0.766 times ours:
+
+| Written in our tables | 0.2 km | 0.5 km | 1 km | 2 km | 5 km | 10 km |
+|---|---|---|---|---|---|---|
+| Weather report for the same air | 0.15 km | 0.38 km | 0.77 km | 1.53 km | 3.83 km | 7.66 km |
+
+So every haze or fog flight here had thicker air than its label says when read as a weather report. The results stay as they are; at the visibility a weather service reports, the picture is clearer than in the flight of the same label.
