@@ -162,3 +162,22 @@ Trusted per block, in the same order: VER-1 20 / 44 / 40 / 40, VER-2 16 / 45 / 3
 - **K2 missed:** second way alone 4 of 3,721 = 0.107 %, the mark is 0.1 %. K1 and K3 (47.4 % trusted, mark 36) are met. My expectation of fewer wrong ones was wrong too: 4 instead of 3.
 - The four lie 10.0 to 12.0 m off, two of them the same place in one flight; the filter used none. Of the seven that come in when the way is open everywhere the rule keeps out three, among them the only one far off (20.9 m), and with them 28 % of the matches this way brings.
 - As said before the flights: **shut again** in `px4/chain.py` (`OPEN_WITHOUT_YEARS = False`), in `india_real.py`, `india_wide.py` and in the replays of real pictures, until the owner decides. The flights in hard weather, over the 13 areas and on the real pictures are still flown again, so that the decision rests on right numbers.
+
+## The sets that were still open, counted 15:37 UTC, 2026-12-28, all with the repaired rule
+
+| Set | Flights | Trusted, way shut -> by the rule | Hazardous / misleading | Second way alone over 10 m off | Mark |
+|---|---|---|---|---|---|
+| Veraval, hard weather (`repaired_hard.md`) | 68 | 4.7 -> 7.5 % | 0 / 0 | 9 of 3,443 = 0.261 % | K4 met: all matches 9 of 9,294 = 0.10 %, asked 0.5 % |
+| 13 wide areas (`count_second2.py`) | 88 | 47.4 -> 55.9 % | 0 / 0 | see below | D8 met, D10 below |
+| Germany, real drone photos | 1 (718 photos) | 6.3 -> 45.0 % | 0 / 0 | 8 of 136 over 10 m (largest 14.7), 0 at a wrong place (34 m at its scale) | R1 to R4 met |
+| Ohio, real drone photos | 20 draws (760) | 4.2 -> 57.0 % | 0 / 0 | 0 of 360 (largest 3.1 m) | R1, R2, R5 met |
+
+1,436 windows at least 1 km from the true place: taken by neither way (R3 met).
+
+**Still missing for a decision: the attacks, with round 17,** the version in use since Dec 27. Written before that run (`with_round17.py`, stored flights replayed, three placements of the seven attacks, the same draws with the way shut and by the rule, Veraval day and hard and the 13 areas):
+
+| # | Mark |
+|---|---|
+| Q1 | round 17, no attack: 0 hazardous, 0 misleading in each set |
+| Q2 | round 17 under attack: hazardous outputs with the second way not more than with the way shut, in each set |
+| Q3 | round 17 under attack: not more with the second way than round 12 has with the way shut (what the drone had until Dec 26), in each set |
