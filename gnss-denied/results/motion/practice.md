@@ -20,7 +20,7 @@
 
 ## What to assume for heading and scale (1 sigma, over 60 s)
 
-0.5 deg and 1 % would not be honest in any condition, for either version (1 % fits the scale at dusk only).
+0.5 deg would not be honest in any condition, for either version. 1 % of scale is about right by day and at dusk, too little in winter, monsoon and hard weather.
 
 | Weather | today's: heading, scale | new, heading right at the start | new, started by the compass |
 |---|---|---|---|
