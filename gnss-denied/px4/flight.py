@@ -80,7 +80,8 @@ def confirm_lap(home, heading, lap):
 
 
 class Flight(Sih):
-    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=True, lock=True, r14=False, r17=False, r18=False, vio_loss=None):
+    def __init__(self, site, seed, start="approach", nav="full", attack=None, vio_bias=0.0, survey=True, hold_s=HOLD_S, instance=0, speed=4.0, wind=True, vio_sigma=VIO_SIGMA_MPS, params=None, ulog=None, confirm=True, lock=True, r14=False, r17=None, r18=False, vio_loss=None):
+        r17 = not (r14 or r18) if r17 is None else r17                              # round 17 is in use since 2026-12-27 (owner's decision); r17=False flies round 12
         self.key = dict(site=site, seed=seed, start=start, nav=nav, attack=attack, vio_bias=vio_bias, hold_s=hold_s, survey=survey, vio_sigma=vio_sigma, params=params, confirm=confirm, lock=lock, navigator=round18.NAME if r18 else round17.NAME if r17 else round14.NAME if r14 else NAME)
         self.vio_sigma, self.ulog, self.confirm = vio_sigma, ulog, confirm
         # vio_loss=dict(phase=, after_s=, seconds=, told=): the odometry stops, PX4 hears no velocity; told: the filter hears odo_lost. Once it is back for BACK_S, OFFBOARD is asked for again if PX4 left it

@@ -1171,7 +1171,7 @@ making strips needs a new table, which is again the owner's decision. Marks and 
 A "stuck" wrong match rides along with the vehicle at a fixed wrong offset for 30 or 60 s. The filter weighs a new story against the last 40 s only, so right matches from a minute before counted for nothing. Now every story is kept. The filter's own story and each other one are fitted
 together with everything S1's odometry may do in between, plus a jump. If the jump is needed, the own story is believed only with three times the ground of the other (the filter's existing rule). Position and used matches stay the same, the level is never lower. The limit comes from the odometry spec, first try, nothing tuned.
 
-| | Round 12 (in use) | Round 16 | **Round 17** |
+| | Round 12 (in use until 2026-12-27) | Round 16 | **Round 17 (in use)** |
 |---|---|---|---|
 | Test, available | 34.62 % | 36.73 % | **36.73 %** |
 | Test, hazardous under attack | 2,051 | 395 | **305** (0 / 0 / 0 / 0 / 32 / 273 / 0) |
@@ -1185,7 +1185,9 @@ together with everything S1's odometry may do in between, plus a jump. If the ju
 
 **Second try, not adopted: the start as evidence** (`results/stuck/PASS_MARKS.md`). With a start known to 3 m, as after a take-off on GNSS, it removes nearly all stuck-match hazards on dev (202 -> 0 on the exam's attacks, 2,277 -> 40 on the other lengths). But it costs 1.10 points of availability there (allowed: 1.0), and in recorded closed-loop flights it raises false alarms in 89 of 215. One cause is known (it ignores the way flown between start and story), the rest is not.
 
-`nav_system.py` is still round 12. The live version (`px4/round17.py`) equals the exam's frame by frame and has not been flown in the closed loop.
+**In use since 2026-12-27 04:26 UTC, by the owner's decision ("Use round 17").** `px4/flight.py` flies it unless told otherwise; `r17=False` still flies round 12. In the closed loop (`results/near/ROUND18_MARKS.md`, E7 and E8) it met every mark but one: over the attacked flights 7 dangerous outputs against 60 for round 12, but in one flight, `amboy_1`, 1 against 0 (15.04 m for half a second). 24 flights with a loss of the odometry: 0 dangerous, 0 misleading.
+
+The batch form is `sim/s0/nav_system_lost17.py`. `nav_system.py` stays round 12, because round 17 is built on it and flights that are still queued are compared with it; the Indian batch programs follow once those are done.
 
 ## Round 16: the creep test (`sim/s0/creep.py`, 2026-12-24), promoted by the locked rule over rounds 12 and 15
 
