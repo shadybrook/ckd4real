@@ -34,3 +34,8 @@ Once, on VER-5, VER-7, VER-8 (28 flights at day, 28 hard, same draws as the stor
 | T5 | Trusted time on the 13 areas | at least 1.00 times |
 
 Reported without a mark: under 10 m, largest error while trusted, flights that lose more than 10 points. It is taken into use only if all five are met.
+
+## Before the judged run, 18:00 UTC, 2026-12-28
+The run was held back on 2026-12-26 because the second way in asked its rule at a mirrored place. That is repaired, all stored flights were flown again with the repaired rule (`day_second2`, `hard_second2`, `flights_second2`), and they are what the marks compare with. Marks, constants and program are unchanged since 09:27 UTC on 2026-12-26; the practice there still had the faulty rule.
+Added, not a mark: VER-5 by day once with the reading switched off (`OFF=1`), to see how much this machine alone changes against the stored flights.
+If all five are met, it still has to be joined with round 17 and its watches (the stored flights and this run use the round 12 filter), and be judged there before the drone flies with it.
