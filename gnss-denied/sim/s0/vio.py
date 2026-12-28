@@ -15,7 +15,7 @@ from trajectory import G
 DEG, N = math.pi / 180, 22
 START = dict(pos=(0.01, 0.01, 1.0), vel=0.2, tilt=0.5 * DEG, yaw=0.2 * DEG, gyro=2.5 * DEG / 60, acc=0.03, delay=0.012, scale=0.02, compass=2.0 * DEG)
 DELAY_S = 0.012                                                                  # first guess of the camera's delay; the rest is estimated
-NOISE = dict(gyro=0.014 * DEG, acc=0.018, gyro_walk=5e-4 * DEG, acc_walk=2e-3)    # per sqrt(Hz), per sqrt(s); the accelerometer with shaking (imu.py)
+NOISE = dict(gyro=0.014 * DEG, acc=0.018, gyro_walk=np.array([6e-3, 6e-3, 2e-3]) * DEG, acc_walk=2e-3)    # per sqrt(Hz), per sqrt(s); the accelerometer with shaking (imu.py); the gyro's offset moves with the speed, since the air's push of up to 0.3 g works on it (0.1 deg/s per g)
 SCALE_S, COMPASS_S = 120.0, 120.0                                                # how long height error and compass error persist
 POINT, FIT_M, BARO_M, YAW_M = 0.0008, 0.1, 0.3, 0.7 * DEG                       # pointing of a picture (rad: shaking, jitter), noise of a pair (m), of the barometer (m), of the compass, fresh each time
 GATE, WRONG, LOST_MPS = 13.8, 4, 0.35                                            # chi-square of a pair (99.9 %); pairs refused in a row until it says lost; 1 sigma of the speed above which it says lost
@@ -86,7 +86,8 @@ class Motion:
             self.P[18:20, 18:20] = np.eye(2) * (POINT * h) ** 2; return False
         guess = way[:2] * (1 - self.scale); d = self.eye.between(*old[:3], g, r, self.p[2] - old[2], guess, lambda x, y: ground(x - way[0], y - way[1])); self.P[20:22, :] = 0; self.P[:, 20:22] = 0; self.P[20:22, 20:22] = np.eye(2) * (POINT * h) ** 2; self.e[2:] = 0; good = False
         if d is not None:
-            S = np.array([[0.0, -1.0, 0.0], [1.0, 0.0, 0.0]]); H = np.zeros((2, N)); H[:, 3:5] = np.eye(2) * dt; H[:, 8] = -J2 @ d; H[:, 9:12] = -h * dt * S @ self.r; H[:, 15] = -h * S @ (self.turn - old[3]); H[:, 16] = -d; H[:, 18:20] = -np.eye(2); H[:, 20:22] = np.eye(2)
+            # the weights come from the way expected, not from the way measured: with its own noise in them the scale would creep in one direction
+            S = np.array([[0.0, -1.0, 0.0], [1.0, 0.0, 0.0]]); H = np.zeros((2, N)); H[:, 3:5] = np.eye(2) * dt; H[:, 8] = -J2 @ guess; H[:, 9:12] = -h * dt * S @ self.r; H[:, 15] = -h * S @ (self.turn - old[3]); H[:, 16] = -way[:2]; H[:, 18:20] = -np.eye(2); H[:, 20:22] = np.eye(2)
             good = self.correct(H, d - guess + self.e[:2], np.eye(2) * FIT_M ** 2, GATE)
         self.refused = 0 if good else self.refused + (d is not None); self.e[:2] = self.e[2:]; self.P[18:20] = self.P[20:22]; self.P[:, 18:20] = self.P[:, 20:22]; self.P[20:22] = 0; self.P[:, 20:22] = 0; self.log.append((d is not None, good, self.sigma())); return good
 
