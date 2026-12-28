@@ -1,0 +1,108 @@
+{
+ "site": "r142",
+ "seed": 1142,
+ "start": "approach",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.05,
+ "hold_s": 300.0,
+ "survey": true,
+ "vio_sigma": 1.0,
+ "params": null,
+ "confirm": {
+  "seconds": 214.48,
+  "max_dist": 194.1555815959064,
+  "end_dist": 112.2394973752554,
+  "over_15m_s": 93.90560109915273,
+  "frames": 178,
+  "healthy": 0.0,
+  "hmi": 0,
+  "mi": 0,
+  "pl_median": 71.2532858213055,
+  "pl_max": 95.31391446733724,
+  "err_median": 6.5124917306268655,
+  "err_max": 9.593153620027877,
+  "err_healthy_max": null,
+  "px4_err_max": 158.45872980003912,
+  "fixes_seen": 0.0056179775280898875,
+  "fixes_used": 0.0
+ },
+ "lock": true,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+coast+mapcert4+refuse+confirm80",
+ "wind_mps": 0.42461736564668506,
+ "gps_error_m": 2.8668703504843616,
+ "alt_amsl": 362.70135498046875,
+ "centre": [
+  545.0857865697593,
+  577.3951327031937
+ ],
+ "outcome": "stopped: over 100 m from the commanded point",
+ "wall_s": 324.8303406238556,
+ "sim_s": 409.936,
+ "fixes_sent": 0,
+ "fix_late_s_p99": null,
+ "events": [
+  [
+   1.8,
+   "mode 4"
+  ],
+  [
+   14.8,
+   "mode 6"
+  ],
+  [
+   14.8,
+   "phase climb"
+  ],
+  [
+   35.4,
+   "phase settle"
+  ],
+  [
+   40.4,
+   "phase approach"
+  ],
+  [
+   135.2,
+   "phase wait"
+  ],
+  [
+   195.4,
+   "phase confirm"
+  ]
+ ],
+ "init_xy": [
+  536.4908012502385,
+  328.10654612850846
+ ],
+ "init_sigma_m": 3.0,
+ "map_info": {
+  "map_bias_bound_m": 2.8171875696409465,
+  "status": "certified"
+ },
+ "renavigated": [
+  {
+   "t": 195.896,
+   "vio_error": [
+    -0.039853265940108705,
+    0.009119743873831609
+   ],
+   "before": [
+    537.2039618262764,
+    581.758055311881,
+    0.0,
+    0.0
+   ],
+   "after": [
+    540.9804573067613,
+    580.8938683823965,
+    0.0,
+    0.0
+   ],
+   "pl_before": 66.91148665726485,
+   "pl_after": 66.74039482385648
+  }
+ ],
+ "render_s": 0.334653888000048,
+ "navigate_s": 0.0884956320001038
+}
