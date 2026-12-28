@@ -17,6 +17,7 @@ import flight                                                                   
 import geo                                                                       # noqa: E402
 import plan as P                                                                 # noqa: E402
 from decisions import DecisionLog                                                # noqa: E402
+from weather import LiveWeather                                              # noqa: E402
 from sih import M                                                                # noqa: E402
 
 flight.PHASES += ["descent", "landing"]
@@ -28,15 +29,23 @@ COLS = ["t", "x", "y", "z", "vn", "ve", "vd", "tilt_deg", "cmd_x", "cmd_y", "cmd
 
 
 class Mission(flight.Flight):
-    def __init__(self, site, plan, seed, way="B", start="c", off=10.0, vio_bias=0.05, instance=0, wind=True, params=None, speed=4.0, only=None, ulog=None, back_door=None):
+    def __init__(self, site, plan, seed, way="B", start="c", off=10.0, vio_bias=0.05, instance=0, wind=True, params=None, speed=4.0, only=None, ulog=None, back_door=None, weather=None):
+        self.air = weather and LiveWeather(weather, 900000 + seed)
         self.back_door = back_door; self.plan, self.way, self.how, self.off, self.only = plan, way, start, off, only; self.decided, self.full, self.leg_no, self.px4_sigma, self.px4_alt, self.landed, self.cmd_vz, self.t_cmd, self.px4_yaw = DecisionLog(), [], -1, math.nan, math.nan, None, 0.0, None, math.nan
-        super().__init__(site, seed, nav=dict(A="vio_only", B="full", D="shadow")[way], vio_bias=vio_bias, instance=instance, wind=wind, speed=speed, ulog=ulog, params={**({} if way == "D" else NO_GNSS), **(params or {})}); self.key.update(plan=plan["name"], way=way, start=start, start_off_m=off)
-        see = self.camera.shoot; self.camera.shoot = lambda p, r: see(p, r) if p[2] - self.ground(self.site.world_dem, p) >= SEES_ABOVE_M else None
+        super().__init__(site, seed, nav=dict(A="vio_only", B="full", D="shadow")[way], vio_bias=vio_bias, instance=instance, wind=wind, speed=speed, ulog=ulog, params={**({} if way == "D" else NO_GNSS), **({} if not self.air else self.wind()), **(params or {})}); self.key.update(weather=weather, draws=self.air and self.air.q, plan=plan["name"], way=way, start=start, start_off_m=off)
+        if self.air:
+            self.info["wind_mps"] = self.air.q.get("wind_mps", 0.0)
+        see = (lambda p, r: self.air.shoot(self.site, self.camera.cam, self.last_truth[0], self.camera.rng)) if self.air else self.camera.shoot; self.camera.shoot = lambda p, r: see(p, r) if p[2] - self.ground(self.site.world_dem, p) >= SEES_ABOVE_M else None
         self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, M.MAVLINK_MSG_ID_ESTIMATOR_STATUS, 5e5); self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, M.MAVLINK_MSG_ID_EXTENDED_SYS_STATE, 2e5); self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, M.MAVLINK_MSG_ID_ATTITUDE, 4e4)
 
     ground = staticmethod(lambda dem, p: float(dem.sample(np.array([p[0]]), np.array([p[1]]))[0]))
 
+    def wind(self):
+        a = np.random.default_rng([98, self.air.k]).uniform(0, 2 * math.pi); w = self.air.q.get("wind_mps", 0.0); return dict(SIH_WIND_N=w * math.cos(a), SIH_WIND_E=w * math.sin(a))
+
     def prepare(self):
+        if self.air:                                                             # the slow drift of the barometer, on top of its usual error
+            read = self.sensors.read; self.sensors.read = lambda i, p, r: (lambda z, e: (z + self.air.baro_m(self.t), e))(*read(i, p, r))
         self.told, self.land_at = (np.array(self.f.to_xy(*self.plan[k]), float) for k in ("takeoff", "landing")); self.legs = P.legs(self.plan, self.f, self.camera.cam); a = np.random.default_rng([99, self.key["seed"]]).uniform(0, 2 * math.pi)
         self.start_xy = self.told + self.off * np.array([math.cos(a), math.sin(a)]); self.alt = self.ground(self.site.map_dem, self.told) + self.plan["height_m"]; way = [self.start_xy, *(q for l in self.legs for q in (l.a, l.b))]
         if not P.on_map(way, self.site.map_tex.data.shape[0] * self.site.map_tex.res, 60.0 + 40.0):
@@ -54,6 +63,8 @@ class Mission(flight.Flight):
 
     def on_truth(self, m):
         super().on_truth(m); p, q = self.last_truth[1], m.attitude_quaternion
+        if self.air:
+            self.air.saw(self.t, p, self.f.att_from_ned(geo.quat_dcm(q)))
         self.full.append((self.t, *p, m.vx / 100, m.vy / 100, m.vz / 100, math.degrees(math.acos(max(-1.0, min(1.0, 1 - 2 * (q[1] ** 2 + q[2] ** 2))))), *self.cmd_xy, math.nan if self.cmd_z is None else self.cmd_z, *self.px4_xy, self.px4_alt, self.px4_sigma, self.leg_no, flight.PHASES.index(self.phase), P.wrap(math.degrees(self.px4_yaw - math.atan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] ** 2 + q[3] ** 2))))))
 
     # ------------------------------------------------------------ what is commanded
@@ -164,9 +175,9 @@ def one(site, plan, seed, way, out=None, **more):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--plan", required=True); ap.add_argument("--site", required=True); ap.add_argument("--way", default="B", choices=list("ABD")); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--start", default="c", choices=list("abcd")); ap.add_argument("--off", type=float, default=10.0); ap.add_argument("--bias", type=float, default=0.05); ap.add_argument("--only", choices=["start"]); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--out"); ap.add_argument("--ulog")
+    ap = argparse.ArgumentParser(); ap.add_argument("--plan", required=True); ap.add_argument("--site", required=True); ap.add_argument("--way", default="B", choices=list("ABD")); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--start", default="c", choices=list("abcd")); ap.add_argument("--off", type=float, default=10.0); ap.add_argument("--bias", type=float, default=0.05); ap.add_argument("--only", choices=["start"]); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--out"); ap.add_argument("--ulog"); ap.add_argument("--weather", choices=["day", "hard", "monsoon", "winter", "summer", "dusk"])
     ap.add_argument("--sites", default=str(H.WORK.parent / "swarm_work_private" / "sites")); a = ap.parse_args(); geo.SITES = flight.eg.SITES = Path(a.sites); import frontend, sites; sites.SITES_DIR = frontend.SITES_DIR = Path(a.sites)
-    print(json.dumps(one(a.site, P.read(a.plan), a.seed, a.way, a.out, start=a.start, off=a.off, vio_bias=a.bias, only=a.only, instance=a.instance, ulog=a.ulog), indent=1, default=float))
+    print(json.dumps(one(a.site, P.read(a.plan), a.seed, a.way, a.out, start=a.start, off=a.off, vio_bias=a.bias, only=a.only, instance=a.instance, ulog=a.ulog, weather=a.weather), indent=1, default=float))
 
 
 if __name__ == "__main__":
