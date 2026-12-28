@@ -1,4 +1,25 @@
-# Motion sensing: state of the build, 2026-12-26
+# Motion sensing: state of the build, 2026-12-28
+
+**Practice only. Whole flights are flown side by side with today's version since 2026-12-28; no mark is judged, nothing is adopted.** Filter tests: `sim/s0/test_vio.py`, 9, all pass. `sim/s0/test_lock.py` could not run here: the American site pictures (`data/sites/amboy/world.png`) are not on this machine; no locked file was changed.
+
+## Faults found on 2026-12-28, each seen in practice flights and then mended
+
+The flights on which a fault was seen are used again afterwards, so they are practice and prove nothing.
+
+1. **The way turned by up to 12 deg and shrank by 5 % in long flights.** The gyro's offset moves with the push of the air (0.1 deg/s per g), the filter took it as nearly constant; and the measured way stood in its own weights.
+2. **Too sure of its heading.** Started from the compass, the filter counted the compass error twice as if independent, and let its constant half fade. 70 % of 60 s pieces within 2 of its sigma (4 day flights), 90 % after the repair (9 day flights); M9 asks 95 %.
+3. **Two hard flights ran away** (VER-1_1023_1101 up to 83 km off, mostly said; VER-1_1023_1124 more than 1.5 m/s wrong for 41 % of the time, not said). First guess, fog and too little contrast: wrong. With exact attitude 92 to 100 % of their pairs are found and right to 0.07 m. Cause: the camera is 44 and 49 ms late there, the filter began with 12 +- 12 ms and refused good pairs. Now 25 +- 15 ms; the noise of a pair follows how far pairs miss; "lost" also when 5 of the last 20 pairs are refused.
+4. **A speed of 139 m/s was possible.** Now more than 35 m/s over the ground is lost at once and the filter begins again. The limit comes from the vehicle and the wind range (30 deg of tilt against a drag of 0.3 /s: 18.9 m/s; wind 12; 3 sigma of gusts 3.6), not from these flights.
+
+VER-4, open since 2026-12-26 ("2 to 3 times what the filter says"): one unlucky draw of sensor errors, the same in all four weathers. Over 12 draws the error is 1.0 to 1.2 times the filter's sigma.
+
+## Is today's part really today's version?
+
+Asked by the main session, because hard flights came back up to 3.9 m away from the stored ones. VER-4_1101_1124_H100a hard was flown with `india_live.py` itself on this machine: equal to the "old" part of `vio_fly.py` to the last digit (0.0 m); against the stored file it differs from the second step on, by more than 1 mm from step 75, by up to 3.86 m. So the copy is right and the difference comes from the machine the flight is computed on. The trusted share is the same in the six hard flights that can be compared.
+
+---
+
+# State on 2026-12-26 (kept as written; "not good yet" is overtaken by the above)
 
 **Not finished. No whole practice flight has been flown with it, nothing is joined to the navigator, no mark is judged.** Stopped because of the usage limit.
 
