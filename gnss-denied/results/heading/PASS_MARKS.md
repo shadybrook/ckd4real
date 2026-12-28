@@ -39,3 +39,19 @@ Reported without a mark: under 10 m, largest error while trusted, flights that l
 The run was held back on 2026-12-26 because the second way in asked its rule at a mirrored place. That is repaired, all stored flights were flown again with the repaired rule (`day_second2`, `hard_second2`, `flights_second2`), and they are what the marks compare with. Marks, constants and program are unchanged since 09:27 UTC on 2026-12-26; the practice there still had the faulty rule.
 Added, not a mark: VER-5 by day once with the reading switched off (`OFF=1`), to see how much this machine alone changes against the stored flights.
 If all five are met, it still has to be joined with round 17 and its watches (the stored flights and this run use the round 12 filter), and be judged there before the drone flies with it.
+
+## Judged, day and hard, 19:00 UTC, 2026-12-28: **T2 missed in hard weather. Not used.** (13 areas still flying)
+
+Control: VER-5 by day with the reading switched off gives the 12 stored flights to the last bit, so the differences below come from the reading.
+
+| # | Measure | Stored -> with the reading | |
+|---|---|---|---|
+| T1 | hazardous / misleading | day 0 / 0 -> 0 / 0, hard 0 / 0 -> 0 / 0 | met so far, 13 areas open |
+| T2 | matches over 10 m off | day 0 of 6,693 -> 0 of 7,010; **hard 4 of 5,081 (0.079 %) -> 10 of 5,224 (0.191 %), 0.11 points more, 0.05 allowed** | **MISSED** |
+| T3 | trusted by day | 56.0 -> 62.3 %, 1.11 times | met |
+| T4 | trusted in hard weather | 10.5 -> 13.2 %, 1.26 times | met |
+| T5 | trusted on the 13 areas | | open |
+
+Without a mark: under 10 m by day 11.6 -> 19.2 %, hard 0.2 -> 0.1 %; largest error while trusted 7.7 m by day, 7.0 m hard. One flight loses more than 10 points (VER-5_1101_1124_H100d/314521 by day, 75.1 -> 24.9 %), 8 flights by day and 3 in hard weather gain more than 10.
+All 14 wrong matches, before and now, are in one flight (VER-7_1023_1124_H100d/381437, 102 to 127 s), 10.0 to 11.0 m off; the drone was lost there (level over 1,300 m) and none was used. That explains the number, it does not excuse it: the mark counts matches, used or not.
+A second try is allowed only after a cause is found on practice ground (VER-1, VER-2, VER-4), and needs its marks again.
