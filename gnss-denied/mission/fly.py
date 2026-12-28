@@ -24,15 +24,15 @@ NO_GNSS = dict(SENS_EN_GPSSIM=0, EKF2_GPS_CTRL=0, EKF2_HGT_REF=0, EKF2_NOAID_TOU
 MATCH_ABOVE_M, SEES_ABOVE_M = 60.0, 30.0                                         # no map matching under 60 m above ground (smallest patch 50 m); under 30 m the photos' pixels are too coarse for any picture
 UP_MPS, FOLLOW_MPS, DOWN_MPS, HAND_OVER_M = 3.0, 2.0, 1.5, 15.0                  # climb; how fast the height follows the ground; descent; from there PX4 lands by itself
 AUTO_LAND = (4, 6)                                                               # PX4 main and sub mode
-COLS = ["t", "x", "y", "z", "vn", "ve", "vd", "tilt_deg", "cmd_x", "cmd_y", "cmd_z", "px4_x", "px4_y", "px4_alt", "px4_sigma", "leg", "phase"]
+COLS = ["t", "x", "y", "z", "vn", "ve", "vd", "tilt_deg", "cmd_x", "cmd_y", "cmd_z", "px4_x", "px4_y", "px4_alt", "px4_sigma", "leg", "phase", "px4_yaw_off_deg"]
 
 
 class Mission(flight.Flight):
-    def __init__(self, site, plan, seed, way="B", start="b", off=10.0, vio_bias=0.05, instance=0, wind=True, params=None, speed=4.0, only=None, ulog=None, back_door=None):
-        self.back_door = back_door; self.plan, self.way, self.how, self.off, self.only = plan, way, start, off, only; self.decided, self.full, self.leg_no, self.px4_sigma, self.px4_alt, self.landed, self.cmd_vz, self.t_cmd = DecisionLog(), [], -1, math.nan, math.nan, None, 0.0, None
+    def __init__(self, site, plan, seed, way="B", start="c", off=10.0, vio_bias=0.05, instance=0, wind=True, params=None, speed=4.0, only=None, ulog=None, back_door=None):
+        self.back_door = back_door; self.plan, self.way, self.how, self.off, self.only = plan, way, start, off, only; self.decided, self.full, self.leg_no, self.px4_sigma, self.px4_alt, self.landed, self.cmd_vz, self.t_cmd, self.px4_yaw = DecisionLog(), [], -1, math.nan, math.nan, None, 0.0, None, math.nan
         super().__init__(site, seed, nav=dict(A="vio_only", B="full", D="shadow")[way], vio_bias=vio_bias, instance=instance, wind=wind, speed=speed, ulog=ulog, params={**({} if way == "D" else NO_GNSS), **(params or {})}); self.key.update(plan=plan["name"], way=way, start=start, start_off_m=off)
         see = self.camera.shoot; self.camera.shoot = lambda p, r: see(p, r) if p[2] - self.ground(self.site.world_dem, p) >= SEES_ABOVE_M else None
-        self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, M.MAVLINK_MSG_ID_ESTIMATOR_STATUS, 5e5); self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, M.MAVLINK_MSG_ID_EXTENDED_SYS_STATE, 2e5)
+        self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, M.MAVLINK_MSG_ID_ESTIMATOR_STATUS, 5e5); self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, M.MAVLINK_MSG_ID_EXTENDED_SYS_STATE, 2e5); self.command(M.MAV_CMD_SET_MESSAGE_INTERVAL, M.MAVLINK_MSG_ID_ATTITUDE, 4e4)
 
     ground = staticmethod(lambda dem, p: float(dem.sample(np.array([p[0]]), np.array([p[1]]))[0]))
 
@@ -46,13 +46,15 @@ class Mission(flight.Flight):
     def heard(self, kind, m):
         if kind == "ESTIMATOR_STATUS":
             self.px4_sigma = m.pos_horiz_accuracy
+        elif kind == "ATTITUDE":
+            self.px4_yaw = m.yaw
         elif kind == "EXTENDED_SYS_STATE":
             if m.landed_state != self.landed:
                 self.landed = m.landed_state; self.events.append((round(self.t, 1), f"landed state {m.landed_state}"))
 
     def on_truth(self, m):
         super().on_truth(m); p, q = self.last_truth[1], m.attitude_quaternion
-        self.full.append((self.t, *p, m.vx / 100, m.vy / 100, m.vz / 100, math.degrees(math.acos(max(-1.0, min(1.0, 1 - 2 * (q[1] ** 2 + q[2] ** 2))))), *self.cmd_xy, math.nan if self.cmd_z is None else self.cmd_z, *self.px4_xy, self.px4_alt, self.px4_sigma, self.leg_no, flight.PHASES.index(self.phase)))
+        self.full.append((self.t, *p, m.vx / 100, m.vy / 100, m.vz / 100, math.degrees(math.acos(max(-1.0, min(1.0, 1 - 2 * (q[1] ** 2 + q[2] ** 2))))), *self.cmd_xy, math.nan if self.cmd_z is None else self.cmd_z, *self.px4_xy, self.px4_alt, self.px4_sigma, self.leg_no, flight.PHASES.index(self.phase), P.wrap(math.degrees(self.px4_yaw - math.atan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] ** 2 + q[3] ** 2))))))
 
     # ------------------------------------------------------------ what is commanded
     def command_at(self, t):
@@ -162,7 +164,7 @@ def one(site, plan, seed, way, out=None, **more):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--plan", required=True); ap.add_argument("--site", required=True); ap.add_argument("--way", default="B", choices=list("ABD")); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--start", default="d", choices=list("abcd")); ap.add_argument("--off", type=float, default=10.0); ap.add_argument("--bias", type=float, default=0.05); ap.add_argument("--only", choices=["start"]); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--out"); ap.add_argument("--ulog")
+    ap = argparse.ArgumentParser(); ap.add_argument("--plan", required=True); ap.add_argument("--site", required=True); ap.add_argument("--way", default="B", choices=list("ABD")); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--start", default="c", choices=list("abcd")); ap.add_argument("--off", type=float, default=10.0); ap.add_argument("--bias", type=float, default=0.05); ap.add_argument("--only", choices=["start"]); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--out"); ap.add_argument("--ulog")
     ap.add_argument("--sites", default=str(H.WORK.parent / "swarm_work_private" / "sites")); a = ap.parse_args(); geo.SITES = flight.eg.SITES = Path(a.sites); import frontend, sites; sites.SITES_DIR = frontend.SITES_DIR = Path(a.sites)
     print(json.dumps(one(a.site, P.read(a.plan), a.seed, a.way, a.out, start=a.start, off=a.off, vio_bias=a.bias, only=a.only, instance=a.instance, ulog=a.ulog), indent=1, default=float))
 

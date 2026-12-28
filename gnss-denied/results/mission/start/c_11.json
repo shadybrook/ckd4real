@@ -1,0 +1,94 @@
+{
+ "site": "VER-5_1023_1101_H100a",
+ "seed": 11,
+ "start": "c",
+ "nav": "full",
+ "attack": null,
+ "vio_bias": 0.05,
+ "hold_s": 300.0,
+ "survey": true,
+ "vio_sigma": 1.0,
+ "params": {
+  "SENS_EN_GPSSIM": 0,
+  "EKF2_GPS_CTRL": 0,
+  "EKF2_HGT_REF": 0,
+  "EKF2_NOAID_TOUT": 2500000,
+  "EKF2_EV_QMIN": 1,
+  "COM_POS_FS_EPH": -1.0
+ },
+ "confirm": true,
+ "lock": true,
+ "navigator": "fused+relevel+attitude+conflict+memory+unproven8+anchors+skeptic+coast+mapcert4+refuse+confirm80+strips3+witness+creep+memory",
+ "plan": "first_VER-5",
+ "way": "B",
+ "start_off_m": 10.0,
+ "wind_mps": 1.3949424639336265,
+ "gps_error_m": 3.2605322492409745,
+ "alt_amsl": 107.79101419448853,
+ "centre": [
+  566.5532972111087,
+  568.2403408690664
+ ],
+ "outcome": "flown",
+ "origin": [
+  20.9123901,
+  70.3701,
+  6.301
+ ],
+ "confirm_loop": {
+  "needed": true,
+  "healthy": true,
+  "legs": 8,
+  "seconds": 346.5
+ },
+ "wall_s": 256.9771499633789,
+ "sim_s": 467.54,
+ "fixes_sent": 217,
+ "events": [
+  [
+   1.7,
+   "landed state 1"
+  ],
+  [
+   1.7,
+   "mode 4"
+  ],
+  [
+   14.7,
+   "mode 6"
+  ],
+  [
+   14.7,
+   "phase climb"
+  ],
+  [
+   15.7,
+   "landed state 2"
+  ],
+  [
+   51.0,
+   "phase wait"
+  ],
+  [
+   111.5,
+   "phase confirm"
+  ],
+  [
+   407.5,
+   "phase hold"
+  ]
+ ],
+ "late_s_p99": 0.011999999999943611,
+ "all": {
+  "frames": 912,
+  "trusted": 0.24061810154525387,
+  "hazardous": 0,
+  "misleading": 0,
+  "error_trusted_max": 3.527914963886983,
+  "first_trusted_s": 344.32399999999996,
+  "px4_error_max": 10.960595645552132,
+  "px4_error_end": 3.2326897275775517,
+  "px4_within_3_sigma_after_s": 0.0,
+  "px4_error_60s_after": 2.2804310103418466
+ }
+}
