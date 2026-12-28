@@ -1,0 +1,63 @@
+{"t": 12.0, "what": "43003", "accuracy_m": 3.0}
+{"t": 12.02, "what": "trust", "est": [500.0, 300.0], "level_m": 22.0, "trusted": false, "on": "nothing", "match": "refused: too_low"}
+{"t": 14.64, "what": "armed"}
+{"t": 35.02, "what": "trust", "est": [501.3, 300.4], "level_m": 23.3, "trusted": false, "on": "nothing", "match": "refused: patch_outside_image"}
+{"t": 38.02, "what": "trust", "est": [501.4, 299.9], "level_m": 24.1, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 73.01, "what": "trust", "est": [499.9, 300.9], "level_m": 24.7, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 75.02, "what": "trust", "est": [499.9, 300.9], "level_m": 24.7, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 75.49, "what": "trust", "est": [499.9, 301.1], "level_m": 24.4, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 76.01, "what": "trust", "est": [499.9, 301.0], "level_m": 24.4, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 78.49, "what": "trust", "est": [500.0, 300.8], "level_m": 24.4, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 112.01, "what": "trust", "est": [500.8, 301.5], "level_m": 24.5, "trusted": false, "on": "nothing", "match": "refused: unconfirmed"}
+{"t": 134.01, "what": "trust", "est": [558.6, 355.1], "level_m": 13.1, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 136.49, "what": "trust", "est": [574.2, 354.2], "level_m": 11.9, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 140.5, "what": "trust", "est": [589.9, 360.0], "level_m": 13.0, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 161.02, "what": "trust", "est": [564.6, 343.8], "level_m": 7.7, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 166.02, "what": "trust", "est": [548.1, 332.4], "level_m": 9.7, "trusted": true, "on": "motion alone", "match": "refused: not_distinct"}
+{"t": 170.01, "what": "trust", "est": [536.0, 322.6], "level_m": 9.9, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 185.54, "what": "confirming loop", "needed": true, "healthy": true, "legs": 2, "seconds": 124.55600000000001}
+{"t": 185.54, "what": "leg", "number": 0, "kind": "out", "heading_deg": 122.3, "length_m": 374.5}
+{"t": 286.18, "what": "leg", "number": 1, "kind": "line", "heading_deg": 0.0, "length_m": 400.0, "turn_deg": -122.3, "way": "right"}
+{"t": 333.5, "what": "trust", "est": [481.0, 616.9], "level_m": 8.4, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 334.5, "what": "trust", "est": [484.7, 617.0], "level_m": 8.4, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 335.02, "what": "trust", "est": [486.5, 617.2], "level_m": 8.5, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 337.5, "what": "trust", "est": [495.8, 617.9], "level_m": 8.7, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 342.5, "what": "trust", "est": [516.3, 617.2], "level_m": 8.6, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 345.02, "what": "trust", "est": [526.5, 617.1], "level_m": 8.8, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 351.02, "what": "trust", "est": [550.0, 617.0], "level_m": 8.7, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 356.02, "what": "trust", "est": [570.9, 616.7], "level_m": 9.8, "trusted": true, "on": "motion alone", "match": "refused: not_distinct"}
+{"t": 362.02, "what": "trust", "est": [594.6, 616.6], "level_m": 10.0, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 366.02, "what": "trust", "est": [610.2, 616.9], "level_m": 9.1, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 371.02, "what": "trust", "est": [630.3, 617.2], "level_m": 10.1, "trusted": true, "on": "motion alone", "match": "refused: not_distinct"}
+{"t": 373.02, "what": "trust", "est": [638.6, 617.1], "level_m": 9.8, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 393.18, "what": "leg", "number": 2, "kind": "cross", "heading_deg": -90.0, "length_m": 66.7, "turn_deg": -90.0, "way": "right"}
+{"t": 416.85, "what": "leg", "number": 3, "kind": "line", "heading_deg": -180.0, "length_m": 400.0, "turn_deg": -90.0, "way": "right"}
+{"t": 468.02, "what": "trust", "est": [503.2, 550.3], "level_m": 9.4, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 468.5, "what": "trust", "est": [501.2, 550.3], "level_m": 9.4, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 473.02, "what": "trust", "est": [483.5, 549.4], "level_m": 9.6, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 476.5, "what": "trust", "est": [470.1, 549.3], "level_m": 10.0, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 523.86, "what": "leg", "number": 4, "kind": "cross", "heading_deg": -90.0, "length_m": 66.7, "turn_deg": 90.0, "way": "left"}
+{"t": 547.52, "what": "leg", "number": 5, "kind": "line", "heading_deg": 0.0, "length_m": 400.0, "turn_deg": 90.0, "way": "left"}
+{"t": 549.02, "what": "trust", "est": [300.5, 483.0], "level_m": 7.3, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 549.5, "what": "trust", "est": [301.2, 482.8], "level_m": 7.1, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 550.5, "what": "trust", "est": [303.9, 482.9], "level_m": 7.0, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 551.49, "what": "trust", "est": [307.6, 482.9], "level_m": 6.9, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 604.02, "what": "trust", "est": [517.8, 484.4], "level_m": 8.7, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 609.02, "what": "trust", "est": [537.6, 481.8], "level_m": 9.8, "trusted": true, "on": "motion alone", "match": "refused: not_distinct"}
+{"t": 613.01, "what": "trust", "est": [553.8, 482.6], "level_m": 9.8, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 654.53, "what": "leg", "number": 6, "kind": "home", "heading_deg": -137.5, "length_m": 271.3, "turn_deg": -137.5, "way": "right"}
+{"t": 701.49, "what": "trust", "est": [567.1, 361.9], "level_m": 9.1, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 702.49, "what": "trust", "est": [564.1, 359.4], "level_m": 9.1, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 703.02, "what": "trust", "est": [562.5, 358.1], "level_m": 9.2, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 707.5, "what": "trust", "est": [549.5, 346.1], "level_m": 10.3, "trusted": true, "on": "motion alone", "match": "refused: not_distinct"}
+{"t": 711.02, "what": "trust", "est": [539.3, 336.0], "level_m": 10.3, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 712.5, "what": "trust", "est": [535.3, 331.8], "level_m": 10.0, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 713.02, "what": "trust", "est": [533.9, 330.3], "level_m": 9.9, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 714.5, "what": "trust", "est": [529.6, 326.4], "level_m": 9.9, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 715.01, "what": "trust", "est": [528.0, 325.0], "level_m": 9.8, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 739.36, "what": "descent", "trusted": true}
+{"t": 761.5, "what": "trust", "est": [500.0, 299.5], "level_m": 7.7, "trusted": true, "on": "map and motion", "match": "refused: patch_outside_image"}
+{"t": 766.02, "what": "trust", "est": [499.7, 299.8], "level_m": 8.1, "trusted": true, "on": "map and motion", "match": "refused: too_low"}
+{"t": 766.5, "what": "trust", "est": [499.6, 299.7], "level_m": 8.1, "trusted": true, "on": "motion alone", "match": "refused: too_low"}
+{"t": 796.02, "what": "PX4 lands"}
+{"t": 820.64, "what": "disarmed"}

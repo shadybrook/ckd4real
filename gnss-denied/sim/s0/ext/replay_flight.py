@@ -113,7 +113,7 @@ def coarser(layer, res):
     return Layer(cv2.remap(data, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), res)
 
 
-SHUT = True                                      # as px4/chain.py: maps without another year have no second way; False: by the rule of repeats.py
+SHUT = False                                     # as px4/chain.py since 2026-12-28: maps without another year by the rule of repeats.py; True: no second way there
 
 
 class NoArchive:

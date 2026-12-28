@@ -29,10 +29,10 @@ COLS = ["t", "x", "y", "z", "vn", "ve", "vd", "tilt_deg", "cmd_x", "cmd_y", "cmd
 
 
 class Mission(flight.Flight):
-    def __init__(self, site, plan, seed, way="B", start="c", off=10.0, vio_bias=0.05, instance=0, wind=True, params=None, speed=4.0, only=None, ulog=None, back_door=None, weather=None):
+    def __init__(self, site, plan, seed, way="B", start="c", off=10.0, vio_bias=0.05, instance=0, wind=True, params=None, speed=4.0, only=None, ulog=None, back_door=None, weather=None, loop_home=False):
         self.air = weather and LiveWeather(weather, 900000 + seed)
-        self.back_door = back_door; self.plan, self.way, self.how, self.off, self.only = plan, way, start, off, only; self.decided, self.full, self.leg_no, self.px4_sigma, self.px4_alt, self.landed, self.cmd_vz, self.t_cmd, self.px4_yaw = DecisionLog(), [], -1, math.nan, math.nan, None, 0.0, None, math.nan
-        super().__init__(site, seed, nav=dict(A="vio_only", B="full", D="shadow")[way], vio_bias=vio_bias, instance=instance, wind=wind, speed=speed, ulog=ulog, params={**({} if way == "D" else NO_GNSS), **({} if not self.air else self.wind()), **(params or {})}); self.key.update(weather=weather, draws=self.air and self.air.q, plan=plan["name"], way=way, start=start, start_off_m=off)
+        self.back_door, self.loop_home = back_door, loop_home; self.plan, self.way, self.how, self.off, self.only = plan, way, start, off, only; self.decided, self.full, self.leg_no, self.px4_sigma, self.px4_alt, self.landed, self.cmd_vz, self.t_cmd, self.px4_yaw = DecisionLog(), [], -1, math.nan, math.nan, None, 0.0, None, math.nan
+        super().__init__(site, seed, nav=dict(A="vio_only", B="full", D="shadow")[way], vio_bias=vio_bias, instance=instance, wind=wind, speed=speed, ulog=ulog, params={**({} if way == "D" else NO_GNSS), **({} if not self.air else self.wind()), **(params or {})}); self.key.update(second_way=flight.chain.OPEN_WITHOUT_YEARS, loop_home=loop_home, weather=weather, draws=self.air and self.air.q, plan=plan["name"], way=way, start=start, start_off_m=off)
         if self.air:
             self.info["wind_mps"] = self.air.q.get("wind_mps", 0.0)
         see = (lambda p, r: self.air.shoot(self.site, self.camera.cam, self.last_truth[0], self.camera.rng)) if self.air else self.camera.shoot; self.camera.shoot = lambda p, r: see(p, r) if p[2] - self.ground(self.site.world_dem, p) >= SEES_ABOVE_M else None
@@ -137,7 +137,10 @@ class Mission(flight.Flight):
         turns = P.turns(self.legs)
         for i, l in enumerate(self.legs):
             self.leg_no = i; self.decided.leg(self.t, i, l, turns[i - 1] if i else None); self.route = flight.Path1([self.cmd_xy.copy(), l.b], self.plan["speed_mps"]); self.go("survey"); self.run_for(self.route.duration + 1)
-        self.leg_no = -1; self.go("hold"); self.run_for(10); f = self.frames[-1]; out["trusted_before_descent"] = bool(f["pl"] < flight.ALERT_M); self.decided.add(self.t, "descent", trusted=out["trusted_before_descent"]); self.go("descent")
+        self.leg_no = -1; self.go("hold"); self.run_for(10)
+        if self.loop_home and self.way == "B" and not self.healthy():                 # never down on a position it does not trust, if laps over home can still confirm it
+            out["home_loop"] = self.confirm_position(); self.decided.add(self.t, "confirming loop over home", **out["home_loop"]); self.go("hold"); self.run_for(10)
+        f = self.frames[-1]; out["trusted_before_descent"] = bool(f["pl"] < flight.ALERT_M); self.decided.add(self.t, "descent", trusted=out["trusted_before_descent"]); self.go("descent")
         self.run_for(200, lambda: self.cmd_z - self.ground(self.site.map_dem, self.land_at) <= HAND_OVER_M); self.go("landing"); self.decided.add(self.t, "PX4 lands")
         for _ in range(5):
             self.command(M.MAV_CMD_DO_SET_MODE, M.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, *AUTO_LAND); self.run_for(1, lambda: self.mode == AUTO_LAND[0])
@@ -175,9 +178,9 @@ def one(site, plan, seed, way, out=None, **more):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--plan", required=True); ap.add_argument("--site", required=True); ap.add_argument("--way", default="B", choices=list("ABD")); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--start", default="c", choices=list("abcd")); ap.add_argument("--off", type=float, default=10.0); ap.add_argument("--bias", type=float, default=0.05); ap.add_argument("--only", choices=["start"]); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--out"); ap.add_argument("--ulog"); ap.add_argument("--weather", choices=["day", "hard", "monsoon", "winter", "summer", "dusk"])
+    ap = argparse.ArgumentParser(); ap.add_argument("--plan", required=True); ap.add_argument("--site", required=True); ap.add_argument("--way", default="B", choices=list("ABD")); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--start", default="c", choices=list("abcd")); ap.add_argument("--off", type=float, default=10.0); ap.add_argument("--bias", type=float, default=0.05); ap.add_argument("--only", choices=["start"]); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--out"); ap.add_argument("--ulog"); ap.add_argument("--loop-home", action="store_true", help="laps over home before the descent if the position is not trusted"); ap.add_argument("--weather", choices=["day", "hard", "monsoon", "winter", "summer", "dusk"])
     ap.add_argument("--sites", default=str(H.WORK.parent / "swarm_work_private" / "sites")); a = ap.parse_args(); geo.SITES = flight.eg.SITES = Path(a.sites); import frontend, sites; sites.SITES_DIR = frontend.SITES_DIR = Path(a.sites)
-    print(json.dumps(one(a.site, P.read(a.plan), a.seed, a.way, a.out, start=a.start, off=a.off, vio_bias=a.bias, only=a.only, instance=a.instance, ulog=a.ulog, weather=a.weather), indent=1, default=float))
+    print(json.dumps(one(a.site, P.read(a.plan), a.seed, a.way, a.out, start=a.start, off=a.off, vio_bias=a.bias, only=a.only, instance=a.instance, ulog=a.ulog, weather=a.weather, loop_home=a.loop_home), indent=1, default=float))
 
 
 if __name__ == "__main__":

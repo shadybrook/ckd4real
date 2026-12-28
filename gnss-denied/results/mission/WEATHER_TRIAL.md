@@ -1,0 +1,43 @@
+# Missions in weather: 12 trial flights, 2026-12-28
+
+Not the judged set. Three places near Veraval, map photo of one date and camera photo of another (9 days apart), whole mission from `mission/plans/`, take-off 10 m beside the told point, start way c, no GNSS receiver. Pictures with the weather and camera faults of `india_real.py` (`mission/weather.py`). The second way in was still shut (opened by the owner while these flew). List: `mission/plans/weather_trial.json`.
+
+| Place | Weather | Flies on | Farthest from the route, m | Landed off the point, m | Our position trusted | trusted when the descent began | Tilt at touch-down |
+|---|---|---|---|---|---|---|---|
+| VER-5 | day | map matching | 5.6 | 1.8 | 85 % | yes | 3.4 deg |
+| VER-5 | day | motion sensing only | 35.4 | 36.9 | 88 % | yes | 2.1 deg |
+| VER-2 | day | map matching | 6.7 | 2.4 | 39 % | yes | 3.6 deg |
+| VER-2 | day | motion sensing only | 29.3 | 39.2 | 15 % | no | 4.8 deg |
+| VER-4 | day | map matching | 9.9 | 0.8 | 36 % | yes | 2.3 deg |
+| VER-4 | day | motion sensing only | 26.6 | 32.2 | 45 % | yes | 5.7 deg |
+| VER-5 | hard | map matching | 4.9 | 6.7 | 63 % | no | 0.6 deg |
+| VER-5 | hard | motion sensing only | 13.4 | 23.6 | 22 % | no | 1.2 deg |
+| VER-2 | hard | map matching | 8.3 | 13.4 | 38 % | no | 14.9 deg |
+| VER-2 | hard | motion sensing only | 17.5 | 23.2 | 28 % | no | 14.7 deg |
+| VER-4 | hard | map matching | 9.2 | 0.3 | 11 % | no | 1.2 deg |
+| VER-4 | hard | motion sensing only | 19.3 | 22.4 | 45 % | yes | 1.0 deg |
+
+All 12: every turn in the commanded direction, planned area 100 % seen, 0 hazardous, 0 misleading. With map matching the drone stayed nearer to its route and landed nearer to its point than on motion sensing alone in 6 of 6 pairs.
+
+**What does not hold yet**
+- In hard weather one landing was 13.4 m off (N3 asks 10 m). The drone came down although it did not trust its position. On the way home its matches were 1 to 4 m from the truth and mostly refused; standing over home they were 30 to 90 m wrong and also refused, rightly.
+- Tilt at touch-down up to 14.9 degrees in 8 to 12 m/s of wind; N3 asks 5. With this wind the drone must lean to stand still. Open.
+
+**Why matches fail while it stands still in hard weather** (all three places: right within 10 m in 0 to 39 % of the pictures while waiting, holding and coming down, 89 to 98 % on the survey). The drone leans about 15 degrees into the wind, here towards 252 degrees, and the camera then looks into the sun's mirror image on standing water (`realism.glint`). Rendered again over home at VER-5: leaning that way 68 m wrong with water and 3 m without; leaning the other way 3 m with water. The same at VER-2 (69 and 3 m).
+Two weaknesses of the test itself came out: (1) the weather draw hung on the seed only, so the three places had the same wind, clouds and sun and are one draw, not three; (2) the water's mirror uses a sun 40 to 70 degrees high whatever the sun of the scene is (10 to 35 degrees in hard weather), and so low a sun would put the mirror image outside this picture. How much of the hard-weather loss in all our tests comes from (2) has to be measured before anything is changed.
+
+**Limits.** One draw each. Steady wind, no gusts. The motion sensing is a model (0.05 m/s drift, white noise) that does not know the weather: in hard weather it is kinder than the real one, for both ways of flying.
+
+## Laps over home before the descent: marks, written before the first flight
+
+`--loop-home`: if the position is not trusted when the drone is back over home, it flies the same confirming laps as after take-off (at most three triangles of 120 m) and only then comes down. If it is still not trusted, it lands all the same and says so.
+Flights: hard weather, the same three places, new draws 41 to 46, another one for every place and flight pair, with and without the laps, second way in as it flies now; 12 flights (`mission/plans/home_loop.json`).
+
+| # | Mark |
+|---|---|
+| H1 | 0 hazardous, 0 misleading in all |
+| H2 | of the pairs whose flight without laps began its descent untrusted: with laps every landing within 10 m, and nearer than without in at least two of three |
+| H3 | no landing more than 3 m further off than without laps |
+| H4 | reported, no mark: seconds in the air added |
+
+If no more than one flight without laps begins its descent untrusted, the test says nothing and is repeated with other draws, once.

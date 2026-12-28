@@ -192,4 +192,13 @@ Trusted per block, in the same order: VER-1 20 / 44 / 40 / 40, VER-2 16 / 45 / 3
 
 Without an attack: 0 hazardous and 0 misleading outputs in all 224 flights, either way. In hard weather the way lets some attacks through more often (10 s stuck 0 -> 20, the fast creep 19 -> 46, the long creep 1,208 -> 1,434).
 
-**All open marks of the second way together:** K2 missed (0.107 % of its matches over 10 m off, 0.1 % allowed), D9 second half missed (0.335 %, all in one flight at Phalodi), Q2 missed in hard weather. Everything else met. It stays shut until the owner decides.
+**All open marks of the second way together:** K2 missed (0.107 % of its matches over 10 m off, 0.1 % allowed), D9 second half missed (0.335 %, all in one flight at Phalodi), Q2 missed in hard weather. Everything else met.
+
+## Decision, 2026-12-28, 16:59 UTC: open
+
+The owner was shown the table above with the three missed marks (K2, D9 second half, Q2 in hard weather) and decided: turn it on in the version that flies. The marks stay missed; the decision does not turn them into met ones.
+
+- `px4/chain.py` `OPEN_WITHOUT_YEARS = True`; `ext/replay_flight.py`, `ext/ltc_run.py`, `india_real.py` and `india_wide.py` follow it by default and can still shut it for comparison with older runs.
+- Not changed: the 25 exam sites (`test_second_way.py` compares them), the scorer, and the version frozen for iDEX (76eaa82).
+- Known price: in hard weather a planted fault gets through more often, 1,922 dangerous outputs instead of 1,663 with it shut (round 12 without it: 2,475).
+- Checks after opening it (17:36 to 17:42 UTC): scorer lock before and after, second way, chain, live filter, confirming loop, following PX4, frames, lock images, plan, anchors, attitude, drift, estimator, valley, relevel, structure, exam strips, realism, round 17 with losses: all passed; `loop.py check`: 42 kept flights, nothing less safe. `test_height.py`: its comparison with the exam flights passes, its last line fails since long before, because it asks that no file has changed since 2026-12-23. `test_round14.py` needs stored pictures and was not run.

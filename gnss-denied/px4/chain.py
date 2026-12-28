@@ -92,7 +92,7 @@ class Vio:
         return float(self.odo[0]), float(self.odo[1])
 
 
-OPEN_WITHOUT_YEARS = False                                                       # shut again since 2026-12-26: with the repaired rule one mark is missed (K2, 0.107 % for 0.1 %), the owner decides (results/second_door/PASS_MARKS.md)
+OPEN_WITHOUT_YEARS = True                                                        # open since 2026-12-28, the owner's decision with all numbers known, three missed marks among them (results/second_door/PASS_MARKS.md); it was shut from 2026-12-26 on
 
 
 def second_way(site):

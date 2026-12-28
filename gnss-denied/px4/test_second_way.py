@@ -12,7 +12,7 @@ for name in names:
     g, old = chain.second_way(SimpleNamespace(name=name, map_tex=None)), frontend.StableGround(name)
     assert type(g) is frontend.StableGround and g.__dict__ == old.__dict__, name
 print(f"{len(names)} exam sites: as before")
-assert chain.OPEN_WITHOUT_YEARS is False, "opened: only by the owner's word"; chain.OPEN_WITHOUT_YEARS = True        # below: the rule itself
+assert chain.OPEN_WITHOUT_YEARS is True, "shut: the owner opened it on 2026-12-28"       # below: the rule itself
 import tempfile                                                                  # noqa: E402
 from pathlib import Path                                                         # noqa: E402
 
@@ -44,4 +44,4 @@ assert n >= 2, "too few pictures matched: nothing was tested"; print("the rule i
 chain.OPEN_WITHOUT_YEARS, folder = False, frontend.SITES_DIR
 with tempfile.TemporaryDirectory() as d:
     frontend.SITES_DIR = Path(d); (Path(d) / "x").mkdir(); (Path(d) / "x" / "manifest.json").write_text(json.dumps(dict(res_m=0.6, size_px=1600))); (Path(d) / "x" / "certificate.json").write_text(json.dumps(dict(pairs=[], method=dict(tile_px=416, grid=3)))); g = chain.second_way(SimpleNamespace(name="x", map_tex=None)); assert not any(g.stable(x, y, 40.0) for x in range(50, 950, 50) for y in range(50, 950, 50)); frontend.SITES_DIR = folder
-print("as it stands: shut everywhere on a map without older photos")
+print("switched off by hand: shut everywhere on a map without older photos")
