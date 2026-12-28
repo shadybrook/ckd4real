@@ -13,11 +13,11 @@ from realism import _rot
 from trajectory import G
 
 DEG, N = math.pi / 180, 22
-START = dict(pos=(0.01, 0.01, 1.0), vel=0.2, tilt=0.5 * DEG, yaw=0.2 * DEG, gyro=1.0 * DEG / 60, acc=0.03, delay=0.012, scale=0.02, compass=2.0 * DEG)
+START = dict(pos=(0.01, 0.01, 1.0), vel=0.2, tilt=0.5 * DEG, yaw=0.2 * DEG, gyro=2.5 * DEG / 60, acc=0.03, delay=0.012, scale=0.02, compass=2.0 * DEG)
 DELAY_S = 0.012                                                                  # first guess of the camera's delay; the rest is estimated
 NOISE = dict(gyro=0.014 * DEG, acc=0.018, gyro_walk=5e-4 * DEG, acc_walk=2e-3)    # per sqrt(Hz), per sqrt(s); the accelerometer with shaking (imu.py)
 SCALE_S, COMPASS_S = 120.0, 120.0                                                # how long height error and compass error persist
-POINT, FIT_M, BARO_M, YAW_M = 0.0008, 0.05, 0.3, 0.7 * DEG                       # pointing of a picture (rad: shaking, jitter), noise of a pair (m), of the barometer (m), of the compass, fresh each time
+POINT, FIT_M, BARO_M, YAW_M = 0.0008, 0.1, 0.3, 0.7 * DEG                       # pointing of a picture (rad: shaking, jitter), noise of a pair (m), of the barometer (m), of the compass, fresh each time
 GATE, WRONG, LOST_MPS = 13.8, 4, 0.35                                            # chi-square of a pair (99.9 %); pairs refused in a row until it says lost; 1 sigma of the speed above which it says lost
 J2 = np.array([[0.0, -1.0], [1.0, 0.0]])
 
@@ -91,8 +91,12 @@ class Motion:
         self.refused = 0 if good else self.refused + (d is not None); self.e[:2] = self.e[2:]; self.P[18:20] = self.P[20:22]; self.P[:, 18:20] = self.P[:, 20:22]; self.P[20:22] = 0; self.P[:, 20:22] = 0; self.log.append((d is not None, good, self.sigma())); return good
 
     def sigma(self):
-        """1 sigma of the speed over the ground, m/s: what may be wrong with every second of the way."""
-        return math.sqrt(float(np.linalg.eigvalsh(self.P[3:5, 3:5]).max()))
+        """1 sigma of the speed over the ground, m/s, apart from what a constant heading and scale error do to it: those turn and stretch the whole way, the navigator estimates them, and they are told separately (doubt)."""
+        i, j = [3, 4], [8, 16]; C = self.P[np.ix_(i, j)]; return math.sqrt(max(0.0, float(np.linalg.eigvalsh(self.P[3:5, 3:5] - C @ np.linalg.solve(self.P[np.ix_(j, j)], C.T)).max())))
+
+    def doubt(self):
+        """1 sigma of heading (rad), scale and speed (m/s), as the filter has them now."""
+        return math.sqrt(self.P[8, 8]), math.sqrt(self.P[16, 16]), self.sigma()
 
     @property
     def lost(self):
