@@ -77,6 +77,7 @@ class Motion:
         S = H @ self.P @ H.T + R; k = np.linalg.solve(S, H @ self.P).T; self.miss = float(y @ np.linalg.solve(S, y))
         if self.miss > gate:
             return False
+        k[16] = 0                                                                # the scale is only reckoned with, not estimated: the sensors hardly show it, and in hard weather the estimate crept to the wrong side (+1.4 % where -1.5 % was right, 9 flights of 2026-12-28)
         x = k @ y; A = np.eye(N) - k @ H; self.P = A @ self.P @ A.T + k @ R @ k.T; self.p += x[0:3]; self.v += x[3:6]; self.r = _rot(x[6:9]) @ self.r; self.bg += x[9:12]; self.ba += x[12:15]; self.delay += x[15]; self.scale += x[16]; self.compass += x[17]; self.stays += x[22]; self.e = self.e + x[18:22]
         if self.old:                                                             # the picture before was seen with the same tilt and height error: it is corrected with the rest, or each correction would look like a movement
             i, r, z, w = self.old; self.old = (i, _rot(x[6:9]) @ r, z + x[2], w)
