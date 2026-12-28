@@ -49,7 +49,10 @@ Gyro and accelerometer alone (computed, start speed 0.2 m/s off): with 0.5 degre
 | M6 | one source off, in turn: map matching for 60 s, camera motion for 15 s, the whole camera for 15 s, gyro and accelerometer for the rest of the flight | 0 hazardous, 0 misleading in each |
 | M7 | with the autopilot, no source off: distance from the planned route, 95 % and largest, every flight | 95 % not more than 1 m above today's; no flight ends early |
 | M8 | time on one core beside the matcher | keeps up with its picture rate |
+| M9 | what the odometry says of itself holds: its real heading error and its real scale error over a piece of 60 s | within 2 of its own sigma in at least 95 % of the pieces, in every condition, each of the two |
 
-M1, M4, M5 and M6 are safety marks: one missed, and it stays out. At most two tries. Reported beside the marks: distance from the route with each source off, the same for today's version, and trusted time per condition.
+M1, M4, M5, M6 and M9 are safety marks: one missed, and it stays out. At most two tries. Reported beside the marks: distance from the route with each source off, the same for today's version, and trusted time per condition.
 
 **It is adopted only if all marks are met.** The version in use stays as it is until then.
+
+**Added 2026-12-28 15:42 UTC, before any judged run:** M9 (stricter, asked for by the main session). The seven attacks, M7 and M8 are unchanged.
