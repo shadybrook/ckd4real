@@ -181,3 +181,15 @@ Trusted per block, in the same order: VER-1 20 / 44 / 40 / 40, VER-2 16 / 45 / 3
 | Q1 | round 17, no attack: 0 hazardous, 0 misleading in each set |
 | Q2 | round 17 under attack: hazardous outputs with the second way not more than with the way shut, in each set |
 | Q3 | round 17 under attack: not more with the second way than round 12 has with the way shut (what the drone had until Dec 26), in each set |
+
+### Judged 16:13 UTC, 2026-12-28 (`with_round17_day.md`, `_hard.md`, `_wide.md`; 224 flights, seven attacks, three placements each)
+
+| Set, round 17 | Trusted, shut -> by the rule | Dangerous outputs under attack, shut -> by the rule | round 12 with the way shut | Q1 | Q2 | Q3 |
+|---|---|---|---|---|---|---|
+| Veraval, ordinary day (68) | 30.0 -> 47.2 % | 6,580 -> 4,991 | 12,443 | met | met | met |
+| 13 wide areas (88) | 47.3 -> 55.8 % | 6,477 -> 6,003 | 11,623 | met | met | met |
+| Veraval, hard weather (68) | 4.7 -> 7.0 % | 1,663 -> 1,922 | 2,475 | met | **missed** | met |
+
+Without an attack: 0 hazardous and 0 misleading outputs in all 224 flights, either way. In hard weather the way lets some attacks through more often (10 s stuck 0 -> 20, the fast creep 19 -> 46, the long creep 1,208 -> 1,434).
+
+**All open marks of the second way together:** K2 missed (0.107 % of its matches over 10 m off, 0.1 % allowed), D9 second half missed (0.335 %, all in one flight at Phalodi), Q2 missed in hard weather. Everything else met. It stays shut until the owner decides.
