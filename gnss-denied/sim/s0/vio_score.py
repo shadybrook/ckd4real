@@ -58,17 +58,17 @@ def drift():
 
 
 def each():
-    """Every flight: how long lost, how long more than 1.5 m/s wrong (over 0.5 s) without saying so, and its gaps."""
-    print("| Weather | Flight | wind, sight, camera late | lost: today / new | over 1.5 m/s wrong and not said: today / new | begun again | gaps, left out because lost | 4 s: median / 95 % / largest | 10 s | 20 s | within 2 sigma: 4, 10, 20 s |\n|" + "---|" * 11)
+    """Every flight: how long lost, how long more than 1.5 m/s wrong without saying so, measured on the way over 0.5, 1 and 2 s (errors that swing to and fro drop out over 2 s) and on the new filter's own speed, and its gaps."""
+    print("| Weather | Flight | wind, sight, camera late | lost: today / new | over 1.5 m/s wrong and not said, 0.5; 1; 2 s: today | new; its own speed | begun again | gaps, left out because lost | 4 s: median / 95 % / largest | 10 s | 20 s | within 2 sigma: 4, 10, 20 s |\n|" + "---|" * 12)
     for l in LEVELS:
         for w, z in flights(l):
             t = z["true"]; o = z["note"]; q = w["draws"]; bad = []
             for way, lost in ((z["old"][:, 5:7], z["old"][:, 7]), (o[:, 0:2], o[:, 9])):
-                bad.append((100 * np.mean(lost), 100 * np.mean((np.hypot(*np.diff(way - t[:, 1:], axis=0).T) > 0.75) & (lost[1:] == 0))))
+                D = way - t[:, 1:]; bad.append((100 * np.mean(lost), "; ".join(f"{100 * np.mean((np.hypot(*(D[m:] - D[:-m]).T) > 0.75 * m) & np.array([not lost[i + 1:i + 1 + m].any() for i in range(len(D) - m)])):.1f}" for m in (1, 2, 4))))
             g = z["gaps"].reshape(len(z["gaps"]), -1); due = int(((t[:, 0] >= 15) & (t[:, 0] % 5 == 0)).sum()); c, n = [], []
             for j in range(3) if len(g) else ():
                 b = g[:, 1 + 11 * j:12 + 11 * j]; e = np.hypot(b[:, 1], b[:, 2]); c.append(f"{np.median(e):.1f} / {np.percentile(e, 95):.1f} / {e.max():.1f} m"); n.append(f"{100 * np.mean(e < 2 * b[:, 5]):.0f}")
-            print(f"| {l} | {w['name']} | {q['wind_mps']:.1f} m/s, {q['visibility_km']:.1f} km, {q['delay_ms']:.0f} ms | {bad[0][0]:.1f} / {bad[1][0]:.1f} % | {bad[0][1]:.1f} / {bad[1][1]:.1f} % | {int(o[-1, 33]) if o.shape[1] > 33 else '-'} | {len(g)}, {due - len(g)} | " + " | ".join(c or ["-"] * 3) + f" | {', '.join(n) or '-'} % |")
+            print(f"| {l} | {w['name']} | {q['wind_mps']:.1f} m/s, {q['visibility_km']:.1f} km, {q['delay_ms']:.0f} ms | {bad[0][0]:.1f} / {bad[1][0]:.1f} % | {bad[0][1]} % | {bad[1][1]}; {100 * np.mean((np.hypot(*(o[:, 3:5] - o[:, 25:27]).T) > 1.5) & (o[:, 9] == 0)):.1f} % | {int(o[-1, 33]) if o.shape[1] > 33 else '-'} | {len(g)}, {due - len(g)} | " + " | ".join(c or ["-"] * 3) + f" | {', '.join(n) or '-'} % |")
 
 
 def told(a, t):
