@@ -28,6 +28,19 @@ Two weaknesses of the test itself came out: (1) the weather draw hung on the see
 
 **Limits.** One draw each. Steady wind, no gusts. The motion sensing is a model (0.05 m/s drift, white noise) that does not know the weather: in hard weather it is kinder than the real one, for both ways of flying.
 
+## The same six with the second way in open (the version that flies since 2026-12-28)
+
+| Place | Weather | Trusted, way shut -> open | Farthest from the route, m | Landed off the point, m | Trusted at the start of the descent, shut -> open |
+|---|---|---|---|---|---|
+| VER-5 | day | 85 -> 85 % | 5.6 -> 5.9 | 1.8 -> 3.3 | yes -> yes |
+| VER-2 | day | 39 -> 83 % | 6.7 -> 4.4 | 2.4 -> 3.1 | yes -> yes |
+| VER-4 | day | 36 -> 75 % | 9.9 -> 6.8 | 0.8 -> 3.3 | yes -> yes |
+| VER-5 | hard | 63 -> 70 % | 4.9 -> 4.1 | 6.7 -> 1.6 | no -> no |
+| VER-2 | hard | 38 -> 48 % | 8.3 -> 8.1 | 13.4 -> 11.2 | no -> no |
+| VER-4 | hard | 11 -> 42 % | 9.2 -> 4.0 | 0.3 -> 3.2 | no -> yes |
+
+0 hazardous, 0 misleading in all six. Same plans, weather and seeds; the flights still differ in timing, so single metres mean nothing.
+
 ## Laps over home before the descent: marks, written before the first flight
 
 `--loop-home`: if the position is not trusted when the drone is back over home, it flies the same confirming laps as after take-off (at most three triangles of 120 m) and only then comes down. If it is still not trusted, it lands all the same and says so.
