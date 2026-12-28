@@ -13,7 +13,7 @@ from realism import _rot
 from trajectory import G
 
 DEG, N = math.pi / 180, 23
-START = dict(pos=(0.01, 0.01, 1.0), vel=0.2, tilt=0.5 * DEG, yaw=0.2 * DEG, gyro=2.5 * DEG / 60, acc=0.03, delay=0.015, scale=0.02, compass=2.0 * DEG)
+START = dict(pos=(0.01, 0.01, 1.0), vel=0.2, tilt=0.5 * DEG, yaw=0.2 * DEG, gyro=2.5 * DEG / 60, acc=0.03, delay=0.015, scale=0.032, compass=2.0 * DEG)    # scale: the barometer in hard weather, 1.5 m off and drifting by 4 m to and fro (sigma 2.8 m), over 100 m of height
 DELAY_S = 0.025                                                                  # first guess of the camera's delay (small cameras: 5 to 50 ms); the rest is estimated. With 12 +- 12 ms, two flights with 44 and 49 ms refused good pictures and ran away (2026-12-28)
 NOISE = dict(gyro=0.014 * DEG, acc=0.018, gyro_walk=np.array([6e-3, 6e-3, 2e-3]) * DEG, acc_walk=2e-3)    # per sqrt(Hz), per sqrt(s); the accelerometer with shaking (imu.py); the gyro's offset moves with the speed, since the air's push of up to 0.3 g works on it (0.1 deg/s per g)
 SCALE_S, COMPASS_S = 120.0, 60.0                                                 # how long height error and the wandering half (of the variance) of the compass error persist, as attitude.persistent_errors has it; the other half stays
