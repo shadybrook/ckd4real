@@ -13,12 +13,13 @@ from realism import _rot
 from trajectory import G
 
 DEG, N = math.pi / 180, 23
-START = dict(pos=(0.01, 0.01, 1.0), vel=0.2, tilt=0.5 * DEG, yaw=0.2 * DEG, gyro=2.5 * DEG / 60, acc=0.03, delay=0.012, scale=0.02, compass=2.0 * DEG)
-DELAY_S = 0.012                                                                  # first guess of the camera's delay; the rest is estimated
+START = dict(pos=(0.01, 0.01, 1.0), vel=0.2, tilt=0.5 * DEG, yaw=0.2 * DEG, gyro=2.5 * DEG / 60, acc=0.03, delay=0.015, scale=0.02, compass=2.0 * DEG)
+DELAY_S = 0.025                                                                  # first guess of the camera's delay (small cameras: 5 to 50 ms); the rest is estimated. With 12 +- 12 ms, two flights with 44 and 49 ms refused good pictures and ran away (2026-12-28)
 NOISE = dict(gyro=0.014 * DEG, acc=0.018, gyro_walk=np.array([6e-3, 6e-3, 2e-3]) * DEG, acc_walk=2e-3)    # per sqrt(Hz), per sqrt(s); the accelerometer with shaking (imu.py); the gyro's offset moves with the speed, since the air's push of up to 0.3 g works on it (0.1 deg/s per g)
 SCALE_S, COMPASS_S = 120.0, 60.0                                                 # how long height error and the wandering half (of the variance) of the compass error persist, as attitude.persistent_errors has it; the other half stays
 POINT, FIT_M, BARO_M, YAW_M = 0.0008, 0.1, 0.3, 0.7 * DEG                       # pointing of a picture (rad: shaking, jitter), noise of a pair (m), of the barometer (m), of the compass, fresh each time
-GATE, WRONG, LOST_MPS = 13.8, 4, 0.35                                            # chi-square of a pair (99.9 %); pairs refused in a row until it says lost; 1 sigma of the speed above which it says lost
+ROUGH, FOLLOW = 9.0, 0.1                                                         # the noise of a pair follows how far the pairs really miss (shaking, bad light, few points): variance up to so many times POINT and FIT_M, never less; how fast
+GATE, WRONG, OFTEN, LOST_MPS = 13.8, 4, 0.25, 0.35                               # chi-square of a pair (99.9 %); pairs refused in a row, or share of the last 20, until it says lost; 1 sigma of the speed above which it says lost
 J2 = np.array([[0.0, -1.0], [1.0, 0.0]])
 
 
@@ -54,7 +55,7 @@ class Pair(po.PictureOdometry):
 class Motion:
     def __init__(self, cam, pos, vel, r, start=None):
         s = dict(START, **(start or {})); self.eye = Pair(cam); self.p, self.v, self.r = np.array(pos, float), np.array(vel, float), np.array(r, float); self.bg, self.ba, self.delay, self.scale, self.compass, self.stays = np.zeros(3), np.zeros(3), DELAY_S, 0.0, 0.0, 0.0
-        self.P = np.diag(np.r_[s["pos"], [s["vel"]] * 3, s["tilt"], s["tilt"], s["yaw"], [s["gyro"]] * 3, [s["acc"]] * 3, s["delay"], s["scale"], s["compass"] / math.sqrt(2), [0.0] * 4, s["compass"] / math.sqrt(2)] ** 2); self.way, self.since, self.turn = np.zeros(3), 0.0, np.zeros(3); self.old, self.refused, self.log, self.e = None, 0, [], np.zeros(4)
+        self.P = np.diag(np.r_[s["pos"], [s["vel"]] * 3, s["tilt"], s["tilt"], s["yaw"], [s["gyro"]] * 3, [s["acc"]] * 3, s["delay"], s["scale"], s["compass"] / math.sqrt(2), [0.0] * 4, s["compass"] / math.sqrt(2)] ** 2); self.way, self.since, self.turn = np.zeros(3), 0.0, np.zeros(3); self.old, self.refused, self.log, self.e, self.rough, self.last = None, 0, [], np.zeros(4), 1.0, []
         if s.get("by_compass"):                                                  # the heading at the start is the compass's: the same error in both, so the compass says nothing new about it
             c = s["compass"] ** 2; self.P[8, 8] = c; self.P[8, [17, 22]] = self.P[[17, 22], 8] = -c / 2
 
@@ -66,8 +67,8 @@ class Motion:
         self.P = F @ self.P @ F.T; self.P[np.diag_indices(N)] += q; self.r = self.r @ _rot(w); self.since += dt
 
     def correct(self, H, y, R, gate=math.inf):
-        S = H @ self.P @ H.T + R; k = np.linalg.solve(S, H @ self.P).T
-        if float(y @ np.linalg.solve(S, y)) > gate:
+        S = H @ self.P @ H.T + R; k = np.linalg.solve(S, H @ self.P).T; self.miss = float(y @ np.linalg.solve(S, y))
+        if self.miss > gate:
             return False
         x = k @ y; A = np.eye(N) - k @ H; self.P = A @ self.P @ A.T + k @ R @ k.T; self.p += x[0:3]; self.v += x[3:6]; self.r = _rot(x[6:9]) @ self.r; self.bg += x[9:12]; self.ba += x[12:15]; self.delay += x[15]; self.scale += x[16]; self.compass += x[17]; self.stays += x[22]; self.e = self.e + x[18:22]
         if self.old:                                                             # the picture before was seen with the same tilt and height error: it is corrected with the rest, or each correction would look like a movement
@@ -85,12 +86,12 @@ class Motion:
         """img: grey picture taken now, less the camera's delay; ground(dx, dy): height of the terrain map, metres east and north from where the navigator believes to be. True if it corrected the speed."""
         g = img if img.dtype == np.uint8 else (np.clip(img, 0, 1) * 255).astype(np.uint8); h = self.p[2] - float(ground(np.zeros(1), np.zeros(1))[0]); r = _rot(-self.turn * self.delay) @ self.r; old, self.old = self.old, (g, r, self.p[2], self.turn.copy()); dt, self.since = self.since, 0.0; way, self.way = self.way, np.zeros(3)
         if old is None:
-            self.P[18:20, 18:20] = np.eye(2) * (POINT * h) ** 2; return False
-        guess = way[:2] * (1 - self.scale); d = self.eye.between(*old[:3], g, r, self.p[2] - old[2], guess, lambda x, y: ground(x - way[0], y - way[1])); self.P[20:22, :] = 0; self.P[:, 20:22] = 0; self.P[20:22, 20:22] = np.eye(2) * (POINT * h) ** 2; self.e[2:] = 0; good = False
+            self.P[18:20, 18:20] = np.eye(2) * (POINT * h) ** 2 * self.rough; return False
+        guess = way[:2] * (1 - self.scale); d = self.eye.between(*old[:3], g, r, self.p[2] - old[2], guess, lambda x, y: ground(x - way[0], y - way[1])); self.P[20:22, :] = 0; self.P[:, 20:22] = 0; self.P[20:22, 20:22] = np.eye(2) * (POINT * h) ** 2 * self.rough; self.e[2:] = 0; good = False
         if d is not None:
             # the weights come from the way expected, not from the way measured: with its own noise in them the scale would creep in one direction
             S = np.array([[0.0, -1.0, 0.0], [1.0, 0.0, 0.0]]); H = np.zeros((2, N)); H[:, 3:5] = np.eye(2) * dt; H[:, 8] = -J2 @ guess; H[:, 9:12] = -h * dt * S @ self.r; H[:, 15] = -h * S @ (self.turn - old[3]); H[:, 16] = -way[:2]; H[:, 18:20] = -np.eye(2); H[:, 20:22] = np.eye(2)
-            good = self.correct(H, d - guess + self.e[:2], np.eye(2) * FIT_M ** 2, GATE)
+            good = self.correct(H, d - guess + self.e[:2], np.eye(2) * FIT_M ** 2 * self.rough, GATE); self.last = self.last[-19:] + [not good]; self.rough = min(ROUGH, max(1.0, self.rough * math.exp(FOLLOW * (min(self.miss / 2, 4.0) - 1))))
         self.refused = 0 if good else self.refused + (d is not None); self.e[:2] = self.e[2:]; self.P[18:20] = self.P[20:22]; self.P[:, 18:20] = self.P[:, 20:22]; self.P[20:22] = 0; self.P[:, 20:22] = 0; self.log.append((d is not None, good, self.sigma())); return good
 
     def sigma(self):
@@ -103,4 +104,4 @@ class Motion:
 
     @property
     def lost(self):
-        return self.sigma() > LOST_MPS or self.refused >= WRONG
+        return self.sigma() > LOST_MPS or self.refused >= WRONG or sum(self.last) >= OFTEN * 20

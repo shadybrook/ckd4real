@@ -45,13 +45,13 @@ def shoot(p, r):
     u, v = np.meshgrid(np.arange(CAM.width, dtype=float), np.arange(CAM.height, dtype=float)); d = CAM.rays_world(r, u, v); s = p[2] / -d[..., 2]; return cv2.remap(GROUND, ((p[0] + s * d[..., 0]) / 0.5).astype(np.float32), ((1100 - p[1] - s * d[..., 1]) / 0.5).astype(np.float32), cv2.INTER_LINEAR)
 
 
-def with_pictures(dark=(999, 999), noise=True, seconds=20, wrong=None, path=None, compass=None):
+def with_pictures(dark=(999, 999), noise=True, seconds=20, wrong=None, path=None, compass=None, late=0.012):
     P, V, R, TURN, PUSH = path or globals_path(); g = np.random.default_rng(4); a, b = imu.measured(TURN, PUSH, 0.5, g) if noise else (TURN, PUSH); m = vio.Motion(CAM, P[0], V[0], R[0]); out = []
     for i in range(seconds * 100):
         if compass is not None and i % 50 == 0:
             m.heading(math.atan2(R[i][1, 0], R[i][0, 0]) + compass)
         if i % 25 == 0:
-            x = i / 100; c, _, r = LOOP.state(max(x - 0.012, 0)); img = shoot(c + (wrong(x) if wrong else 0), r); m.height(P[i, 2]); m.picture(np.full_like(img, 90) if dark[0] <= x < dark[1] else img, lambda x, y: 0 * x); out.append((x, *(m.p - P[i])[:2], *(m.v - V[i])[:2], m.sigma(), m.lost))
+            x = i / 100; c, _, r = LOOP.state(max(x - late, 0)); img = shoot(c + (wrong(x) if wrong else 0), r); m.height(P[i, 2]); m.picture(np.full_like(img, 90) if dark[0] <= x < dark[1] else img, lambda x, y: 0 * x); out.append((x, *(m.p - P[i])[:2], *(m.v - V[i])[:2], m.sigma(), m.lost))
         m.imu(a[i], b[i], 0.01)
     return np.array(out, float), m
 
@@ -63,6 +63,11 @@ def test_pictures_hold_the_speed():
 def test_two_and_a_half_minutes_do_not_turn_or_shrink_the_way():
     """Both happened on 2026-12-28 and no clip of 20 s showed it: the heading ran off by 8 to 12 deg (the gyro's offset moves with the speed), the scale by 5 % (measured way in its own weights). The compass is 1.1 deg wrong, as in a flight; without it nothing holds the heading (6.7 deg after 150 s on 2026-12-28, the filter's own sigma then 5.3)."""
     o, m = with_pictures(seconds=150, path=imu.perfect(LOOP, 150.0)[1:], compass=0.02); r = LOOP.state(150.0)[2]; turn = math.degrees(math.atan2(m.r[1, 0], m.r[0, 0]) - math.atan2(r[1, 0], r[0, 0])); assert abs((turn + 180) % 360 - 180) < min(3, 2 * math.degrees(math.sqrt(m.P[8, 8]))), turn; assert abs(m.scale) < 0.03, m.scale; assert np.hypot(o[20:, 3], o[20:, 4]).max() < 0.8, np.hypot(o[20:, 3], o[20:, 4]).max()
+
+
+def test_a_camera_that_is_very_late_is_not_refused():
+    """49 ms, as in a hard flight of 2026-12-28 in which the filter, starting from 12 +- 12 ms, refused more than half of the good pairs."""
+    o, m = with_pictures(late=0.049, seconds=40, path=imu.perfect(LOOP, 40.0)[1:], compass=0.02); assert not o[:, 6].any(), o[o[:, 6] > 0, 0]; assert np.mean([not g for d, g, _ in m.log if d]) < 0.05; assert abs(m.delay - 0.049) < 0.01, m.delay; assert np.hypot(o[20:, 3], o[20:, 4]).max() < 0.8, np.hypot(o[20:, 3], o[20:, 4]).max()
 
 
 def test_a_loss_is_reported_and_ends():
