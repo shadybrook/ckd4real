@@ -2,7 +2,7 @@
 It says itself when it is lost: speed not known well enough, or the pictures contradict gyro and accelerometer several times in a row. Meanwhile it goes on with gyro and accelerometer and says how wrong it may be (sigma).
 What goes in: pictures, gyro, accelerometer, barometer, compass, the terrain map's height below the position the navigator believes. Nothing true, except as today's version has it too: heading and tilt at the start are those of the attitude system, speed at the start from GNSS.
 
-State (error, 1 sigma at the start in START): 0 position, 3 speed, 6 attitude (world axes), 9 gyro offset, 12 accelerometer offset, 15 camera delay, 16 scale (height error), 17 compass error, 18 pointing error of the picture before, 20 of the picture now."""
+State (error, 1 sigma at the start in START): 0 position, 3 speed, 6 attitude (world axes), 9 gyro offset, 12 accelerometer offset, 15 camera delay, 16 scale (height error), 17 compass error, the part that wanders, 18 pointing error of the picture before, 20 of the picture now, 22 compass error, the part that stays."""
 import math
 
 import cv2
@@ -12,11 +12,11 @@ import pic_odo as po
 from realism import _rot
 from trajectory import G
 
-DEG, N = math.pi / 180, 22
+DEG, N = math.pi / 180, 23
 START = dict(pos=(0.01, 0.01, 1.0), vel=0.2, tilt=0.5 * DEG, yaw=0.2 * DEG, gyro=2.5 * DEG / 60, acc=0.03, delay=0.012, scale=0.02, compass=2.0 * DEG)
 DELAY_S = 0.012                                                                  # first guess of the camera's delay; the rest is estimated
 NOISE = dict(gyro=0.014 * DEG, acc=0.018, gyro_walk=np.array([6e-3, 6e-3, 2e-3]) * DEG, acc_walk=2e-3)    # per sqrt(Hz), per sqrt(s); the accelerometer with shaking (imu.py); the gyro's offset moves with the speed, since the air's push of up to 0.3 g works on it (0.1 deg/s per g)
-SCALE_S, COMPASS_S = 120.0, 120.0                                                # how long height error and compass error persist
+SCALE_S, COMPASS_S = 120.0, 60.0                                                 # how long height error and the wandering half (of the variance) of the compass error persist, as attitude.persistent_errors has it; the other half stays
 POINT, FIT_M, BARO_M, YAW_M = 0.0008, 0.1, 0.3, 0.7 * DEG                       # pointing of a picture (rad: shaking, jitter), noise of a pair (m), of the barometer (m), of the compass, fresh each time
 GATE, WRONG, LOST_MPS = 13.8, 4, 0.35                                            # chi-square of a pair (99.9 %); pairs refused in a row until it says lost; 1 sigma of the speed above which it says lost
 J2 = np.array([[0.0, -1.0], [1.0, 0.0]])
@@ -53,21 +53,23 @@ class Pair(po.PictureOdometry):
 
 class Motion:
     def __init__(self, cam, pos, vel, r, start=None):
-        s = dict(START, **(start or {})); self.eye = Pair(cam); self.p, self.v, self.r = np.array(pos, float), np.array(vel, float), np.array(r, float); self.bg, self.ba, self.delay, self.scale, self.compass = np.zeros(3), np.zeros(3), DELAY_S, 0.0, 0.0
-        self.P = np.diag(np.r_[s["pos"], [s["vel"]] * 3, s["tilt"], s["tilt"], s["yaw"], [s["gyro"]] * 3, [s["acc"]] * 3, s["delay"], s["scale"], s["compass"], [0.0] * 4] ** 2); self.way, self.since, self.turn = np.zeros(3), 0.0, np.zeros(3); self.old, self.refused, self.log, self.e = None, 0, [], np.zeros(4)
+        s = dict(START, **(start or {})); self.eye = Pair(cam); self.p, self.v, self.r = np.array(pos, float), np.array(vel, float), np.array(r, float); self.bg, self.ba, self.delay, self.scale, self.compass, self.stays = np.zeros(3), np.zeros(3), DELAY_S, 0.0, 0.0, 0.0
+        self.P = np.diag(np.r_[s["pos"], [s["vel"]] * 3, s["tilt"], s["tilt"], s["yaw"], [s["gyro"]] * 3, [s["acc"]] * 3, s["delay"], s["scale"], s["compass"] / math.sqrt(2), [0.0] * 4, s["compass"] / math.sqrt(2)] ** 2); self.way, self.since, self.turn = np.zeros(3), 0.0, np.zeros(3); self.old, self.refused, self.log, self.e = None, 0, [], np.zeros(4)
+        if s.get("by_compass"):                                                  # the heading at the start is the compass's: the same error in both, so the compass says nothing new about it
+            c = s["compass"] ** 2; self.P[8, 8] = c; self.P[8, [17, 22]] = self.P[[17, 22], 8] = -c / 2
 
     def imu(self, turn, push, dt):
         """turn, push: turning (rad) and change of speed without gravity (m/s) over dt, body axes."""
         a = self.r @ (push - self.ba * dt); v = self.v + a - [0, 0, G * dt]; self.way = self.way + (self.v + v) / 2 * dt; self.p = self.p + (self.v + v) / 2 * dt; self.v = v; w = turn - self.bg * dt; self.turn = self.r @ w / dt
         F = np.eye(N); F[0:3, 3:6] = np.eye(3) * dt; F[3:6, 6:9] = -cross(a); F[3:6, 12:15] = -self.r * dt; F[6:9, 9:12] = -self.r * dt; F[16, 16], F[17, 17] = math.exp(-dt / SCALE_S), math.exp(-dt / COMPASS_S); self.scale *= F[16, 16]; self.compass *= F[17, 17]
-        q = np.zeros(N); q[3:6], q[6:9], q[9:12], q[12:15] = NOISE["acc"] ** 2 * dt, NOISE["gyro"] ** 2 * dt, NOISE["gyro_walk"] ** 2 * dt, NOISE["acc_walk"] ** 2 * dt; q[16], q[17] = START["scale"] ** 2 * 2 * dt / SCALE_S, START["compass"] ** 2 * 2 * dt / COMPASS_S
+        q = np.zeros(N); q[3:6], q[6:9], q[9:12], q[12:15] = NOISE["acc"] ** 2 * dt, NOISE["gyro"] ** 2 * dt, NOISE["gyro_walk"] ** 2 * dt, NOISE["acc_walk"] ** 2 * dt; q[16], q[17] = START["scale"] ** 2 * 2 * dt / SCALE_S, START["compass"] ** 2 * dt / COMPASS_S
         self.P = F @ self.P @ F.T; self.P[np.diag_indices(N)] += q; self.r = self.r @ _rot(w); self.since += dt
 
     def correct(self, H, y, R, gate=math.inf):
         S = H @ self.P @ H.T + R; k = np.linalg.solve(S, H @ self.P).T
         if float(y @ np.linalg.solve(S, y)) > gate:
             return False
-        x = k @ y; A = np.eye(N) - k @ H; self.P = A @ self.P @ A.T + k @ R @ k.T; self.p += x[0:3]; self.v += x[3:6]; self.r = _rot(x[6:9]) @ self.r; self.bg += x[9:12]; self.ba += x[12:15]; self.delay += x[15]; self.scale += x[16]; self.compass += x[17]; self.e = self.e + x[18:22]
+        x = k @ y; A = np.eye(N) - k @ H; self.P = A @ self.P @ A.T + k @ R @ k.T; self.p += x[0:3]; self.v += x[3:6]; self.r = _rot(x[6:9]) @ self.r; self.bg += x[9:12]; self.ba += x[12:15]; self.delay += x[15]; self.scale += x[16]; self.compass += x[17]; self.stays += x[22]; self.e = self.e + x[18:22]
         if self.old:                                                             # the picture before was seen with the same tilt and height error: it is corrected with the rest, or each correction would look like a movement
             i, r, z, w = self.old; self.old = (i, _rot(x[6:9]) @ r, z + x[2], w)
         return True
@@ -77,7 +79,7 @@ class Motion:
 
     def heading(self, yaw):
         """yaw: of the compass, rad. Its error lasts, so it can only hold back the slow turning of the gyro."""
-        mine = math.atan2(self.r[1, 0], self.r[0, 0]) + self.compass; H = np.zeros((1, N)); H[0, 8] = H[0, 17] = 1; self.correct(H, np.array([(yaw - mine + math.pi) % (2 * math.pi) - math.pi]), np.eye(1) * YAW_M ** 2, 15.0)
+        mine = math.atan2(self.r[1, 0], self.r[0, 0]) + self.compass + self.stays; H = np.zeros((1, N)); H[0, [8, 17, 22]] = 1; self.correct(H, np.array([(yaw - mine + math.pi) % (2 * math.pi) - math.pi]), np.eye(1) * YAW_M ** 2, 15.0)
 
     def picture(self, img, ground):
         """img: grey picture taken now, less the camera's delay; ground(dx, dy): height of the terrain map, metres east and north from where the navigator believes to be. True if it corrected the speed."""
