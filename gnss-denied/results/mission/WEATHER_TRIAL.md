@@ -83,3 +83,17 @@ In `VER-2_laps_42` our position was trusted again on the way home, twice, for 22
 | R4 | landings: mean with the rule not over the mean without; none over 15 m if the position was trusted in the last 120 s before the descent |
 
 If PX4 refuses in none of the flights without the rule and the rule never acts, the test says nothing. Met: the rule becomes part of the mission software, and the laps are repeated with it in both arms (`mission/plans/home_loop_second.json`, draws 61 to 66, marks H1 to H4 as above).
+
+### Result, 2026-12-29 07:50 UTC: not met, R2 missed once
+12 flights, `results/mission/trial/refused/`, counted by `mission/judge_refused.py`.
+| # | | |
+|---|---|---|
+| R1 | 0 hazardous, 0 misleading | met |
+| R2 | the rule acted three times. PX4's error before -> 10 s after: 40.8 -> 3.2 m, 17.1 -> 2.2 m, 36.7 -> **5.9 m** (limit 5). Our own error at the setting: 2.8, 3.2, 4.0 m | **missed** |
+| R3 | longest stretch trusted with PX4 10 m or more away: 10.5 s | met |
+| R4 | landings 14.9 m without, 7.4 m with the rule (five pairs, both landed); none over 15 m where trusted in the last 120 s | met, but see below |
+
+**What the landings do not show.** The two flights of a draw are not the same flight: PX4's timing differs by chance, and all three pairs with a setting were more than 5 m apart in their true tracks before the rule acted (at 215 s against 710 s, 142 s against 634 s, 595 s against 632 s). The large difference in draw 51 (55.7 against 8.1 m) comes from that: without the rule the position was never trusted again after some 330 s, so there was nothing to refuse. In no flight without the rule did PX4 refuse a trusted position for 5 s or more. So the flights show that the setting works when it is needed, not that it makes landings better.
+**Why R2 was missed.** VER-4, draw 52: PX4 took over our position, which was 4.0 m off; no match followed for the next 40 s, and both drifted on, ours to 5.7 m, PX4 to 11.4 m.
+**What follows.** The rule stays in the code, switched off. The laps are not repeated with it in both arms, as this was tied to all four marks.
+**The larger cause** in these flights is not the refusal: with the doubled motion error in hard weather the position was trusted 0 to 27 % of the time in draws 51, 52 and 56, and one flight was never trusted at all and stopped 99 m off.

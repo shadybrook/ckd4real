@@ -1,0 +1,127 @@
+{"t": 12.01, "what": "43003", "accuracy_m": 3.0}
+{"t": 12.02, "what": "trust", "est": [500.0, 300.0], "level_m": 22.0, "trusted": false, "on": "nothing", "match": "refused: too_low"}
+{"t": 14.61, "what": "armed"}
+{"t": 34.49, "what": "trust", "est": [499.4, 300.1], "level_m": 23.2, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 163.5, "what": "trust", "est": [528.0, 332.3], "level_m": 33.2, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 168.02, "what": "trust", "est": [538.9, 347.4], "level_m": 36.2, "trusted": false, "on": "nothing", "match": "refused: unconfirmed"}
+{"t": 168.5, "what": "trust", "est": [540.0, 349.0], "level_m": 36.5, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 169.02, "what": "trust", "est": [541.1, 350.7], "level_m": 36.9, "trusted": false, "on": "nothing", "match": "refused: unconfirmed"}
+{"t": 213.02, "what": "trust", "est": [495.8, 400.3], "level_m": 14.5, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 253.5, "what": "trust", "est": [495.6, 312.2], "level_m": 10.4, "trusted": true, "on": "map and motion", "match": "refused: not_distinct"}
+{"t": 254.02, "what": "trust", "est": [496.4, 310.2], "level_m": 10.5, "trusted": true, "on": "map and motion", "match": "refused: weak_peak"}
+{"t": 258.02, "what": "trust", "est": [499.4, 298.6], "level_m": 11.4, "trusted": true, "on": "motion alone", "match": "refused: weak_peak"}
+{"t": 261.98, "what": "confirming loop", "needed": true, "healthy": true, "legs": 3, "seconds": 201.00400000000002}
+{"t": 261.98, "what": "leg", "number": 0, "kind": "out", "heading_deg": 137.5, "length_m": 271.3}
+{"t": 271.02, "what": "trust", "est": [480.8, 320.0], "level_m": 11.3, "trusted": true, "on": "motion alone", "match": "refused: not_distinct"}
+{"t": 273.02, "what": "trust", "est": [474.3, 325.1], "level_m": 9.5, "trusted": true, "on": "map and motion", "match": "used"}
+{"t": 310.5, "what": "trust", "est": [365.8, 433.0], "level_m": 25.2, "trusted": false, "on": "nothing", "match": "refused: anchor_alarm"}
+{"t": 311.02, "what": "trust", "est": [364.2, 434.4], "level_m": 25.4, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 335.01, "what": "trust", "est": [304.1, 493.1], "level_m": 34.4, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 335.5, "what": "trust", "est": [304.3, 492.7], "level_m": 34.4, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 336.01, "what": "trust", "est": [304.4, 492.4], "level_m": 34.4, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 336.5, "what": "trust", "est": [304.5, 492.0], "level_m": 34.4, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 336.82, "what": "leg", "number": 1, "kind": "line", "heading_deg": -0.0, "length_m": 400.0, "turn_deg": -137.5, "way": "right"}
+{"t": 337.49, "what": "trust", "est": [304.3, 491.8], "level_m": 34.5, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 344.49, "what": "trust", "est": [327.0, 492.0], "level_m": 33.3, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 354.01, "what": "trust", "est": [365.0, 490.2], "level_m": 31.5, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 354.97, "what": "trust", "est": [369.3, 490.0], "level_m": 31.3, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 355.49, "what": "trust", "est": [371.6, 490.0], "level_m": 31.3, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 356.01, "what": "trust", "est": [373.8, 490.1], "level_m": 31.2, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 375.5, "what": "trust", "est": [452.1, 487.6], "level_m": 30.5, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 376.02, "what": "trust", "est": [454.1, 487.6], "level_m": 30.4, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 378.01, "what": "trust", "est": [462.4, 487.0], "level_m": 30.9, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 386.01, "what": "trust", "est": [495.0, 484.6], "level_m": 32.1, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 386.49, "what": "trust", "est": [496.9, 484.4], "level_m": 32.3, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 388.02, "what": "trust", "est": [502.8, 483.7], "level_m": 32.8, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 388.98, "what": "trust", "est": [506.5, 483.2], "level_m": 33.1, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 390.5, "what": "trust", "est": [512.5, 483.1], "level_m": 33.7, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 391.01, "what": "trust", "est": [514.6, 483.0], "level_m": 33.9, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 392.49, "what": "trust", "est": [520.6, 482.8], "level_m": 34.5, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 392.98, "what": "trust", "est": [522.6, 482.8], "level_m": 34.8, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 403.97, "what": "trust", "est": [566.8, 483.8], "level_m": 40.1, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 406.01, "what": "trust", "est": [574.9, 482.9], "level_m": 41.1, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 406.49, "what": "trust", "est": [576.8, 482.8], "level_m": 41.4, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 443.82, "what": "leg", "number": 2, "kind": "cross", "heading_deg": 90.0, "length_m": 66.7, "turn_deg": 90.0, "way": "left"}
+{"t": 460.01, "what": "trust", "est": [709.3, 533.1], "level_m": 64.4, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 461.5, "what": "trust", "est": [710.0, 538.9], "level_m": 64.9, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 467.5, "what": "leg", "number": 3, "kind": "line", "heading_deg": 180.0, "length_m": 400.0, "turn_deg": 90.0, "way": "left"}
+{"t": 477.97, "what": "trust", "est": [677.1, 544.6], "level_m": 61.7, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 485.01, "what": "trust", "est": [649.4, 545.9], "level_m": 58.6, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 524.5, "what": "trust", "est": [490.4, 554.6], "level_m": 50.5, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 526.5, "what": "trust", "est": [482.5, 554.7], "level_m": 50.3, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 528.02, "what": "trust", "est": [476.4, 554.8], "level_m": 50.4, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 529.02, "what": "trust", "est": [472.4, 554.8], "level_m": 50.7, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 529.5, "what": "trust", "est": [470.6, 554.8], "level_m": 50.9, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 530.02, "what": "trust", "est": [468.4, 554.6], "level_m": 51.1, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 534.02, "what": "trust", "est": [452.6, 555.7], "level_m": 52.7, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 537.02, "what": "trust", "est": [440.5, 555.4], "level_m": 53.9, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 537.5, "what": "trust", "est": [438.4, 555.4], "level_m": 54.2, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 549.5, "what": "trust", "est": [390.1, 557.5], "level_m": 60.6, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 551.02, "what": "trust", "est": [383.9, 557.5], "level_m": 61.5, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 551.5, "what": "trust", "est": [381.9, 557.6], "level_m": 61.8, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 552.02, "what": "trust", "est": [379.7, 557.6], "level_m": 62.1, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 552.5, "what": "trust", "est": [377.8, 557.5], "level_m": 62.4, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 553.02, "what": "trust", "est": [375.9, 557.6], "level_m": 62.7, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 553.5, "what": "trust", "est": [374.0, 557.7], "level_m": 62.9, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 554.02, "what": "trust", "est": [372.0, 557.8], "level_m": 63.3, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 554.5, "what": "trust", "est": [370.0, 557.9], "level_m": 63.6, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 555.5, "what": "trust", "est": [366.0, 558.0], "level_m": 64.2, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 556.02, "what": "trust", "est": [363.8, 558.1], "level_m": 64.6, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 563.01, "what": "trust", "est": [336.2, 559.3], "level_m": 69.1, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 564.01, "what": "trust", "est": [331.9, 559.4], "level_m": 69.9, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 565.5, "what": "trust", "est": [325.9, 559.9], "level_m": 70.9, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 574.5, "what": "leg", "number": 4, "kind": "cross", "heading_deg": 90.0, "length_m": 66.7, "turn_deg": -90.0, "way": "right"}
+{"t": 590.49, "what": "trust", "est": [311.5, 617.7], "level_m": 79.6, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 594.5, "what": "trust", "est": [311.9, 629.2], "level_m": 81.1, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 596.01, "what": "trust", "est": [312.2, 629.0], "level_m": 81.0, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 598.18, "what": "leg", "number": 5, "kind": "line", "heading_deg": -0.0, "length_m": 400.0, "turn_deg": -90.0, "way": "right"}
+{"t": 604.01, "what": "trust", "est": [326.7, 627.9], "level_m": 79.2, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 621.01, "what": "trust", "est": [395.1, 624.3], "level_m": 71.1, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 629.98, "what": "trust", "est": [431.9, 622.3], "level_m": 67.9, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 630.49, "what": "trust", "est": [434.1, 622.1], "level_m": 67.7, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 632.01, "what": "trust", "est": [440.4, 621.6], "level_m": 67.3, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 633.01, "what": "trust", "est": [444.3, 621.5], "level_m": 67.0, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 634.98, "what": "trust", "est": [451.9, 622.1], "level_m": 66.7, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 639.01, "what": "trust", "est": [468.3, 621.6], "level_m": 66.1, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 639.49, "what": "trust", "est": [470.2, 621.5], "level_m": 66.0, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 641.49, "what": "trust", "est": [478.1, 621.1], "level_m": 65.8, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 642.01, "what": "trust", "est": [480.2, 621.0], "level_m": 65.8, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 648.97, "what": "trust", "est": [508.4, 619.0], "level_m": 66.2, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 650.01, "what": "trust", "est": [512.5, 618.9], "level_m": 66.5, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 650.98, "what": "trust", "est": [516.2, 618.6], "level_m": 66.7, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 672.5, "what": "trust", "est": [603.2, 614.7], "level_m": 77.4, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 673.49, "what": "trust", "est": [607.3, 614.2], "level_m": 78.0, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 673.97, "what": "trust", "est": [609.2, 614.1], "level_m": 78.3, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 675.49, "what": "trust", "est": [615.1, 613.9], "level_m": 79.3, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 675.98, "what": "trust", "est": [617.1, 613.9], "level_m": 79.6, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 677.02, "what": "trust", "est": [621.7, 614.1], "level_m": 80.4, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 679.01, "what": "trust", "est": [629.7, 614.2], "level_m": 81.8, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 679.49, "what": "trust", "est": [631.4, 614.2], "level_m": 82.1, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 683.02, "what": "trust", "est": [645.5, 613.0], "level_m": 84.5, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 684.02, "what": "trust", "est": [649.5, 612.7], "level_m": 85.3, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 685.02, "what": "trust", "est": [653.8, 612.4], "level_m": 86.0, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 688.02, "what": "trust", "est": [665.5, 613.2], "level_m": 88.4, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 689.02, "what": "trust", "est": [669.4, 613.1], "level_m": 89.1, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 699.5, "what": "trust", "est": [711.6, 612.4], "level_m": 97.6, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 702.02, "what": "trust", "est": [715.5, 611.2], "level_m": 98.4, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 703.5, "what": "trust", "est": [715.0, 611.1], "level_m": 98.4, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 704.02, "what": "trust", "est": [714.8, 611.0], "level_m": 98.4, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 704.5, "what": "trust", "est": [714.7, 611.0], "level_m": 98.4, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 705.02, "what": "trust", "est": [714.7, 611.1], "level_m": 98.4, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 705.18, "what": "leg", "number": 6, "kind": "home", "heading_deg": -122.3, "length_m": 374.5, "turn_deg": -122.3, "way": "right"}
+{"t": 706.01, "what": "trust", "est": [714.5, 610.9], "level_m": 98.4, "trusted": false, "on": "nothing", "match": "refused: suspect"}
+{"t": 710.01, "what": "trust", "est": [708.3, 601.5], "level_m": 96.6, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 724.98, "what": "trust", "est": [674.9, 552.5], "level_m": 88.0, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 730.49, "what": "trust", "est": [662.4, 534.3], "level_m": 85.3, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 782.49, "what": "trust", "est": [543.3, 361.9], "level_m": 83.5, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 782.97, "what": "trust", "est": [542.3, 360.3], "level_m": 83.7, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 783.5, "what": "trust", "est": [541.3, 358.5], "level_m": 84.1, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 788.01, "what": "trust", "est": [530.8, 344.1], "level_m": 86.8, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 801.97, "what": "trust", "est": [500.1, 300.8], "level_m": 97.1, "trusted": false, "on": "nothing", "match": "refused: not_distinct"}
+{"t": 802.98, "what": "trust", "est": [499.9, 300.4], "level_m": 97.2, "trusted": false, "on": "nothing", "match": "refused: innovation_gate"}
+{"t": 803.5, "what": "trust", "est": [500.0, 300.5], "level_m": 97.2, "trusted": false, "on": "nothing", "match": "refused: weak_peak"}
+{"t": 815.82, "what": "descent", "trusted": false}
+{"t": 841.49, "what": "trust", "est": [501.6, 301.0], "level_m": 99.0, "trusted": false, "on": "nothing", "match": "refused: patch_outside_image"}
+{"t": 845.01, "what": "trust", "est": [501.5, 301.3], "level_m": 99.1, "trusted": false, "on": "nothing", "match": "refused: too_low"}
+{"t": 872.49, "what": "PX4 lands"}
+{"t": 892.62, "what": "disarmed"}
