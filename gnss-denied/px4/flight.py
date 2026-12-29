@@ -180,12 +180,16 @@ class Flight(Sih):
         if not lost:
             self.send_velocity(v, self.vio_sigma)
         if self.cmd_z is not None and self.origin:
-            n, e = geo.px4_local(*self.f.to_latlon(*self.cmd_xy), *self.origin[:2])
-            vn, ve, _ = self.f.vec_to_ned([*self.cmd_v, 0.0])
-            self.cmd.mav.set_position_target_local_ned_send(0, self.id, 1, M.MAV_FRAME_LOCAL_NED, 2496, n, e, -(self.cmd_z - self.origin[2]), vn, ve,
-                                                            -self.cmd_vz, 0, 0, 0, self.f.yaw_to_ned(self.yaw), 0)
+            self.steer()
         if self.phase not in ("ground", "climb"):
             self.track.append((self.t, *p, *self.cmd_xy, *self.px4_xy, PHASES.index(self.phase)))
+
+    def steer(self):
+        """What PX4 is told to do: be at the commanded point, moving on with the commanded speed."""
+        n, e = geo.px4_local(*self.f.to_latlon(*self.cmd_xy), *self.origin[:2])
+        vn, ve, _ = self.f.vec_to_ned([*self.cmd_v, 0.0])
+        self.cmd.mav.set_position_target_local_ned_send(0, self.id, 1, M.MAV_FRAME_LOCAL_NED, 2496, n, e, -(self.cmd_z - self.origin[2]), vn, ve,
+                                                        -self.cmd_vz, 0, 0, 0, self.f.yaw_to_ned(self.yaw), 0)
 
     def set_position(self, xy, eph):
         """MAV_CMD_EXTERNAL_POSITION_ESTIMATE, as COMMAND_INT for the full precision; the way flown since the picture is PX4's to add (param 2). The mission goes on from there at its own speed."""
