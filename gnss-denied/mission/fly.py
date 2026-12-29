@@ -28,11 +28,30 @@ AUTO_LAND = (4, 6)                                                              
 COLS = ["t", "x", "y", "z", "vn", "ve", "vd", "tilt_deg", "cmd_x", "cmd_y", "cmd_z", "px4_x", "px4_y", "px4_alt", "px4_sigma", "leg", "phase", "px4_yaw_off_deg"]
 
 
+class Refused:
+    """PX4's lock against jumps. After a stretch without trust PX4 has drifted further than it believes and refuses our position for good. Says when it may be set once (flight.may_reset; it is then done after
+    RESET_S of unbroken trust, if the two are RESET_M or more apart): only if PX4 heard nothing for DARK_S or more, and never further than it can have drifted since the two last agreed."""
+    DARK_S, DRIFT_MPS = 30.0, 0.1                                                # twice the steady error the motion sensing is assumed to have
+
+    def __init__(self):
+        self.agreed = self.dark_since = None; self.longest = 0.0
+
+    def step(self, t, trusted, apart):
+        self.agreed = t if self.agreed is None else self.agreed
+        if not trusted:
+            self.dark_since = t if self.dark_since is None else self.dark_since; self.longest = max(self.longest, t - self.dark_since)
+        else:
+            self.dark_since = None
+            if apart < flight.RESET_M:
+                self.agreed, self.longest = t, 0.0
+        return self.longest >= self.DARK_S and apart <= flight.RESET_M + self.DRIFT_MPS * (t - self.agreed)
+
+
 class Mission(flight.Flight):
-    def __init__(self, site, plan, seed, way="B", start="c", off=10.0, vio_bias=0.05, instance=0, wind=True, params=None, speed=4.0, only=None, ulog=None, back_door=None, weather=None, loop_home=False):
+    def __init__(self, site, plan, seed, way="B", start="c", off=10.0, vio_bias=0.05, instance=0, wind=True, params=None, speed=4.0, only=None, ulog=None, back_door=None, weather=None, loop_home=False, reset=False):
         self.air = weather and LiveWeather(weather, 900000 + seed)
-        self.back_door, self.loop_home = back_door, loop_home; self.plan, self.way, self.how, self.off, self.only = plan, way, start, off, only; self.decided, self.full, self.leg_no, self.px4_sigma, self.px4_alt, self.landed, self.cmd_vz, self.t_cmd, self.px4_yaw = DecisionLog(), [], -1, math.nan, math.nan, None, 0.0, None, math.nan
-        super().__init__(site, seed, nav=dict(A="vio_only", B="full", D="shadow")[way], vio_bias=vio_bias, instance=instance, wind=wind, speed=speed, ulog=ulog, params={**({} if way == "D" else NO_GNSS), **({} if not self.air else self.wind()), **(params or {})}); self.key.update(second_way=flight.chain.OPEN_WITHOUT_YEARS, loop_home=loop_home, weather=weather, draws=self.air and self.air.q, plan=plan["name"], way=way, start=start, start_off_m=off)
+        self.back_door, self.loop_home, self.refused = back_door, loop_home, Refused() if reset else None; self.plan, self.way, self.how, self.off, self.only = plan, way, start, off, only; self.decided, self.full, self.leg_no, self.px4_sigma, self.px4_alt, self.landed, self.cmd_vz, self.t_cmd, self.px4_yaw = DecisionLog(), [], -1, math.nan, math.nan, None, 0.0, None, math.nan
+        super().__init__(site, seed, nav=dict(A="vio_only", B="full", D="shadow")[way], vio_bias=vio_bias, instance=instance, wind=wind, speed=speed, ulog=ulog, params={**({} if way == "D" else NO_GNSS), **({} if not self.air else self.wind()), **(params or {})}); self.key.update(second_way=flight.chain.OPEN_WITHOUT_YEARS, loop_home=loop_home, reset=reset, weather=weather, draws=self.air and self.air.q, plan=plan["name"], way=way, start=start, start_off_m=off)
         if self.air:
             self.info["wind_mps"] = self.air.q.get("wind_mps", 0.0)
         see = (lambda p, r: self.air.shoot(self.site, self.camera.cam, self.last_truth[0], self.camera.rng)) if self.air else self.camera.shoot; self.camera.shoot = lambda p, r: see(p, r) if p[2] - self.ground(self.site.world_dem, p) >= SEES_ABOVE_M else None
@@ -89,7 +108,12 @@ class Mission(flight.Flight):
         f.update(zip(attitude.FIELDS, attitude.sensitivity(r_est, max(h, 1.0)).ravel().tolist())); return f
 
     def frame(self):
-        super().frame(); f = self.frames[-1]; f.update(leg=self.leg_no, px4_sigma=self.px4_sigma); self.decided.frame(f["t"], f, f["reason"] or f["v2_reason"] or ("no fix" if not f["source"] else "not needed"))
+        if self.refused and self.frames:
+            f = self.frames[-1]; self.may_reset = self.refused.step(f["t"], f["pl"] < flight.ALERT_M, math.hypot(f["est_x"] - f["px4_x"], f["est_y"] - f["px4_y"]))
+        n = len(self.resets); super().frame(); f = self.frames[-1]
+        if len(self.resets) > n:
+            self.decided.add(f["t"], "PX4's position set to ours", apart_m=self.resets[-1][1])
+        f.update(leg=self.leg_no, px4_sigma=self.px4_sigma); self.decided.frame(f["t"], f, f["reason"] or f["v2_reason"] or ("no fix" if not f["source"] else "not needed"))
 
     # ------------------------------------------------------------ the mission
     def tell_px4(self):
@@ -128,7 +152,7 @@ class Mission(flight.Flight):
             out["outcome"] = "stopped: over 100 m from the commanded point"
         except Exception as e:
             out["outcome"] = f"error: {type(e).__name__}: {e}"
-        out.update(wall_s=time.time() - t0, sim_s=self.t, fixes_sent=self.sent, events=self.events, late_s_p99=float(np.percentile(self.late, 99)) if self.late else None)
+        out.update(wall_s=time.time() - t0, sim_s=self.t, fixes_sent=self.sent, resets=self.resets, events=self.events, late_s_p99=float(np.percentile(self.late, 99)) if self.late else None)
         if self.ulog:
             self.proc.terminate(); self.proc.wait(20); import shutil; shutil.copy(sorted(Path(self.work).rglob("*.ulg"))[-1], self.ulog)
         self.close(); return out, np.array(self.full), self.frames
@@ -178,9 +202,9 @@ def one(site, plan, seed, way, out=None, **more):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--plan", required=True); ap.add_argument("--site", required=True); ap.add_argument("--way", default="B", choices=list("ABD")); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--start", default="c", choices=list("abcd")); ap.add_argument("--off", type=float, default=10.0); ap.add_argument("--bias", type=float, default=0.05); ap.add_argument("--only", choices=["start"]); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--out"); ap.add_argument("--ulog"); ap.add_argument("--loop-home", action="store_true", help="laps over home before the descent if the position is not trusted"); ap.add_argument("--weather", choices=["day", "hard", "monsoon", "winter", "summer", "dusk"])
+    ap = argparse.ArgumentParser(); ap.add_argument("--plan", required=True); ap.add_argument("--site", required=True); ap.add_argument("--way", default="B", choices=list("ABD")); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--start", default="c", choices=list("abcd")); ap.add_argument("--off", type=float, default=10.0); ap.add_argument("--bias", type=float, default=0.05); ap.add_argument("--only", choices=["start"]); ap.add_argument("--instance", type=int, default=0); ap.add_argument("--out"); ap.add_argument("--ulog"); ap.add_argument("--loop-home", action="store_true", help="laps over home before the descent if the position is not trusted"); ap.add_argument("--reset", action="store_true", help="set PX4's position once after a stretch without trust, if it refuses ours"); ap.add_argument("--weather", choices=["day", "hard", "monsoon", "winter", "summer", "dusk"])
     ap.add_argument("--sites", default=str(H.WORK.parent / "swarm_work_private" / "sites")); a = ap.parse_args(); geo.SITES = flight.eg.SITES = Path(a.sites); import frontend, sites; sites.SITES_DIR = frontend.SITES_DIR = Path(a.sites)
-    print(json.dumps(one(a.site, P.read(a.plan), a.seed, a.way, a.out, start=a.start, off=a.off, vio_bias=a.bias, only=a.only, instance=a.instance, ulog=a.ulog, weather=a.weather, loop_home=a.loop_home), indent=1, default=float))
+    print(json.dumps(one(a.site, P.read(a.plan), a.seed, a.way, a.out, start=a.start, off=a.off, vio_bias=a.bias, only=a.only, instance=a.instance, ulog=a.ulog, weather=a.weather, loop_home=a.loop_home, reset=a.reset), indent=1, default=float))
 
 
 if __name__ == "__main__":

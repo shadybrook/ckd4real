@@ -54,3 +54,32 @@ Flights: hard weather, the same three places, new draws 41 to 46, another one fo
 | H4 | reported, no mark: seconds in the air added |
 
 If no more than one flight without laps begins its descent untrusted, the test says nothing and is repeated with other draws, once.
+
+**Result, 2026-12-29 (12 flights, `results/mission/trial/home_loop`):** H1 met, 0 hazardous and 0 misleading. Only **one** of the six flights without laps began its descent untrusted (`VER-4_none_46`), so by the rule above the test says nothing and is repeated once with other draws.
+
+| Place, draw | Landed off, without -> with laps | Trusted before the descent, without / with | Laps flown |
+|---|---|---|---|
+| VER-5, 41 | 4.2 -> 6.8 m | yes / yes | no |
+| VER-2, 42 | 2.1 -> 21.7 m | yes / no | yes, 296 s, not confirmed |
+| VER-4, 43 | 3.0 -> 2.9 m | yes / yes | no |
+| VER-5, 44 | 2.6 -> 4.1 m | yes / yes | no |
+| VER-2, 45 | 4.3 -> 6.3 m | yes / yes | no |
+| VER-4, 46 | 3.6 -> 11.6 m | no / no | yes, 333 s, not confirmed |
+
+The two flights that flew laps landed further off than their partners. For VER-2 the laps are not the reason: the two flights parted long before (timing), and what follows was found in it.
+
+## PX4 refuses our position after a long stretch without trust
+
+In `VER-2_laps_42` our position was trusted again on the way home, twice, for 22 and 29 s, and right to 2 m. It was sent, and PX4 stayed 19 to 25 m beside it until the landing, 21.7 m off. PX4 keeps a lock against jumps; after 380 s on motion sensing alone it believed itself right to 5.6 m (one sigma) and was 18 m off, so it refused every position of ours. The remedy is in the code since Dec 25 for a lost odometry (`results/vio_loss`), not for missions: set PX4's position once.
+**Rule (`mission/fly.py`, `Refused`, off unless `--reset`):** after 30 s or more without trust, once our position has been trusted for 10 s without a break and is 10 m or more from PX4's, PX4 is given it by command 43003, once; never if the two are further apart than 10 m plus 0.1 m/s since they last agreed (then ours is the suspect). `mission/test_refused.py`: on 28 stored missions it would act once, in that flight, with PX4 17.6 m and ours 1.9 m off.
+
+### Marks, written 2026-12-29 06:49 UTC before the first flight
+12 flights (`mission/plans/refused.json`): hard weather, VER-2 and VER-4, six new draws, motion sensing with twice its usual steady error (0.1 m/s) so that it happens at all, each draw with and without the rule.
+| # | Mark |
+|---|---|
+| R1 | 0 hazardous, 0 misleading in all |
+| R2 | with the rule: PX4 within 5 m of the truth 10 s after every setting, and never set to a place more than 10 m off |
+| R3 | with the rule: no stretch of 20 s or more in which our position is trusted and PX4 is 10 m or more away from it |
+| R4 | landings: mean with the rule not over the mean without; none over 15 m if the position was trusted in the last 120 s before the descent |
+
+If PX4 refuses in none of the flights without the rule and the rule never acts, the test says nothing. Met: the rule becomes part of the mission software, and the laps are repeated with it in both arms (`mission/plans/home_loop_second.json`, draws 61 to 66, marks H1 to H4 as above).
